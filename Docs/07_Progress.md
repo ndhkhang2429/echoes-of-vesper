@@ -1,0 +1,91 @@
+# 07 — Tiến độ và nhật ký quyết định
+
+> Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
+> Lần cập nhật gần nhất: 22/10/2026
+
+---
+
+## 1. Thông tin đồ án
+
+| Mục | Nội dung |
+|---|---|
+| Hạn nộp | [CẦN BỔ SUNG] |
+| Yêu cầu bắt buộc từ giảng viên | [CẦN BỔ SUNG] (ví dụ: báo cáo, slide, số trang, tiêu chí chấm) |
+| Hình thức nộp | [CẦN BỔ SUNG] (build, source, video demo...) |
+| Thời gian làm mỗi tuần (ước tính) | [CẦN BỔ SUNG] |
+
+## 2. Trạng thái hiện tại
+
+**Giai đoạn:** Tiền sản xuất (chuẩn bị)
+
+**Đã xong**
+- Chốt ý tưởng: Echoes of Vesper, 2D puzzle platformer
+- Chốt asset: Warped City + Warped City 2 (CC0, miễn phí)
+- Chốt công nghệ: Unity 6.3 LTS, URP 2D
+- Chốt ngôn ngữ trong game: tiếng Anh; tên game tạm: Echoes of Vesper
+- Soạn bản nháp tài liệu 01–07
+
+**Đang làm**
+- [CẦN BỔ SUNG]
+
+**Tiếp theo**
+1. Tải Warped City và Warped City 2, điền 05_Assets.md
+2. Tạo project Unity, cấu trúc thư mục, asmdef, Preset import, Git + LFS
+3. Prototype cơ chế cốt lõi trong scene Sandbox (Mốc 1)
+
+## 3. Các mốc
+
+Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ gợi ý theo tổng thời gian.
+
+| Mốc | Nội dung | Tỉ lệ thời gian | Trạng thái |
+|---|---|---|---|
+| M0 — Chuẩn bị | Tài liệu, project, asset, Git | 5% | Đang làm |
+| M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Chưa |
+| M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Chưa |
+| M3 — Nội dung | Khu 2 và Khu 3, kẻ địch, toàn bộ cốt truyện | 30% | Chưa |
+| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Chưa |
+| M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
+
+**Quy tắc cắt giảm:** nếu chậm hơn kế hoạch sau M2, cắt theo thứ tự: màn 2-4 → màn 3-2 → nhạc phân lớp → tháp canh. Không cắt màn kết.
+
+## 4. Definition of Done
+
+Một tính năng chỉ được coi là xong khi:
+- [ ] Chạy đúng trong một màn test, không lỗi hay cảnh báo trong Console
+- [ ] Thông số cấu hình qua ScriptableObject, không hardcode
+- [ ] Đúng quy ước trong 04_Conventions.md (namespace, đặt tên, thư mục)
+- [ ] Có phản hồi hình ảnh hoặc âm thanh (với tính năng người chơi thấy được)
+- [ ] Hoạt động đúng khi đặt lại màn (reset) và khi có tiếng vọng
+- [ ] Đã commit với message rõ ràng
+
+## 5. Nhật ký quyết định
+
+Ghi theo định dạng: ngày — quyết định — lý do.
+
+| Ngày | Quyết định | Lý do |
+|---|---|---|
+| 22/10/2026 | Chọn Echoes of Vesper thay vì Người Gác Đèn | Người Gác Đèn cần asset từ nhiều nguồn, khó đồng bộ; Echoes of Vesper có bộ kit hoàn chỉnh và cơ chế bản sao giảm nhu cầu asset |
+| 22/10/2026 | Làm 2D pixel art, không làm 3D | Asset Warped City đồng bộ; asset nước 3D tìm được chỉ chạy Built-in pipeline |
+| 22/10/2026 | Dùng bản miễn phí Warped City, chưa mua addon | Bản miễn phí đủ cho game giải đố |
+| 22/10/2026 | Không trộn Kenney Pixel Platformer | Khác kích thước tile (18x18) và phong cách |
+| 22/10/2026 | Unity 6.3 LTS, template Universal 2D | 6.0 LTS hết hỗ trợ tháng 10/2026; 6.3 LTS hỗ trợ đến 12/2027 |
+| 22/10/2026 | Nhân vật chính là cô gái (Wren) thay vì robot | Khớp với nhân vật có sẵn trong asset |
+| 22/10/2026 | Toàn bộ text trong game bằng tiếng Anh; đổi tên game, nhân vật, địa danh, tên màn sang tiếng Anh | Hợp với bối cảnh cyberpunk tương lai của asset; font pixel tiếng Anh dễ tìm |
+
+## 6. Nhật ký buổi làm việc
+
+Mẫu (thêm mới lên trên cùng):
+
+```
+### dd/mm/yyyy
+- Làm được:
+- Vấn đề gặp phải:
+- Quyết định mới (nếu có, chép vào mục 5):
+- Buổi sau:
+```
+
+## 7. Lỗi và việc tồn đọng
+
+| # | Mô tả | Mức độ | Trạng thái |
+|---|---|---|---|
+| — | [Chưa có] | | |

@@ -1,0 +1,165 @@
+# 01 — Game Design Document: Echoes of Vesper
+
+> Phiên bản: v0.2 — 22/10/2026
+> Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
+
+---
+
+## 1. Tổng quan
+
+| Mục | Nội dung |
+|---|---|
+| Tên (tạm) | Echoes of Vesper |
+| Ngôn ngữ trong game | Tiếng Anh (UI, thoại, tên nhân vật, tên màn) |
+| Thể loại | 2D puzzle platformer, có cốt truyện |
+| Góc nhìn | Side-view, pixel art 16x16 |
+| Nền tảng | PC (Windows), bàn phím + tay cầm |
+| Engine | Unity 6.3 LTS, URP 2D |
+| Thời lượng | 1–2 giờ, 13–14 màn |
+| Người làm | 1 người (lập trình + thiết kế), asset có sẵn |
+
+**Tagline:** *Every time you fall, you leave a version of yourself behind. You'll need all of them to reach the top.*
+
+**Thuật ngữ:** trong tài liệu, "tiếng vọng" là cơ chế; trong game luôn gọi là **Echo**.
+
+**Tóm tắt:** Wren, người đưa thư cuối cùng của một thành phố bị mắc kẹt trong vòng lặp thời gian, phải giao một lá thư đến đỉnh Chronos Tower. Mỗi lượt chơi của cô được ghi lại; khi lượt kết thúc, nó trở thành một "tiếng vọng" lặp lại chính xác những gì cô đã làm. Người chơi phối hợp nhiều tiếng vọng với chính mình để giải đố.
+
+## 2. Trụ cột thiết kế
+
+1. **Cơ chế chính là cốt truyện.** Tiếng vọng không chỉ là công cụ giải đố mà là sự thật của thế giới. Khoảnh khắc cao trào của câu chuyện cũng là màn chơi dùng cơ chế mạnh nhất.
+2. **Giải đố bằng tư duy, không bằng phản xạ.** Thử thách nằm ở việc lên kế hoạch thứ tự hành động, không nằm ở thao tác nhảy chính xác từng pixel.
+3. **Nhỏ nhưng chỉn chu.** Ít màn, mỗi màn có một ý tưởng rõ ràng; ánh sáng, âm thanh và hiệu ứng được đầu tư kỹ.
+
+## 3. Core loop
+
+```
+Quan sát màn chơi
+   → Chơi một lượt (lượt này đang được ghi lại)
+   → Kết thúc lượt (chết hoặc chủ động bấm F)
+   → Màn đặt lại, lượt cũ thành tiếng vọng phát lại song song
+   → Chơi lượt mới, phối hợp với các tiếng vọng
+   → Lặp lại cho đến khi Wren (không phải tiếng vọng) chạm cổng thoát
+```
+
+## 4. Cơ chế tiếng vọng — luật chính xác
+
+### 4.1 Lượt (run)
+- Một lượt bắt đầu khi màn được đặt lại và Wren đứng ở điểm xuất phát.
+- Mọi hành động của người chơi trong lượt được ghi lại theo tick vật lý (FixedUpdate).
+- Lượt kết thúc khi: (a) Wren chết, (b) người chơi bấm **F**, hoặc (c) hết thời gian lượt tối đa (`LevelData.maxRunDuration`, mặc định 60 giây).
+
+### 4.2 Khi lượt kết thúc
+- Lượt vừa xong được chuyển thành một tiếng vọng mới.
+- Toàn bộ màn đặt lại trạng thái ban đầu: cửa, nút, cần gạt, nền di động, kẻ địch.
+- Wren quay về điểm xuất phát. **Tất cả** tiếng vọng bắt đầu phát lại từ đầu, cùng lúc với lượt mới.
+
+### 4.3 Giới hạn số tiếng vọng
+- Mỗi màn có `LevelData.maxEchoes` (1–4).
+- Khi đã đủ số lượng, tiếng vọng mới sẽ thay thế tiếng vọng **cũ nhất** (FIFO), kèm hiệu ứng tan biến.
+- Bấm **Q** để xoá tiếng vọng gần nhất. Bấm **R** để xoá tất cả và chơi lại màn từ đầu.
+
+### 4.4 Phát lại
+- Tiếng vọng lặp lại chính xác chuỗi input đã ghi, bao gồm cả thao tác tương tác (E).
+- Khi hết input, tiếng vọng **đứng yên tại vị trí cuối** và vẫn tồn tại đến hết lượt: vẫn đè nút, vẫn làm bệ đứng.
+- Nếu môi trường thay đổi khiến đường đi bị chặn, tiếng vọng vẫn tiếp tục thực hiện input cũ và có thể đi lệch. Đây là một phần của giải đố, người chơi phải tính đến.
+
+### 4.5 Tương tác vật lý
+- Tiếng vọng kích hoạt bệ áp lực, nút, cần gạt giống như Wren.
+- **[CẦN QUYẾT ĐỊNH]** Tiếng vọng là vật thể rắn với Wren (Wren có thể đứng lên đầu tiếng vọng). Đề xuất: **có**, vì mở ra nhiều dạng câu đố. Chốt sau prototype.
+- Các tiếng vọng không va chạm với nhau, để giảm rủi ro lệch đồng bộ.
+- Tiếng vọng chạm nguy hiểm (laser, gai, kẻ địch) sẽ tan biến trong lượt hiện tại và xuất hiện lại ở lượt sau.
+- Kẻ địch nhắm vào mục tiêu gần nhất, dù là Wren hay tiếng vọng, nên tiếng vọng có thể làm mồi nhử.
+
+### 4.6 Hoàn thành màn
+- Chỉ Wren chạm cổng thoát mới tính là hoàn thành. Tiếng vọng chạm cổng không có tác dụng.
+- Màn hình kết quả hiển thị số tiếng vọng đã dùng so với "par" (số tối thiểu do người thiết kế đặt).
+
+## 5. Điều khiển
+
+| Hành động | Bàn phím | Tay cầm |
+|---|---|---|
+| Di chuyển | A / D hoặc ← / → | Cần trái |
+| Nhảy (giữ để nhảy cao hơn) | Space | Nút South (A) |
+| Tương tác (terminal, cần gạt) | E | Nút West (X) |
+| Kết thúc lượt → tạo tiếng vọng | F | Nút North (Y) |
+| Xoá tiếng vọng gần nhất | Q | LB |
+| Chơi lại màn (xoá hết) | R | Select / Back |
+| Tạm dừng | Esc | Start |
+
+Cảm giác điều khiển: có coyote time và jump buffer (thông số trong `PlayerMovementSO`).
+
+## 6. Thành phần giải đố
+
+| Thành phần | Hành vi | Giới thiệu ở |
+|---|---|---|
+| Bệ áp lực | Kích hoạt khi có Wren hoặc tiếng vọng đứng trên | Khu 1 |
+| Cửa | Mở khi nhận tín hiệu, đóng khi mất tín hiệu | Khu 1 |
+| Cần gạt | Bật/tắt khi tương tác (E) | Khu 1 |
+| Nút hẹn giờ | Kích hoạt trong N giây sau khi được chạm | Khu 1 |
+| Nền di động | Chạy giữa các điểm khi nhận tín hiệu | Khu 2 |
+| Rào laser | Giết khi chạm, tắt khi nhận tín hiệu | Khu 2 |
+| Cổng thoát | Hoàn thành màn khi Wren chạm vào | Khu 1 |
+| Terminal ARC | Hiển thị đoạn văn bản cốt truyện | Khu 1 |
+| Memory Fragment | Vật phẩm tuỳ chọn, mở khoá nhật ký của Dr. Iris Vale | Khu 1 |
+
+Một vật nhận tín hiệu có thể nghe nhiều nguồn với logic **AND / OR / TOGGLE**.
+
+## 7. Kẻ địch và nguy hiểm
+
+Không có tấn công. Người chơi chỉ né tránh hoặc lợi dụng.
+
+| Loại | Hành vi | Ghi chú |
+|---|---|---|
+| Drone tuần tra | Bay theo đường định sẵn; phát hiện mục tiêu thì lao tới | Dùng sprite kẻ địch có sẵn — **[CẦN BỔ SUNG]** xác nhận trong 05_Assets |
+| Tháp canh | Bắn theo chu kỳ hoặc khi thấy mục tiêu | Như trên |
+| Gai / vực | Chết ngay khi chạm | Từ tileset |
+
+## 8. Cấu trúc game
+
+| Khu vực | Số màn | Tileset | Chủ đề cơ chế |
+|---|---|---|---|
+| Khu 1 — The Undercity | 5 | Warped City | Làm quen tiếng vọng, bệ áp lực, cửa, cần gạt, nút hẹn giờ |
+| Khu 2 — The Skyline | 5 | Warped City 2 | Nền di động, laser, kẻ địch, tiếng vọng làm mồi nhử |
+| Khu 3 — Chronos Tower | 3 + màn kết | Tái sử dụng cả hai, đổi ánh sáng và màu | Kết hợp mọi cơ chế, cao trào cốt truyện |
+
+Chi tiết từng màn ở 06_Levels.md.
+
+## 9. Tiến trình và lưu game
+
+- Màn mở khoá tuần tự; có màn hình chọn màn cho các màn đã mở.
+- Lưu tự động khi hoàn thành màn: màn đã mở, Memory Fragment đã nhặt, số tiếng vọng ít nhất từng dùng, cài đặt.
+- Một slot lưu duy nhất.
+
+## 10. Giao diện
+
+- **HUD:** biểu tượng số tiếng vọng hiện có / tối đa; thanh thời gian lượt; tên màn (hiện khi vào màn rồi mờ dần).
+- **Menu:** màn hình chính, chọn màn, tạm dừng, cài đặt (âm lượng nhạc / hiệu ứng, toàn màn hình), credits.
+- **Màn hình kết quả:** số tiếng vọng đã dùng / par, Memory Fragment đã nhặt.
+
+## 11. Hình ảnh và âm thanh (juice)
+
+- URP 2D Lights: đèn neon, đèn đường, Wren có ánh sáng nhẹ quanh người; tiếng vọng phát sáng màu xanh lơ.
+- Shader tiếng vọng: viền phát sáng, trong suốt nhẹ, nhiễu sọc kiểu glitch.
+- Post-processing: bloom, vignette; chromatic aberration ngắn khi kết thúc lượt.
+- Cinemachine: camera mượt, screen shake nhẹ khi chết.
+- Âm nhạc: nhạc nền theo khu vực. **Đề xuất:** nhạc thêm một lớp nhạc cụ cho mỗi tiếng vọng đang tồn tại.
+- Âm thanh: bước chân, nhảy, tiếp đất, kích hoạt nút, cửa, tạo/tan tiếng vọng, terminal.
+
+## 12. Phạm vi
+
+**Trong phạm vi:** mọi thứ ở mục 4–11.
+
+**Ngoài phạm vi (không làm):**
+- Tua ngược thời gian tự do
+- Chiến đấu, vũ khí, máu
+- Nhiều kết thúc
+- Trình tạo màn cho người chơi
+- Multiplayer, mobile
+- Lồng tiếng, cutscene hoạt hình
+- Đổi phím tuỳ chỉnh (keybinding) — có thể xem xét nếu dư thời gian
+
+## 13. Câu hỏi mở
+
+- **[CẦN QUYẾT ĐỊNH]** Tiếng vọng có rắn với Wren không (mục 4.5).
+- **[CẦN QUYẾT ĐỊNH]** Có hiển thị thanh thời gian lượt hay không, hay chỉ cảnh báo khi gần hết.
+- **[CẦN BỔ SUNG]** Hạn nộp đồ án và yêu cầu chấm điểm (ghi vào 07_Progress).

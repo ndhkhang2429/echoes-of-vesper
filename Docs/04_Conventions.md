@@ -1,0 +1,163 @@
+# 04 — Quy ước code và thư mục
+
+> Phiên bản: v0.1 — 22/10/2026
+
+---
+
+## 1. Cấu trúc thư mục
+
+```
+Assets/
+├── _Project/
+│   ├── Art/
+│   │   ├── Sprites/          ← sprite đã cắt, đã chỉnh import
+│   │   ├── Tiles/            ← Tile, Rule Tile, Tile Palette
+│   │   ├── Animations/       ← .anim và Animator Controller
+│   │   ├── Materials/
+│   │   ├── Shaders/          ← Shader Graph (echo, dissolve, glitch)
+│   │   └── VFX/
+│   ├── Audio/
+│   │   ├── Music/
+│   │   ├── SFX/
+│   │   └── Mixers/
+│   ├── Data/                 ← toàn bộ asset ScriptableObject
+│   │   ├── Levels/
+│   │   ├── Events/
+│   │   ├── Dialogue/
+│   │   ├── Fragments/
+│   │   ├── Audio/            ← AudioCueSO
+│   │   └── Settings/         ← PlayerMovementSO, ActivationLogicSO...
+│   ├── Prefabs/
+│   │   ├── Player/
+│   │   ├── Echo/
+│   │   ├── Puzzle/
+│   │   ├── Enemies/
+│   │   ├── Level/            ← camera rig, level manager, exit
+│   │   └── UI/
+│   ├── Scenes/
+│   │   ├── Boot.unity
+│   │   ├── MainMenu.unity
+│   │   ├── Sandbox/          ← scene thử nghiệm, không đưa vào build
+│   │   └── Levels/
+│   ├── Scripts/
+│   │   ├── Core/             ← EchoGame.Core.asmdef
+│   │   ├── Gameplay/         ← EchoGame.Gameplay.asmdef
+│   │   ├── UI/               ← EchoGame.UI.asmdef
+│   │   └── Editor/           ← EchoGame.Editor.asmdef
+│   ├── Settings/             ← URP asset, Input Actions, Presets
+│   └── Fonts/
+├── ThirdParty/
+│   ├── WarpedCity/           ← asset gốc, KHÔNG sửa
+│   ├── WarpedCity2/
+│   └── LICENSES.md           ← license và credit của mọi asset ngoài
+├── Tests/                    ← EchoGame.Tests.asmdef (tuỳ chọn)
+└── Settings/                 ← thư mục Unity tự tạo
+```
+
+Quy tắc: không bao giờ chỉnh sửa file trong `ThirdParty/`. Muốn chỉnh, copy sang `_Project/Art/` rồi sửa bản copy.
+
+## 2. Namespace
+
+Theo cấu trúc thư mục: `EchoGame.<Assembly>.<Feature>`.
+
+Ví dụ: `EchoGame.Core.Events`, `EchoGame.Gameplay.Commands`, `EchoGame.Gameplay.Echo`, `EchoGame.UI.Hud`.
+
+Lưu ý: tránh đặt class tên `Echo` trùng với namespace. Dùng `EchoController`, `EchoManager`.
+
+## 3. Đặt tên trong code
+
+| Loại | Quy ước | Ví dụ |
+|---|---|---|
+| Class, struct, enum | PascalCase | `EchoManager` |
+| Interface | `I` + PascalCase | `IResettable` |
+| Class ScriptableObject | hậu tố `SO` | `LevelDataSO` |
+| Method, property | PascalCase | `StartRun()`, `IsActive` |
+| Field private | `_camelCase` | `_currentTick` |
+| Biến cục bộ, tham số | camelCase | `echoCount` |
+| Hằng số | PascalCase | `MaxEchoes` |
+| Event / Action | `On` + động từ quá khứ | `OnRunEnded` |
+| Bool | `is / has / can` | `_isRecording` |
+
+## 4. Phong cách code
+
+- Một class chính mỗi file; tên file trùng tên class.
+- Dấu ngoặc nhọn xuống dòng (chuẩn C#).
+- Thứ tự trong class: hằng số → field serialize → field private → property → Unity callback (`Awake`, `OnEnable`, `Start`, `FixedUpdate`, `Update`, `OnDisable`) → method public → method private.
+- `[SerializeField] private` thay cho `public` field. Dùng `[Header]` và `[Tooltip]` cho Inspector gọn gàng.
+- Đăng ký event trong `OnEnable`, huỷ trong `OnDisable`.
+- Không dùng LINQ, `new`, closure trong `FixedUpdate` / `Update`.
+- Không dùng `Find`, `FindObjectOfType`, `GetComponent` trong vòng lặp; cache ở `Awake`.
+- Comment bằng tiếng Anh; method public có XML doc (`/// <summary>`).
+- Không để magic number; đưa vào SO hoặc hằng số có tên.
+
+Ví dụ:
+
+```csharp
+namespace EchoGame.Gameplay.Echo
+{
+    public class EchoManager : MonoBehaviour
+    {
+        [Header("Config")]
+        [SerializeField] private LevelDataSO _levelData;
+        [SerializeField] private IntEventChannelSO _echoCountChanged;
+
+        private readonly Queue<EchoController> _activeEchoes = new();
+
+        public int ActiveCount => _activeEchoes.Count;
+
+        private void OnEnable() { /* subscribe */ }
+        private void OnDisable() { /* unsubscribe */ }
+
+        /// <summary>Creates an echo from a finished run, replacing the oldest if full.</summary>
+        public void AddEcho(Recording recording) { /* ... */ }
+    }
+}
+```
+
+## 5. Đặt tên asset
+
+| Loại asset | Quy ước | Ví dụ |
+|---|---|---|
+| Sprite | `spr_<đối tượng>_<chi tiết>` | `spr_wren_run` |
+| Animation clip | `anim_<đối tượng>_<hành động>` | `anim_Wren_Jump` |
+| Animator Controller | `ac_<đối tượng>` | `ac_Wren` |
+| Prefab | PascalCase | `PressurePlate.prefab` |
+| Material | `mat_<tên>` | `mat_EchoGlow` |
+| Shader Graph | `sg_<tên>` | `sg_EchoGlitch` |
+| Level data | `Level_<khu>-<số>` | `Level_1-03` |
+| Event channel | `EVT_<tên>` | `EVT_EchoCountChanged` |
+| Audio cue | `Cue_<tên>` | `Cue_Jump` |
+| Dialogue | `DLG_<màn>_<tên>` | `DLG_1-01_Intro` |
+| Memory Fragment | `FRG_<số>` | `FRG_05` |
+| Scene màn | `L<khu>-<số>_<TênNgắn>` | `L1-02_FirstPlate` |
+| Audio file | `mus_` / `sfx_` + tên | `sfx_jump_01` |
+
+## 6. Scene
+
+- `Boot` là scene đầu tiên trong Build Settings; khởi tạo dịch vụ rồi load `MainMenu`.
+- Mỗi màn là một scene riêng, chứa prefab `LevelRig` (LevelManager, camera, spawn point, exit).
+- Để test một màn trực tiếp: Editor script tự load Boot trước khi vào Play mode.
+- Scene trong `Sandbox/` không đưa vào build.
+
+## 7. Thiết lập import sprite
+
+Áp dụng bằng **Preset** (lưu ở `_Project/Settings/Presets/`), gán mặc định trong Preset Manager:
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Texture Type | Sprite (2D and UI) |
+| Pixels Per Unit | 16 |
+| Filter Mode | Point (no filter) |
+| Compression | None |
+| Generate Mip Maps | Tắt |
+
+Spritesheet: Sprite Mode = Multiple, cắt bằng Sprite Editor theo ô. Gom sprite theo khu vực vào **Sprite Atlas**.
+
+## 8. Git
+
+- `.gitignore` chuẩn cho Unity (bỏ `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Build/`).
+- Git LFS cho: `*.png`, `*.psd`, `*.aseprite`, `*.wav`, `*.mp3`, `*.ogg`, `*.ttf`, `*.otf`.
+- Unity: Version Control = Visible Meta Files, Asset Serialization = Force Text.
+- Nhánh: `main` luôn chạy được; làm tính năng trên `feature/<tên>`.
+- Commit message: `<loại>(<phạm vi>): <mô tả>`, ví dụ `feat(echo): add FIFO replacement`, `fix(puzzle): door not resetting`. Loại: feat, fix, refactor, art, audio, level, docs.
+- Commit sau mỗi tính năng chạy được, không gom cả tuần vào một commit.

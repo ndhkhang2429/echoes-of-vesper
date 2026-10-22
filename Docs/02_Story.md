@@ -1,0 +1,108 @@
+# 02 — Cốt truyện và thế giới
+
+> Phiên bản: v0.2 — 22/10/2026
+> Toàn bộ text trong game (tên, thoại, UI) bằng **tiếng Anh**. Tài liệu viết bằng tiếng Việt, phần trích thoại giữ nguyên tiếng Anh.
+> File chứa spoiler: mục 4 là sự thật chỉ dùng để thiết kế.
+
+---
+
+## 1. Logline
+
+In a city frozen at sunset for seven years, the last courier must deliver one letter to the top of the tower that caused the catastrophe, and discovers that every ghost looping through the streets is herself.
+
+(Trong một thành phố đứng yên ở khoảnh khắc hoàng hôn suốt bảy năm, người đưa thư cuối cùng phải giao một lá thư lên đỉnh tòa tháp gây ra thảm họa, và phát hiện mọi bóng ma lặp lại khắp thành phố đều là chính cô.)
+
+## 2. Bối cảnh
+
+**Vesper City** — một siêu đô thị neon. Bảy năm trước, dự án năng lượng thời gian tại **Chronos Tower** gặp sự cố, gọi là **the Resonance Event**. Thành phố bị khóa trong một vòng lặp: bầu trời mãi là hoàng hôn, mọi đồng hồ đều chỉ **19:47**, cư dân biến mất. Thứ duy nhất còn lại là những vệt sáng mờ lặp đi lặp lại các hành động cũ, gọi là **echoes**.
+
+Hình ảnh khớp với asset: bầu trời hoàng hôn tím cam của Warped City chính là khoảnh khắc 19:47 bị đóng băng.
+
+**Mô-típ lặp lại:** con số 19:47 xuất hiện trên đồng hồ, biển hiệu, terminal.
+
+## 3. Nhân vật
+
+**Wren Vale — nhân vật chính.** Courier của **Post Office 9**. Kiên định, ít nói, hài hước khô khan. Đeo trên cổ tay **Echo Recorder**, thiết bị bưu cục dùng để ghi lộ trình giao hàng, nay ghi lại cả hành động của cô. Mục tiêu: giao lá thư niêm phong gửi "Top Floor, Chronos Tower".
+
+**ARC — trí tuệ nhân tạo của Post Office 9.** Giọng nói qua các terminal dọc đường. Câu ngắn, máy móc nhưng ấm áp, đôi khi bị glitch giữa câu. Biết nhiều hơn những gì nó nói. Vai trò: hướng dẫn, kể chuyện, gợi ý.
+
+**Dr. Iris Vale — chị gái của Wren.** Trưởng dự án Chronos. Xuất hiện qua nhật ký (Memory Fragments) suốt game; chỉ gặp trực tiếp ở màn kết.
+
+## 4. Sự thật (spoiler — chỉ để thiết kế)
+
+- Wren đã chết trong Resonance Event.
+- Iris không chấp nhận mất em gái. Cô dùng lõi Chronos để giữ echo của Wren tồn tại. Thành phố mắc kẹt vì Iris không chịu tắt máy.
+- Wren hiện tại là một **echo có ý thức**. Đó là lý do cô không thể chết thật: mỗi lần gục ngã chỉ để lại thêm một echo.
+- Vòng lặp đã diễn ra hàng trăm lần. Mỗi vòng, Wren tỉnh dậy ở bưu cục với lá thư, đi về phía tháp, rồi thất bại và bị đặt lại.
+- **Lá thư do chính Wren viết** trong một vòng lặp trước, khi cô đã biết sự thật. Thư gửi Iris, xin chị buông tay.
+- ARC biết tất cả. Nó được Iris lập trình để giữ Wren tiếp tục đi, nhưng qua hàng trăm vòng, nó bắt đầu muốn Wren được giải thoát.
+
+## 5. Cấu trúc ba hồi
+
+### Act 1 — The Undercity (Khu 1)
+- Wren tỉnh dậy trong bưu cục bỏ hoang. ARC giao nhiệm vụ: chuyển lá thư lên Chronos Tower.
+- Wren học cách dùng Echo Recorder (hướng dẫn cơ chế).
+- Cô nhận ra trong thành phố có những echo lạ không phải của mình vừa tạo, lặp lại các hành động như đẩy cửa, chạy trốn.
+- Memory Fragment đầu tiên: nhật ký của Iris trước Sự kiện.
+- **Kết hồi:** Wren thấy một echo mang túi thư giống hệt túi của mình.
+
+### Act 2 — The Skyline (Khu 2)
+- Trên tường xuất hiện graffiti: "DON'T LET HER READ THE LETTER — W." Nét chữ của chính Wren.
+- Nhật ký của Iris chuyển dần từ khoa học sang ám ảnh: "Just one more loop."
+- ARC lỡ lời: "You're faster this time." Khi bị hỏi, nó im lặng.
+- **Kết hồi:** Wren đứng trên mái nhà, nhìn thấy hàng trăm echo mang túi thư rải rác khắp thành phố, tất cả cùng hướng về tháp. Cô hiểu mình đã đi con đường này rất nhiều lần.
+
+### Act 3 — Chronos Tower (Khu 3)
+- Nhật ký cuối của Iris hé lộ Wren đã chết.
+- ARC thừa nhận sự thật và quyết định giúp Wren đến lõi.
+- **Màn cuối:** lõi Chronos chỉ mở khi tất cả bệ được giữ cùng lúc. Wren phải dùng số echo tối đa của game, nghĩa là cần "mọi phiên bản của chính mình" để đi đến cùng. Cơ chế và chủ đề trùng nhau ở khoảnh khắc này.
+- **Kết:** Wren gặp Iris, trao thư. Iris đọc, khóc, rồi tắt lõi. Đồng hồ nhảy sang 19:48. Bình minh đầu tiên sau bảy năm. Wren mỉm cười và tan biến cùng các echo. Dòng chữ cuối trên terminal: "ARC: Post Office 9 — Delivered."
+
+**Ghi chú về graffiti:** "DON'T LET HER READ THE LETTER" là lời cảnh báo mơ hồ có chủ đích. Người chơi tưởng lá thư nguy hiểm; thực ra Wren ở một vòng trước đã do dự, sợ Iris đọc thư sẽ khiến mình biến mất. Twist cuối đảo ngược ý nghĩa: Wren chọn để Iris đọc.
+
+## 6. Cách kể chuyện
+
+Không dùng cutscene hoạt hình. Câu chuyện được kể qua:
+
+| Kênh | Mô tả | Giới hạn |
+|---|---|---|
+| Terminal ARC | Bấm E để đọc, hiển thị từng chữ | Tối đa 3 dòng mỗi lần |
+| Chữ trên tường | Sprite hoặc text trong môi trường | Câu ngắn |
+| Memory Fragments | Vật phẩm tuỳ chọn, mở nhật ký của Iris trong menu | 3–6 câu mỗi trang |
+| Đối thoại đầu / cuối màn | Wren và ARC, hiện trong hộp thoại | 2–4 câu |
+| Màn kết | Camera di chuyển trong engine + text | — |
+
+## 7. Giọng văn (tiếng Anh)
+
+- Ngắn, gợi mở, không giải thích quá nhiều. Người chơi tự ghép mảnh.
+- **ARC:** câu ngắn, chính xác, thỉnh thoảng glitch ("Route confir— route confirmed.").
+- **Wren:** nói ít, đôi khi châm biếm nhẹ.
+- **Nhật ký Iris:** từ giọng nhà khoa học tự tin sang mệt mỏi và ám ảnh.
+- Dùng tiếng Anh đơn giản, tránh từ hiếm, để người chơi không phải bản ngữ vẫn hiểu.
+
+## 8. Ví dụ lời thoại mở đầu
+
+> **ARC:** Good evening, Courier 9. Current time: 19:47.
+> **ARC:** One undelivered parcel. Address: Top Floor, Chronos Tower.
+> **Wren:** 19:47 again?
+> **ARC:** It is always 19:47.
+
+## 9. Danh sách Memory Fragments (dàn ý)
+
+Mỗi màn có một mảnh. Nội dung chi tiết **[CẦN BỔ SUNG]** khi viết text.
+
+| # | Màn | Tiêu đề | Nội dung chính |
+|---|---|---|---|
+| 1 | 1-1 | Day One | Iris hào hứng về năng lượng thời gian |
+| 2 | 1-2 | My Sister | Iris nhắc đến Wren và công việc đưa thư của em |
+| 3 | 1-3 | Warning | Kỹ sư cảnh báo về cộng hưởng không ổn định |
+| 4 | 1-4 | Override | Iris quyết định chạy thử dù có rủi ro |
+| 5 | 1-5 | 19:46 | Một phút trước Sự kiện, Wren đang trên đường giao hàng đến tháp |
+| 6 | 2-1 | Silence | Ghi chép đầu tiên sau Sự kiện |
+| 7 | 2-2 | Signal | Iris phát hiện echo của Wren |
+| 8 | 2-3 | One More Loop | Iris bắt đầu duy trì vòng lặp |
+| 9 | 2-4 | ARC | Iris lập trình ARC để dẫn đường cho Wren |
+| 10 | 2-5 | Loop 112 | Iris đếm số vòng lặp |
+| 11 | 3-1 | The Letter | Iris nhận ra Wren đã từng viết gì đó |
+| 12 | 3-2 | Unopened | Iris sợ nội dung lá thư |
+| 13 | 3-3 | Waiting | Ghi chép cuối: "If you make it here, I'll read it." |

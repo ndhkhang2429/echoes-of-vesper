@@ -1,0 +1,196 @@
+# 03 — Kiến trúc kỹ thuật
+
+> Phiên bản: v0.1 (bản nháp) — 22/10/2026
+> Mục tiêu: code dễ mở rộng, dữ liệu tách khỏi logic, và các design pattern được dùng có lý do rõ ràng.
+
+---
+
+## 1. Ý tưởng trung tâm
+
+**Một bộ code di chuyển, hai nguồn điều khiển.** Wren và tiếng vọng dùng chung `CharacterMotor`. Khác biệt duy nhất là nguồn Command:
+
+```
+Wren:       InputReaderSO ──► PlayerController ──► ICommand ──► CharacterMotor
+                                    │
+                                    └──► CommandRecorder ──► Recording
+                                                                │
+Tiếng vọng: Recording ──► EchoController ──► ICommand ──► CharacterMotor
+```
+
+Đây là phần nên trình bày đầu tiên khi bảo vệ đồ án: Command Pattern cho phép ghi, lưu và phát lại hành vi mà không cần code riêng cho tiếng vọng.
+
+## 2. Assembly và phụ thuộc
+
+```
+EchoGame.Core      (không phụ thuộc gì trong project)
+     ▲
+EchoGame.Gameplay  (dùng Core)
+     ▲
+EchoGame.UI        (dùng Core, Gameplay)
+
+EchoGame.Editor    (dùng tất cả, chỉ chạy trong Editor)
+EchoGame.Tests     (EditMode tests, tuỳ chọn)
+```
+
+Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay không được tham chiếu UI. UI chỉ đọc trạng thái qua Event Channel hoặc interface.
+
+## 3. Các hệ thống
+
+### Core (`EchoGame.Core`)
+| Thành phần | Vai trò |
+|---|---|
+| `EventChannelSO<T>`, `VoidEventChannelSO` | Kênh sự kiện dạng ScriptableObject |
+| `ServiceLocator` | Đăng ký và lấy dịch vụ toàn cục |
+| `ISaveService`, `JsonSaveService` | Lưu / tải JSON tại `Application.persistentDataPath` |
+| `IAudioService`, `AudioService`, `AudioCueSO` | Phát âm thanh qua cue có cấu hình |
+| `ISceneService`, `SceneService` | Load scene có hiệu ứng chuyển cảnh |
+| `Bootstrapper` | Chạy trong scene Boot, khởi tạo và đăng ký dịch vụ |
+
+### Gameplay (`EchoGame.Gameplay`)
+| Thư mục | Thành phần | Vai trò |
+|---|---|---|
+| `Input/` | `InputReaderSO` | Bọc Input System, phát C# event; Gameplay không gọi Input System trực tiếp |
+| `Commands/` | `ICommand`, `MoveCommand`, `JumpPressCommand`, `JumpReleaseCommand`, `InteractCommand` | Hành động có thể ghi và phát lại |
+| `Commands/` | `CommandRecorder`, `Recording`, `TimedCommand` | Ghi command theo tick |
+| `Actors/` | `CharacterMotor`, `IControllable`, `PlayerMovementSO` | Vật lý di chuyển dùng chung |
+| `Player/` | `PlayerController`, các state | Nhận input, tạo command, ghi lại |
+| `Echo/` | `EchoController` | Phát lại `Recording` vào `CharacterMotor` |
+| `Echo/` | `EchoManager`, `EchoFactory` | Quản lý slot (FIFO), tạo từ pool |
+| `Level/` | `LevelManager`, `LevelDataSO` | Vòng đời lượt và màn |
+| `Level/` | `IResettable`, `ResetRegistry` | Lưu và khôi phục trạng thái màn |
+| `Puzzle/` | `SignalSource`, `SignalReceiver`, `ActivationLogicSO` | Hệ thống tín hiệu |
+| `Puzzle/` | `PressurePlate`, `Door`, `Lever`, `TimedButton`, `MovingPlatform`, `LaserBarrier`, `ExitGate` | Thành phần giải đố |
+| `Enemies/` | `EnemyBrain`, các state, `TargetSelector` | AI kẻ địch |
+| `Narrative/` | `TerminalTrigger`, `DialogueSO`, `MemoryFragmentSO` | Nội dung cốt truyện |
+
+### UI (`EchoGame.UI`)
+HUD, menu, hộp thoại, màn hình kết quả, nhật ký. Dùng **MVP** cho các màn phức tạp (Presenter lắng nghe Event Channel, View chỉ hiển thị).
+
+## 4. Bảng design pattern
+
+| Pattern | Dùng ở đâu | Vì sao |
+|---|---|---|
+| **Command** | Input của Wren và tiếng vọng | Ghi, lưu, phát lại hành động; tách "ý định" khỏi "thực thi" |
+| **Memento** | `IResettable` khi đặt lại màn | Mỗi đối tượng tự lưu và khôi phục trạng thái, LevelManager không cần biết chi tiết |
+| **Observer** (Event Channel SO) | Giao tiếp giữa các hệ thống | Giảm phụ thuộc trực tiếp; kéo thả trong Inspector |
+| **State** | `PlayerController`, `LevelManager`, `EnemyBrain` | Hành vi rõ ràng theo trạng thái, tránh if-else lồng nhau |
+| **Strategy** | `ActivationLogicSO` (AND / OR / TOGGLE) | Đổi logic kích hoạt mà không sửa code bộ nhận |
+| **Object Pool** | Tiếng vọng, đạn, hiệu ứng | Tránh Instantiate / Destroy liên tục |
+| **Factory** | `EchoFactory` | Gom logic tạo và cấu hình tiếng vọng vào một chỗ |
+| **Service Locator** | Audio, Save, Scene | Truy cập dịch vụ toàn cục mà không dùng Singleton |
+| **MVP** | UI | Tách hiển thị khỏi logic |
+
+## 5. Interface cốt lõi (phác thảo)
+
+```csharp
+// EchoGame.Gameplay.Commands
+public interface ICommand
+{
+    void Execute(IControllable target);
+}
+
+public readonly struct TimedCommand
+{
+    public readonly int Tick;
+    public readonly ICommand Command;
+    public TimedCommand(int tick, ICommand command) { Tick = tick; Command = command; }
+}
+
+// EchoGame.Gameplay.Actors
+public interface IControllable
+{
+    void SetMoveInput(float x);
+    void PressJump();
+    void ReleaseJump();
+    void Interact();
+}
+
+// EchoGame.Gameplay.Level
+public interface IResettable
+{
+    void CaptureState();   // gọi một lần khi màn load
+    void RestoreState();   // gọi mỗi khi bắt đầu lượt mới
+}
+
+// EchoGame.Core.Events
+public abstract class EventChannelSO<T> : ScriptableObject
+{
+    public event System.Action<T> OnRaised;
+    public void Raise(T value) => OnRaised?.Invoke(value);
+}
+```
+
+## 6. Ghi và phát lại
+
+- Mọi thứ chạy theo **tick** trong `FixedUpdate` (mặc định 50 tick/giây).
+- `PlayerController` mỗi tick đọc input, chỉ tạo command khi input **thay đổi** (trục di chuyển đổi giá trị, nhấn / nhả nhảy, tương tác). Cách này giảm dung lượng bản ghi.
+- `CommandRecorder` lưu `TimedCommand` vào `List` đã cấp phát sẵn dung lượng (`maxRunDuration × 50`) để không cấp phát trong lúc chơi.
+- `EchoController` giữ một con trỏ chỉ số; mỗi tick thực thi mọi command có `Tick` bằng tick hiện tại.
+- Command là đối tượng bất biến; `MoveCommand` cho từng hướng có thể dùng lại (cache) thay vì tạo mới.
+
+### Rủi ro lệch đồng bộ (desync)
+Vật lý 2D của Unity không đảm bảo tất định tuyệt đối khi có nhiều va chạm. Biện pháp:
+1. Mọi lượt bắt đầu từ cùng trạng thái (nhờ `IResettable`) và cùng thứ tự khởi tạo.
+2. `Rigidbody2D` dùng interpolate chỉ cho hiển thị; logic dựa trên vị trí vật lý.
+3. **Dự phòng:** ghi thêm snapshot vị trí mỗi 10 tick; khi phát lại, nếu lệch quá ngưỡng thì kéo nhẹ về vị trí đã ghi. Chỉ bật nếu prototype cho thấy lệch.
+
+## 7. Vòng đời màn chơi (`LevelManager`)
+
+```
+Loading ──► Ready ──► Running ──► EndingRun ──► Resetting ──► Running ...
+                         │                                       
+                         └──► Completed (Wren chạm cổng thoát)
+Paused: lớp phủ, có thể vào từ Running
+```
+
+- **EndingRun:** dừng ghi, hiệu ứng, chuyển bản ghi cho `EchoManager`.
+- **Resetting:** gọi `RestoreState()` trên mọi `IResettable`, đưa Wren về điểm xuất phát, khởi động lại mọi tiếng vọng.
+
+## 8. Hệ thống tín hiệu
+
+- `SignalSource` (bệ áp lực, cần gạt, nút) phát `bool` khi trạng thái thay đổi.
+- `SignalReceiver` (cửa, nền di động, laser) có danh sách nguồn và một `ActivationLogicSO` để quyết định bật / tắt.
+- Liên kết trong cùng scene dùng tham chiếu serialize (kéo thả), không qua Event Channel toàn cục.
+- Editor tool vẽ Gizmo đường nối từ nguồn đến bộ nhận để dễ thiết kế màn.
+
+## 9. Danh sách Event Channel
+
+| Kênh | Kiểu | Phát bởi | Nghe bởi |
+|---|---|---|---|
+| `EVT_RunStarted` | void | LevelManager | HUD, Audio |
+| `EVT_RunEnded` | void | LevelManager | HUD, Audio, Camera |
+| `EVT_EchoCountChanged` | int | EchoManager | HUD, Audio (nhạc phân lớp) |
+| `EVT_PlayerDied` | void | PlayerController | LevelManager, Camera |
+| `EVT_LevelCompleted` | LevelDataSO | LevelManager | UI kết quả, Save |
+| `EVT_FragmentCollected` | MemoryFragmentSO | MemoryFragment | Save, UI |
+| `EVT_DialogueRequested` | DialogueSO | TerminalTrigger | UI hộp thoại |
+| `EVT_PauseToggled` | bool | Input / UI | LevelManager, UI |
+
+Bổ sung khi phát sinh.
+
+## 10. Dữ liệu lưu
+
+```csharp
+[System.Serializable]
+public class SaveData
+{
+    public int Version = 1;
+    public List<string> UnlockedLevelIds = new();
+    public List<string> CollectedFragmentIds = new();
+    public List<LevelRecord> LevelRecords = new(); // levelId + bestEchoCount
+    public SettingsData Settings = new();
+}
+```
+
+Dùng `id` dạng chuỗi trong mỗi SO (không dùng tên asset) để đổi tên file không làm hỏng save.
+
+## 11. Camera và hiển thị
+
+- Pixel Perfect Camera, độ phân giải tham chiếu **320 × 180** (scale ×6 lên 1920 × 1080).
+- Cinemachine Camera có extension Pixel Perfect, confiner theo biên màn.
+
+## 12. Kiểm thử và công cụ
+
+- **EditMode test (tuỳ chọn):** ghi một chuỗi command rồi phát lại, kiểm tra thứ tự và tick; lưu / tải `SaveData`.
+- **Debug overlay:** hiển thị tick hiện tại, số command đã ghi, trạng thái LevelManager.
+- **Gizmo:** vẽ quỹ đạo đã ghi của từng tiếng vọng trong Scene view.
