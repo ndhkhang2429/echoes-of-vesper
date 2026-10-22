@@ -159,5 +159,5 @@ Spritesheet: Sprite Mode = Multiple, cắt bằng Sprite Editor theo ô. Gom spr
 - Git LFS cho: `*.png`, `*.psd`, `*.aseprite`, `*.wav`, `*.mp3`, `*.ogg`, `*.ttf`, `*.otf`.
 - Unity: Version Control = Visible Meta Files, Asset Serialization = Force Text.
 - Nhánh: `main` luôn chạy được; làm tính năng trên `feature/<tên>`.
-- Commit message: `<loại>(<phạm vi>): <mô tả>`, ví dụ `feat(echo): add FIFO replacement`, `fix(puzzle): door not resetting`. Loại: feat, fix, refactor, art, audio, level, docs.
+- Commit message: `<loại>(<phạm vi>): <mô tả>`, ví dụ `feat(echo): add FIFO replacement`, `fix(puzzle): door not resetting`. Loại: feat, fix, refactor, art, audio, level, docs, chore (cấu hình, thiết lập project).
 - Commit sau mỗi tính năng chạy được, không gom cả tuần vào một commit.

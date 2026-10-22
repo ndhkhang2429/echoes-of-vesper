@@ -24,13 +24,15 @@
 - Chốt công nghệ: Unity 6.3 LTS, URP 2D
 - Chốt ngôn ngữ trong game: tiếng Anh; tên game tạm: Echoes of Vesper
 - Soạn bản nháp tài liệu 01–07
+- Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
+- Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
 
 **Đang làm**
-- [CẦN BỔ SUNG]
+- Tạo Claude Project, tải tài liệu
 
 **Tiếp theo**
-1. Tải Warped City và Warped City 2, điền 05_Assets.md
-2. Tạo project Unity, cấu trúc thư mục, asmdef, Preset import, Git + LFS
+1. Tải Warped City và Warped City 2, import vào `Assets/ThirdParty/`, điền 05_Assets.md
+2. Tạo Preset import sprite (Point, PPU 16, không nén) và gán trong Preset Manager
 3. Prototype cơ chế cốt lõi trong scene Sandbox (Mốc 1)
 
 ## 3. Các mốc
