@@ -30,7 +30,7 @@
 **Đang làm**
 - Tạo Claude Project, tải tài liệu
 
-**Tiếp theo**
+**Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
 1. Tải Warped City và Warped City 2, import vào `Assets/ThirdParty/`, điền 05_Assets.md
 2. Tạo Preset import sprite (Point, PPU 16, không nén) và gán trong Preset Manager
 3. Prototype cơ chế cốt lõi trong scene Sandbox (Mốc 1)

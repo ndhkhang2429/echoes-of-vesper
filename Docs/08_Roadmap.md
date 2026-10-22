@@ -1,0 +1,116 @@
+# 08 — Lộ trình công việc
+
+> Phiên bản: v0.1 — 22/10/2026
+> Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
+> Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
+> Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
+
+---
+
+## Quy trình cho mỗi task
+
+1. Nói với Claude: "Bắt đầu task X.Y".
+2. Làm, test trong Unity đến khi đạt mục **Xong khi**.
+3. Kiểm tra Definition of Done (07_Progress mục 4).
+4. Commit và push với message gợi ý.
+5. Đánh dấu `[x]` trong file này, ghi một dòng vào nhật ký buổi làm việc (07_Progress).
+6. Nói với Claude: "Xong task X.Y" để nhận hướng dẫn task tiếp theo.
+
+Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Claude Project.
+
+---
+
+## M0 — Chuẩn bị
+
+- [x] **0.1 Project Unity + Git + GitHub** — cấu trúc thư mục, asmdef, package, repo private.
+- [ ] **0.2 Import asset** — tải Warped City và Warped City 2, import vào `Assets/ThirdParty/`, điền 05_Assets.md.
+  *Xong khi:* `git lfs ls-files` liệt kê các file .png; mục ❓ trong 05_Assets đã được thay bằng thông tin thật.
+  *Commit:* `art: import Warped City asset packs`
+- [ ] **0.3 Preset import sprite** — Point, PPU 16, không nén; gán trong Preset Manager.
+  *Xong khi:* kéo một sprite mới vào, nó tự nhận đúng thông số.
+  *Commit:* `chore: add sprite import preset`
+- [ ] **0.4 Camera pixel perfect** — Pixel Perfect Camera 320×180, PPU 16 trong `Sandbox_Movement`; dựng nền graybox bằng vài ô vuông.
+  *Xong khi:* ô vuông 16×16 hiển thị sắc nét, không méo khi đổi kích thước cửa sổ Game.
+  *Commit:* `chore: set up pixel perfect camera in sandbox`
+
+## M1 — Prototype cơ chế cốt lõi (graybox, chưa cần đẹp)
+
+- [ ] **1.1 Event Channel** — `EventChannelSO<T>`, `VoidEventChannelSO`, `IntEventChannelSO`, `BoolEventChannelSO` trong Core.
+  *Xong khi:* một script phát sự kiện, script khác nhận được, kết nối qua kéo thả SO.
+- [ ] **1.2 Input** — Input Actions (Move, Jump, Interact, EndRun, DeleteEcho, Restart, Pause) và `InputReaderSO`.
+  *Xong khi:* bấm phím thì Console in đúng hành động, cả bàn phím lẫn tay cầm.
+- [ ] **1.3 Command** — `ICommand`, `IControllable`, các command Move / JumpPress / JumpRelease / Interact.
+  *Xong khi:* biên dịch không lỗi; có thể viết EditMode test đơn giản ⭐.
+- [ ] **1.4 CharacterMotor** — di chuyển, nhảy, nhảy cao theo thời gian giữ phím, coyote time, jump buffer, kiểm tra chạm đất; thông số trong `PlayerMovementSO`.
+  *Xong khi:* hình vuông chạy nhảy mượt; chỉnh thông số trong SO lúc đang Play thấy thay đổi ngay.
+- [ ] **1.5 PlayerController** — input → command → motor; state machine Idle / Run / Jump / Fall / Dead.
+  *Xong khi:* điều khiển hoàn toàn qua Command, không gọi motor trực tiếp từ input.
+- [ ] **1.6 Ghi lại** — `CommandRecorder`, `Recording`, `TimedCommand`, chạy theo tick trong FixedUpdate.
+  *Xong khi:* kết thúc lượt, Console in số command đã ghi và tick cuối.
+- [ ] **1.7 Phát lại** — `EchoController` phát `Recording` vào một `CharacterMotor` thứ hai.
+  *Xong khi:* bấm F, một hình vuông thứ hai lặp lại chính xác đường đi vừa rồi.
+- [ ] **1.8 Debug overlay** — hiện tick, số command, trạng thái lượt trên màn hình.
+  *Xong khi:* bật/tắt được bằng một phím; giúp kiểm tra các task sau.
+- [ ] **1.9 Vòng đời lượt** — `LevelManager` (state machine), `LevelDataSO`, `IResettable`, `ResetRegistry`; Wren về điểm xuất phát mỗi lượt.
+  *Xong khi:* kết thúc lượt → mọi đối tượng reset → lượt mới bắt đầu cùng các echo.
+- [ ] **1.10 EchoManager** — nhiều echo, FIFO theo `maxEchoes`, phím Q xoá echo mới nhất, R chơi lại; dùng Object Pool + `EchoFactory`.
+  *Xong khi:* với maxEchoes = 3, tạo echo thứ 4 thì echo cũ nhất biến mất.
+- [ ] **1.11 Tín hiệu cơ bản** — `SignalSource`, `SignalReceiver`, `ActivationLogicSO` (AND / OR / TOGGLE), `PressurePlate`, `Door`, `ExitGate`.
+  *Xong khi:* echo đứng trên bệ giữ cửa mở cho người chơi đi qua và chạm cổng thoát.
+- [ ] **1.12 Nguy hiểm và cái chết** — gai / vực; chết = kết thúc lượt và tạo echo; echo chạm nguy hiểm thì tan biến.
+  *Xong khi:* hai trường hợp đều hoạt động đúng sau reset.
+- [ ] **1.13 Kiểm tra desync và chốt luật** — chạy cùng một lượt 20 lần, so vị trí cuối; quyết định có cần snapshot vị trí không; thử echo rắn và không rắn.
+  *Xong khi:* đã chốt hai câu hỏi mở trong GDD (echo có rắn không, có cần snapshot không) và ghi vào nhật ký quyết định.
+
+**Kiểm tra Mốc 1:** màn 1-2 dạng graybox chơi trọn vẹn được từ đầu đến cuối.
+
+## M2 — Vertical slice: Khu 1 hoàn chỉnh
+
+- [ ] **2.1 Animation nhân vật** — cắt spritesheet, Animator, animation chạy theo state của motor.
+- [ ] **2.2 Tilemap Khu 1** — Tile Palette, Rule Tile từ Warped City, background parallax 3 lớp.
+- [ ] **2.3 Camera** — Cinemachine theo người chơi, extension Pixel Perfect, confiner theo biên màn.
+- [ ] **2.4 Hình ảnh echo** — Shader Graph phát sáng / glitch, shader dissolve khi tan biến.
+- [ ] **2.5 Ánh sáng và hậu kỳ** — 2D Lights cho neon và nhân vật, Volume với bloom và vignette.
+- [ ] **2.6 Giải đố Khu 1 còn lại** — `Lever` (tương tác E, echo cũng gạt được), `TimedButton`.
+- [ ] **2.7 Gizmo tín hiệu** — vẽ đường nối nguồn → bộ nhận trong Scene view.
+- [ ] **2.8 Boot và chuyển cảnh** — scene Boot, `ServiceLocator`, `SceneService` với fade; tự load Boot khi Play từ scene bất kỳ.
+- [ ] **2.9 Âm thanh** — `AudioService`, `AudioCueSO`, Audio Mixer (Music / SFX / UI); SFX cơ bản; nhạc Khu 1.
+- [ ] **2.10 HUD** — số echo / tối đa, thanh thời gian lượt, tên màn (MVP).
+- [ ] **2.11 Terminal và hội thoại** — `DialogueSO`, hộp thoại chữ chạy, terminal ARC.
+- [ ] **2.12 Memory Fragments** — vật phẩm, lưu lại đã nhặt, màn hình nhật ký.
+- [ ] **2.13 Save và menu** — `JsonSaveService`, mở khoá màn, màn hình chính, chọn màn, tạm dừng.
+- [ ] **2.14 Màn hình kết quả** — số echo đã dùng so với par, fragment đã nhặt.
+- [ ] **2.15 Thiết kế màn 1-1 đến 1-5** — theo quy trình trong 06_Levels: giấy → graybox → chơi thử → trang trí.
+- [ ] **2.16 Chơi thử Khu 1** — ít nhất 2 người chơi không được gợi ý; ghi lại chỗ kẹt và sửa.
+
+**Kiểm tra Mốc 2:** một bản build Windows chơi được Khu 1 từ menu đến hết màn 1-5, có hình ảnh, âm thanh, lưu game. Đây là bản có thể đem đi demo nếu cần.
+
+## M3 — Nội dung: Khu 2 và Khu 3
+
+- [ ] **3.1 MovingPlatform và LaserBarrier**
+- [ ] **3.2 Drone tuần tra** — state machine Patrol / Chase, `TargetSelector` chọn người chơi hoặc echo gần nhất.
+- [ ] **3.3 Tháp canh** ⭐
+- [ ] **3.4 Tilemap Khu 2** — Warped City 2.
+- [ ] **3.5 Thiết kế màn 2-1 đến 2-5** (2-4 là ⭐)
+- [ ] **3.6 Phong cách Khu 3** — cùng tileset, đổi ánh sáng và màu bằng Volume.
+- [ ] **3.7 Thiết kế màn 3-1 đến 3-3** (3-2 là ⭐)
+- [ ] **3.8 Màn kết 3-F và đoạn kết** — camera, text, bình minh 19:48.
+- [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 13 Memory Fragments theo 02_Story.
+- [ ] **3.10 Nhạc còn lại** — Khu 2, Khu 3, menu, kết.
+
+## M4 — Hoàn thiện
+
+- [ ] **4.1 Juice** — screen shake, particle tiếp đất, squash/stretch, hiệu ứng khi kết thúc lượt.
+- [ ] **4.2 Nhạc phân lớp theo số echo** ⭐
+- [ ] **4.3 Cài đặt** — âm lượng, toàn màn hình.
+- [ ] **4.4 Credits** — theo mục 8 của 05_Assets.
+- [ ] **4.5 Cân bằng** — par, maxEchoes, thời gian lượt; chơi thử toàn game với người ngoài.
+- [ ] **4.6 Sửa lỗi và hiệu năng** — Profiler, kiểm tra cấp phát bộ nhớ trong FixedUpdate.
+- [ ] **4.7 Gizmo quỹ đạo echo** ⭐
+
+## M5 — Nộp
+
+- [ ] **5.1 Build Windows** — thử trên một máy khác.
+- [ ] **5.2 Video demo và ảnh chụp** — nhấn mạnh cơ chế echo và kiến trúc.
+- [ ] **5.3 Báo cáo và slide** — sơ đồ kiến trúc, bảng design pattern, sơ đồ assembly, ví dụ code Command.
+- [ ] **5.4 README và release** — README trên GitHub, tag `v1.0`.
