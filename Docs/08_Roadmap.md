@@ -37,7 +37,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 
 - [x] **1.1 Event Channel** — `EventChannelSO<T>`, `VoidEventChannelSO`, `IntEventChannelSO`, `BoolEventChannelSO` trong Core.
   *Xong khi:* một script phát sự kiện, script khác nhận được, kết nối qua kéo thả SO.
-- [ ] **1.2 Input** — Input Actions (Move, Jump, Interact, EndRun, DeleteEcho, Restart, Pause) và `InputReaderSO`.
+- [x] **1.2 Input** — Input Actions (Move, Jump, Interact, EndRun, DeleteEcho, Restart, Pause) và `InputReaderSO`.
   *Xong khi:* bấm phím thì Console in đúng hành động, cả bàn phím lẫn tay cầm.
 - [ ] **1.3 Command** — `ICommand`, `IControllable`, các command Move / JumpPress / JumpRelease / Interact.
   *Xong khi:* biên dịch không lỗi; có thể viết EditMode test đơn giản ⭐.

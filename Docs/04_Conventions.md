@@ -91,6 +91,7 @@ Lưu ý: tránh đặt class tên `Echo` trùng với namespace. Dùng `EchoCont
 - Không để magic number; đưa vào SO hoặc hằng số có tên.
 - `[CreateAssetMenu]` dùng menu gốc `EchoGame/<Nhóm>/...`, ví dụ `EchoGame/Events/Int Event Channel`.
 - Script thử nghiệm đặt ở `Scripts/Gameplay/Sandbox/` (namespace `EchoGame.Gameplay.Sandbox`), chỉ dùng trong scene Sandbox; asset thử đặt tên `EVT_Test_...`.
+- File C# sinh tự động (`Scripts/Gameplay/Input/EchoInputActions.cs`) không sửa tay; muốn đổi action hay phím thì sửa asset `_Project/Settings/EchoInputActions` (Auto-Save), Unity tự sinh lại.
 
 Ví dụ:
 

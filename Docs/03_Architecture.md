@@ -49,7 +49,7 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 ### Gameplay (`EchoGame.Gameplay`)
 | Thư mục | Thành phần | Vai trò |
 |---|---|---|
-| `Input/` | `InputReaderSO` | Bọc Input System, phát C# event; Gameplay không gọi Input System trực tiếp |
+| `Input/` | `InputReaderSO`, `EchoInputActions` (sinh tự động) | Bọc Input System, phát C# event; Gameplay không gọi Input System trực tiếp. Script dùng input gọi `EnableGameplayInput()` trong `OnEnable` |
 | `Commands/` | `ICommand`, `MoveCommand`, `JumpPressCommand`, `JumpReleaseCommand`, `InteractCommand` | Hành động có thể ghi và phát lại |
 | `Commands/` | `CommandRecorder`, `Recording`, `TimedCommand` | Ghi command theo tick |
 | `Actors/` | `CharacterMotor`, `IControllable`, `PlayerMovementSO` | Vật lý di chuyển dùng chung |

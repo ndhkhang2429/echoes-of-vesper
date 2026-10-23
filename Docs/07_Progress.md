@@ -26,10 +26,10 @@
 - Soạn bản nháp tài liệu 01–07
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
-- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel
+- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input
 
 **Đang làm**
-- Task 1.2 Input
+- Task 1.3 Command
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
 1. Task 1.2 → 1.13 theo 08_Roadmap.md (Mốc 1)
@@ -72,10 +72,18 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 22/10/2026 | Unity 6.3 LTS, template Universal 2D | 6.0 LTS hết hỗ trợ tháng 10/2026; 6.3 LTS hỗ trợ đến 12/2027 |
 | 22/10/2026 | Nhân vật chính là cô gái (Wren) thay vì robot | Khớp với nhân vật có sẵn trong asset |
 | 22/10/2026 | Toàn bộ text trong game bằng tiếng Anh; đổi tên game, nhân vật, địa danh, tên màn sang tiếng Anh | Hợp với bối cảnh cyberpunk tương lai của asset; font pixel tiếng Anh dễ tìm |
+| 23/10/2026 | Dùng asset Input Actions riêng `EchoInputActions` (map Gameplay) + Generate C# Class; xoá `InputSystem_Actions` mẫu, không dùng Project-wide Actions | Tránh 2 bộ action cùng bật; class sinh tự động giúp sai tên action báo lỗi lúc biên dịch |
+| 23/10/2026 | Script dùng input phải gọi `InputReaderSO.EnableGameplayInput()` trong `OnEnable` | Project tắt Domain Reload nên `OnEnable` của SO không chạy lại khi bấm Play, action bị tắt |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 23/10/2026
+- Làm được: task 1.2 Input (EchoInputActions, InputReaderSO, InputReaderTestLogger trong Sandbox_Movement). Bàn phím in đúng 7 hành động.
+- Vấn đề gặp phải: lỗi "Destroy may not be called from edit mode" (sửa bằng DestroyImmediate ngoài Play mode); action không bật khi Play do tắt Domain Reload.
+- Quyết định mới: xem mục 5.
+- Buổi sau: task 1.3 Command.
 
 ### 23/10/2026
 - Làm được: task 1.1 Event Channel (Void / Int / Bool), test gửi/nhận trong Sandbox_Movement.
@@ -99,4 +107,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | # | Mô tả | Mức độ | Trạng thái |
 |---|---|---|---|
 | 1 | `EchoGame.Editor.asmdef` exclude Editor thay vì include Editor | Trung bình | Đã sửa 23/10/2026 |
+| 2 | Chưa test binding tay cầm trên thiết bị thật (không có tay cầm) | Thấp | Mở |
 
