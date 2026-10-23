@@ -16,7 +16,7 @@
 
 ## 2. Trạng thái hiện tại
 
-**Giai đoạn:** Tiền sản xuất (chuẩn bị)
+**Giai đoạn:** Prototype (M1)
 
 **Đã xong**
 - Chốt ý tưởng: Echoes of Vesper, 2D puzzle platformer
@@ -26,14 +26,13 @@
 - Soạn bản nháp tài liệu 01–07
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
+- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel
 
 **Đang làm**
-- Tạo Claude Project, tải tài liệu
+- Task 1.2 Input
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Tải Warped City và Warped City 2, import vào `Assets/ThirdParty/`, điền 05_Assets.md
-2. Tạo Preset import sprite (Point, PPU 16, không nén) và gán trong Preset Manager
-3. Prototype cơ chế cốt lõi trong scene Sandbox (Mốc 1)
+1. Task 1.2 → 1.13 theo 08_Roadmap.md (Mốc 1)
 
 ## 3. Các mốc
 
@@ -41,8 +40,8 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 
 | Mốc | Nội dung | Tỉ lệ thời gian | Trạng thái |
 |---|---|---|---|
-| M0 — Chuẩn bị | Tài liệu, project, asset, Git | 5% | Đang làm |
-| M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Chưa |
+| M0 — Chuẩn bị | Tài liệu, project, asset, Git | 5% | Xong |
+| M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Đang làm |
 | M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Chưa |
 | M3 — Nội dung | Khu 2 và Khu 3, kẻ địch, toàn bộ cốt truyện | 30% | Chưa |
 | M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Chưa |
@@ -99,5 +98,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 
 | # | Mô tả | Mức độ | Trạng thái |
 |---|---|---|---|
-| — | [Chưa có] | | |
+| 1 | `EchoGame.Editor.asmdef` exclude Editor thay vì include Editor | Trung bình | Đã sửa 23/10/2026 |
 
