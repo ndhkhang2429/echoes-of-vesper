@@ -77,7 +77,15 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
-23/10/2026 — Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng nhất cho sprite, light, bloom; xem lại ở task 2.3 khi gắn Cinemachine.
+
+### 23/10/2026
+- Làm được: task 1.1 Event Channel (Void / Int / Bool), test gửi/nhận trong Sandbox_Movement.
+- Vấn đề gặp phải: không.
+- Quyết định mới: không.
+- Buổi sau: task 1.2 Input.
+
+### 23/10/2026
+Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng nhất cho sprite, light, bloom; xem lại ở task 2.3 khi gắn Cinemachine.
 
 ```
 ### dd/mm/yyyy

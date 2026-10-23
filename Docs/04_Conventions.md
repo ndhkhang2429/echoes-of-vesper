@@ -89,6 +89,8 @@ Lưu ý: tránh đặt class tên `Echo` trùng với namespace. Dùng `EchoCont
 - Không dùng `Find`, `FindObjectOfType`, `GetComponent` trong vòng lặp; cache ở `Awake`.
 - Comment bằng tiếng Anh; method public có XML doc (`/// <summary>`).
 - Không để magic number; đưa vào SO hoặc hằng số có tên.
+- `[CreateAssetMenu]` dùng menu gốc `EchoGame/<Nhóm>/...`, ví dụ `EchoGame/Events/Int Event Channel`.
+- Script thử nghiệm đặt ở `Scripts/Gameplay/Sandbox/` (namespace `EchoGame.Gameplay.Sandbox`), chỉ dùng trong scene Sandbox; asset thử đặt tên `EVT_Test_...`.
 
 Ví dụ:
 

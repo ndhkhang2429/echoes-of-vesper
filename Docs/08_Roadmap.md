@@ -35,7 +35,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 
 ## M1 — Prototype cơ chế cốt lõi (graybox, chưa cần đẹp)
 
-- [ ] **1.1 Event Channel** — `EventChannelSO<T>`, `VoidEventChannelSO`, `IntEventChannelSO`, `BoolEventChannelSO` trong Core.
+- [x] **1.1 Event Channel** — `EventChannelSO<T>`, `VoidEventChannelSO`, `IntEventChannelSO`, `BoolEventChannelSO` trong Core.
   *Xong khi:* một script phát sự kiện, script khác nhận được, kết nối qua kéo thả SO.
 - [ ] **1.2 Input** — Input Actions (Move, Jump, Interact, EndRun, DeleteEcho, Restart, Pause) và `InputReaderSO`.
   *Xong khi:* bấm phím thì Console in đúng hành động, cả bàn phím lẫn tay cầm.
