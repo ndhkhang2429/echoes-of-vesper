@@ -29,7 +29,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **0.3 Preset import sprite** — Point, PPU 16, không nén; gán trong Preset Manager.
   *Xong khi:* kéo một sprite mới vào, nó tự nhận đúng thông số.
   *Commit:* `chore: add sprite import preset`
-- [ ] **0.4 Camera pixel perfect** — Pixel Perfect Camera 320×180, PPU 16 trong `Sandbox_Movement`; dựng nền graybox bằng vài ô vuông.
+- [x] **0.4 Camera pixel perfect** — Pixel Perfect Camera 320×180, PPU 16 trong `Sandbox_Movement`; dựng nền graybox bằng vài ô vuông.
   *Xong khi:* ô vuông 16×16 hiển thị sắc nét, không méo khi đổi kích thước cửa sổ Game.
   *Commit:* `chore: set up pixel perfect camera in sandbox`
 

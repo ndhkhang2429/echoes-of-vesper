@@ -77,6 +77,7 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+23/10/2026 — Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng nhất cho sprite, light, bloom; xem lại ở task 2.3 khi gắn Cinemachine.
 
 ```
 ### dd/mm/yyyy
