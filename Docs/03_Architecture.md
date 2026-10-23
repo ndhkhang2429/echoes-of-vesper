@@ -39,7 +39,7 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 ### Core (`EchoGame.Core`)
 | Thành phần | Vai trò |
 |---|---|
-| `EventChannelSO<T>`, `VoidEventChannelSO` | Kênh sự kiện dạng ScriptableObject |
+| `EventChannelSO<T>`, `VoidEventChannelSO`, `IntEventChannelSO`, `BoolEventChannelSO` | Kênh sự kiện dạng ScriptableObject; tạo asset qua Create → EchoGame → Events |
 | `ServiceLocator` | Đăng ký và lấy dịch vụ toàn cục |
 | `ISaveService`, `JsonSaveService` | Lưu / tải JSON tại `Application.persistentDataPath` |
 | `IAudioService`, `AudioService`, `AudioCueSO` | Phát âm thanh qua cue có cấu hình |

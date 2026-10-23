@@ -6,10 +6,10 @@
         "GUID:01032d5ab93037148be2e51748f08c5d",
         "GUID:733849ccf9fa06d4d826c2453ce71db0"
     ],
-    "includePlatforms": [],
-    "excludePlatforms": [
+    "includePlatforms": [
         "Editor"
     ],
+    "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
