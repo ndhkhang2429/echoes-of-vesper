@@ -110,8 +110,9 @@ Không có tấn công. Người chơi chỉ né tránh hoặc lợi dụng.
 
 | Loại | Hành vi | Ghi chú |
 |---|---|---|
-| Drone tuần tra | Bay theo đường định sẵn; phát hiện mục tiêu thì lao tới | Dùng sprite kẻ địch có sẵn — **[CẦN BỔ SUNG]** xác nhận trong 05_Assets |
-| Tháp canh | Bắn theo chu kỳ hoặc khi thấy mục tiêu | Như trên |
+| Drone tuần tra | Bay theo đường định sẵn; phát hiện mục tiêu thì lao tới | Sprite `drone` (Warped City) |
+| Cop tuần tra | Đi qua lại trên mặt đất, chạm là chết | Sprite `cop` (Warped City 2) |
+| Tháp canh | Bắn theo chu kỳ hoặc khi thấy mục tiêu | Sprite `turret` (WC) hoặc `egg turret` (WC2) |
 | Gai / vực | Chết ngay khi chạm | Từ tileset |
 
 ## 8. Cấu trúc game

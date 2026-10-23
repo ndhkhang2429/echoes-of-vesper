@@ -23,10 +23,10 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 ## M0 — Chuẩn bị
 
 - [x] **0.1 Project Unity + Git + GitHub** — cấu trúc thư mục, asmdef, package, repo private.
-- [ ] **0.2 Import asset** — tải Warped City và Warped City 2, import vào `Assets/ThirdParty/`, điền 05_Assets.md.
+- [x] **0.2 Import asset** — tải Warped City và Warped City 2, import vào `Assets/ThirdParty/`, điền 05_Assets.md.
   *Xong khi:* `git lfs ls-files` liệt kê các file .png; mục ❓ trong 05_Assets đã được thay bằng thông tin thật.
   *Commit:* `art: import Warped City asset packs`
-- [ ] **0.3 Preset import sprite** — Point, PPU 16, không nén; gán trong Preset Manager.
+- [x] **0.3 Preset import sprite** — Point, PPU 16, không nén; gán trong Preset Manager.
   *Xong khi:* kéo một sprite mới vào, nó tự nhận đúng thông số.
   *Commit:* `chore: add sprite import preset`
 - [ ] **0.4 Camera pixel perfect** — Pixel Perfect Camera 320×180, PPU 16 trong `Sandbox_Movement`; dựng nền graybox bằng vài ô vuông.
