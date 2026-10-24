@@ -26,13 +26,13 @@
 - Soạn bản nháp tài liệu 01–07
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
-- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại
+- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại, 1.8 Debug overlay
 
 **Đang làm**
-- Task 1.8 Debug overlay
+- Task 1.9 Vòng đời lượt
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Task 1.8 → 1.13 theo 08_Roadmap.md (Mốc 1)
+1. Task 1.9 → 1.13 theo 08_Roadmap.md (Mốc 1)
 
 ## 3. Các mốc
 
@@ -89,10 +89,18 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 24/10/2026 | Echo bắt đầu từ `MotorSnapshot` (vị trí, vận tốc, input đang giữ, coyote, jump buffer, hướng) chụp lúc bắt đầu lượt | Bản ghi chỉ lưu thay đổi input, nên echo phải có cùng trạng thái đầu; task 1.9 dùng lại cho `IResettable` |
 | 24/10/2026 | Hết input thì echo phát Stop + JumpRelease và đứng yên (trượt giảm tốc tự nhiên), không đóng băng vật lý | Đúng GDD 4.4, vẫn rơi xuống nếu lượt kết thúc giữa không trung |
 | 24/10/2026 | Thêm layer `Player` (7), `Echo` (8); tắt va chạm Echo×Echo và tạm tắt Echo×Player | GDD 4.5: echo không va chạm nhau; echo rắn với Wren để task 1.13 thử |
+| 24/10/2026 | Debug overlay vẽ bằng IMGUI (`OnGUI`), đặt ở `UI/Diagnostics`, tự gỡ trong bản release; chữ chỉ dựng lại khi giá trị đổi | Không cần Canvas / TextMeshPro, chữ nét dù Pixel Perfect phóng to; chỉ là công cụ dev nên chấp nhận cấp phát nhỏ khi giá trị đổi |
+| 24/10/2026 | Thêm action map `Dev` (F3 = `ToggleOverlay`) tách khỏi Gameplay; `InputReaderSO.EnableDevInput()` | Phím debug vẫn dùng được khi input gameplay bị khoá (Wren chết, menu); F3 không trùng phím tắt Editor |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 24/10/2026
+- Làm được: task 1.8 Debug overlay (map `Dev` + F3, `InputReaderSO` thêm `IDevActions`, `DebugOverlay` trong Sandbox_Movement). Overlay hiện Run, Tick, Commands, Player, Echo; F3 bật/tắt, vẫn chạy khi Wren chết.
+- Vấn đề gặp phải: lượt kết thúc do chết, `RecordingTestDriver` báo echo lệch 1.536 px. Nguyên nhân là cách đo của Sandbox: vị trí Wren được chụp ngay trong callback va chạm, còn echo chạy thêm tick chứa command Stop lúc chết (lượt kết thúc bằng F vẫn lệch 0.000 px). Xem mục 7, #3.
+- Quyết định mới: xem mục 5.
+- Buổi sau: task 1.9 Vòng đời lượt.
 
 ### 24/10/2026
 - Làm được: task 1.7 Phát lại (MotorSnapshot, RecordingPlayback, EchoController, prefab Echo; layer Player / Echo; RecordingTestDriver phát lại lượt vừa xong trên echo). EditMode test RecordingPlaybackTests 8 test xanh. Bấm F: echo lặp lại đúng đường đi, dừng lệch 0.000 px so với Wren (lượt 260 tick).
@@ -153,4 +161,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 |---|---|---|---|
 | 1 | `EchoGame.Editor.asmdef` exclude Editor thay vì include Editor | Trung bình | Đã sửa 23/10/2026 |
 | 2 | Chưa test binding tay cầm trên thiết bị thật (không có tay cầm) | Thấp | Mở |
+| 3 | Sandbox đo lệch echo sai 1 tick khi lượt kết thúc do chết (vị trí Wren chụp trong callback va chạm, echo chạy thêm tick của command Stop). Task 1.9: `LevelManager` kết thúc lượt và so vị trí ở cùng một tick | Thấp | Mở |
 
