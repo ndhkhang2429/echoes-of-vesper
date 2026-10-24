@@ -148,6 +148,10 @@ namespace EchoGame.Gameplay.Echo
 | Layer | Số | Dùng cho |
 |---|---|---|
 | `Ground` | 6 | Sàn, tường, bục mà nhân vật đứng được (`PlayerMovementSO.GroundLayers`) |
+| `Player` | 7 | Wren |
+| `Echo` | 8 | Mọi tiếng vọng |
+
+Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix): tắt `Echo`×`Echo` (GDD 4.5) và tạm tắt `Echo`×`Player` cho đến khi chốt echo rắn ở task 1.13. Các cặp còn lại để bật.
 
 ## 7. Thiết lập import sprite
 

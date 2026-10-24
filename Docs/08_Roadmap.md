@@ -47,7 +47,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
   *Xong khi:* điều khiển hoàn toàn qua Command, không gọi motor trực tiếp từ input.
 - [x] **1.6 Ghi lại** — `CommandRecorder`, `Recording`, `TimedCommand`, chạy theo tick trong FixedUpdate.
   *Xong khi:* kết thúc lượt, Console in số command đã ghi và tick cuối.
-- [ ] **1.7 Phát lại** — `EchoController` phát `Recording` vào một `CharacterMotor` thứ hai.
+- [x] **1.7 Phát lại** — `EchoController` phát `Recording` vào một `CharacterMotor` thứ hai.
   *Xong khi:* bấm F, một hình vuông thứ hai lặp lại chính xác đường đi vừa rồi.
 - [ ] **1.8 Debug overlay** — hiện tick, số command, trạng thái lượt trên màn hình.
   *Xong khi:* bật/tắt được bằng một phím; giúp kiểm tra các task sau.

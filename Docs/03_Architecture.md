@@ -52,9 +52,10 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 | `Input/` | `InputReaderSO`, `EchoInputActions` (sinh tự động) | Bọc Input System, phát C# event; Gameplay không gọi Input System trực tiếp. Script dùng input gọi `EnableGameplayInput()` trong `OnEnable` |
 | `Commands/` | `ICommand`, `MoveCommand`, `JumpPressCommand`, `JumpReleaseCommand`, `InteractCommand` | Hành động có thể ghi và phát lại |
 | `Commands/` | `CommandRecorder`, `Recording`, `TimedCommand`, `ICommandSource` | Ghi command theo tick. `CommandRecorder` nằm cùng GameObject với nguồn command (`PlayerController` implement `ICommandSource`), nên Commands không phụ thuộc Player |
-| `Actors/` | `CharacterMotor`, `IControllable`, `PlayerMovementSO` | Vật lý di chuyển dùng chung. Motor tự tính trọng lực từ `JumpHeight` + `TimeToApex` (Rigidbody2D Gravity Scale = 0), đọc SO mỗi tick nên chỉnh lúc Play có hiệu lực ngay |
+| `Commands/` | `RecordingPlayback` | Class C# thường, phát lại một `Recording` đã khoá theo tick (`Begin`, `Step`, `IsFinished`); test được bằng EditMode |
+| `Actors/` | `CharacterMotor`, `IControllable`, `PlayerMovementSO`, `MotorSnapshot` | Vật lý di chuyển dùng chung. Motor tự tính trọng lực từ `JumpHeight` + `TimeToApex` (Rigidbody2D Gravity Scale = 0), đọc SO mỗi tick nên chỉnh lúc Play có hiệu lực ngay. `CaptureSnapshot()` / `RestoreSnapshot()` lưu và khôi phục toàn bộ trạng thái di chuyển (Memento) |
 | `Player/` | `PlayerController`, `PlayerState`, `PlayerStates` (Idle / Run / Jump / Fall / Dead), `PlayerStateId` | Nhận input, phát command theo tick; event `OnCommandIssued` (cho `CommandRecorder`) và `OnStateChanged` (cho animation, âm thanh); `Kill()` chuyển sang Dead |
-| `Echo/` | `EchoController` | Phát lại `Recording` vào `CharacterMotor` |
+| `Echo/` | `EchoController` | Phát lại `Recording` vào `CharacterMotor` qua `RecordingPlayback`; `Play(recording, startState)`, `Despawn()`, event `OnPlaybackFinished`. Prefab `Prefabs/Echo/Echo.prefab` (layer `Echo`) |
 | `Echo/` | `EchoManager`, `EchoFactory` | Quản lý slot (FIFO), tạo từ pool |
 | `Level/` | `LevelManager`, `LevelDataSO` | Vòng đời lượt và màn |
 | `Level/` | `IResettable`, `ResetRegistry` | Lưu và khôi phục trạng thái màn |
@@ -71,7 +72,7 @@ HUD, menu, hộp thoại, màn hình kết quả, nhật ký. Dùng **MVP** cho 
 | Pattern | Dùng ở đâu | Vì sao |
 |---|---|---|
 | **Command** | Input của Wren và tiếng vọng | Ghi, lưu, phát lại hành động; tách "ý định" khỏi "thực thi" |
-| **Memento** | `IResettable` khi đặt lại màn | Mỗi đối tượng tự lưu và khôi phục trạng thái, LevelManager không cần biết chi tiết |
+| **Memento** | `IResettable` khi đặt lại màn; `MotorSnapshot` cho trạng thái đầu lượt của echo | Mỗi đối tượng tự lưu và khôi phục trạng thái, LevelManager không cần biết chi tiết |
 | **Observer** (Event Channel SO) | Giao tiếp giữa các hệ thống | Giảm phụ thuộc trực tiếp; kéo thả trong Inspector |
 | **State** | `PlayerController`, `LevelManager`, `EnemyBrain` | Hành vi rõ ràng theo trạng thái, tránh if-else lồng nhau |
 | **Strategy** | `ActivationLogicSO` (AND / OR / TOGGLE) | Đổi logic kích hoạt mà không sửa code bộ nhận |
@@ -126,7 +127,10 @@ public abstract class EventChannelSO<T> : ScriptableObject
 - `PlayerController` mỗi tick đọc input, chỉ tạo command khi input **thay đổi** (trục di chuyển đổi giá trị, nhấn / nhả nhảy, tương tác). Cách này giảm dung lượng bản ghi. Event từ `InputReaderSO` chỉ bật cờ chờ; command chỉ được phát trong `FixedUpdate`, nên mỗi command thuộc đúng một tick. Mọi command đi qua `Issue()`, thực thi trên motor rồi phát `OnCommandIssued`.
 - `CommandRecorder` lưu `TimedCommand` vào `Recording` (bọc `List` cấp phát sẵn `maxRunDuration / fixedDeltaTime` phần tử khi gọi `BeginRecording`) để không cấp phát trong lúc chơi. `EndRecording()` trả về `Recording` đã khoá (chỉ đọc), có `Count`, indexer, `LastTick`, `TickCount`.
 - **Quy ước tick:** `CommandRecorder` có `[DefaultExecutionOrder(1000)]` (chạy sau motor) và tăng tick ở **cuối** mỗi bước vật lý. Command mang Tick N được motor dùng ở bước N. Command sinh trong callback va chạm (vd. chết) nhận tick kế tiếp, đúng bước motor xử lý nó. `LastTick` không nhỏ hơn tick của command cuối.
-- `EchoController` chạy **trước** motor (order < 100), giữ một con trỏ chỉ số; mỗi tick thực thi mọi command có `Tick` bằng tick hiện tại rồi mới tăng tick — cùng quy ước với recorder để không lệch 1 tick.
+- `EchoController` có `[DefaultExecutionOrder(50)]` (chạy **trước** motor), mỗi `FixedUpdate` gọi `RecordingPlayback.Step()`: thực thi mọi command có `Tick` bằng tick hiện tại theo đúng thứ tự ghi, rồi mới tăng tick — cùng quy ước với recorder để không lệch 1 tick.
+- **Trạng thái đầu lượt:** lúc bắt đầu lượt lưu `MotorSnapshot` của Wren; `EchoController.Play()` khôi phục snapshot đó vào motor của echo rồi phát từ tick 0 ở bước vật lý kế tiếp. Nhờ vậy echo đúng cả khi lượt bắt đầu lúc Wren đang di chuyển hoặc đang giữ phím (khi đó bản ghi không có MoveCommand đầu tiên).
+- **Hết input:** sau `LastTick`, echo tự phát `MoveCommand.Stop` + `JumpReleaseCommand` và đứng yên tại chỗ (GDD 4.4), báo `OnPlaybackFinished`.
+- Layer `Echo` không va chạm với `Echo` và `Player` (chưa chốt echo rắn, xem task 1.13). Thử trong Sandbox: echo dừng đúng vị trí cuối của Wren, lệch 0.000 px.
 - `CharacterMotor` có `[DefaultExecutionOrder(100)]`: chạy `FixedUpdate` sau controller, nên command phát ra ở tick nào được áp dụng ngay tick đó. Command chỉ lưu ý định (hướng, giữ/nhả nhảy); motor xử lý di chuyển trong `FixedUpdate`. Coyote time và jump buffer đếm theo tick (jump buffer tối thiểu 1 tick).
 - Command là đối tượng bất biến. `MoveCommand` chỉ có 3 instance cache (`Left` / `Stop` / `Right`), tạo qua `MoveCommand.FromAxis(x)` (làm tròn theo DeadZone 0.5); `JumpPressCommand`, `JumpReleaseCommand`, `InteractCommand` dùng `Instance` chung. Nhờ vậy không cấp phát khi ghi.
 
