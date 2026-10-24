@@ -376,6 +376,35 @@ namespace EchoGame.Gameplay.Input
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""Dev"",
+            ""id"": ""5411fdae-6e68-4908-8707-273ed5e29d64"",
+            ""actions"": [
+                {
+                    ""name"": ""ToggleOverlay"",
+                    ""type"": ""Button"",
+                    ""id"": ""cea351f6-bcf3-4eb7-aa15-5fbd3366c7fc"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""03726024-cdea-45f0-9af0-17aa6db0f2d9"",
+                    ""path"": ""<Keyboard>/f3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToggleOverlay"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -389,11 +418,15 @@ namespace EchoGame.Gameplay.Input
             m_Gameplay_DeleteEcho = m_Gameplay.FindAction("DeleteEcho", throwIfNotFound: true);
             m_Gameplay_Restart = m_Gameplay.FindAction("Restart", throwIfNotFound: true);
             m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
+            // Dev
+            m_Dev = asset.FindActionMap("Dev", throwIfNotFound: true);
+            m_Dev_ToggleOverlay = m_Dev.FindAction("ToggleOverlay", throwIfNotFound: true);
         }
 
         ~@EchoInputActions()
         {
             UnityEngine.Debug.Assert(!m_Gameplay.enabled, "This will cause a leak and performance issues, EchoInputActions.Gameplay.Disable() has not been called.");
+            UnityEngine.Debug.Assert(!m_Dev.enabled, "This will cause a leak and performance issues, EchoInputActions.Dev.Disable() has not been called.");
         }
 
         /// <summary>
@@ -627,6 +660,102 @@ namespace EchoGame.Gameplay.Input
         /// Provides a new <see cref="GameplayActions" /> instance referencing this action map.
         /// </summary>
         public GameplayActions @Gameplay => new GameplayActions(this);
+
+        // Dev
+        private readonly InputActionMap m_Dev;
+        private List<IDevActions> m_DevActionsCallbackInterfaces = new List<IDevActions>();
+        private readonly InputAction m_Dev_ToggleOverlay;
+        /// <summary>
+        /// Provides access to input actions defined in input action map "Dev".
+        /// </summary>
+        public struct DevActions
+        {
+            private @EchoInputActions m_Wrapper;
+
+            /// <summary>
+            /// Construct a new instance of the input action map wrapper class.
+            /// </summary>
+            public DevActions(@EchoInputActions wrapper) { m_Wrapper = wrapper; }
+            /// <summary>
+            /// Provides access to the underlying input action "Dev/ToggleOverlay".
+            /// </summary>
+            public InputAction @ToggleOverlay => m_Wrapper.m_Dev_ToggleOverlay;
+            /// <summary>
+            /// Provides access to the underlying input action map instance.
+            /// </summary>
+            public InputActionMap Get() { return m_Wrapper.m_Dev; }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+            public void Enable() { Get().Enable(); }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+            public void Disable() { Get().Disable(); }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+            public bool enabled => Get().enabled;
+            /// <summary>
+            /// Implicitly converts an <see ref="DevActions" /> to an <see ref="InputActionMap" /> instance.
+            /// </summary>
+            public static implicit operator InputActionMap(DevActions set) { return set.Get(); }
+            /// <summary>
+            /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+            /// </summary>
+            /// <param name="instance">Callback instance.</param>
+            /// <remarks>
+            /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+            /// </remarks>
+            /// <seealso cref="DevActions" />
+            public void AddCallbacks(IDevActions instance)
+            {
+                if (instance == null || m_Wrapper.m_DevActionsCallbackInterfaces.Contains(instance)) return;
+                m_Wrapper.m_DevActionsCallbackInterfaces.Add(instance);
+                @ToggleOverlay.started += instance.OnToggleOverlay;
+                @ToggleOverlay.performed += instance.OnToggleOverlay;
+                @ToggleOverlay.canceled += instance.OnToggleOverlay;
+            }
+
+            /// <summary>
+            /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+            /// </summary>
+            /// <remarks>
+            /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+            /// </remarks>
+            /// <seealso cref="DevActions" />
+            private void UnregisterCallbacks(IDevActions instance)
+            {
+                @ToggleOverlay.started -= instance.OnToggleOverlay;
+                @ToggleOverlay.performed -= instance.OnToggleOverlay;
+                @ToggleOverlay.canceled -= instance.OnToggleOverlay;
+            }
+
+            /// <summary>
+            /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="DevActions.UnregisterCallbacks(IDevActions)" />.
+            /// </summary>
+            /// <seealso cref="DevActions.UnregisterCallbacks(IDevActions)" />
+            public void RemoveCallbacks(IDevActions instance)
+            {
+                if (m_Wrapper.m_DevActionsCallbackInterfaces.Remove(instance))
+                    UnregisterCallbacks(instance);
+            }
+
+            /// <summary>
+            /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+            /// </summary>
+            /// <remarks>
+            /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+            /// </remarks>
+            /// <seealso cref="DevActions.AddCallbacks(IDevActions)" />
+            /// <seealso cref="DevActions.RemoveCallbacks(IDevActions)" />
+            /// <seealso cref="DevActions.UnregisterCallbacks(IDevActions)" />
+            public void SetCallbacks(IDevActions instance)
+            {
+                foreach (var item in m_Wrapper.m_DevActionsCallbackInterfaces)
+                    UnregisterCallbacks(item);
+                m_Wrapper.m_DevActionsCallbackInterfaces.Clear();
+                AddCallbacks(instance);
+            }
+        }
+        /// <summary>
+        /// Provides a new <see cref="DevActions" /> instance referencing this action map.
+        /// </summary>
+        public DevActions @Dev => new DevActions(this);
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Gameplay" which allows adding and removing callbacks.
         /// </summary>
@@ -683,6 +812,21 @@ namespace EchoGame.Gameplay.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnPause(InputAction.CallbackContext context);
+        }
+        /// <summary>
+        /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Dev" which allows adding and removing callbacks.
+        /// </summary>
+        /// <seealso cref="DevActions.AddCallbacks(IDevActions)" />
+        /// <seealso cref="DevActions.RemoveCallbacks(IDevActions)" />
+        public interface IDevActions
+        {
+            /// <summary>
+            /// Method invoked when associated input action "ToggleOverlay" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnToggleOverlay(InputAction.CallbackContext context);
         }
     }
 }

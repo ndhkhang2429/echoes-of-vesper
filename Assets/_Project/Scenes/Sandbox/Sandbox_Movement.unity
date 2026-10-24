@@ -1469,6 +1469,57 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &777429659
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 777429661}
+  - component: {fileID: 777429660}
+  m_Layer: 0
+  m_Name: DebugOverlay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &777429660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777429659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a00d1e9252033f149a456cfddd734607, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.UI::EchoGame.UI.Diagnostics.DebugOverlay
+  _inputReader: {fileID: 11400000, guid: d30840e939fe68d4aaa6ed99ff42c47f, type: 2}
+  _recorder: {fileID: 1344295668}
+  _player: {fileID: 1344295666}
+  _echo: {fileID: 2006253910}
+  _visibleOnStart: 1
+  _fontScale: 0.025
+  _backgroundColor: {r: 0, g: 0, b: 0, a: 0.6}
+--- !u!4 &777429661
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777429659}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -70.44053, y: 9.83214, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &777564621
 GameObject:
   m_ObjectHideFlags: 0
@@ -4110,3 +4161,4 @@ SceneRoots:
   - {fileID: 1709009789}
   - {fileID: 1125736590}
   - {fileID: 8086126716372051188}
+  - {fileID: 777429661}

@@ -1,0 +1,187 @@
+using System.Text;
+using EchoGame.Gameplay.Commands;
+using EchoGame.Gameplay.Echo;
+using EchoGame.Gameplay.Input;
+using EchoGame.Gameplay.Player;
+using UnityEngine;
+
+namespace EchoGame.UI.Diagnostics
+{
+    /// <summary>
+    /// Development-only text panel showing the run's tick, recorded command count,
+    /// run state, player state and echo playback. Toggled with the Dev/ToggleOverlay action (F3).
+    /// Only reads gameplay objects, never changes them, so it cannot cause echo desync.
+    /// The text is rebuilt only when a shown value changes, never in OnGUI.
+    /// Removes itself in release builds.
+    /// </summary>
+    public class DebugOverlay : MonoBehaviour
+    {
+        [Header("References")]
+        [SerializeField] private InputReaderSO _inputReader;
+        [SerializeField] private CommandRecorder _recorder;
+        [Tooltip("Optional.")]
+        [SerializeField] private PlayerController _player;
+        [Tooltip("Optional. Becomes the echo list from EchoManager in task 1.10.")]
+        [SerializeField] private EchoController _echo;
+
+        [Header("Settings")]
+        [SerializeField] private bool _visibleOnStart = true;
+        [Tooltip("Text height as a fraction of the screen height.")]
+        [SerializeField, Range(0.01f, 0.06f)] private float _fontScale = 0.025f;
+        [SerializeField] private Color _backgroundColor = new Color(0f, 0f, 0f, 0.6f);
+
+        private const float Margin = 8f;
+        private const float PanelWidthFraction = 0.28f;
+        private const int UnsetValue = int.MinValue;
+
+        private readonly StringBuilder _builder = new StringBuilder(256);
+        private readonly GUIContent _content = new GUIContent();
+        private GUIStyle _style;
+        private Texture2D _background;
+        private bool _isVisible;
+
+        // Last shown values; the text is rebuilt only when one of them changes.
+        private bool _shownRecording;
+        private int _shownTick = UnsetValue;
+        private int _shownCommands = UnsetValue;
+        private int _shownPlayerState = UnsetValue;
+        private int _shownEchoTick = UnsetValue;
+
+        private void Awake()
+        {
+            if (!Debug.isDebugBuild)
+            {
+                Destroy(this);
+                return;
+            }
+
+            _isVisible = _visibleOnStart;
+        }
+
+        private void OnEnable()
+        {
+            _inputReader.EnableDevInput();
+            _inputReader.OnToggleOverlayPressed += HandleTogglePressed;
+        }
+
+        private void OnDisable()
+        {
+            _inputReader.OnToggleOverlayPressed -= HandleTogglePressed;
+        }
+
+        private void OnDestroy()
+        {
+            if (_background != null)
+            {
+                Destroy(_background);
+            }
+        }
+
+        private void HandleTogglePressed()
+        {
+            _isVisible = !_isVisible;
+        }
+
+        // LateUpdate runs after this frame's physics steps, so the values are final for the frame.
+        private void LateUpdate()
+        {
+            if (!_isVisible)
+            {
+                return;
+            }
+
+            bool recording = _recorder != null && _recorder.IsRecording;
+            int tick = _recorder != null ? _recorder.CurrentTick : 0;
+            int commands = _recorder != null ? _recorder.CommandCount : 0;
+            int playerState = _player != null ? (int)_player.CurrentStateId : UnsetValue;
+            int echoTick = _echo != null && _echo.IsPlaying ? _echo.CurrentTick : UnsetValue;
+
+            if (recording == _shownRecording && tick == _shownTick && commands == _shownCommands
+                && playerState == _shownPlayerState && echoTick == _shownEchoTick)
+            {
+                return;
+            }
+
+            _shownRecording = recording;
+            _shownTick = tick;
+            _shownCommands = commands;
+            _shownPlayerState = playerState;
+            _shownEchoTick = echoTick;
+            RebuildText();
+        }
+
+        private void RebuildText()
+        {
+            _builder.Clear();
+            _builder.Append("DEBUG (F3)\n");
+            // Becomes the LevelManager state in task 1.9.
+            _builder.Append("Run: ").Append(_shownRecording ? "Recording" : "Stopped").Append('\n');
+            _builder.Append("Tick: ").Append(_shownTick).Append('\n');
+            _builder.Append("Commands: ").Append(_shownCommands).Append('\n');
+
+            if (_player != null)
+            {
+                _builder.Append("Player: ").Append(_player.CurrentStateId.ToString()).Append('\n');
+            }
+
+            if (_echo != null)
+            {
+                _builder.Append("Echo: ");
+                if (_shownEchoTick == UnsetValue)
+                {
+                    _builder.Append("Idle");
+                }
+                else
+                {
+                    _builder.Append("tick ").Append(_shownEchoTick);
+                }
+
+                _builder.Append('\n');
+            }
+
+            // Drop the last line break so the panel has no empty row.
+            _builder.Length--;
+            _content.text = _builder.ToString();
+        }
+
+        private void OnGUI()
+        {
+            if (!_isVisible || Event.current.type != EventType.Repaint)
+            {
+                return;
+            }
+
+            if (_style == null)
+            {
+                CreateStyle();
+            }
+
+            int fontSize = Mathf.Max(10, Mathf.RoundToInt(Screen.height * _fontScale));
+            if (_style.fontSize != fontSize)
+            {
+                _style.fontSize = fontSize;
+            }
+
+            float width = Screen.width * PanelWidthFraction;
+            float height = _style.CalcHeight(_content, width);
+            GUI.Label(new Rect(Margin, Margin, width, height), _content, _style);
+        }
+
+        // GUI.skin can only be read inside OnGUI, so the style is created on the first draw.
+        private void CreateStyle()
+        {
+            _background = new Texture2D(1, 1);
+            _background.SetPixel(0, 0, _backgroundColor);
+            _background.Apply();
+
+            _style = new GUIStyle(GUI.skin.label)
+            {
+                wordWrap = false,
+                richText = false,
+                padding = new RectOffset(8, 8, 6, 6),
+            };
+            _style.normal.background = _background;
+            _style.normal.textColor = Color.white;
+        }
+    }
+}

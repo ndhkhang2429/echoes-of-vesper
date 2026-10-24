@@ -8,9 +8,11 @@ namespace EchoGame.Gameplay.Input
     /// Single entry point for player input. Wraps the generated EchoInputActions
     /// and re-raises each action as a plain C# event, so gameplay code never
     /// touches the Input System directly.
+    /// The Dev map (debug tools) is separate from Gameplay, so it keeps working
+    /// while gameplay input is off (e.g. after death or in menus).
     /// </summary>
     [CreateAssetMenu(fileName = "InputReader", menuName = "EchoGame/Input/Input Reader")]
-    public class InputReaderSO : ScriptableObject, EchoInputActions.IGameplayActions
+    public class InputReaderSO : ScriptableObject, EchoInputActions.IGameplayActions, EchoInputActions.IDevActions
     {
         private EchoInputActions _actions;
 
@@ -24,6 +26,9 @@ namespace EchoGame.Gameplay.Input
         public event Action OnRestartPressed;
         public event Action OnPausePressed;
 
+        /// <summary>Dev map: show or hide the debug overlay.</summary>
+        public event Action OnToggleOverlayPressed;
+
         /// <summary>Latest horizontal axis value, for polling once per tick.</summary>
         public float MoveValue { get; private set; }
 
@@ -33,6 +38,7 @@ namespace EchoGame.Gameplay.Input
             {
                 _actions = new EchoInputActions();
                 _actions.Gameplay.AddCallbacks(this);
+                _actions.Dev.AddCallbacks(this);
             }
 
             EnableGameplayInput();
@@ -46,6 +52,7 @@ namespace EchoGame.Gameplay.Input
             }
 
             _actions.Gameplay.RemoveCallbacks(this);
+            _actions.Dev.RemoveCallbacks(this);
             _actions.Disable();
             if (Application.isPlaying)
             {
@@ -69,6 +76,12 @@ namespace EchoGame.Gameplay.Input
         {
             _actions.Gameplay.Disable();
             MoveValue = 0f;
+        }
+
+        /// <summary>Turns on the Dev action map (debug tools). Not affected by DisableGameplayInput.</summary>
+        public void EnableDevInput()
+        {
+            _actions.Dev.Enable();
         }
 
         // IGameplayActions callbacks (called by the generated class).
@@ -134,6 +147,16 @@ namespace EchoGame.Gameplay.Input
             if (context.performed)
             {
                 OnPausePressed?.Invoke();
+            }
+        }
+
+        // IDevActions callbacks.
+
+        public void OnToggleOverlay(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                OnToggleOverlayPressed?.Invoke();
             }
         }
     }
