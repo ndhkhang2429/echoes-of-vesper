@@ -49,7 +49,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
   *Xong khi:* kết thúc lượt, Console in số command đã ghi và tick cuối.
 - [x] **1.7 Phát lại** — `EchoController` phát `Recording` vào một `CharacterMotor` thứ hai.
   *Xong khi:* bấm F, một hình vuông thứ hai lặp lại chính xác đường đi vừa rồi.
-- [ ] **1.8 Debug overlay** — hiện tick, số command, trạng thái lượt trên màn hình.
+- [x] **1.8 Debug overlay** — hiện tick, số command, trạng thái lượt trên màn hình.
   *Xong khi:* bật/tắt được bằng một phím; giúp kiểm tra các task sau.
 - [ ] **1.9 Vòng đời lượt** — `LevelManager` (state machine), `LevelDataSO`, `IResettable`, `ResetRegistry`; Wren về điểm xuất phát mỗi lượt.
   *Xong khi:* kết thúc lượt → mọi đối tượng reset → lượt mới bắt đầu cùng các echo.

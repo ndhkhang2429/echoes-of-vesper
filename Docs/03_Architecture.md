@@ -49,7 +49,7 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 ### Gameplay (`EchoGame.Gameplay`)
 | Thư mục | Thành phần | Vai trò |
 |---|---|---|
-| `Input/` | `InputReaderSO`, `EchoInputActions` (sinh tự động) | Bọc Input System, phát C# event; Gameplay không gọi Input System trực tiếp. Script dùng input gọi `EnableGameplayInput()` trong `OnEnable` |
+| `Input/` | `InputReaderSO`, `EchoInputActions` (sinh tự động) | Bọc Input System, phát C# event; Gameplay không gọi Input System trực tiếp. Script dùng input gọi `EnableGameplayInput()` trong `OnEnable`. Map `Dev` (công cụ debug, F3 = `ToggleOverlay`) tách khỏi Gameplay, bật bằng `EnableDevInput()`, vẫn chạy khi input gameplay bị tắt |
 | `Commands/` | `ICommand`, `MoveCommand`, `JumpPressCommand`, `JumpReleaseCommand`, `InteractCommand` | Hành động có thể ghi và phát lại |
 | `Commands/` | `CommandRecorder`, `Recording`, `TimedCommand`, `ICommandSource` | Ghi command theo tick. `CommandRecorder` nằm cùng GameObject với nguồn command (`PlayerController` implement `ICommandSource`), nên Commands không phụ thuộc Player |
 | `Commands/` | `RecordingPlayback` | Class C# thường, phát lại một `Recording` đã khoá theo tick (`Begin`, `Step`, `IsFinished`); test được bằng EditMode |
@@ -66,6 +66,10 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 
 ### UI (`EchoGame.UI`)
 HUD, menu, hộp thoại, màn hình kết quả, nhật ký. Dùng **MVP** cho các màn phức tạp (Presenter lắng nghe Event Channel, View chỉ hiển thị).
+
+| Thư mục | Thành phần | Vai trò |
+|---|---|---|
+| `Diagnostics/` | `DebugOverlay` | Khung chữ IMGUI góc trên trái (chỉ bản Editor / Development build): trạng thái lượt, tick, số command, state của Wren, tick của echo. F3 bật/tắt. Chỉ đọc dữ liệu gameplay nên không gây lệch echo |
 
 ## 4. Bảng design pattern
 
@@ -198,5 +202,5 @@ Dùng `id` dạng chuỗi trong mỗi SO (không dùng tên asset) để đổi 
 ## 12. Kiểm thử và công cụ
 
 - **EditMode test (tuỳ chọn):** ghi một chuỗi command rồi phát lại, kiểm tra thứ tự và tick; lưu / tải `SaveData`.
-- **Debug overlay:** hiển thị tick hiện tại, số command đã ghi, trạng thái LevelManager.
+- **Debug overlay** (`UI/Diagnostics/DebugOverlay`, phím F3): hiển thị trạng thái lượt, tick hiện tại, số command đã ghi, state của Wren và tick của echo. Echo phát lại đúng thì tick của echo bằng tick của lượt mới. Task 1.9 đổi dòng Run sang trạng thái `LevelManager`; task 1.10 hiện danh sách echo từ `EchoManager`.
 - **Gizmo:** vẽ quỹ đạo đã ghi của từng tiếng vọng trong Scene view.
