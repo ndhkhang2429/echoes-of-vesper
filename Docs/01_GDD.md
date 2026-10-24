@@ -74,6 +74,7 @@ Quan sát màn chơi
 
 ### 4.6 Hoàn thành màn
 - Chỉ Wren chạm cổng thoát mới tính là hoàn thành. Tiếng vọng chạm cổng không có tác dụng.
+- Lượt chạm cổng không thành tiếng vọng; Wren dừng lại, các tiếng vọng vẫn tiếp tục phát lại phía sau.
 - Màn hình kết quả hiển thị số tiếng vọng đã dùng so với "par" (số tối thiểu do người thiết kế đặt).
 
 ## 5. Điều khiển
@@ -105,7 +106,10 @@ Cảm giác điều khiển: có coyote time và jump buffer (thông số trong 
 | Terminal ARC | Hiển thị đoạn văn bản cốt truyện | Khu 1 |
 | Memory Fragment | Vật phẩm tuỳ chọn, mở khoá nhật ký của Dr. Iris Vale | Khu 1 |
 
-Một vật nhận tín hiệu có thể nghe nhiều nguồn với logic **AND / OR / TOGGLE**.
+Một vật nhận tín hiệu có thể nghe nhiều nguồn với logic **AND / OR / TOGGLE**:
+- **AND:** bật khi mọi nguồn cùng bật.
+- **OR:** bật khi có ít nhất một nguồn bật.
+- **TOGGLE:** đổi trạng thái mỗi lần một nguồn bật lên (rời bệ không đổi gì); đầu mỗi lượt luôn tắt.
 
 ## 7. Kẻ địch và nguy hiểm
 

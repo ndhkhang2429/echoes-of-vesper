@@ -55,7 +55,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
   *Xong khi:* kết thúc lượt → mọi đối tượng reset → lượt mới bắt đầu cùng các echo.
 - [x] **1.10 EchoManager** — nhiều echo, FIFO theo `maxEchoes`, phím Q xoá echo mới nhất, R chơi lại; dùng Object Pool + `EchoFactory`.
   *Xong khi:* với maxEchoes = 3, tạo echo thứ 4 thì echo cũ nhất biến mất.
-- [ ] **1.11 Tín hiệu cơ bản** — `SignalSource`, `SignalReceiver`, `ActivationLogicSO` (AND / OR / TOGGLE), `PressurePlate`, `Door`, `ExitGate`.
+- [x] **1.11 Tín hiệu cơ bản** — `SignalSource`, `SignalReceiver`, `ActivationLogicSO` (AND / OR / TOGGLE), `PressurePlate`, `Door`, `ExitGate`.
   *Xong khi:* echo đứng trên bệ giữ cửa mở cho người chơi đi qua và chạm cổng thoát.
 - [ ] **1.12 Nguy hiểm và cái chết** — gai / vực; chết = kết thúc lượt và tạo echo; echo chạm nguy hiểm thì tan biến.
   *Xong khi:* hai trường hợp đều hoạt động đúng sau reset.

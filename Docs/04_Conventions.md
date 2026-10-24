@@ -129,6 +129,7 @@ namespace EchoGame.Gameplay.Echo
 | Shader Graph | `sg_<tên>` | `sg_EchoGlitch` |
 | Level data | `Level_<khu>-<số>` | `Level_1-03` |
 | Event channel | `EVT_<tên>` | `EVT_EchoCountChanged` |
+| Logic tín hiệu | `Logic_<luật>` | `Logic_And` |
 | Physics Material 2D | `phy_<tên>` | `phy_NoFriction` |
 | Audio cue | `Cue_<tên>` | `Cue_Jump` |
 | Dialogue | `DLG_<màn>_<tên>` | `DLG_1-01_Intro` |
@@ -152,6 +153,10 @@ namespace EchoGame.Gameplay.Echo
 | `Ground` | 6 | Sàn, tường, bục mà nhân vật đứng được (`PlayerMovementSO.GroundLayers`) |
 | `Player` | 7 | Wren |
 | `Echo` | 8 | Mọi tiếng vọng |
+
+Thành phần giải đố: cửa (`Door`) đặt layer `Ground` để mọi nhân vật va chạm và đứng được; vùng trigger (`PressurePlate`, `ExitGate`) để layer `Default`.
+
+**Thứ tự chạy `FixedUpdate`** (`[DefaultExecutionOrder]`): `LevelManager` −100 → nguồn tín hiệu (`PressurePlate`) −50 → `PlayerController` 0 → `EchoController` 50 → `CharacterMotor` 100 → `CommandRecorder` 1000. Script mới ảnh hưởng tới vật lý phải chọn chỗ trong chuỗi này.
 
 Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix): tắt `Echo`×`Echo` (GDD 4.5) và tạm tắt `Echo`×`Player` cho đến khi chốt echo rắn ở task 1.13. Các cặp còn lại để bật.
 

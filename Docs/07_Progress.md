@@ -26,13 +26,13 @@
 - Soạn bản nháp tài liệu 01–07
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
-- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại, 1.8 Debug overlay, 1.9 Vòng đời lượt, 1.10 EchoManager
+- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại, 1.8 Debug overlay, 1.9 Vòng đời lượt, 1.10 EchoManager, 1.11 Tín hiệu cơ bản
 
 **Đang làm**
-- Task 1.11 Tín hiệu cơ bản
+- Task 1.12 Nguy hiểm và cái chết
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Task 1.11 → 1.13 theo 08_Roadmap.md (Mốc 1)
+1. Task 1.12 → 1.13 theo 08_Roadmap.md (Mốc 1)
 
 ## 3. Các mốc
 
@@ -99,10 +99,21 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 24/10/2026 | Q = xoá echo mới nhất **và bỏ lượt đang chơi**, bắt đầu lượt mới; Q khi chưa có echo không làm gì. R = xoá hết echo, bỏ lượt, đếm lại từ Run 1 (reset bằng `ResetRegistry`, không tải lại scene). Q / R dùng được cả lúc Wren đang chết (lượt chết không thành echo) | Lượt hiện tại được chơi khi echo đó còn tồn tại, giữ lại sẽ tạo echo đi lệch khó hiểu; Q thành "undo lần thử trước". Đã cập nhật GDD 4.3 |
 | 24/10/2026 | `EchoManager` giữ slot dạng `List` (cũ nhất ở đầu, tối đa 4 nên `RemoveAt(0)` rẻ); mỗi slot lưu `MotorSnapshot` đầu lượt của chính lượt đó. `EchoFactory` bọc `UnityEngine.Pool.ObjectPool`, tạo sẵn `maxEchoes` echo lúc vào màn | Không `Instantiate` / `Destroy` khi đang chơi; echo cũ vẫn đúng nếu sau này các lượt bắt đầu từ trạng thái khác nhau |
 | 24/10/2026 | Prefab Echo màu xanh lơ `78DCFF`, alpha 140 (tạm, trước khi có shader echo) | Phân biệt Wren và nhiều echo chồng lên nhau; khớp GDD phần hình ảnh (echo phát sáng xanh lơ) |
+| 24/10/2026 | Tín hiệu: `SignalSource` / `SignalReceiver` là lớp trừu tượng, nối bằng tham chiếu serialize + C# event; bộ nhận tính lại ngay trong tick nguồn đổi. `ActivationLogicSO` là Strategy, mỗi luật một lớp con (AND / OR / TOGGLE), asset dùng chung không lưu dữ liệu | Không cần Event Channel toàn cục cho liên kết trong scene; đổi luật bằng kéo thả; test được bằng EditMode |
+| 24/10/2026 | `PressurePlate` tự kiểm tra vùng trigger mỗi tick (`Collider2D.Overlap`, `DefaultExecutionOrder(-50)`), không đếm `OnTriggerEnter/Exit` | Reset dịch chuyển tức thời không có callback Exit nên bộ đếm dễ kẹt; cùng vị trí luôn cho cùng kết quả nên echo không lệch |
+| 24/10/2026 | Mọi nguồn bắt đầu lượt ở trạng thái tắt; reset nguồn và bộ nhận không phát event. TOGGLE đổi trạng thái khi một nguồn bật lên, bắt đầu ở tắt | Trạng thái đầu lượt giống hệt nhau, không phụ thuộc thứ tự khôi phục |
+| 24/10/2026 | Cửa graybox: mở = tắt collider (layer `Ground`) + làm mờ sprite; chưa có animation trượt | Đủ cho prototype; animation làm cùng art Khu 1 |
+| 24/10/2026 | Chạm cổng thoát: `LevelManager` vào state `Completed` (chỉ từ Running), dừng ghi, lượt thắng không thành echo, Wren sang state `Finished`, echo vẫn phát lại, phát `EVT_LevelCompleted` (kiểu `LevelDataSO`). Tạm thời R chơi lại từ Completed | Đúng GDD 4.6; Wren chết trượt vào cổng không tính; màn hình kết quả làm ở M2 |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 24/10/2026
+- Làm được: task 1.11 Tín hiệu cơ bản (`SignalSource`, `SignalReceiver`, `ActivationLogicSO` + AND / OR / TOGGLE và asset `Logic_*`, `PressurePlate`, `Door`, `ExitGate`; `LevelManager` thêm state Completed, Wren thêm state Finished; `EVT_LevelCompleted`; prefab trong `Prefabs/Puzzle`). EditMode `ActivationLogicTests` 5 test xanh. Trong Sandbox: echo giữ bệ, cửa mở, Wren đi qua chạm cổng → `Run 2: Completed`. Đã thử reset khi chết, Q, R, TOGGLE và AND với echo.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5 (tín hiệu, bệ kiểm tra mỗi tick, cổng thoát).
+- Buổi sau: task 1.12 Nguy hiểm và cái chết.
 
 ### 24/10/2026
 - Làm được: task 1.10 EchoManager (`EchoFactory` + Object Pool, `EchoManager` FIFO theo `maxEchoes`, Q xoá echo mới nhất, R chơi lại; `RunEndReason` thêm `DeleteEchoPressed` / `RestartPressed`; `EVT_EchoCountChanged`; overlay hiện danh sách echo; prefab Echo màu xanh lơ). Thử trong Sandbox với maxEchoes = 3: lượt thứ 4 thay echo cũ nhất, pool giữ đúng 3 object; Q, R, chết và R lúc đang chết đều đúng; echo mới nhất lệch 0.000 px.
@@ -184,4 +195,6 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 3 | Sandbox đo lệch echo sai 1 tick khi lượt kết thúc do chết (vị trí Wren chụp trong callback va chạm, echo chạy thêm tick của command Stop). Task 1.9: `LevelManager` kết thúc lượt và so vị trí ở cùng một tick | Thấp | Đã sửa 24/10/2026 (task 1.9, đo lại 0.000 px) |
 | 4 | Sau reset (và lúc vào màn), Wren ở state Fall 1 tick trước khi về Idle vì `IsGrounded` chỉ được tính lại trong `FixedUpdate` của motor. Sửa khi làm animation (task 2.1), vd. lưu `IsGrounded` trong `MotorSnapshot` | Thấp | Mở |
 | 5 | Echo bị thay (FIFO) hoặc bị xoá (Q / R) biến mất ngay, chưa có hiệu ứng tan biến (GDD 4.3). Làm cùng shader echo (`sg_EchoGlitch`) ở giai đoạn art / juice | Thấp | Mở |
+| 6 | Cửa đóng khi có nhân vật đứng trong khung cửa: vật lý đẩy nhân vật ra theo hướng khó đoán (vẫn tất định). Quyết định khi thiết kế màn thật: chặn cửa đóng khi có người, hoặc giết như bị kẹp | Thấp | Mở |
+| 7 | Chưa có prefab `LevelRig` (LevelManager + camera + cổng thoát) theo 04 mục 6; `ExitGate` trong scene phải tự gán `LevelManager`. Làm khi dựng màn 1-2 thật | Thấp | Mở |
 

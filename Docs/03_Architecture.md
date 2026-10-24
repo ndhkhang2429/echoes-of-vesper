@@ -54,14 +54,15 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 | `Commands/` | `CommandRecorder`, `Recording`, `TimedCommand`, `ICommandSource` | Ghi command theo tick. `CommandRecorder` nằm cùng GameObject với nguồn command (`PlayerController` implement `ICommandSource`), nên Commands không phụ thuộc Player |
 | `Commands/` | `RecordingPlayback` | Class C# thường, phát lại một `Recording` đã khoá theo tick (`Begin`, `Step`, `IsFinished`); test được bằng EditMode |
 | `Actors/` | `CharacterMotor`, `IControllable`, `PlayerMovementSO`, `MotorSnapshot` | Vật lý di chuyển dùng chung. Motor tự tính trọng lực từ `JumpHeight` + `TimeToApex` (Rigidbody2D Gravity Scale = 0), đọc SO mỗi tick nên chỉnh lúc Play có hiệu lực ngay. `CaptureSnapshot()` / `RestoreSnapshot()` lưu và khôi phục toàn bộ trạng thái di chuyển (Memento) |
-| `Player/` | `PlayerController`, `PlayerState`, `PlayerStates` (Idle / Run / Jump / Fall / Dead), `PlayerStateId` | Nhận input, phát command theo tick; event `OnCommandIssued` (cho `CommandRecorder`) và `OnStateChanged` (cho animation, âm thanh); `Kill()` chuyển sang Dead. Implement `IResettable`: điểm xuất phát là vị trí đặt Wren trong scene, mỗi lượt mới về lại đó ở Idle |
+| `Player/` | `PlayerController`, `PlayerState`, `PlayerStates` (Idle / Run / Jump / Fall / Dead / Finished), `PlayerStateId` | Nhận input, phát command theo tick; event `OnCommandIssued` (cho `CommandRecorder`) và `OnStateChanged` (cho animation, âm thanh); `Kill()` chuyển sang Dead; `Finish()` (chạm cổng thoát) chuyển sang Finished: đứng yên, bỏ qua input, không chết được nữa. Implement `IResettable`: điểm xuất phát là vị trí đặt Wren trong scene, mỗi lượt mới về lại đó ở Idle |
 | `Echo/` | `EchoController` | Phát lại `Recording` vào `CharacterMotor` qua `RecordingPlayback`; `Play(recording, startState)`, `Despawn()`, event `OnPlaybackFinished(EchoController)`. Prefab `Prefabs/Echo/Echo.prefab` (layer `Echo`, màu `78DCFF` alpha 140) |
 | `Echo/` | `EchoManager`, `EchoFactory` | `EchoManager` giữ tối đa `maxEchoes` slot (cũ nhất trước), mỗi slot gồm echo + `Recording` + `MotorSnapshot` đầu lượt **của chính lượt đó**. `AddEcho` (đầy thì thay echo cũ nhất, FIFO), `RemoveNewest` (Q), `Clear` (R), `PlayAll`; event `OnEchoCountChanged`, `OnEchoFinished`, kênh `EVT_EchoCountChanged`. Chỉ đổi slot khi `LevelManager` gọi, ở ranh giới tick. `EchoFactory` (class C# thường) bọc `UnityEngine.Pool.ObjectPool`, tạo sẵn `maxEchoes` echo lúc vào màn (`Prewarm`), nên không `Instantiate` khi đang chơi |
 | `Level/` | `LevelManager`, `LevelState`, `LevelStates`, `LevelStateId`, `RunEndReason` | Vòng đời lượt (State pattern, xem mục 7). Gọi `EchoManager.Initialize(maxEchoes)` lúc Start, cập nhật echo khi lượt kết thúc và `PlayAll()` khi lượt bắt đầu. `RunEndReason.CreatesEcho()` cho biết lượt có thành echo không |
+| `Level/` | `LevelDataEventChannelSO` | Kênh sự kiện mang `LevelDataSO` (`EVT_LevelCompleted`); nằm ở Gameplay vì Core không biết `LevelDataSO` |
 | `Level/` | `LevelDataSO` | Dữ liệu một màn: `levelId`, `displayName`, `maxEchoes` (1–4), `par`, `maxRunDuration`. Tạo qua Create → EchoGame → Level → Level Data |
 | `Level/` | `IResettable`, `ResetRegistry` | Lưu và khôi phục trạng thái màn. `ResetRegistry` là class C# thường, quét scene **một lần** lúc load (kể cả object đang tắt) nên đối tượng chỉ cần implement `IResettable`, không cần đăng ký tay |
-| `Puzzle/` | `SignalSource`, `SignalReceiver`, `ActivationLogicSO` | Hệ thống tín hiệu |
-| `Puzzle/` | `PressurePlate`, `Door`, `Lever`, `TimedButton`, `MovingPlatform`, `LaserBarrier`, `ExitGate` | Thành phần giải đố |
+| `Puzzle/` | `SignalSource`, `SignalReceiver`, `ActivationLogicSO` (+ `AndActivationLogicSO`, `OrActivationLogicSO`, `ToggleActivationLogicSO`) | Hệ thống tín hiệu (mục 8). Nguồn và bộ nhận đều implement `IResettable` |
+| `Puzzle/` | `PressurePlate`, `Door`, `ExitGate` (đã có); `Lever`, `TimedButton`, `MovingPlatform`, `LaserBarrier` (sau) | Thành phần giải đố. Prefab trong `Prefabs/Puzzle` |
 | `Enemies/` | `EnemyBrain`, các state, `TargetSelector` | AI kẻ địch |
 | `Narrative/` | `TerminalTrigger`, `DialogueSO`, `MemoryFragmentSO` | Nội dung cốt truyện |
 
@@ -80,7 +81,7 @@ HUD, menu, hộp thoại, màn hình kết quả, nhật ký. Dùng **MVP** cho 
 | **Memento** | `IResettable` khi đặt lại màn; `MotorSnapshot` cho trạng thái đầu lượt của echo | Mỗi đối tượng tự lưu và khôi phục trạng thái, LevelManager không cần biết chi tiết |
 | **Observer** (Event Channel SO) | Giao tiếp giữa các hệ thống | Giảm phụ thuộc trực tiếp; kéo thả trong Inspector |
 | **State** | `PlayerController`, `LevelManager`, `EnemyBrain` | Hành vi rõ ràng theo trạng thái, tránh if-else lồng nhau |
-| **Strategy** | `ActivationLogicSO` (AND / OR / TOGGLE) | Đổi logic kích hoạt mà không sửa code bộ nhận |
+| **Strategy** | `ActivationLogicSO` (AND / OR / TOGGLE), mỗi luật một lớp con và một asset dùng chung | Đổi logic kích hoạt bằng cách kéo asset khác, không sửa code bộ nhận |
 | **Object Pool** | Tiếng vọng, đạn, hiệu ứng | Tránh Instantiate / Destroy liên tục |
 | **Factory** | `EchoFactory` | Gom logic tạo và cấu hình tiếng vọng vào một chỗ |
 | **Service Locator** | Audio, Save, Scene | Truy cập dịch vụ toàn cục mà không dùng Singleton |
@@ -150,7 +151,7 @@ Vật lý 2D của Unity không đảm bảo tất định tuyệt đối khi c�
 ```
 Loading ──► Ready ──► Running ──► EndingRun ──► Resetting ──► Running ...
                          │                                       
-                         └──► Completed (Wren chạm cổng thoát)
+                         └──► Completed (Wren chạm cổng thoát) ──R──► Resetting
 Paused: lớp phủ, có thể vào từ Running
 ```
 
@@ -159,14 +160,20 @@ Paused: lớp phủ, có thể vào từ Running
 - **EndingRun:** lượt đã xong nhưng vẫn ghi tiếp trong lúc chờ. Chết: chờ `_deathResetDelay` (0.5 s, tối thiểu 1 tick vì command Stop lúc chết mang tick kế tiếp). Bấm F, Q, R hoặc hết `maxRunDuration`: không chờ. Q và R vào được từ Running lẫn EndingRun (ghi đè lý do chết); F chỉ từ Running.
 - **Resetting:** dừng ghi, phát C# event `OnRunEnded(reason, recording)`, rồi cập nhật echo theo lý do: F / chết / hết giờ → `AddEcho` (FIFO); Q (`DeleteEchoPressed`) → `RemoveNewest`, bỏ lượt; R (`RestartPressed`) → `Clear`, bỏ lượt, `RunNumber` về 0. Sau đó phát `EVT_RunEnded`, gọi `RestoreState()` trên mọi `IResettable` (Wren về điểm xuất phát), rồi vào Running ngay trong cùng bước. R không tải lại scene.
 - **Ranh giới tick:** `LevelManager` có `[DefaultExecutionOrder(-100)]`, chạy **đầu tiên** mỗi bước vật lý và nối nhiều chuyển trạng thái trong một bước. Vì vậy `LastTick` của bản ghi là bước cuối đã mô phỏng xong, và tick 0 của lượt mới là cùng một bước cho Wren và mọi echo. Thử trong Sandbox: echo dừng lệch 0.000 px cả khi bấm F lẫn khi chết.
-- Completed và Paused chưa làm; thêm ở task cổng thoát (1.11) và menu tạm dừng.
+- **Completed:** `ExitGate` gọi `RequestComplete()` (chỉ có tác dụng khi đang Running, nên Wren đã chết trượt vào cổng không tính). `CompleteLevel()` dừng ghi, phát `OnRunEnded(LevelCompleted, recording)` (lượt thắng không thành echo), chuyển Wren sang Finished, in log và phát `EVT_LevelCompleted`. Echo vẫn phát lại tiếp. Tạm thời chỉ R thoát khỏi Completed (chơi lại từ Run 1) cho đến khi có màn hình kết quả; F và Q bị bỏ qua.
+- Paused chưa làm; thêm cùng menu tạm dừng.
 
 ## 8. Hệ thống tín hiệu
 
-- `SignalSource` (bệ áp lực, cần gạt, nút) phát `bool` khi trạng thái thay đổi.
-- `SignalReceiver` (cửa, nền di động, laser) có danh sách nguồn và một `ActivationLogicSO` để quyết định bật / tắt.
+- `SignalSource` (lớp trừu tượng; bệ áp lực, sau này cần gạt, nút) có `IsActive` và C# event `OnSignalChanged(bool)`, chỉ phát khi giá trị thật sự đổi. Lớp con gọi `SetActive()` và vẽ lại hình qua `ApplyState()`. Mọi nguồn bắt đầu mỗi lượt ở trạng thái **tắt**.
+- `SignalReceiver` (lớp trừu tượng; cửa, sau này nền di động, laser) có mảng `SignalSource` và một `ActivationLogicSO`. Mỗi khi một nguồn đổi, bộ nhận đếm số nguồn đang bật và hỏi logic ngay trong cùng tick, rồi gọi `ApplyState()` nếu kết quả đổi. Trạng thái đầu màn lấy từ `EvaluateStart()` lúc `CaptureState`.
+- `ActivationLogicSO.Evaluate(activeCount, sourceCount, turnedOn, wasActive)`: AND = mọi nguồn bật (không có nguồn thì tắt); OR = ít nhất một nguồn bật; TOGGLE = đảo trạng thái mỗi khi một nguồn **bật lên**, nguồn tắt không đổi gì, bắt đầu ở tắt. Asset dùng chung (`Logic_And`, `Logic_Or`, `Logic_Toggle` trong `Data/Settings`) nên SO không được lưu dữ liệu riêng của bộ nhận.
+- **Reset:** nguồn và bộ nhận tự khôi phục qua `IResettable` mà **không phát event**, nên thứ tự khôi phục không quan trọng.
+- **Tất định cho echo:** `PressurePlate` (`[DefaultExecutionOrder(-50)]`) mỗi tick tự kiểm tra vùng trigger bằng `Collider2D.Overlap` (lọc layer `Player` + `Echo`, list cấp phát sẵn), không đếm `OnTriggerEnter/Exit` (reset dịch chuyển tức thời nên không có callback Exit). Nó chạy sau `LevelManager` (-100), trước controller (0), echo (50) và motor (100), nên đọc vị trí cuối bước vật lý trước và cửa đổi trước khi mọi nhân vật di chuyển. Cùng vị trí thì cùng kết quả, mọi lượt.
+- `Door`: mở = tắt collider rắn (layer `Ground`) và làm mờ sprite (alpha × `_openAlpha`); bản graybox, chưa có animation trượt.
+- `ExitGate`: trigger, lọc layer bằng `LayerMask` (chỉ `Player`) trong `OnTriggerEnter2D`, không `GetComponent`.
 - Liên kết trong cùng scene dùng tham chiếu serialize (kéo thả), không qua Event Channel toàn cục.
-- Editor tool vẽ Gizmo đường nối từ nguồn đến bộ nhận để dễ thiết kế màn.
+- `SignalReceiver.OnDrawGizmos` vẽ đường từ mỗi nguồn tới bộ nhận trong Scene view (vàng = nguồn tắt, xanh = bật).
 
 ## 9. Danh sách Event Channel
 
@@ -176,7 +183,7 @@ Paused: lớp phủ, có thể vào từ Running
 | `EVT_RunEnded` | void | LevelManager | HUD, Audio, Camera (đã tạo) |
 | `EVT_EchoCountChanged` | int | EchoManager | HUD, Audio (nhạc phân lớp) (đã tạo) |
 | `EVT_PlayerDied` | void | PlayerController | LevelManager, Camera |
-| `EVT_LevelCompleted` | LevelDataSO | LevelManager | UI kết quả, Save |
+| `EVT_LevelCompleted` | LevelDataSO | LevelManager | UI kết quả, Save (đã tạo) |
 | `EVT_FragmentCollected` | MemoryFragmentSO | MemoryFragment | Save, UI |
 | `EVT_DialogueRequested` | DialogueSO | TerminalTrigger | UI hộp thoại |
 | `EVT_PauseToggled` | bool | Input / UI | LevelManager, UI |
@@ -206,7 +213,7 @@ Dùng `id` dạng chuỗi trong mỗi SO (không dùng tên asset) để đổi 
 
 ## 12. Kiểm thử và công cụ
 
-- **EditMode test (tuỳ chọn):** ghi một chuỗi command rồi phát lại, kiểm tra thứ tự và tick; lưu / tải `SaveData`.
+- **EditMode test (tuỳ chọn):** ghi một chuỗi command rồi phát lại, kiểm tra thứ tự và tick; `ResetRegistry`; luật AND / OR / TOGGLE (`ActivationLogicTests`); lưu / tải `SaveData`.
 - **Debug overlay** (`UI/Diagnostics/DebugOverlay`, phím F3): hiển thị trạng thái lượt, tick hiện tại, số command đã ghi, state của Wren và danh sách echo từ `EchoManager` (`Echoes: 2/3`, mỗi echo một dòng `tick N` hoặc `done`, dòng 1 là echo cũ nhất). Echo phát lại đúng thì tick của echo bằng tick của lượt mới. Gán `LevelManager` thì dòng đầu hiện số lượt và state (`Run 3: Running`).
 - **`EchoDriftProbe`** (Sandbox): in tóm tắt mỗi lượt (lý do, giữ hay bỏ), số echo mỗi khi đổi, và khoảng cách (px) giữa điểm echo **mới nhất** dừng và điểm Wren lúc lượt đó kết thúc.
 - **Gizmo:** vẽ quỹ đạo đã ghi của từng tiếng vọng trong Scene view.
