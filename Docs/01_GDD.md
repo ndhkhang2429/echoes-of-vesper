@@ -85,6 +85,7 @@ Quan sát màn chơi
 | Xoá tiếng vọng gần nhất | Q | LB |
 | Chơi lại màn (xoá hết) | R | Select / Back |
 | Tạm dừng | Esc | Start |
+Di chuyển là kỹ thuật số: cần analog được làm tròn về trái / đứng yên / phải, giống bàn phím.
 
 Cảm giác điều khiển: có coyote time và jump buffer (thông số trong `PlayerMovementSO`).
 

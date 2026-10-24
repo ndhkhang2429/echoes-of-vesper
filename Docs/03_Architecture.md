@@ -126,7 +126,7 @@ public abstract class EventChannelSO<T> : ScriptableObject
 - `PlayerController` mỗi tick đọc input, chỉ tạo command khi input **thay đổi** (trục di chuyển đổi giá trị, nhấn / nhả nhảy, tương tác). Cách này giảm dung lượng bản ghi.
 - `CommandRecorder` lưu `TimedCommand` vào `List` đã cấp phát sẵn dung lượng (`maxRunDuration × 50`) để không cấp phát trong lúc chơi.
 - `EchoController` giữ một con trỏ chỉ số; mỗi tick thực thi mọi command có `Tick` bằng tick hiện tại.
-- Command là đối tượng bất biến; `MoveCommand` cho từng hướng có thể dùng lại (cache) thay vì tạo mới.
+- Command là đối tượng bất biến. `MoveCommand` chỉ có 3 instance cache (`Left` / `Stop` / `Right`), tạo qua `MoveCommand.FromAxis(x)` (làm tròn theo DeadZone 0.5); `JumpPressCommand`, `JumpReleaseCommand`, `InteractCommand` dùng `Instance` chung. Nhờ vậy không cấp phát khi ghi.
 
 ### Rủi ro lệch đồng bộ (desync)
 Vật lý 2D của Unity không đảm bảo tất định tuyệt đối khi có nhiều va chạm. Biện pháp:
