@@ -26,13 +26,13 @@
 - Soạn bản nháp tài liệu 01–07
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
-- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command
+- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor
 
 **Đang làm**
-- Task 1.4 CharactorMotor
+- Task 1.5 PlayerController
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Task 1.4 → 1.13 theo 08_Roadmap.md (Mốc 1)
+1. Task 1.5 → 1.13 theo 08_Roadmap.md (Mốc 1)
 
 ## 3. Các mốc
 
@@ -75,10 +75,20 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 23/10/2026 | Dùng asset Input Actions riêng `EchoInputActions` (map Gameplay) + Generate C# Class; xoá `InputSystem_Actions` mẫu, không dùng Project-wide Actions | Tránh 2 bộ action cùng bật; class sinh tự động giúp sai tên action báo lỗi lúc biên dịch |
 | 23/10/2026 | Script dùng input phải gọi `InputReaderSO.EnableGameplayInput()` trong `OnEnable` | Project tắt Domain Reload nên `OnEnable` của SO không chạy lại khi bấm Play, action bị tắt |
 | 24/10/2026 | `MoveCommand` làm tròn trục di chuyển về −1 / 0 / 1 (DeadZone 0.5); chỉ có 3 instance dùng lại; command không trạng thái dùng một `Instance` chung | Không cấp phát khi chơi, bản ghi gọn, giảm rủi ro lệch đồng bộ echo; đổi lại tay cầm không có "đi chậm" |
+| 24/10/2026 | `CharacterMotor` tự áp trọng lực (Gravity Scale = 0), tính từ độ cao nhảy và thời gian lên đỉnh; nhả nhảy sớm thì tăng trọng lực (×3), rơi ×1.8 | Chỉnh nhảy theo đơn vị ô dễ hiểu; nhảy cao theo thời gian giữ phím mượt hơn cắt vận tốc |
+| 24/10/2026 | Motor chạy `DefaultExecutionOrder(100)`; coyote time và jump buffer đếm theo tick | Command của tick nào áp dụng đúng tick đó, giảm rủi ro lệch đồng bộ echo |
+| 24/10/2026 | Thông số di chuyển mặc định: chạy 7, nhảy 3.5 ô / 0.4s, coyote 0.1s, buffer 0.1s | Đã thử trong Sandbox, cảm giác mượt; chỉnh lại khi có art và level thật |
+| 24/10/2026 | Nhân vật dùng Physics Material 2D `phy_NoFriction` (ma sát 0); sàn ở layer `Ground` | Không dính tường khi nhảy áp sát; motor chỉ coi layer Ground là đất |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 24/10/2026
+- Làm được: task 1.4 CharacterMotor (PlayerMovementSO, CharacterMotor, MotorTestDriver tạm trong Sandbox_Movement). Chạy, nhảy cao theo giữ phím, coyote, buffer đều chạy mượt; chỉnh SO lúc Play có hiệu lực ngay.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5.
+- Buổi sau: task 1.5 PlayerController.
 
 ### 24/10/2026
 - Làm được: task 1.3 Command (IControllable, ICommand, Move / JumpPress / JumpRelease / Interact) và EditMode test CommandTests.

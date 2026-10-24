@@ -41,7 +41,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
   *Xong khi:* bấm phím thì Console in đúng hành động, cả bàn phím lẫn tay cầm.
 - [x] **1.3 Command** — `ICommand`, `IControllable`, các command Move / JumpPress / JumpRelease / Interact.
   *Xong khi:* biên dịch không lỗi; có thể viết EditMode test đơn giản ⭐.
-- [ ] **1.4 CharacterMotor** — di chuyển, nhảy, nhảy cao theo thời gian giữ phím, coyote time, jump buffer, kiểm tra chạm đất; thông số trong `PlayerMovementSO`.
+- [x] **1.4 CharacterMotor** — di chuyển, nhảy, nhảy cao theo thời gian giữ phím, coyote time, jump buffer, kiểm tra chạm đất; thông số trong `PlayerMovementSO`.
   *Xong khi:* hình vuông chạy nhảy mượt; chỉnh thông số trong SO lúc đang Play thấy thay đổi ngay.
 - [ ] **1.5 PlayerController** — input → command → motor; state machine Idle / Run / Jump / Fall / Dead.
   *Xong khi:* điều khiển hoàn toàn qua Command, không gọi motor trực tiếp từ input.

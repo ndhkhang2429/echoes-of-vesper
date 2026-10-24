@@ -129,6 +129,7 @@ namespace EchoGame.Gameplay.Echo
 | Shader Graph | `sg_<tên>` | `sg_EchoGlitch` |
 | Level data | `Level_<khu>-<số>` | `Level_1-03` |
 | Event channel | `EVT_<tên>` | `EVT_EchoCountChanged` |
+| Physics Material 2D | `phy_<tên>` | `phy_NoFriction` |
 | Audio cue | `Cue_<tên>` | `Cue_Jump` |
 | Dialogue | `DLG_<màn>_<tên>` | `DLG_1-01_Intro` |
 | Memory Fragment | `FRG_<số>` | `FRG_05` |
@@ -141,6 +142,12 @@ namespace EchoGame.Gameplay.Echo
 - Mỗi màn là một scene riêng, chứa prefab `LevelRig` (LevelManager, camera, spawn point, exit).
 - Để test một màn trực tiếp: Editor script tự load Boot trước khi vào Play mode.
 - Scene trong `Sandbox/` không đưa vào build.
+
+**Physics layer** (Project Settings → Tags and Layers):
+
+| Layer | Số | Dùng cho |
+|---|---|---|
+| `Ground` | 6 | Sàn, tường, bục mà nhân vật đứng được (`PlayerMovementSO.GroundLayers`) |
 
 ## 7. Thiết lập import sprite
 
