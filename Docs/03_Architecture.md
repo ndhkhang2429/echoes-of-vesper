@@ -55,9 +55,9 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 | `Commands/` | `RecordingPlayback` | Class C# thường, phát lại một `Recording` đã khoá theo tick (`Begin`, `Step`, `IsFinished`); test được bằng EditMode |
 | `Actors/` | `CharacterMotor`, `IControllable`, `PlayerMovementSO`, `MotorSnapshot` | Vật lý di chuyển dùng chung. Motor tự tính trọng lực từ `JumpHeight` + `TimeToApex` (Rigidbody2D Gravity Scale = 0), đọc SO mỗi tick nên chỉnh lúc Play có hiệu lực ngay. `CaptureSnapshot()` / `RestoreSnapshot()` lưu và khôi phục toàn bộ trạng thái di chuyển (Memento) |
 | `Player/` | `PlayerController`, `PlayerState`, `PlayerStates` (Idle / Run / Jump / Fall / Dead), `PlayerStateId` | Nhận input, phát command theo tick; event `OnCommandIssued` (cho `CommandRecorder`) và `OnStateChanged` (cho animation, âm thanh); `Kill()` chuyển sang Dead. Implement `IResettable`: điểm xuất phát là vị trí đặt Wren trong scene, mỗi lượt mới về lại đó ở Idle |
-| `Echo/` | `EchoController` | Phát lại `Recording` vào `CharacterMotor` qua `RecordingPlayback`; `Play(recording, startState)`, `Despawn()`, event `OnPlaybackFinished`. Prefab `Prefabs/Echo/Echo.prefab` (layer `Echo`) |
-| `Echo/` | `EchoManager`, `EchoFactory` | Quản lý slot (FIFO), tạo từ pool |
-| `Level/` | `LevelManager`, `LevelState`, `LevelStates`, `LevelStateId`, `RunEndReason` | Vòng đời lượt (State pattern, xem mục 7). Tạm giữ một `EchoController` phát lại lượt gần nhất đến task 1.10 |
+| `Echo/` | `EchoController` | Phát lại `Recording` vào `CharacterMotor` qua `RecordingPlayback`; `Play(recording, startState)`, `Despawn()`, event `OnPlaybackFinished(EchoController)`. Prefab `Prefabs/Echo/Echo.prefab` (layer `Echo`, màu `78DCFF` alpha 140) |
+| `Echo/` | `EchoManager`, `EchoFactory` | `EchoManager` giữ tối đa `maxEchoes` slot (cũ nhất trước), mỗi slot gồm echo + `Recording` + `MotorSnapshot` đầu lượt **của chính lượt đó**. `AddEcho` (đầy thì thay echo cũ nhất, FIFO), `RemoveNewest` (Q), `Clear` (R), `PlayAll`; event `OnEchoCountChanged`, `OnEchoFinished`, kênh `EVT_EchoCountChanged`. Chỉ đổi slot khi `LevelManager` gọi, ở ranh giới tick. `EchoFactory` (class C# thường) bọc `UnityEngine.Pool.ObjectPool`, tạo sẵn `maxEchoes` echo lúc vào màn (`Prewarm`), nên không `Instantiate` khi đang chơi |
+| `Level/` | `LevelManager`, `LevelState`, `LevelStates`, `LevelStateId`, `RunEndReason` | Vòng đời lượt (State pattern, xem mục 7). Gọi `EchoManager.Initialize(maxEchoes)` lúc Start, cập nhật echo khi lượt kết thúc và `PlayAll()` khi lượt bắt đầu. `RunEndReason.CreatesEcho()` cho biết lượt có thành echo không |
 | `Level/` | `LevelDataSO` | Dữ liệu một màn: `levelId`, `displayName`, `maxEchoes` (1–4), `par`, `maxRunDuration`. Tạo qua Create → EchoGame → Level → Level Data |
 | `Level/` | `IResettable`, `ResetRegistry` | Lưu và khôi phục trạng thái màn. `ResetRegistry` là class C# thường, quét scene **một lần** lúc load (kể cả object đang tắt) nên đối tượng chỉ cần implement `IResettable`, không cần đăng ký tay |
 | `Puzzle/` | `SignalSource`, `SignalReceiver`, `ActivationLogicSO` | Hệ thống tín hiệu |
@@ -155,9 +155,9 @@ Paused: lớp phủ, có thể vào từ Running
 ```
 
 - **Loading:** trong `Start`, `ResetRegistry` quét scene và gọi `CaptureState()` trên mọi `IResettable`.
-- **Ready → Running:** lượt đầu bắt đầu ở bước vật lý đầu tiên. `Running` bắt đầu ghi, chụp `MotorSnapshot` của Wren, khởi động lại echo, phát `EVT_RunStarted`.
-- **EndingRun:** lượt đã xong nhưng vẫn ghi tiếp trong lúc chờ. Chết: chờ `_deathResetDelay` (0.5 s, tối thiểu 1 tick vì command Stop lúc chết mang tick kế tiếp). Bấm F hoặc hết `maxRunDuration`: không chờ.
-- **Resetting:** dừng ghi, phát C# event `OnRunEnded(reason, recording)` và `EVT_RunEnded`, gọi `RestoreState()` trên mọi `IResettable` (Wren về điểm xuất phát), rồi vào Running ngay trong cùng bước.
+- **Ready → Running:** lượt đầu bắt đầu ở bước vật lý đầu tiên. `Running` bắt đầu ghi, chụp `MotorSnapshot` của Wren, gọi `EchoManager.PlayAll()` (mọi echo phát lại từ tick 0), phát `EVT_RunStarted`.
+- **EndingRun:** lượt đã xong nhưng vẫn ghi tiếp trong lúc chờ. Chết: chờ `_deathResetDelay` (0.5 s, tối thiểu 1 tick vì command Stop lúc chết mang tick kế tiếp). Bấm F, Q, R hoặc hết `maxRunDuration`: không chờ. Q và R vào được từ Running lẫn EndingRun (ghi đè lý do chết); F chỉ từ Running.
+- **Resetting:** dừng ghi, phát C# event `OnRunEnded(reason, recording)`, rồi cập nhật echo theo lý do: F / chết / hết giờ → `AddEcho` (FIFO); Q (`DeleteEchoPressed`) → `RemoveNewest`, bỏ lượt; R (`RestartPressed`) → `Clear`, bỏ lượt, `RunNumber` về 0. Sau đó phát `EVT_RunEnded`, gọi `RestoreState()` trên mọi `IResettable` (Wren về điểm xuất phát), rồi vào Running ngay trong cùng bước. R không tải lại scene.
 - **Ranh giới tick:** `LevelManager` có `[DefaultExecutionOrder(-100)]`, chạy **đầu tiên** mỗi bước vật lý và nối nhiều chuyển trạng thái trong một bước. Vì vậy `LastTick` của bản ghi là bước cuối đã mô phỏng xong, và tick 0 của lượt mới là cùng một bước cho Wren và mọi echo. Thử trong Sandbox: echo dừng lệch 0.000 px cả khi bấm F lẫn khi chết.
 - Completed và Paused chưa làm; thêm ở task cổng thoát (1.11) và menu tạm dừng.
 
@@ -174,7 +174,7 @@ Paused: lớp phủ, có thể vào từ Running
 |---|---|---|---|
 | `EVT_RunStarted` | void | LevelManager | HUD, Audio (đã tạo) |
 | `EVT_RunEnded` | void | LevelManager | HUD, Audio, Camera (đã tạo) |
-| `EVT_EchoCountChanged` | int | EchoManager | HUD, Audio (nhạc phân lớp) |
+| `EVT_EchoCountChanged` | int | EchoManager | HUD, Audio (nhạc phân lớp) (đã tạo) |
 | `EVT_PlayerDied` | void | PlayerController | LevelManager, Camera |
 | `EVT_LevelCompleted` | LevelDataSO | LevelManager | UI kết quả, Save |
 | `EVT_FragmentCollected` | MemoryFragmentSO | MemoryFragment | Save, UI |
@@ -207,6 +207,6 @@ Dùng `id` dạng chuỗi trong mỗi SO (không dùng tên asset) để đổi 
 ## 12. Kiểm thử và công cụ
 
 - **EditMode test (tuỳ chọn):** ghi một chuỗi command rồi phát lại, kiểm tra thứ tự và tick; lưu / tải `SaveData`.
-- **Debug overlay** (`UI/Diagnostics/DebugOverlay`, phím F3): hiển thị trạng thái lượt, tick hiện tại, số command đã ghi, state của Wren và tick của echo. Echo phát lại đúng thì tick của echo bằng tick của lượt mới. Gán `LevelManager` thì dòng đầu hiện số lượt và state (`Run 3: Running`); task 1.10 hiện danh sách echo từ `EchoManager`.
-- **`EchoDriftProbe`** (Sandbox): in tóm tắt mỗi lượt và khoảng cách (px) giữa điểm echo dừng và điểm Wren lúc lượt kết thúc.
+- **Debug overlay** (`UI/Diagnostics/DebugOverlay`, phím F3): hiển thị trạng thái lượt, tick hiện tại, số command đã ghi, state của Wren và danh sách echo từ `EchoManager` (`Echoes: 2/3`, mỗi echo một dòng `tick N` hoặc `done`, dòng 1 là echo cũ nhất). Echo phát lại đúng thì tick của echo bằng tick của lượt mới. Gán `LevelManager` thì dòng đầu hiện số lượt và state (`Run 3: Running`).
+- **`EchoDriftProbe`** (Sandbox): in tóm tắt mỗi lượt (lý do, giữ hay bỏ), số echo mỗi khi đổi, và khoảng cách (px) giữa điểm echo **mới nhất** dừng và điểm Wren lúc lượt đó kết thúc.
 - **Gizmo:** vẽ quỹ đạo đã ghi của từng tiếng vọng trong Scene view.

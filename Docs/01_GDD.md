@@ -56,7 +56,9 @@ Quan sát màn chơi
 ### 4.3 Giới hạn số tiếng vọng
 - Mỗi màn có `LevelData.maxEchoes` (1–4).
 - Khi đã đủ số lượng, tiếng vọng mới sẽ thay thế tiếng vọng **cũ nhất** (FIFO), kèm hiệu ứng tan biến.
-- Bấm **Q** để xoá tiếng vọng gần nhất. Bấm **R** để xoá tất cả và chơi lại màn từ đầu.
+- Bấm **Q** để xoá tiếng vọng gần nhất; lượt đang chơi bị bỏ (không thành tiếng vọng) và một lượt mới bắt đầu ngay. Khi chưa có tiếng vọng thì Q không làm gì.
+- Bấm **R** để xoá tất cả và chơi lại màn từ đầu (lượt hiện tại cũng bị bỏ, đếm lại từ lượt 1).
+- Q và R dùng được cả lúc Wren đang chết; khi đó lượt chết không tạo tiếng vọng.
 
 ### 4.4 Phát lại
 - Tiếng vọng lặp lại chính xác chuỗi input đã ghi, bao gồm cả thao tác tương tác (E).

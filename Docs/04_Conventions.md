@@ -102,18 +102,17 @@ namespace EchoGame.Gameplay.Echo
     public class EchoManager : MonoBehaviour
     {
         [Header("Config")]
-        [SerializeField] private LevelDataSO _levelData;
+        [SerializeField] private EchoController _echoPrefab;
+
+        [Header("Broadcasting on")]
         [SerializeField] private IntEventChannelSO _echoCountChanged;
 
-        private readonly Queue<EchoController> _activeEchoes = new();
+        private readonly List<EchoSlot> _slots = new List<EchoSlot>(4);
 
-        public int ActiveCount => _activeEchoes.Count;
+        public int Count => _slots.Count;
 
-        private void OnEnable() { /* subscribe */ }
-        private void OnDisable() { /* unsubscribe */ }
-
-        /// <summary>Creates an echo from a finished run, replacing the oldest if full.</summary>
-        public void AddEcho(Recording recording) { /* ... */ }
+        /// <summary>Turns a finished run into the newest echo, replacing the oldest if full.</summary>
+        public void AddEcho(Recording recording, in MotorSnapshot startState) { /* ... */ }
     }
 }
 ```

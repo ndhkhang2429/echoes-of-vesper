@@ -53,7 +53,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
   *Xong khi:* bật/tắt được bằng một phím; giúp kiểm tra các task sau.
 - [x] **1.9 Vòng đời lượt** — `LevelManager` (state machine), `LevelDataSO`, `IResettable`, `ResetRegistry`; Wren về điểm xuất phát mỗi lượt.
   *Xong khi:* kết thúc lượt → mọi đối tượng reset → lượt mới bắt đầu cùng các echo.
-- [ ] **1.10 EchoManager** — nhiều echo, FIFO theo `maxEchoes`, phím Q xoá echo mới nhất, R chơi lại; dùng Object Pool + `EchoFactory`.
+- [x] **1.10 EchoManager** — nhiều echo, FIFO theo `maxEchoes`, phím Q xoá echo mới nhất, R chơi lại; dùng Object Pool + `EchoFactory`.
   *Xong khi:* với maxEchoes = 3, tạo echo thứ 4 thì echo cũ nhất biến mất.
 - [ ] **1.11 Tín hiệu cơ bản** — `SignalSource`, `SignalReceiver`, `ActivationLogicSO` (AND / OR / TOGGLE), `PressurePlate`, `Door`, `ExitGate`.
   *Xong khi:* echo đứng trên bệ giữ cửa mở cho người chơi đi qua và chạm cổng thoát.
