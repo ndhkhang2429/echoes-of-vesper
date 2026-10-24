@@ -93,4 +93,24 @@ namespace EchoGame.Gameplay.Player
             return this;
         }
     }
+
+    /// <summary>Reached the exit gate. Stands still and ignores input until the level restarts.</summary>
+    public sealed class PlayerFinishedState : PlayerState
+    {
+        public PlayerFinishedState(PlayerController controller) : base(controller) { }
+
+        public override PlayerStateId Id => PlayerStateId.Finished;
+
+        public override bool AcceptsInput => false;
+
+        public override void Enter()
+        {
+            Controller.StopMotor();
+        }
+
+        public override PlayerState CheckTransitions()
+        {
+            return this;
+        }
+    }
 }

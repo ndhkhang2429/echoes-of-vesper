@@ -7,6 +7,7 @@ namespace EchoGame.Gameplay.Level
         Ready,
         Running,
         EndingRun,
-        Resetting
+        Resetting,
+        Completed
     }
 }

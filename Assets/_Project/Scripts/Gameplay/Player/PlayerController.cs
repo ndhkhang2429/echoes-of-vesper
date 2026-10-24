@@ -49,6 +49,7 @@ namespace EchoGame.Gameplay.Player
 
         public PlayerStateId CurrentStateId => _currentState.Id;
         public bool IsDead => _currentState == DeadState;
+        public bool IsFinished => _currentState == FinishedState;
         public CharacterMotor Motor => _motor;
 
         internal PlayerState IdleState { get; private set; }
@@ -56,6 +57,7 @@ namespace EchoGame.Gameplay.Player
         internal PlayerState JumpState { get; private set; }
         internal PlayerState FallState { get; private set; }
         internal PlayerState DeadState { get; private set; }
+        internal PlayerState FinishedState { get; private set; }
 
         internal bool IsGrounded => _motor.IsGrounded;
         internal bool IsRising => _motor.Velocity.y > RiseSpeedThreshold;
@@ -73,6 +75,7 @@ namespace EchoGame.Gameplay.Player
             JumpState = new PlayerJumpState(this);
             FallState = new PlayerFallState(this);
             DeadState = new PlayerDeadState(this);
+            FinishedState = new PlayerFinishedState(this);
 
             _currentState = IdleState;
             // The motor starts with no move input, which matches Stop.
@@ -113,10 +116,10 @@ namespace EchoGame.Gameplay.Player
             }
         }
 
-        /// <summary>Kills the player, e.g. when touching a hazard. Does nothing if already dead.</summary>
+        /// <summary>Kills the player, e.g. when touching a hazard. Does nothing if already dead or finished.</summary>
         public void Kill()
         {
-            if (IsDead)
+            if (IsDead || IsFinished)
             {
                 return;
             }
@@ -126,6 +129,17 @@ namespace EchoGame.Gameplay.Player
             {
                 _playerDied.Raise();
             }
+        }
+
+        /// <summary>Wren reached the exit: stop and ignore input until the level restarts.</summary>
+        public void Finish()
+        {
+            if (IsDead || IsFinished)
+            {
+                return;
+            }
+
+            ChangeState(FinishedState);
         }
 
         /// <inheritdoc />

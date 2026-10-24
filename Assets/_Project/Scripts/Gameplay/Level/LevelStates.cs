@@ -95,4 +95,20 @@ namespace EchoGame.Gameplay.Level
             return Manager.RunningState;
         }
     }
+
+    /// <summary>
+    /// Wren reached the exit gate. Recording has stopped and Wren stands still;
+    /// echoes keep replaying. Only R (restart) leaves this state until the results screen exists.
+    /// </summary>
+    public sealed class LevelCompletedState : LevelState
+    {
+        public LevelCompletedState(LevelManager manager) : base(manager) { }
+
+        public override LevelStateId Id => LevelStateId.Completed;
+
+        public override void Enter()
+        {
+            Manager.CompleteLevel();
+        }
+    }
 }

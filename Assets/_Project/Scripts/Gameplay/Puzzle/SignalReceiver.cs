@@ -1,0 +1,129 @@
+using EchoGame.Gameplay.Level;
+using UnityEngine;
+
+namespace EchoGame.Gameplay.Puzzle
+{
+    /// <summary>
+    /// Base class for anything driven by signals: door, moving platform, laser barrier.
+    /// Listens to its sources and asks its ActivationLogicSO (AND / OR / TOGGLE) whether to be on.
+    /// Reacts in the same tick the source changes, so the result only depends on the
+    /// sources' state in that tick: the same run always opens the same door on the same tick.
+    /// </summary>
+    public abstract class SignalReceiver : MonoBehaviour, IResettable
+    {
+        [Header("Signal")]
+        [Tooltip("Sources this receiver listens to. Drag pressure plates, levers... from the scene.")]
+        [SerializeField] private SignalSource[] _sources = new SignalSource[0];
+        [Tooltip("How the sources combine: Logic_And, Logic_Or or Logic_Toggle (Data/Settings).")]
+        [SerializeField] private ActivationLogicSO _logic;
+
+        private bool _startsActive;
+
+        /// <summary>True while the receiver is switched on (e.g. a door is open).</summary>
+        public bool IsActive { get; private set; }
+
+        protected virtual void Awake()
+        {
+            if (_logic == null)
+            {
+                Debug.LogError($"{name}: {nameof(SignalReceiver)} needs an Activation Logic asset.", this);
+                enabled = false;
+                return;
+            }
+
+            for (int i = 0; i < _sources.Length; i++)
+            {
+                if (_sources[i] == null)
+                {
+                    Debug.LogError($"{name}: source {i} is empty. Remove the slot or assign a source.", this);
+                }
+            }
+        }
+
+        protected virtual void OnEnable()
+        {
+            for (int i = 0; i < _sources.Length; i++)
+            {
+                if (_sources[i] != null)
+                {
+                    _sources[i].OnSignalChanged += HandleSourceChanged;
+                }
+            }
+        }
+
+        protected virtual void OnDisable()
+        {
+            for (int i = 0; i < _sources.Length; i++)
+            {
+                if (_sources[i] != null)
+                {
+                    _sources[i].OnSignalChanged -= HandleSourceChanged;
+                }
+            }
+        }
+
+        /// <inheritdoc />
+        public void CaptureState()
+        {
+            if (_logic == null)
+            {
+                return;
+            }
+
+            _startsActive = _logic.EvaluateStart(CountActiveSources(), _sources.Length);
+            IsActive = _startsActive;
+            ApplyState(IsActive);
+        }
+
+        /// <summary>Back to the starting state, without waiting for any source.</summary>
+        public void RestoreState()
+        {
+            IsActive = _startsActive;
+            ApplyState(IsActive);
+        }
+
+        /// <summary>Makes the object match the new state (open the door, start the platform...).</summary>
+        protected abstract void ApplyState(bool isActive);
+
+        private void HandleSourceChanged(bool turnedOn)
+        {
+            bool next = _logic.Evaluate(CountActiveSources(), _sources.Length, turnedOn, IsActive);
+            if (next == IsActive)
+            {
+                return;
+            }
+
+            IsActive = next;
+            ApplyState(next);
+        }
+
+        private int CountActiveSources()
+        {
+            int count = 0;
+            for (int i = 0; i < _sources.Length; i++)
+            {
+                if (_sources[i] != null && _sources[i].IsActive)
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        // Level design aid: a line from every source to this receiver, green while the source is on.
+        private void OnDrawGizmos()
+        {
+            for (int i = 0; i < _sources.Length; i++)
+            {
+                if (_sources[i] == null)
+                {
+                    continue;
+                }
+
+                Gizmos.color = _sources[i].IsActive ? Color.green : Color.yellow;
+                Gizmos.DrawLine(_sources[i].transform.position, transform.position);
+            }
+        }
+    }
+}

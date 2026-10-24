@@ -12,6 +12,7 @@ namespace EchoGame.Gameplay.Level
     /// <summary>
     /// Runs the level's run cycle as a state machine:
     /// Loading → Ready → Running → EndingRun → Resetting → Running ...
+    /// Running → Completed when Wren reaches the exit gate.
     /// Runs first in every physics step (order -100), so a run always ends, resets and
     /// starts on a tick boundary: the recording's last tick is the last fully simulated step,
     /// and the new run's tick 0 is the very next step for the player and every echo alike.
@@ -42,6 +43,8 @@ namespace EchoGame.Gameplay.Level
         [SerializeField] private VoidEventChannelSO _runStarted;
         [Tooltip("Optional.")]
         [SerializeField] private VoidEventChannelSO _runEnded;
+        [Tooltip("Optional. Results screen and save listen to this.")]
+        [SerializeField] private LevelDataEventChannelSO _levelCompleted;
 
         private readonly ResetRegistry _registry = new ResetRegistry();
         private LevelState _currentState;
@@ -73,6 +76,7 @@ namespace EchoGame.Gameplay.Level
         internal LevelState RunningState { get; private set; }
         internal LevelState EndingRunState { get; private set; }
         internal LevelState ResettingState { get; private set; }
+        internal LevelState CompletedState { get; private set; }
 
         /// <summary>Whole ticks EndingRun waits before resetting.</summary>
         internal int EndDelayTicks { get; private set; }
@@ -86,6 +90,7 @@ namespace EchoGame.Gameplay.Level
             RunningState = new LevelRunningState(this);
             EndingRunState = new LevelEndingRunState(this);
             ResettingState = new LevelResettingState(this);
+            CompletedState = new LevelCompletedState(this);
             _currentState = LoadingState;
 
             if (_levelData == null || _player == null || _recorder == null || _inputReader == null)
@@ -149,6 +154,20 @@ namespace EchoGame.Gameplay.Level
             Debug.LogError($"{nameof(LevelManager)}: too many state changes in one tick.", this);
         }
 
+        /// <summary>
+        /// Called by the exit gate when Wren walks in. Only a run in progress can complete:
+        /// a dead Wren sliding into the gate (EndingRun) does not count.
+        /// </summary>
+        public void RequestComplete()
+        {
+            if (_currentState != RunningState)
+            {
+                return;
+            }
+
+            ChangeState(CompletedState);
+        }
+
         /// <summary>Stores why and how many ticks later the current run ends.</summary>
         internal void SetEndRequest(RunEndReason reason, int delayTicks)
         {
@@ -182,7 +201,12 @@ namespace EchoGame.Gameplay.Level
         internal void FinishRun()
         {
             Recording recording = _recorder.EndRecording();
-            OnRunEnded?.Invoke(_endReason, recording);
+            // Null after a completed level: that run already ended (and was reported) in CompleteLevel.
+            if (recording != null)
+            {
+                OnRunEnded?.Invoke(_endReason, recording);
+            }
+
             UpdateEchoes(recording);
 
             if (_endReason == RunEndReason.RestartPressed)
@@ -194,6 +218,26 @@ namespace EchoGame.Gameplay.Level
             if (_runEnded != null)
             {
                 _runEnded.Raise();
+            }
+        }
+
+        /// <summary>
+        /// Ends the winning run: stops recording, stops Wren and announces the result.
+        /// The run never becomes an echo. Echoes keep replaying in the background.
+        /// </summary>
+        internal void CompleteLevel()
+        {
+            _endReason = RunEndReason.LevelCompleted;
+            Recording recording = _recorder.EndRecording();
+            OnRunEnded?.Invoke(_endReason, recording);
+            _player.Finish();
+
+            int echoCount = _echoManager != null ? _echoManager.Count : 0;
+            Debug.Log($"[Level] {_levelData.DisplayName} completed on run {RunNumber} with {echoCount} echo(es), par {_levelData.Par}. Press R to play again.", this);
+
+            if (_levelCompleted != null)
+            {
+                _levelCompleted.Raise(_levelData);
             }
         }
 
@@ -268,12 +312,15 @@ namespace EchoGame.Gameplay.Level
 
         /// <summary>
         /// Q and R throw the current run away, so they also work while Wren lies dead
-        /// (the death run then never becomes an echo). The reset still waits for the
-        /// next tick boundary, like every other run end.
+        /// (the death run then never becomes an echo). R also restarts a completed level.
+        /// The reset still waits for the next tick boundary, like every other run end.
         /// </summary>
         private void RequestDiscardRun(RunEndReason reason)
         {
-            if (_currentState != RunningState && _currentState != EndingRunState)
+            bool canDiscard = _currentState == RunningState
+                || _currentState == EndingRunState
+                || (_currentState == CompletedState && reason == RunEndReason.RestartPressed);
+            if (!canDiscard)
             {
                 return;
             }

@@ -7,6 +7,7 @@ namespace EchoGame.Gameplay.Player
         Run,
         Jump,
         Fall,
-        Dead
+        Dead,
+        Finished
     }
 }
