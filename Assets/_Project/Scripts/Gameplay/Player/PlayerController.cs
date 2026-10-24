@@ -14,7 +14,7 @@ namespace EchoGame.Gameplay.Player
     /// A command is issued only when input changes, which keeps recordings small.
     /// </summary>
     [RequireComponent(typeof(CharacterMotor))]
-    public class PlayerController : MonoBehaviour
+    public class PlayerController : MonoBehaviour, ICommandSource
     {
         // Below this horizontal speed the player counts as standing still.
         private const float RunSpeedThreshold = 0.1f;
