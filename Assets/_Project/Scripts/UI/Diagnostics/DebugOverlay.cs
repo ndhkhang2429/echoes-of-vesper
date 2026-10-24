@@ -2,6 +2,7 @@ using System.Text;
 using EchoGame.Gameplay.Commands;
 using EchoGame.Gameplay.Echo;
 using EchoGame.Gameplay.Input;
+using EchoGame.Gameplay.Level;
 using EchoGame.Gameplay.Player;
 using UnityEngine;
 
@@ -19,6 +20,8 @@ namespace EchoGame.UI.Diagnostics
         [Header("References")]
         [SerializeField] private InputReaderSO _inputReader;
         [SerializeField] private CommandRecorder _recorder;
+        [Tooltip("Optional. Shows the run number and level state instead of Recording / Stopped.")]
+        [SerializeField] private LevelManager _levelManager;
         [Tooltip("Optional.")]
         [SerializeField] private PlayerController _player;
         [Tooltip("Optional. Becomes the echo list from EchoManager in task 1.10.")]
@@ -42,6 +45,8 @@ namespace EchoGame.UI.Diagnostics
 
         // Last shown values; the text is rebuilt only when one of them changes.
         private bool _shownRecording;
+        private int _shownLevelState = UnsetValue;
+        private int _shownRunNumber = UnsetValue;
         private int _shownTick = UnsetValue;
         private int _shownCommands = UnsetValue;
         private int _shownPlayerState = UnsetValue;
@@ -93,16 +98,21 @@ namespace EchoGame.UI.Diagnostics
             bool recording = _recorder != null && _recorder.IsRecording;
             int tick = _recorder != null ? _recorder.CurrentTick : 0;
             int commands = _recorder != null ? _recorder.CommandCount : 0;
+            int levelState = _levelManager != null ? (int)_levelManager.CurrentStateId : UnsetValue;
+            int runNumber = _levelManager != null ? _levelManager.RunNumber : UnsetValue;
             int playerState = _player != null ? (int)_player.CurrentStateId : UnsetValue;
             int echoTick = _echo != null && _echo.IsPlaying ? _echo.CurrentTick : UnsetValue;
 
-            if (recording == _shownRecording && tick == _shownTick && commands == _shownCommands
+            if (recording == _shownRecording && levelState == _shownLevelState && runNumber == _shownRunNumber
+                && tick == _shownTick && commands == _shownCommands
                 && playerState == _shownPlayerState && echoTick == _shownEchoTick)
             {
                 return;
             }
 
             _shownRecording = recording;
+            _shownLevelState = levelState;
+            _shownRunNumber = runNumber;
             _shownTick = tick;
             _shownCommands = commands;
             _shownPlayerState = playerState;
@@ -114,8 +124,16 @@ namespace EchoGame.UI.Diagnostics
         {
             _builder.Clear();
             _builder.Append("DEBUG (F3)\n");
-            // Becomes the LevelManager state in task 1.9.
-            _builder.Append("Run: ").Append(_shownRecording ? "Recording" : "Stopped").Append('\n');
+            if (_levelManager != null)
+            {
+                _builder.Append("Run ").Append(_shownRunNumber).Append(": ")
+                    .Append(_levelManager.CurrentStateId.ToString()).Append('\n');
+            }
+            else
+            {
+                _builder.Append("Run: ").Append(_shownRecording ? "Recording" : "Stopped").Append('\n');
+            }
+
             _builder.Append("Tick: ").Append(_shownTick).Append('\n');
             _builder.Append("Commands: ").Append(_shownCommands).Append('\n');
 

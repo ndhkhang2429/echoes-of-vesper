@@ -1,0 +1,44 @@
+using UnityEngine;
+
+namespace EchoGame.Gameplay.Level
+{
+    /// <summary>
+    /// Everything that makes one level different from another: its id, name and echo rules.
+    /// One asset per level, in Data/Levels, named Level_&lt;area&gt;-&lt;number&gt;.
+    /// </summary>
+    [CreateAssetMenu(fileName = "Level_", menuName = "EchoGame/Level/Level Data")]
+    public class LevelDataSO : ScriptableObject
+    {
+        private const int MinEchoes = 1;
+        private const int MaxEchoesLimit = 4;
+
+        [Header("Identity")]
+        [Tooltip("Stable id used by the save file, e.g. \"1-02\". Never change it after release.")]
+        [SerializeField] private string _levelId = "";
+        [Tooltip("Name shown to the player, in English.")]
+        [SerializeField] private string _displayName = "";
+
+        [Header("Echo rules")]
+        [Tooltip("Most echoes alive at once (GDD 4.3). The oldest is replaced when full.")]
+        [SerializeField, Range(MinEchoes, MaxEchoesLimit)] private int _maxEchoes = 3;
+        [Tooltip("Fewest echoes the designer needed. Shown on the results screen.")]
+        [SerializeField, Range(0, MaxEchoesLimit)] private int _par = 1;
+        [Tooltip("A run ends by itself after this many seconds (GDD 4.1).")]
+        [SerializeField, Min(1f)] private float _maxRunDuration = 60f;
+
+        public string LevelId => _levelId;
+        public string DisplayName => _displayName;
+        public int MaxEchoes => _maxEchoes;
+        public int Par => _par;
+        public float MaxRunDuration => _maxRunDuration;
+
+        private void OnValidate()
+        {
+            // A level that needs more echoes than it allows cannot be solved.
+            if (_par > _maxEchoes)
+            {
+                _par = _maxEchoes;
+            }
+        }
+    }
+}

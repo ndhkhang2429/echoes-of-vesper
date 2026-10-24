@@ -3,6 +3,7 @@ using EchoGame.Core.Events;
 using EchoGame.Gameplay.Actors;
 using EchoGame.Gameplay.Commands;
 using EchoGame.Gameplay.Input;
+using EchoGame.Gameplay.Level;
 using UnityEngine;
 
 namespace EchoGame.Gameplay.Player
@@ -12,9 +13,10 @@ namespace EchoGame.Gameplay.Player
     /// Input events are only buffered; commands are issued in FixedUpdate,
     /// so every command belongs to exactly one tick (needed for recording and echoes).
     /// A command is issued only when input changes, which keeps recordings small.
+    /// Resettable: every run starts from the spot and state Wren had when the level loaded.
     /// </summary>
     [RequireComponent(typeof(CharacterMotor))]
-    public class PlayerController : MonoBehaviour, ICommandSource
+    public class PlayerController : MonoBehaviour, ICommandSource, IResettable
     {
         // Below this horizontal speed the player counts as standing still.
         private const float RunSpeedThreshold = 0.1f;
@@ -31,6 +33,7 @@ namespace EchoGame.Gameplay.Player
         private CharacterMotor _motor;
         private PlayerState _currentState;
         private MoveCommand _lastMove;
+        private MotorSnapshot _spawnState;
 
         // Input that arrived since the last tick.
         private bool _isJumpReleasePending;
@@ -46,6 +49,7 @@ namespace EchoGame.Gameplay.Player
 
         public PlayerStateId CurrentStateId => _currentState.Id;
         public bool IsDead => _currentState == DeadState;
+        public CharacterMotor Motor => _motor;
 
         internal PlayerState IdleState { get; private set; }
         internal PlayerState RunState { get; private set; }
@@ -121,6 +125,29 @@ namespace EchoGame.Gameplay.Player
             if (_playerDied != null)
             {
                 _playerDied.Raise();
+            }
+        }
+
+        /// <inheritdoc />
+        public void CaptureState()
+        {
+            _spawnState = _motor.CaptureSnapshot();
+        }
+
+        /// <summary>
+        /// Puts Wren back at the spawn, alive and idle. Not a command and not recorded:
+        /// echoes start from the same state through their own MotorSnapshot.
+        /// </summary>
+        public void RestoreState()
+        {
+            _motor.RestoreSnapshot(_spawnState);
+            // Match the motor's restored input, so a key still held is re-issued on tick 0.
+            _lastMove = MoveCommand.FromAxis(_spawnState.MoveInput);
+            ClearPendingInput();
+
+            if (_currentState != IdleState)
+            {
+                ChangeState(IdleState);
             }
         }
 
