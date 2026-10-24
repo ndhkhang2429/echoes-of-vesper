@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c729b90e47d4c23478a6980f098831a4, type: 3}
   m_Name: Level_Test_Sandbox
   m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Level.LevelDataSO
-  _levelId: 
-  _displayName: 
+  _levelId: sandbox
+  _displayName: Sandbox
   _maxEchoes: 3
   _par: 1
   _maxRunDuration: 60

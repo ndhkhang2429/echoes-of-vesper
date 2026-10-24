@@ -533,6 +533,75 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &292609247
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 292609249}
+  - component: {fileID: 292609248}
+  - component: {fileID: 292609250}
+  m_Layer: 0
+  m_Name: LevelManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &292609248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 292609247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbed03fb0ddb94447ae214281d211076, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Level.LevelManager
+  _levelData: {fileID: 11400000, guid: e1a9f8b1b6425da4089699ade45709ec, type: 2}
+  _deathResetDelay: 0.5
+  _inputReader: {fileID: 11400000, guid: d30840e939fe68d4aaa6ed99ff42c47f, type: 2}
+  _player: {fileID: 1344295666}
+  _recorder: {fileID: 1344295668}
+  _echo: {fileID: 2006253910}
+  _playerDied: {fileID: 11400000, guid: 7740902e9e399e448a529c0fb0e7bdce, type: 2}
+  _runStarted: {fileID: 11400000, guid: b2946cbd060ccc84e9782cc1c2b6f8ac, type: 2}
+  _runEnded: {fileID: 11400000, guid: 461d46a01179b934ba8f55880f5e39c6, type: 2}
+--- !u!4 &292609249
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 292609247}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -70.44053, y: 9.83214, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &292609250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 292609247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aad5e39aba7b144ea24977a41ddaab7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Sandbox.EchoDriftProbe
+  _levelManager: {fileID: 292609248}
+  _playerMotor: {fileID: 1344295663}
+  _echo: {fileID: 2006253910}
 --- !u!1 &322843994
 GameObject:
   m_ObjectHideFlags: 0
@@ -1500,6 +1569,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: EchoGame.UI::EchoGame.UI.Diagnostics.DebugOverlay
   _inputReader: {fileID: 11400000, guid: d30840e939fe68d4aaa6ed99ff42c47f, type: 2}
   _recorder: {fileID: 1344295668}
+  _levelManager: {fileID: 292609248}
   _player: {fileID: 1344295666}
   _echo: {fileID: 2006253910}
   _visibleOnStart: 1
@@ -1851,57 +1921,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!1 &1125736588
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1125736590}
-  - component: {fileID: 1125736589}
-  m_Layer: 0
-  m_Name: RecordingTestDriver
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1125736589
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1125736588}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 652d494dbfe6f6043aa63b37c0403569, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Sandbox.RecordingTestDriver
-  _recorder: {fileID: 1344295668}
-  _inputReader: {fileID: 11400000, guid: d30840e939fe68d4aaa6ed99ff42c47f, type: 2}
-  _playerMotor: {fileID: 1344295663}
-  _echo: {fileID: 2006253910}
-  _playerDied: {fileID: 11400000, guid: 7740902e9e399e448a529c0fb0e7bdce, type: 2}
-  _maxRunDuration: 60
-  _logEachCommand: 1
---- !u!4 &1125736590
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1125736588}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -15.14036, y: -0.74021, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1208072406
 GameObject:
   m_ObjectHideFlags: 0
@@ -4159,6 +4178,6 @@ SceneRoots:
   - {fileID: 1796989324}
   - {fileID: 1846851554}
   - {fileID: 1709009789}
-  - {fileID: 1125736590}
   - {fileID: 8086126716372051188}
   - {fileID: 777429661}
+  - {fileID: 292609249}
