@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 22/10/2026
+> Lần cập nhật gần nhất: 24/10/2026
 
 ---
 
@@ -9,10 +9,10 @@
 
 | Mục | Nội dung |
 |---|---|
-| Hạn nộp | [CẦN BỔ SUNG] |
-| Yêu cầu bắt buộc từ giảng viên | [CẦN BỔ SUNG] (ví dụ: báo cáo, slide, số trang, tiêu chí chấm) |
+| Hạn nộp | Tự làm nên không có hạn |
+| Yêu cầu bắt buộc | Game phải đủ ổn để publish lên steam |
 | Hình thức nộp | [CẦN BỔ SUNG] (build, source, video demo...) |
-| Thời gian làm mỗi tuần (ước tính) | [CẦN BỔ SUNG] |
+| Thời gian làm mỗi tuần (ước tính) | Làm khi nào rảnh, có thể >= 10 tiếng |
 
 ## 2. Trạng thái hiện tại
 
@@ -26,13 +26,13 @@
 - Soạn bản nháp tài liệu 01–07
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
-- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input
+- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command
 
 **Đang làm**
-- Task 1.3 Command
+- Task 1.4 CharactorMotor
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Task 1.2 → 1.13 theo 08_Roadmap.md (Mốc 1)
+1. Task 1.4 → 1.13 theo 08_Roadmap.md (Mốc 1)
 
 ## 3. Các mốc
 
@@ -74,10 +74,17 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 22/10/2026 | Toàn bộ text trong game bằng tiếng Anh; đổi tên game, nhân vật, địa danh, tên màn sang tiếng Anh | Hợp với bối cảnh cyberpunk tương lai của asset; font pixel tiếng Anh dễ tìm |
 | 23/10/2026 | Dùng asset Input Actions riêng `EchoInputActions` (map Gameplay) + Generate C# Class; xoá `InputSystem_Actions` mẫu, không dùng Project-wide Actions | Tránh 2 bộ action cùng bật; class sinh tự động giúp sai tên action báo lỗi lúc biên dịch |
 | 23/10/2026 | Script dùng input phải gọi `InputReaderSO.EnableGameplayInput()` trong `OnEnable` | Project tắt Domain Reload nên `OnEnable` của SO không chạy lại khi bấm Play, action bị tắt |
+| 24/10/2026 | `MoveCommand` làm tròn trục di chuyển về −1 / 0 / 1 (DeadZone 0.5); chỉ có 3 instance dùng lại; command không trạng thái dùng một `Instance` chung | Không cấp phát khi chơi, bản ghi gọn, giảm rủi ro lệch đồng bộ echo; đổi lại tay cầm không có "đi chậm" |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 24/10/2026
+- Làm được: task 1.3 Command (IControllable, ICommand, Move / JumpPress / JumpRelease / Interact) và EditMode test CommandTests.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5.
+- Buổi sau: task 1.4 CharacterMotor.
 
 ### 23/10/2026
 - Làm được: task 1.2 Input (EchoInputActions, InputReaderSO, InputReaderTestLogger trong Sandbox_Movement). Bàn phím in đúng 7 hành động.
