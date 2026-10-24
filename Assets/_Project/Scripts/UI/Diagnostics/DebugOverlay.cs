@@ -10,7 +10,7 @@ namespace EchoGame.UI.Diagnostics
 {
     /// <summary>
     /// Development-only text panel showing the run's tick, recorded command count,
-    /// run state, player state and echo playback. Toggled with the Dev/ToggleOverlay action (F3).
+    /// run state, player state and the playback of every echo. Toggled with the Dev/ToggleOverlay action (F3).
     /// Only reads gameplay objects, never changes them, so it cannot cause echo desync.
     /// The text is rebuilt only when a shown value changes, never in OnGUI.
     /// Removes itself in release builds.
@@ -24,8 +24,8 @@ namespace EchoGame.UI.Diagnostics
         [SerializeField] private LevelManager _levelManager;
         [Tooltip("Optional.")]
         [SerializeField] private PlayerController _player;
-        [Tooltip("Optional. Becomes the echo list from EchoManager in task 1.10.")]
-        [SerializeField] private EchoController _echo;
+        [Tooltip("Optional. Lists every echo with its replay tick.")]
+        [SerializeField] private EchoManager _echoManager;
 
         [Header("Settings")]
         [SerializeField] private bool _visibleOnStart = true;
@@ -50,7 +50,8 @@ namespace EchoGame.UI.Diagnostics
         private int _shownTick = UnsetValue;
         private int _shownCommands = UnsetValue;
         private int _shownPlayerState = UnsetValue;
-        private int _shownEchoTick = UnsetValue;
+        private int _shownEchoCount = UnsetValue;
+        private readonly int[] _shownEchoTicks = new int[LevelDataSO.MaxEchoesLimit];
 
         private void Awake()
         {
@@ -101,11 +102,21 @@ namespace EchoGame.UI.Diagnostics
             int levelState = _levelManager != null ? (int)_levelManager.CurrentStateId : UnsetValue;
             int runNumber = _levelManager != null ? _levelManager.RunNumber : UnsetValue;
             int playerState = _player != null ? (int)_player.CurrentStateId : UnsetValue;
-            int echoTick = _echo != null && _echo.IsPlaying ? _echo.CurrentTick : UnsetValue;
+            int echoCount = _echoManager != null ? Mathf.Min(_echoManager.Count, _shownEchoTicks.Length) : UnsetValue;
+            bool echoesChanged = echoCount != _shownEchoCount;
+            for (int i = 0; i < echoCount; i++)
+            {
+                int echoTick = ReadEchoTick(i);
+                if (echoTick != _shownEchoTicks[i])
+                {
+                    _shownEchoTicks[i] = echoTick;
+                    echoesChanged = true;
+                }
+            }
 
-            if (recording == _shownRecording && levelState == _shownLevelState && runNumber == _shownRunNumber
-                && tick == _shownTick && commands == _shownCommands
-                && playerState == _shownPlayerState && echoTick == _shownEchoTick)
+            if (!echoesChanged && recording == _shownRecording && levelState == _shownLevelState
+                && runNumber == _shownRunNumber && tick == _shownTick && commands == _shownCommands
+                && playerState == _shownPlayerState)
             {
                 return;
             }
@@ -116,8 +127,15 @@ namespace EchoGame.UI.Diagnostics
             _shownTick = tick;
             _shownCommands = commands;
             _shownPlayerState = playerState;
-            _shownEchoTick = echoTick;
+            _shownEchoCount = echoCount;
             RebuildText();
+        }
+
+        /// <summary>Replay tick of echo <paramref name="index"/>, or UnsetValue once it stands still.</summary>
+        private int ReadEchoTick(int index)
+        {
+            EchoController echo = _echoManager.GetEcho(index);
+            return echo.IsPlaying ? echo.CurrentTick : UnsetValue;
         }
 
         private void RebuildText()
@@ -142,19 +160,25 @@ namespace EchoGame.UI.Diagnostics
                 _builder.Append("Player: ").Append(_player.CurrentStateId.ToString()).Append('\n');
             }
 
-            if (_echo != null)
+            if (_echoManager != null)
             {
-                _builder.Append("Echo: ");
-                if (_shownEchoTick == UnsetValue)
+                _builder.Append("Echoes: ").Append(_shownEchoCount).Append('/')
+                    .Append(_echoManager.MaxEchoes).Append('\n');
+                for (int i = 0; i < _shownEchoCount; i++)
                 {
-                    _builder.Append("Idle");
-                }
-                else
-                {
-                    _builder.Append("tick ").Append(_shownEchoTick);
-                }
+                    // 1 is the oldest echo, the last one is the newest.
+                    _builder.Append("  ").Append(i + 1).Append(": ");
+                    if (_shownEchoTicks[i] == UnsetValue)
+                    {
+                        _builder.Append("done");
+                    }
+                    else
+                    {
+                        _builder.Append("tick ").Append(_shownEchoTicks[i]);
+                    }
 
-                _builder.Append('\n');
+                    _builder.Append('\n');
+                }
             }
 
             // Drop the last line break so the panel has no empty row.

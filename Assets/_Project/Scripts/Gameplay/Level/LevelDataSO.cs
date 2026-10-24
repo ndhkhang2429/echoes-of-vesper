@@ -10,7 +10,8 @@ namespace EchoGame.Gameplay.Level
     public class LevelDataSO : ScriptableObject
     {
         private const int MinEchoes = 1;
-        private const int MaxEchoesLimit = 4;
+        /// <summary>Most echoes any level may allow. Debug tools size their buffers with it.</summary>
+        public const int MaxEchoesLimit = 4;
 
         [Header("Identity")]
         [Tooltip("Stable id used by the save file, e.g. \"1-02\". Never change it after release.")]

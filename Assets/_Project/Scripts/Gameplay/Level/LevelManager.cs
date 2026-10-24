@@ -31,8 +31,8 @@ namespace EchoGame.Gameplay.Level
         [SerializeField] private InputReaderSO _inputReader;
         [SerializeField] private PlayerController _player;
         [SerializeField] private CommandRecorder _recorder;
-        [Tooltip("Optional. Replays the last run. Replaced by EchoManager in task 1.10.")]
-        [SerializeField] private EchoController _echo;
+        [Tooltip("Optional. Without it finished runs do not become echoes.")]
+        [SerializeField] private EchoManager _echoManager;
 
         [Header("Listening to")]
         [SerializeField] private VoidEventChannelSO _playerDied;
@@ -45,7 +45,6 @@ namespace EchoGame.Gameplay.Level
 
         private readonly ResetRegistry _registry = new ResetRegistry();
         private LevelState _currentState;
-        private Recording _lastRecording;
         private MotorSnapshot _runStartState;
         private int _maxRunTicks;
         private RunEndReason _endReason;
@@ -61,6 +60,7 @@ namespace EchoGame.Gameplay.Level
 
         public LevelStateId CurrentStateId => _currentState.Id;
         public LevelDataSO LevelData => _levelData;
+        public EchoManager Echoes => _echoManager;
 
         /// <summary>1 for the first run of the level. 0 before it starts.</summary>
         public int RunNumber { get; private set; }
@@ -99,6 +99,8 @@ namespace EchoGame.Gameplay.Level
         {
             _inputReader.EnableGameplayInput();
             _inputReader.OnEndRunPressed += HandleEndRunPressed;
+            _inputReader.OnDeleteEchoPressed += HandleDeleteEchoPressed;
+            _inputReader.OnRestartPressed += HandleRestartPressed;
             if (_playerDied != null)
             {
                 _playerDied.OnRaised += HandlePlayerDied;
@@ -108,6 +110,8 @@ namespace EchoGame.Gameplay.Level
         private void OnDisable()
         {
             _inputReader.OnEndRunPressed -= HandleEndRunPressed;
+            _inputReader.OnDeleteEchoPressed -= HandleDeleteEchoPressed;
+            _inputReader.OnRestartPressed -= HandleRestartPressed;
             if (_playerDied != null)
             {
                 _playerDied.OnRaised -= HandlePlayerDied;
@@ -117,6 +121,11 @@ namespace EchoGame.Gameplay.Level
         // Start runs after every Awake, so all resettables are ready to capture.
         private void Start()
         {
+            if (_echoManager != null)
+            {
+                _echoManager.Initialize(_levelData.MaxEchoes);
+            }
+
             _registry.CollectFromScene(gameObject.scene);
             _registry.CaptureAll();
             ChangeState(ReadyState);
@@ -147,7 +156,7 @@ namespace EchoGame.Gameplay.Level
             EndDelayTicks = delayTicks;
         }
 
-        /// <summary>Starts recording and restarts the echo, on the current tick boundary.</summary>
+        /// <summary>Starts recording and restarts every echo, on the current tick boundary.</summary>
         internal void BeginRun()
         {
             RunNumber++;
@@ -155,9 +164,9 @@ namespace EchoGame.Gameplay.Level
             _recorder.BeginRecording(_levelData.MaxRunDuration);
             _maxRunTicks = Mathf.CeilToInt(_levelData.MaxRunDuration / Time.fixedDeltaTime);
 
-            if (_echo != null && _lastRecording != null)
+            if (_echoManager != null)
             {
-                _echo.Play(_lastRecording, _runStartState);
+                _echoManager.PlayAll();
             }
 
             if (_runStarted != null)
@@ -166,11 +175,21 @@ namespace EchoGame.Gameplay.Level
             }
         }
 
-        /// <summary>Stops recording and hands the finished run to listeners.</summary>
+        /// <summary>
+        /// Stops recording, hands the finished run to listeners, then updates the echoes:
+        /// a normal end adds a new echo (FIFO), Q removes the newest one, R removes all.
+        /// </summary>
         internal void FinishRun()
         {
-            _lastRecording = _recorder.EndRecording();
-            OnRunEnded?.Invoke(_endReason, _lastRecording);
+            Recording recording = _recorder.EndRecording();
+            OnRunEnded?.Invoke(_endReason, recording);
+            UpdateEchoes(recording);
+
+            if (_endReason == RunEndReason.RestartPressed)
+            {
+                // The level starts over, so the next run is run 1 again.
+                RunNumber = 0;
+            }
 
             if (_runEnded != null)
             {
@@ -184,9 +203,47 @@ namespace EchoGame.Gameplay.Level
             _registry.RestoreAll();
         }
 
+        private void UpdateEchoes(Recording recording)
+        {
+            if (_echoManager == null)
+            {
+                return;
+            }
+
+            switch (_endReason)
+            {
+                case RunEndReason.DeleteEchoPressed:
+                    _echoManager.RemoveNewest();
+                    break;
+                case RunEndReason.RestartPressed:
+                    _echoManager.Clear();
+                    break;
+                default:
+                    // Each echo keeps the state its own run started from.
+                    _echoManager.AddEcho(recording, _runStartState);
+                    break;
+            }
+        }
+
         private void HandleEndRunPressed()
         {
             RequestEndRun(RunEndReason.EndRunPressed, 0);
+        }
+
+        private void HandleDeleteEchoPressed()
+        {
+            // Nothing to delete: keep playing instead of throwing the run away.
+            if (_echoManager == null || _echoManager.Count == 0)
+            {
+                return;
+            }
+
+            RequestDiscardRun(RunEndReason.DeleteEchoPressed);
+        }
+
+        private void HandleRestartPressed()
+        {
+            RequestDiscardRun(RunEndReason.RestartPressed);
         }
 
         private void HandlePlayerDied()
@@ -206,6 +263,22 @@ namespace EchoGame.Gameplay.Level
             }
 
             SetEndRequest(reason, delayTicks);
+            ChangeState(EndingRunState);
+        }
+
+        /// <summary>
+        /// Q and R throw the current run away, so they also work while Wren lies dead
+        /// (the death run then never becomes an echo). The reset still waits for the
+        /// next tick boundary, like every other run end.
+        /// </summary>
+        private void RequestDiscardRun(RunEndReason reason)
+        {
+            if (_currentState != RunningState && _currentState != EndingRunState)
+            {
+                return;
+            }
+
+            SetEndRequest(reason, 0);
             ChangeState(EndingRunState);
         }
 

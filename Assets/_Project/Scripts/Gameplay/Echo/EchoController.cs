@@ -19,8 +19,8 @@ namespace EchoGame.Gameplay.Echo
         private CharacterMotor _motor;
         private bool _isPlaying;
 
-        /// <summary>Raised once, on the first tick after the last recorded tick.</summary>
-        public event Action OnPlaybackFinished;
+        /// <summary>Raised once, on the first tick after the last recorded tick. Passes this echo.</summary>
+        public event Action<EchoController> OnPlaybackFinished;
 
         /// <summary>True while ticks of the recording are still being replayed.</summary>
         public bool IsPlaying => _isPlaying;
@@ -67,7 +67,7 @@ namespace EchoGame.Gameplay.Echo
             _isPlaying = false;
             MoveCommand.Stop.Execute(_motor);
             JumpReleaseCommand.Instance.Execute(_motor);
-            OnPlaybackFinished?.Invoke();
+            OnPlaybackFinished?.Invoke(this);
         }
     }
 }
