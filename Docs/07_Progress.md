@@ -26,13 +26,13 @@
 - Soạn bản nháp tài liệu 01–07
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
-- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại, 1.8 Debug overlay
+- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại, 1.8 Debug overlay, 1.9 Vòng đời lượt
 
 **Đang làm**
-- Task 1.9 Vòng đời lượt
+- Task 1.10 EchoManager
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Task 1.9 → 1.13 theo 08_Roadmap.md (Mốc 1)
+1. Task 1.10 → 1.13 theo 08_Roadmap.md (Mốc 1)
 
 ## 3. Các mốc
 
@@ -91,10 +91,21 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 24/10/2026 | Thêm layer `Player` (7), `Echo` (8); tắt va chạm Echo×Echo và tạm tắt Echo×Player | GDD 4.5: echo không va chạm nhau; echo rắn với Wren để task 1.13 thử |
 | 24/10/2026 | Debug overlay vẽ bằng IMGUI (`OnGUI`), đặt ở `UI/Diagnostics`, tự gỡ trong bản release; chữ chỉ dựng lại khi giá trị đổi | Không cần Canvas / TextMeshPro, chữ nét dù Pixel Perfect phóng to; chỉ là công cụ dev nên chấp nhận cấp phát nhỏ khi giá trị đổi |
 | 24/10/2026 | Thêm action map `Dev` (F3 = `ToggleOverlay`) tách khỏi Gameplay; `InputReaderSO.EnableDevInput()` | Phím debug vẫn dùng được khi input gameplay bị khoá (Wren chết, menu); F3 không trùng phím tắt Editor |
+| 24/10/2026 | `LevelManager` chạy đầu tiên mỗi bước vật lý (`DefaultExecutionOrder(-100)`); kết thúc lượt, reset và bắt đầu lượt mới cùng xảy ra ở ranh giới tick, trước Wren / echo / motor | Tick 0 của lượt mới trùng nhau cho Wren và echo; vị trí cuối lượt đọc đúng bước cuối đã mô phỏng (sửa lỗi #3) |
+| 24/10/2026 | Chết: chờ 0.5 s (`_deathResetDelay` trên `LevelManager`, tối thiểu 1 tick) rồi mới reset, vẫn ghi trong lúc chờ; F và hết giờ reset ngay tick kế tiếp | Có thời gian cho hiệu ứng chết; command Stop lúc chết mang tick kế tiếp nên phải ghi được tick đó |
+| 24/10/2026 | `ResetRegistry` là class C# thường, quét scene một lần lúc load (kể cả object tắt); không dùng đăng ký tay hay runtime set SO | Đối tượng chỉ cần implement `IResettable`; object bị tắt giữa lượt vẫn được reset; test được bằng EditMode |
+| 24/10/2026 | Điểm xuất phát = vị trí đặt Wren trong scene (PlayerController implement `IResettable`), không có object spawn point riêng | Ít thao tác Editor; GDD không có checkpoint |
+| 24/10/2026 | `LevelManager` tạm giữ một echo phát lại lượt gần nhất; `RecordingTestDriver` thay bằng `EchoDriftProbe` (Sandbox) | Đủ để kiểm tra vòng đời lượt; nhiều echo làm ở task 1.10 |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 24/10/2026
+- Làm được: task 1.9 Vòng đời lượt (IResettable, ResetRegistry, LevelDataSO + `Level_Test_Sandbox`, LevelManager với state Loading / Ready / Running / EndingRun / Resetting, EVT_RunStarted / EVT_RunEnded; PlayerController reset về điểm xuất phát; EchoDriftProbe thay RecordingTestDriver; overlay hiện `Run N: <state>`). EditMode test ResetRegistryTests 5 test xanh. Bấm F, chết, hết giờ: Wren về điểm xuất phát, echo phát lại lượt vừa xong cùng lúc; echo lệch 0.000 px (cả khi chết).
+- Vấn đề gặp phải: sau reset, Wren hiện state Fall 1 tick rồi mới Idle (motor chỉ tính lại `IsGrounded` ở tick kế tiếp). Không ảnh hưởng gameplay; xem mục 7, #4.
+- Quyết định mới: xem mục 5.
+- Buổi sau: task 1.10 EchoManager.
 
 ### 24/10/2026
 - Làm được: task 1.8 Debug overlay (map `Dev` + F3, `InputReaderSO` thêm `IDevActions`, `DebugOverlay` trong Sandbox_Movement). Overlay hiện Run, Tick, Commands, Player, Echo; F3 bật/tắt, vẫn chạy khi Wren chết.
@@ -161,5 +172,6 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 |---|---|---|---|
 | 1 | `EchoGame.Editor.asmdef` exclude Editor thay vì include Editor | Trung bình | Đã sửa 23/10/2026 |
 | 2 | Chưa test binding tay cầm trên thiết bị thật (không có tay cầm) | Thấp | Mở |
-| 3 | Sandbox đo lệch echo sai 1 tick khi lượt kết thúc do chết (vị trí Wren chụp trong callback va chạm, echo chạy thêm tick của command Stop). Task 1.9: `LevelManager` kết thúc lượt và so vị trí ở cùng một tick | Thấp | Mở |
+| 3 | Sandbox đo lệch echo sai 1 tick khi lượt kết thúc do chết (vị trí Wren chụp trong callback va chạm, echo chạy thêm tick của command Stop). Task 1.9: `LevelManager` kết thúc lượt và so vị trí ở cùng một tick | Thấp | Đã sửa 24/10/2026 (task 1.9, đo lại 0.000 px) |
+| 4 | Sau reset (và lúc vào màn), Wren ở state Fall 1 tick trước khi về Idle vì `IsGrounded` chỉ được tính lại trong `FixedUpdate` của motor. Sửa khi làm animation (task 2.1), vd. lưu `IsGrounded` trong `MotorSnapshot` | Thấp | Mở |
 

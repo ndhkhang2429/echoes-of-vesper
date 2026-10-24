@@ -140,7 +140,9 @@ namespace EchoGame.Gameplay.Echo
 ## 6. Scene
 
 - `Boot` là scene đầu tiên trong Build Settings; khởi tạo dịch vụ rồi load `MainMenu`.
-- Mỗi màn là một scene riêng, chứa prefab `LevelRig` (LevelManager, camera, spawn point, exit).
+- Mỗi màn là một scene riêng, chứa prefab `LevelRig` (LevelManager, camera, exit). Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
+- Đối tượng cần trở lại trạng thái đầu mỗi lượt thì implement `IResettable` (`EchoGame.Gameplay.Level`); `RestoreState()` chỉ đặt lại trạng thái, không phát command và không phát event gameplay.
+- Level data dùng trong Sandbox đặt tên `Level_Test_<tên>` (vd. `Level_Test_Sandbox`).
 - Để test một màn trực tiếp: Editor script tự load Boot trước khi vào Play mode.
 - Scene trong `Sandbox/` không đưa vào build.
 
