@@ -51,7 +51,7 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 |---|---|---|
 | `Input/` | `InputReaderSO`, `EchoInputActions` (sinh tự động) | Bọc Input System, phát C# event; Gameplay không gọi Input System trực tiếp. Script dùng input gọi `EnableGameplayInput()` trong `OnEnable` |
 | `Commands/` | `ICommand`, `MoveCommand`, `JumpPressCommand`, `JumpReleaseCommand`, `InteractCommand` | Hành động có thể ghi và phát lại |
-| `Commands/` | `CommandRecorder`, `Recording`, `TimedCommand` | Ghi command theo tick |
+| `Commands/` | `CommandRecorder`, `Recording`, `TimedCommand`, `ICommandSource` | Ghi command theo tick. `CommandRecorder` nằm cùng GameObject với nguồn command (`PlayerController` implement `ICommandSource`), nên Commands không phụ thuộc Player |
 | `Actors/` | `CharacterMotor`, `IControllable`, `PlayerMovementSO` | Vật lý di chuyển dùng chung. Motor tự tính trọng lực từ `JumpHeight` + `TimeToApex` (Rigidbody2D Gravity Scale = 0), đọc SO mỗi tick nên chỉnh lúc Play có hiệu lực ngay |
 | `Player/` | `PlayerController`, `PlayerState`, `PlayerStates` (Idle / Run / Jump / Fall / Dead), `PlayerStateId` | Nhận input, phát command theo tick; event `OnCommandIssued` (cho `CommandRecorder`) và `OnStateChanged` (cho animation, âm thanh); `Kill()` chuyển sang Dead |
 | `Echo/` | `EchoController` | Phát lại `Recording` vào `CharacterMotor` |
@@ -124,8 +124,9 @@ public abstract class EventChannelSO<T> : ScriptableObject
 
 - Mọi thứ chạy theo **tick** trong `FixedUpdate` (mặc định 50 tick/giây).
 - `PlayerController` mỗi tick đọc input, chỉ tạo command khi input **thay đổi** (trục di chuyển đổi giá trị, nhấn / nhả nhảy, tương tác). Cách này giảm dung lượng bản ghi. Event từ `InputReaderSO` chỉ bật cờ chờ; command chỉ được phát trong `FixedUpdate`, nên mỗi command thuộc đúng một tick. Mọi command đi qua `Issue()`, thực thi trên motor rồi phát `OnCommandIssued`.
-- `CommandRecorder` lưu `TimedCommand` vào `List` đã cấp phát sẵn dung lượng (`maxRunDuration × 50`) để không cấp phát trong lúc chơi.
-- `EchoController` giữ một con trỏ chỉ số; mỗi tick thực thi mọi command có `Tick` bằng tick hiện tại.
+- `CommandRecorder` lưu `TimedCommand` vào `Recording` (bọc `List` cấp phát sẵn `maxRunDuration / fixedDeltaTime` phần tử khi gọi `BeginRecording`) để không cấp phát trong lúc chơi. `EndRecording()` trả về `Recording` đã khoá (chỉ đọc), có `Count`, indexer, `LastTick`, `TickCount`.
+- **Quy ước tick:** `CommandRecorder` có `[DefaultExecutionOrder(1000)]` (chạy sau motor) và tăng tick ở **cuối** mỗi bước vật lý. Command mang Tick N được motor dùng ở bước N. Command sinh trong callback va chạm (vd. chết) nhận tick kế tiếp, đúng bước motor xử lý nó. `LastTick` không nhỏ hơn tick của command cuối.
+- `EchoController` chạy **trước** motor (order < 100), giữ một con trỏ chỉ số; mỗi tick thực thi mọi command có `Tick` bằng tick hiện tại rồi mới tăng tick — cùng quy ước với recorder để không lệch 1 tick.
 - `CharacterMotor` có `[DefaultExecutionOrder(100)]`: chạy `FixedUpdate` sau controller, nên command phát ra ở tick nào được áp dụng ngay tick đó. Command chỉ lưu ý định (hướng, giữ/nhả nhảy); motor xử lý di chuyển trong `FixedUpdate`. Coyote time và jump buffer đếm theo tick (jump buffer tối thiểu 1 tick).
 - Command là đối tượng bất biến. `MoveCommand` chỉ có 3 instance cache (`Left` / `Stop` / `Right`), tạo qua `MoveCommand.FromAxis(x)` (làm tròn theo DeadZone 0.5); `JumpPressCommand`, `JumpReleaseCommand`, `InteractCommand` dùng `Instance` chung. Nhờ vậy không cấp phát khi ghi.
 

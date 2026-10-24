@@ -26,13 +26,13 @@
 - Soạn bản nháp tài liệu 01–07
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
-- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController
+- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại
 
 **Đang làm**
-- Task 1.6 Ghi lại
+- Task 1.7 Phát lại
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Task 1.6 → 1.13 theo 08_Roadmap.md (Mốc 1)
+1. Task 1.7 → 1.13 theo 08_Roadmap.md (Mốc 1)
 
 ## 3. Các mốc
 
@@ -82,10 +82,19 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 24/10/2026 | `PlayerController`: event input chỉ bật cờ chờ; command chỉ phát trong `FixedUpdate` và chỉ khi input thay đổi; giữ đúng thứ tự nhấn/nhả nhảy trong cùng một tick | Mỗi command thuộc đúng một tick để ghi/phát lại không lệch; bản ghi gọn |
 | 24/10/2026 | State pattern cho Wren: mỗi state (Idle / Run / Jump / Fall / Dead) là một class tự quyết định chuyển trạng thái, tạo một lần trong `Awake`; state suy ra từ vận tốc và `IsGrounded` của motor | Không có if-else lồng nhau, không cấp phát; rơi khỏi mép là Fall, chỉ cất cánh thật mới là Jump |
 | 24/10/2026 | Dead bỏ qua input, dừng nhân vật bằng command (Stop + JumpRelease) và phát `EVT_PlayerDied` một lần | Việc dừng cũng nằm trong bản ghi; hồi sinh làm ở task 1.9 cùng `IResettable` |
+| 24/10/2026 | Thêm `ICommandSource` (event `OnCommandIssued`); `PlayerController` implement, `CommandRecorder` tìm qua `GetComponent` trên cùng GameObject | Commands không phụ thuộc Player; dễ test, dễ đổi nguồn command |
+| 24/10/2026 | `CommandRecorder` chạy `DefaultExecutionOrder(1000)`, tăng tick ở cuối bước vật lý; Tick N = motor dùng ở bước N; command từ va chạm nhận tick kế tiếp. `EchoController` phải chạy trước motor và dùng cùng quy ước | Command lúc chết được phát lại đúng bước motor xử lý, tránh echo lệch 1 tick |
+| 24/10/2026 | `Recording` cấp phát sẵn một lần khi bắt đầu lượt, khoá khi `Finish`; `maxRunDuration` tạm để ở `RecordingTestDriver` (Sandbox) đến task 1.9 | Không cấp phát khi chơi; bản ghi của echo không bị sửa ngoài ý muốn |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 24/10/2026
+- Làm được: task 1.6 Ghi lại (ICommandSource, TimedCommand, Recording, CommandRecorder; RecordingTestDriver trong Sandbox_Movement; EditMode test RecordingTests, 16/16 xanh). Bấm F hoặc chết in số command và tick cuối (vd. 10 command, tick cuối 219, 4.40s).
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5.
+- Buổi sau: task 1.7 Phát lại.
 
 ### 24/10/2026
 - Làm được: task 1.5 PlayerController (PlayerController, PlayerState + 5 state, EVT_PlayerDied). Thay MotorTestDriver; thử trong Sandbox_Movement bằng PlayerStateDebugView (đổi màu theo state) và KillZoneTest (Dead). Điều khiển như 1.4, Dead in đúng một lần và khoá input.

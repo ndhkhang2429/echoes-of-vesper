@@ -45,7 +45,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
   *Xong khi:* hình vuông chạy nhảy mượt; chỉnh thông số trong SO lúc đang Play thấy thay đổi ngay.
 - [x] **1.5 PlayerController** — input → command → motor; state machine Idle / Run / Jump / Fall / Dead.
   *Xong khi:* điều khiển hoàn toàn qua Command, không gọi motor trực tiếp từ input.
-- [ ] **1.6 Ghi lại** — `CommandRecorder`, `Recording`, `TimedCommand`, chạy theo tick trong FixedUpdate.
+- [x] **1.6 Ghi lại** — `CommandRecorder`, `Recording`, `TimedCommand`, chạy theo tick trong FixedUpdate.
   *Xong khi:* kết thúc lượt, Console in số command đã ghi và tick cuối.
 - [ ] **1.7 Phát lại** — `EchoController` phát `Recording` vào một `CharacterMotor` thứ hai.
   *Xong khi:* bấm F, một hình vuông thứ hai lặp lại chính xác đường đi vừa rồi.
