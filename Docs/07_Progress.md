@@ -26,13 +26,13 @@
 - Soạn bản nháp tài liệu 01–07
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
-- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor
+- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController
 
 **Đang làm**
-- Task 1.5 PlayerController
+- Task 1.6 Ghi lại
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Task 1.5 → 1.13 theo 08_Roadmap.md (Mốc 1)
+1. Task 1.6 → 1.13 theo 08_Roadmap.md (Mốc 1)
 
 ## 3. Các mốc
 
@@ -79,10 +79,19 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 24/10/2026 | Motor chạy `DefaultExecutionOrder(100)`; coyote time và jump buffer đếm theo tick | Command của tick nào áp dụng đúng tick đó, giảm rủi ro lệch đồng bộ echo |
 | 24/10/2026 | Thông số di chuyển mặc định: chạy 7, nhảy 3.5 ô / 0.4s, coyote 0.1s, buffer 0.1s | Đã thử trong Sandbox, cảm giác mượt; chỉnh lại khi có art và level thật |
 | 24/10/2026 | Nhân vật dùng Physics Material 2D `phy_NoFriction` (ma sát 0); sàn ở layer `Ground` | Không dính tường khi nhảy áp sát; motor chỉ coi layer Ground là đất |
+| 24/10/2026 | `PlayerController`: event input chỉ bật cờ chờ; command chỉ phát trong `FixedUpdate` và chỉ khi input thay đổi; giữ đúng thứ tự nhấn/nhả nhảy trong cùng một tick | Mỗi command thuộc đúng một tick để ghi/phát lại không lệch; bản ghi gọn |
+| 24/10/2026 | State pattern cho Wren: mỗi state (Idle / Run / Jump / Fall / Dead) là một class tự quyết định chuyển trạng thái, tạo một lần trong `Awake`; state suy ra từ vận tốc và `IsGrounded` của motor | Không có if-else lồng nhau, không cấp phát; rơi khỏi mép là Fall, chỉ cất cánh thật mới là Jump |
+| 24/10/2026 | Dead bỏ qua input, dừng nhân vật bằng command (Stop + JumpRelease) và phát `EVT_PlayerDied` một lần | Việc dừng cũng nằm trong bản ghi; hồi sinh làm ở task 1.9 cùng `IResettable` |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 24/10/2026
+- Làm được: task 1.5 PlayerController (PlayerController, PlayerState + 5 state, EVT_PlayerDied). Thay MotorTestDriver; thử trong Sandbox_Movement bằng PlayerStateDebugView (đổi màu theo state) và KillZoneTest (Dead). Điều khiển như 1.4, Dead in đúng một lần và khoá input.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5.
+- Buổi sau: task 1.6 Ghi lại.
 
 ### 24/10/2026
 - Làm được: task 1.4 CharacterMotor (PlayerMovementSO, CharacterMotor, MotorTestDriver tạm trong Sandbox_Movement). Chạy, nhảy cao theo giữ phím, coyote, buffer đều chạy mượt; chỉnh SO lúc Play có hiệu lực ngay.
