@@ -1,6 +1,8 @@
 using System.Text;
 using EchoGame.Core.Events;
+using EchoGame.Gameplay.Actors;
 using EchoGame.Gameplay.Commands;
+using EchoGame.Gameplay.Echo;
 using EchoGame.Gameplay.Input;
 using UnityEngine;
 
@@ -8,13 +10,17 @@ namespace EchoGame.Gameplay.Sandbox
 {
     /// <summary>
     /// Sandbox-only stand-in for LevelManager (task 1.9): starts a run on Play,
-    /// ends it on F or on death, and logs what was recorded.
+    /// ends it on F or on death, logs what was recorded, and replays it on one echo
+    /// from the state the run started in (task 1.7). The player is not reset yet (task 1.9).
     /// </summary>
     public class RecordingTestDriver : MonoBehaviour
     {
         [Header("References")]
         [SerializeField] private CommandRecorder _recorder;
         [SerializeField] private InputReaderSO _inputReader;
+        [SerializeField] private CharacterMotor _playerMotor;
+        [Tooltip("Optional. Replays each finished run.")]
+        [SerializeField] private EchoController _echo;
 
         [Header("Listening to")]
         [SerializeField] private VoidEventChannelSO _playerDied;
@@ -25,7 +31,11 @@ namespace EchoGame.Gameplay.Sandbox
         [Tooltip("Also print every recorded command.")]
         [SerializeField] private bool _logEachCommand = true;
 
+        private const float PixelsPerUnit = 16f;
+
         private int _runNumber;
+        private MotorSnapshot _runStartState;
+        private Vector2 _playerEndPosition;
 
         private void OnEnable()
         {
@@ -35,6 +45,11 @@ namespace EchoGame.Gameplay.Sandbox
             {
                 _playerDied.OnRaised += HandlePlayerDied;
             }
+
+            if (_echo != null)
+            {
+                _echo.OnPlaybackFinished += HandleEchoFinished;
+            }
         }
 
         private void OnDisable()
@@ -43,6 +58,11 @@ namespace EchoGame.Gameplay.Sandbox
             if (_playerDied != null)
             {
                 _playerDied.OnRaised -= HandlePlayerDied;
+            }
+
+            if (_echo != null)
+            {
+                _echo.OnPlaybackFinished -= HandleEchoFinished;
             }
         }
 
@@ -70,6 +90,7 @@ namespace EchoGame.Gameplay.Sandbox
         private void BeginRun()
         {
             _runNumber++;
+            _runStartState = _playerMotor.CaptureSnapshot();
             _recorder.BeginRecording(_maxRunDuration);
             Debug.Log($"[Recording] Run {_runNumber} started.");
         }
@@ -89,6 +110,19 @@ namespace EchoGame.Gameplay.Sandbox
             {
                 Debug.Log(Describe(recording));
             }
+
+            if (_echo != null)
+            {
+                _playerEndPosition = _playerMotor.Position;
+                _echo.Play(recording, _runStartState);
+            }
+        }
+
+        private void HandleEchoFinished()
+        {
+            // 0 px means the echo landed exactly where the player was when the run ended.
+            float errorPixels = Vector2.Distance(_echo.Motor.Position, _playerEndPosition) * PixelsPerUnit;
+            Debug.Log($"[Echo] Replay finished at tick {_echo.CurrentTick - 1}. Distance from the player's end position: {errorPixels:0.000} px.");
         }
 
         private static string Describe(Recording recording)

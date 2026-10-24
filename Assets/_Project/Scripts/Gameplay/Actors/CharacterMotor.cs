@@ -30,6 +30,9 @@ namespace EchoGame.Gameplay.Actors
         /// <summary>Current physics velocity.</summary>
         public Vector2 Velocity => _body.linearVelocity;
 
+        /// <summary>Physics position (not the interpolated Transform position).</summary>
+        public Vector2 Position => _body.position;
+
         /// <summary>Last horizontal direction faced: -1 (left) or 1 (right).</summary>
         public int FacingDirection { get; private set; } = 1;
 
@@ -85,6 +88,42 @@ namespace EchoGame.Gameplay.Actors
         public void Interact()
         {
             // Interaction targets (terminals, levers) arrive in later tasks.
+        }
+
+        /// <summary>Captures the full movement state, e.g. at the start of a run.</summary>
+        public MotorSnapshot CaptureSnapshot()
+        {
+            return new MotorSnapshot(
+                _body.position,
+                _body.linearVelocity,
+                _moveInput,
+                _isJumpHeld,
+                _isJumping,
+                _coyoteTicksLeft,
+                _jumpBufferTicksLeft,
+                FacingDirection);
+        }
+
+        /// <summary>
+        /// Teleports the motor and puts it back into a captured state.
+        /// Call between physics steps (Update or before this motor's FixedUpdate).
+        /// </summary>
+        public void RestoreSnapshot(in MotorSnapshot snapshot)
+        {
+            // Move both so the interpolated Transform does not slide from the old spot.
+            transform.position = new Vector3(snapshot.Position.x, snapshot.Position.y, transform.position.z);
+            _body.position = snapshot.Position;
+            _body.linearVelocity = snapshot.Velocity;
+
+            _moveInput = snapshot.MoveInput;
+            _isJumpHeld = snapshot.IsJumpHeld;
+            _isJumping = snapshot.IsJumping;
+            _coyoteTicksLeft = snapshot.CoyoteTicksLeft;
+            _jumpBufferTicksLeft = snapshot.JumpBufferTicksLeft;
+            FacingDirection = snapshot.FacingDirection;
+
+            // Recomputed at the start of the next tick.
+            IsGrounded = false;
         }
 
         private void UpdateGrounded()
