@@ -1,0 +1,220 @@
+using System;
+using EchoGame.Core.Events;
+using EchoGame.Gameplay.Actors;
+using EchoGame.Gameplay.Commands;
+using EchoGame.Gameplay.Echo;
+using EchoGame.Gameplay.Input;
+using EchoGame.Gameplay.Player;
+using UnityEngine;
+
+namespace EchoGame.Gameplay.Level
+{
+    /// <summary>
+    /// Runs the level's run cycle as a state machine:
+    /// Loading → Ready → Running → EndingRun → Resetting → Running ...
+    /// Runs first in every physics step (order -100), so a run always ends, resets and
+    /// starts on a tick boundary: the recording's last tick is the last fully simulated step,
+    /// and the new run's tick 0 is the very next step for the player and every echo alike.
+    /// </summary>
+    [DefaultExecutionOrder(-100)]
+    public class LevelManager : MonoBehaviour
+    {
+        // Enough for the longest chain in one step: Running → EndingRun → Resetting → Running.
+        private const int MaxTransitionsPerTick = 8;
+
+        [Header("Config")]
+        [SerializeField] private LevelDataSO _levelData;
+        [Tooltip("Seconds Wren lies dead before the level resets. Always at least one tick.")]
+        [SerializeField, Min(0f)] private float _deathResetDelay = 0.5f;
+
+        [Header("References")]
+        [SerializeField] private InputReaderSO _inputReader;
+        [SerializeField] private PlayerController _player;
+        [SerializeField] private CommandRecorder _recorder;
+        [Tooltip("Optional. Replays the last run. Replaced by EchoManager in task 1.10.")]
+        [SerializeField] private EchoController _echo;
+
+        [Header("Listening to")]
+        [SerializeField] private VoidEventChannelSO _playerDied;
+
+        [Header("Broadcasting on")]
+        [Tooltip("Optional.")]
+        [SerializeField] private VoidEventChannelSO _runStarted;
+        [Tooltip("Optional.")]
+        [SerializeField] private VoidEventChannelSO _runEnded;
+
+        private readonly ResetRegistry _registry = new ResetRegistry();
+        private LevelState _currentState;
+        private Recording _lastRecording;
+        private MotorSnapshot _runStartState;
+        private int _maxRunTicks;
+        private RunEndReason _endReason;
+
+        /// <summary>
+        /// Raised on a tick boundary when a run is over, before anything is reset.
+        /// Positions read here are the final positions of the run.
+        /// </summary>
+        public event Action<RunEndReason, Recording> OnRunEnded;
+
+        /// <summary>Raised when the state changes. HUD and debug tools can listen to this.</summary>
+        public event Action<LevelStateId> OnStateChanged;
+
+        public LevelStateId CurrentStateId => _currentState.Id;
+        public LevelDataSO LevelData => _levelData;
+
+        /// <summary>1 for the first run of the level. 0 before it starts.</summary>
+        public int RunNumber { get; private set; }
+
+        /// <summary>Number of IResettable objects found in the level.</summary>
+        public int ResettableCount => _registry.Count;
+
+        internal LevelState LoadingState { get; private set; }
+        internal LevelState ReadyState { get; private set; }
+        internal LevelState RunningState { get; private set; }
+        internal LevelState EndingRunState { get; private set; }
+        internal LevelState ResettingState { get; private set; }
+
+        /// <summary>Whole ticks EndingRun waits before resetting.</summary>
+        internal int EndDelayTicks { get; private set; }
+
+        internal bool IsOutOfTime => _recorder.CurrentTick >= _maxRunTicks;
+
+        private void Awake()
+        {
+            LoadingState = new LevelLoadingState(this);
+            ReadyState = new LevelReadyState(this);
+            RunningState = new LevelRunningState(this);
+            EndingRunState = new LevelEndingRunState(this);
+            ResettingState = new LevelResettingState(this);
+            _currentState = LoadingState;
+
+            if (_levelData == null || _player == null || _recorder == null || _inputReader == null)
+            {
+                Debug.LogError($"{nameof(LevelManager)} needs Level Data, Input Reader, Player and Recorder.", this);
+                enabled = false;
+            }
+        }
+
+        private void OnEnable()
+        {
+            _inputReader.EnableGameplayInput();
+            _inputReader.OnEndRunPressed += HandleEndRunPressed;
+            if (_playerDied != null)
+            {
+                _playerDied.OnRaised += HandlePlayerDied;
+            }
+        }
+
+        private void OnDisable()
+        {
+            _inputReader.OnEndRunPressed -= HandleEndRunPressed;
+            if (_playerDied != null)
+            {
+                _playerDied.OnRaised -= HandlePlayerDied;
+            }
+        }
+
+        // Start runs after every Awake, so all resettables are ready to capture.
+        private void Start()
+        {
+            _registry.CollectFromScene(gameObject.scene);
+            _registry.CaptureAll();
+            ChangeState(ReadyState);
+        }
+
+        private void FixedUpdate()
+        {
+            // Chained transitions (e.g. EndingRun → Resetting → Running) all happen in this
+            // step, before the player, echoes and motors run their FixedUpdate.
+            for (int i = 0; i < MaxTransitionsPerTick; i++)
+            {
+                LevelState next = _currentState.FixedTick();
+                if (next == _currentState)
+                {
+                    return;
+                }
+
+                ChangeState(next);
+            }
+
+            Debug.LogError($"{nameof(LevelManager)}: too many state changes in one tick.", this);
+        }
+
+        /// <summary>Stores why and how many ticks later the current run ends.</summary>
+        internal void SetEndRequest(RunEndReason reason, int delayTicks)
+        {
+            _endReason = reason;
+            EndDelayTicks = delayTicks;
+        }
+
+        /// <summary>Starts recording and restarts the echo, on the current tick boundary.</summary>
+        internal void BeginRun()
+        {
+            RunNumber++;
+            _runStartState = _player.Motor.CaptureSnapshot();
+            _recorder.BeginRecording(_levelData.MaxRunDuration);
+            _maxRunTicks = Mathf.CeilToInt(_levelData.MaxRunDuration / Time.fixedDeltaTime);
+
+            if (_echo != null && _lastRecording != null)
+            {
+                _echo.Play(_lastRecording, _runStartState);
+            }
+
+            if (_runStarted != null)
+            {
+                _runStarted.Raise();
+            }
+        }
+
+        /// <summary>Stops recording and hands the finished run to listeners.</summary>
+        internal void FinishRun()
+        {
+            _lastRecording = _recorder.EndRecording();
+            OnRunEnded?.Invoke(_endReason, _lastRecording);
+
+            if (_runEnded != null)
+            {
+                _runEnded.Raise();
+            }
+        }
+
+        /// <summary>Puts every IResettable in the level back into its starting state.</summary>
+        internal void ResetLevel()
+        {
+            _registry.RestoreAll();
+        }
+
+        private void HandleEndRunPressed()
+        {
+            RequestEndRun(RunEndReason.EndRunPressed, 0);
+        }
+
+        private void HandlePlayerDied()
+        {
+            // The death's Stop command is stamped on the next tick, so the run must
+            // record at least that tick before it ends (see CommandRecorder).
+            int delayTicks = Mathf.Max(1, Mathf.RoundToInt(_deathResetDelay / Time.fixedDeltaTime));
+            RequestEndRun(RunEndReason.PlayerDied, delayTicks);
+        }
+
+        private void RequestEndRun(RunEndReason reason, int delayTicks)
+        {
+            // Only a running run can end; a second request (e.g. F while dead) is ignored.
+            if (_currentState != RunningState)
+            {
+                return;
+            }
+
+            SetEndRequest(reason, delayTicks);
+            ChangeState(EndingRunState);
+        }
+
+        private void ChangeState(LevelState next)
+        {
+            _currentState.Exit();
+            _currentState = next;
+            _currentState.Enter();
+            OnStateChanged?.Invoke(_currentState.Id);
+        }
+    }
+}
