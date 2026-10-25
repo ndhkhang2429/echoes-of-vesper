@@ -12,14 +12,22 @@ namespace EchoGame.Gameplay.Echo
     /// is applied on the echo's tick N, exactly like it was for the player.
     /// Vanishes for the rest of the run when the HazardSensor on the same GameObject (optional)
     /// touches a hazard (GDD 4.5); the next Play() brings it back.
+    /// When solid, it carries an EchoPlatform on its head that Wren can stand on (task 1.13).
     /// </summary>
     [DefaultExecutionOrder(50)]
     [RequireComponent(typeof(CharacterMotor))]
     public class EchoController : MonoBehaviour
     {
+        [Header("Solid Top")]
+        [Tooltip("Wren (and younger echoes) can stand on this echo's head.")]
+        [SerializeField] private bool _hasPlatform = true;
+        [Tooltip("Thickness of the standing surface on the head, in units (1 px = 0.0625).")]
+        [SerializeField, Min(0.0625f)] private float _platformThickness = 0.125f;
+
         private readonly RecordingPlayback _playback = new RecordingPlayback();
         private CharacterMotor _motor;
         private HazardSensor _hazardSensor;
+        private EchoPlatform _platform;
         private bool _isPlaying;
 
         /// <summary>Raised once, on the first tick after the last recorded tick. Passes this echo.</summary>
@@ -39,10 +47,19 @@ namespace EchoGame.Gameplay.Echo
 
         public CharacterMotor Motor => _motor;
 
+        /// <summary>The solid top, or null when this echo has none.</summary>
+        public EchoPlatform Platform => _platform;
+
         private void Awake()
         {
             _motor = GetComponent<CharacterMotor>();
             TryGetComponent(out _hazardSensor);
+
+            if (_hasPlatform && TryGetComponent(out BoxCollider2D body))
+            {
+                // Created once, when the pool creates the echo; never while playing.
+                _platform = EchoPlatform.Create(_motor, body, _platformThickness);
+            }
         }
 
         private void OnEnable()
@@ -51,6 +68,11 @@ namespace EchoGame.Gameplay.Echo
             {
                 _hazardSensor.OnHazardTouched += Vanish;
             }
+
+            if (_platform != null)
+            {
+                _platform.gameObject.SetActive(true);
+            }
         }
 
         private void OnDisable()
@@ -58,6 +80,20 @@ namespace EchoGame.Gameplay.Echo
             if (_hazardSensor != null)
             {
                 _hazardSensor.OnHazardTouched -= Vanish;
+            }
+
+            // Vanished, replaced or deleted echoes cannot be stood on.
+            if (_platform != null)
+            {
+                _platform.gameObject.SetActive(false);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_platform != null)
+            {
+                Destroy(_platform.gameObject);
             }
         }
 
@@ -70,6 +106,11 @@ namespace EchoGame.Gameplay.Echo
             // Activating first runs Awake the first time, so _motor is ready below.
             gameObject.SetActive(true);
             _motor.RestoreSnapshot(startState);
+            if (_platform != null)
+            {
+                _platform.SnapToOwner();
+            }
+
             _playback.Begin(recording);
             _isPlaying = true;
             IsVanished = false;

@@ -72,6 +72,11 @@ namespace EchoGame.Gameplay.Echo
             _createdCount++;
             EchoController echo = Object.Instantiate(_prefab, _parent);
             echo.name = $"Echo_{_createdCount:00}";
+            if (echo.Platform != null)
+            {
+                echo.Platform.name = $"{echo.name}_Platform";
+            }
+
             echo.gameObject.SetActive(false);
             return echo;
         }

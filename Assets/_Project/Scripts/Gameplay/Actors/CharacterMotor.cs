@@ -7,11 +7,15 @@ namespace EchoGame.Gameplay.Actors
     /// Commands only store intent (move direction, jump pressed/released);
     /// all movement is resolved once per physics tick in FixedUpdate.
     /// Runs after default scripts so commands issued this tick are applied this tick.
+    /// Standing on moving ground (IMovingGround, e.g. an echo's head) carries the character along.
+    /// Ground that physics is told to ignore for this collider (Physics2D.IgnoreCollision) is not ground.
     /// </summary>
     [DefaultExecutionOrder(100)]
     [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
     public class CharacterMotor : MonoBehaviour, IControllable
     {
+        private const int GroundHitCapacity = 4;
+
         [Header("Config")]
         [SerializeField] private PlayerMovementSO _settings;
 
@@ -24,8 +28,19 @@ namespace EchoGame.Gameplay.Actors
         private int _coyoteTicksLeft;
         private int _jumpBufferTicksLeft;
 
+        private readonly Collider2D[] _groundHits = new Collider2D[GroundHitCapacity];
+        private ContactFilter2D _groundFilter;
+        private Collider2D _groundCollider;
+        private IMovingGround _groundMover;
+
         /// <summary>True when standing on a Ground layer collider this tick.</summary>
         public bool IsGrounded { get; private set; }
+
+        /// <summary>Velocity of the ground stood on this tick (zero for still ground or in the air).</summary>
+        public Vector2 GroundVelocity { get; private set; }
+
+        /// <summary>The character's body. Echo platforms switch collisions with it on and off.</summary>
+        public Collider2D Collider => _collider;
 
         /// <summary>Current physics velocity.</summary>
         public Vector2 Velocity => _body.linearVelocity;
@@ -44,6 +59,9 @@ namespace EchoGame.Gameplay.Actors
             // Gravity is applied by the motor so jump height and timing come from the SO.
             _body.gravityScale = 0f;
             _body.freezeRotation = true;
+
+            _groundFilter = new ContactFilter2D();
+            _groundFilter.useTriggers = false;
         }
 
         private void FixedUpdate()
@@ -124,6 +142,9 @@ namespace EchoGame.Gameplay.Actors
 
             // Recomputed at the start of the next tick.
             IsGrounded = false;
+            GroundVelocity = Vector2.zero;
+            _groundCollider = null;
+            _groundMover = null;
         }
 
         private void UpdateGrounded()
@@ -133,14 +154,72 @@ namespace EchoGame.Gameplay.Actors
             Vector2 center = new Vector2(bounds.center.x, bounds.min.y - distance * 0.5f);
             Vector2 size = new Vector2(bounds.size.x * _settings.GroundCheckWidthRatio, distance);
 
-            // Ignore ground while still moving up, so take-off is not cancelled on the first tick.
-            bool isRising = _body.linearVelocity.y > 0.01f;
-            IsGrounded = !isRising && Physics2D.OverlapBox(center, size, 0f, _settings.GroundLayers) != null;
+            // Read every tick, so editing the SO in Play Mode still applies immediately.
+            _groundFilter.SetLayerMask(_settings.GroundLayers);
+            int hitCount = Physics2D.OverlapBox(center, size, 0f, _groundFilter, _groundHits);
+            Collider2D ground = PickGround(hitCount);
+            UpdateGroundMover(ground);
+
+            Vector2 groundVelocity = _groundMover != null ? _groundMover.Velocity : Vector2.zero;
+
+            // Ignore ground while still moving up (relative to it), so take-off is not cancelled on the first tick.
+            bool isRising = _body.linearVelocity.y - groundVelocity.y > 0.01f;
+            IsGrounded = !isRising && ground != null;
+            GroundVelocity = IsGrounded ? groundVelocity : Vector2.zero;
 
             if (IsGrounded)
             {
                 _isJumping = false;
             }
+        }
+
+        /// <summary>
+        /// Still ground wins over moving ground; among moving ground the highest top wins.
+        /// Picked by rule, not by hit order, so the same positions always give the same ground.
+        /// </summary>
+        private Collider2D PickGround(int hitCount)
+        {
+            Collider2D best = null;
+            bool isBestMoving = false;
+            float bestTop = float.NegativeInfinity;
+
+            for (int i = 0; i < hitCount; i++)
+            {
+                Collider2D hit = _groundHits[i];
+                // E.g. the platform of an echo this character must not stand on.
+                if (Physics2D.GetIgnoreCollision(_collider, hit))
+                {
+                    continue;
+                }
+
+                bool isMoving = hit.attachedRigidbody != null && hit.attachedRigidbody.bodyType == RigidbodyType2D.Kinematic;
+                if (!isMoving)
+                {
+                    return hit;
+                }
+
+                float top = hit.bounds.max.y;
+                if (best == null || (isBestMoving && top > bestTop))
+                {
+                    best = hit;
+                    isBestMoving = true;
+                    bestTop = top;
+                }
+            }
+
+            return best;
+        }
+
+        private void UpdateGroundMover(Collider2D ground)
+        {
+            // Look the component up only when the ground changes, not every tick.
+            if (ground == _groundCollider)
+            {
+                return;
+            }
+
+            _groundCollider = ground;
+            _groundMover = ground != null && ground.TryGetComponent(out IMovingGround mover) ? mover : null;
         }
 
         private void UpdateCoyote()
@@ -157,6 +236,8 @@ namespace EchoGame.Gameplay.Actors
 
         private float ComputeHorizontalSpeed(float currentX, float dt)
         {
+            // Run relative to the ground, so moving ground carries the character.
+            float groundX = GroundVelocity.x;
             float targetX = _moveInput * _settings.MaxRunSpeed;
             bool hasInput = _moveInput != 0f;
 
@@ -170,7 +251,7 @@ namespace EchoGame.Gameplay.Actors
                 rate = hasInput ? _settings.AirAcceleration : _settings.AirDeceleration;
             }
 
-            return Mathf.MoveTowards(currentX, targetX, rate * dt);
+            return groundX + Mathf.MoveTowards(currentX - groundX, targetX, rate * dt);
         }
 
         private float ComputeVerticalSpeed(float currentY, float dt)
@@ -187,7 +268,8 @@ namespace EchoGame.Gameplay.Actors
 
             if (IsGrounded)
             {
-                return 0f;
+                // Follow ground that rises or sinks (0 on still ground).
+                return GroundVelocity.y;
             }
 
             float gravity = _settings.Gravity;
@@ -205,11 +287,14 @@ namespace EchoGame.Gameplay.Actors
 
         private float StartJump()
         {
+            // Jumping off rising ground keeps its upward speed.
+            float boost = Mathf.Max(0f, GroundVelocity.y);
             _isJumping = true;
             IsGrounded = false;
             _coyoteTicksLeft = 0;
             _jumpBufferTicksLeft = 0;
-            return _settings.JumpVelocity;
+            GroundVelocity = Vector2.zero;
+            return _settings.JumpVelocity + boost;
         }
 
         private static int SecondsToTicks(float seconds)
