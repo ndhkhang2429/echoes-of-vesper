@@ -10,6 +10,8 @@ namespace EchoGame.Gameplay.Echo
     /// This is the only difference between an echo and the player.
     /// Runs before the motor (order 50 &lt; 100), so a command recorded on tick N
     /// is applied on the echo's tick N, exactly like it was for the player.
+    /// Vanishes for the rest of the run when the HazardSensor on the same GameObject (optional)
+    /// touches a hazard (GDD 4.5); the next Play() brings it back.
     /// </summary>
     [DefaultExecutionOrder(50)]
     [RequireComponent(typeof(CharacterMotor))]
@@ -17,10 +19,17 @@ namespace EchoGame.Gameplay.Echo
     {
         private readonly RecordingPlayback _playback = new RecordingPlayback();
         private CharacterMotor _motor;
+        private HazardSensor _hazardSensor;
         private bool _isPlaying;
 
         /// <summary>Raised once, on the first tick after the last recorded tick. Passes this echo.</summary>
         public event Action<EchoController> OnPlaybackFinished;
+
+        /// <summary>Raised when the echo touches a hazard, just before it hides. Passes this echo.</summary>
+        public event Action<EchoController> OnVanished;
+
+        /// <summary>True from touching a hazard until the next Play().</summary>
+        public bool IsVanished { get; private set; }
 
         /// <summary>True while ticks of the recording are still being replayed.</summary>
         public bool IsPlaying => _isPlaying;
@@ -33,6 +42,23 @@ namespace EchoGame.Gameplay.Echo
         private void Awake()
         {
             _motor = GetComponent<CharacterMotor>();
+            TryGetComponent(out _hazardSensor);
+        }
+
+        private void OnEnable()
+        {
+            if (_hazardSensor != null)
+            {
+                _hazardSensor.OnHazardTouched += Vanish;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_hazardSensor != null)
+            {
+                _hazardSensor.OnHazardTouched -= Vanish;
+            }
         }
 
         /// <summary>
@@ -46,6 +72,7 @@ namespace EchoGame.Gameplay.Echo
             _motor.RestoreSnapshot(startState);
             _playback.Begin(recording);
             _isPlaying = true;
+            IsVanished = false;
         }
 
         /// <summary>Stops the replay and hides the echo.</summary>
@@ -53,6 +80,27 @@ namespace EchoGame.Gameplay.Echo
         {
             _playback.Clear();
             _isPlaying = false;
+            IsVanished = false;
+            gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Hides the echo until the next run (GDD 4.5). Keeps its recording, so the next Play()
+        /// replays it from tick 0 again. Called by the HazardSensor before this tick's replay,
+        /// so the echo stops on exactly the tick and spot where Wren touched the hazard.
+        /// </summary>
+        public void Vanish()
+        {
+            if (IsVanished || !gameObject.activeSelf)
+            {
+                return;
+            }
+
+            _isPlaying = false;
+            IsVanished = true;
+            // Raised while still active, so listeners can read the final position.
+            OnVanished?.Invoke(this);
+            // TODO (polish): dissolve effect (backlog #5).
             gameObject.SetActive(false);
         }
 
