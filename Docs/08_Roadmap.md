@@ -62,7 +62,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **1.13 Kiểm tra desync và chốt luật** — chạy cùng một lượt 20 lần, so vị trí cuối; quyết định có cần snapshot vị trí không; thử echo rắn và không rắn.
   *Xong khi:* đã chốt hai câu hỏi mở trong GDD (echo có rắn không, có cần snapshot không) và ghi vào nhật ký quyết định.
 
-**Kiểm tra Mốc 1:** màn 1-2 dạng graybox chơi trọn vẹn được từ đầu đến cuối.
+**Kiểm tra Mốc 1:** ✅ (25/10/2026) màn 1-2 dạng graybox chơi trọn vẹn được từ đầu đến cuối.
 
 ## M2 — Vertical slice: Khu 1 hoàn chỉnh
 

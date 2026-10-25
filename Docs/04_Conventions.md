@@ -141,7 +141,8 @@ namespace EchoGame.Gameplay.Echo
 ## 6. Scene
 
 - `Boot` là scene đầu tiên trong Build Settings; khởi tạo dịch vụ rồi load `MainMenu`.
-- Mỗi màn là một scene riêng, chứa prefab `LevelRig` (LevelManager, camera, exit). Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
+- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, ExitGate và Wren (prefab lồng `Prefabs/Player/Wren`). Trong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và camera; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
+- Địa hình graybox: `Grid` ở (0, 0) với Tilemap `Ground` (layer `Ground`, Order in Layer −10, `TilemapCollider2D` Composite Operation = Merge, `CompositeCollider2D` Polygons, Rigidbody 2D Static). Tile Palette tên `pal_<tên>`, tile tên `tile_<tên>`, cả hai trong `Art/Tiles`. Bệ, cửa và các thành phần giải đố đặt ngoài LevelRig, vị trí gõ số theo lưới (tâm ô = số nguyên + 0.5).
 - Đối tượng cần trở lại trạng thái đầu mỗi lượt thì implement `IResettable` (`EchoGame.Gameplay.Level`); `RestoreState()` chỉ đặt lại trạng thái, không phát command và không phát event gameplay.
 - Level data dùng trong Sandbox đặt tên `Level_Test_<tên>` (vd. `Level_Test_Sandbox`).
 - Để test một màn trực tiếp: Editor script tự load Boot trước khi vào Play mode.

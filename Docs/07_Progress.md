@@ -16,7 +16,7 @@
 
 ## 2. Trạng thái hiện tại
 
-**Giai đoạn:** Prototype (M1)
+**Giai đoạn:** Vertical slice (M2)
 
 **Đã xong**
 - Chốt ý tưởng: Echoes of Vesper, 2D puzzle platformer
@@ -27,12 +27,13 @@
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
 - Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại, 1.8 Debug overlay, 1.9 Vòng đời lượt, 1.10 EchoManager, 1.11 Tín hiệu cơ bản, 1.12 Nguy hiểm và cái chết, 1.13 Kiểm tra desync và chốt luật
+- Kiểm tra Mốc 1: màn 1-2 "First Echo" graybox chơi trọn vẹn (25/10/2026)
 
 **Đang làm**
-- Kiểm tra Mốc 1: màn 1-2 dạng graybox chơi trọn vẹn
+- M2 task 2.1 Animation nhân vật
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Kiểm tra Mốc 1 (màn 1-2 graybox), rồi M2 task 2.1 Animation nhân vật
+1. M2 task 2.1 Animation nhân vật
 
 ## 3. Các mốc
 
@@ -41,8 +42,8 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 | Mốc | Nội dung | Tỉ lệ thời gian | Trạng thái |
 |---|---|---|---|
 | M0 — Chuẩn bị | Tài liệu, project, asset, Git | 5% | Xong |
-| M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Đang làm |
-| M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Chưa |
+| M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Xong |
+| M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Đang làm |
 | M3 — Nội dung | Khu 2 và Khu 3, kẻ địch, toàn bộ cốt truyện | 30% | Chưa |
 | M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Chưa |
 | M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
@@ -110,11 +111,19 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 25/10/2026 | **Không dùng snapshot vị trí** để chống lệch echo (chốt câu hỏi mở GDD). Giữ `DesyncTestRunner` trong Sandbox làm bài test hồi quy | Phát lại 20 lần, so từng tick với đường đi gốc của Wren: lệch 0.000 px (lượt 621 tick có bệ + cửa, lượt chết vì gai, lượt đứng trên echo). Kéo echo về đường cũ trái GDD 4.4 |
 | 25/10/2026 | **Echo rắn từ phía trên** (chốt câu hỏi mở GDD 4.5): bệ Kinematic `EchoPlatform` trên đầu echo (layer 10), Wren đáp được khi chân ở trên mặt bệ, xuyên qua từ hai bên và từ dưới; Wren không đẩy được echo; echo đang di chuyển chở Wren theo | Mở ra dạng câu đố "bậc thang" (màn 1-3) mà echo vẫn tất định; xuyên ngang để echo không chặn đường hay kẹp Wren |
 | 25/10/2026 | Echo chỉ đứng lên echo **cũ hơn** nó, không đứng lên chính nó hay echo mới hơn | Đúng những echo đã có khi Wren chơi lượt đó, nên echo lặp lại chính xác cả khi Wren từng đứng trên echo khác. Echo cũ bị thay (FIFO) thì echo sau có thể đi lệch, đúng GDD 4.4 |
+| 25/10/2026 | Prefab `LevelRig` chứa luôn Wren (prefab lồng) cùng LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, ExitGate | Mọi tham chiếu giữa chúng nằm trong prefab; màn mới chỉ kéo LevelRig vào, gán LevelData, dời Wren và cổng thoát |
+| 25/10/2026 | Địa hình graybox vẽ bằng Tilemap (`pal_GrayBox`, `tile_graybox_block`), `TilemapCollider2D` Merge + `CompositeCollider2D` Polygons, layer `Ground`. Lưới (Grid) luôn ở (0, 0) | Vẽ màn nhanh, collider liền một khối nên không vướng khe giữa các ô; cùng quy trình với Rule Tile ở task 2.2 |
 | 25/10/2026 | `RunEndReason.DebugReplay` + `LevelManager.RequestDebugReplay()`: bỏ lượt, giữ nguyên echo (chỉ dùng cho công cụ dev) | Cần phát lại cùng echo nhiều lần để test desync |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 25/10/2026
+- Làm được: Kiểm tra Mốc 1. Prefab `Wren` (Prefabs/Player), `PressurePlate`, `Door` (Prefabs/Puzzle, Door đổi sang layer `Ground`), `LevelRig` (Prefabs/Level); `Level_1-2` (Data/Levels: id `1-02`, "First Echo", 1 echo, par 1); scene `Levels/Level_1-2` dựng bằng Tilemap. Chơi thử: không qua được cửa nếu không có echo; đứng trên bệ, bấm F, lượt 2 echo giữ bệ, Wren qua cửa → `Completed`.
+- Vấn đề gặp phải: prefab PressurePlate/Door của task 1.11 chưa từng được lưu; Grid tạo từ Hierarchy nằm ở tâm Scene view thay vì (0, 0) nên lưới lệch camera (sửa: Reset Grid, bật Preferences → Scene View → Create Objects at Origin).
+- Quyết định mới: xem mục 5 (LevelRig chứa Wren, graybox bằng Tilemap).
+- Buổi sau: M2 task 2.1 Animation nhân vật.
 
 ### 25/10/2026
 - Làm được: task 1.13 Kiểm tra desync và chốt luật (`DesyncTestRunner` trong Sandbox, `RunEndReason.DebugReplay`; `EchoPlatform` + `EchoPlatformRules`, `IMovingGround`, motor bỏ qua mặt đất bị ignore và chạy theo mặt đất di chuyển; layer `EchoPlatform` 10). Test desync PASS 20/20, lệch 0.000 px: lượt 621 tick (bệ + cửa), lượt chết vì gai (tan biến đúng tick), lượt Wren đứng lên echo 1 (echo 2 lặp lại, 200 tick).
@@ -215,6 +224,6 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 4 | Sau reset (và lúc vào màn), Wren ở state Fall 1 tick trước khi về Idle vì `IsGrounded` chỉ được tính lại trong `FixedUpdate` của motor. Sửa khi làm animation (task 2.1), vd. lưu `IsGrounded` trong `MotorSnapshot` | Thấp | Mở |
 | 5 | Echo bị thay (FIFO), bị xoá (Q / R) hoặc chạm nguy hiểm (`Vanish()`) biến mất ngay, chưa có hiệu ứng tan biến (GDD 4.3, 4.5). Làm cùng shader echo (`sg_EchoGlitch`) ở giai đoạn art / juice | Thấp | Mở |
 | 6 | Cửa đóng khi có nhân vật đứng trong khung cửa: vật lý đẩy nhân vật ra theo hướng khó đoán (vẫn tất định). Quyết định khi thiết kế màn thật: chặn cửa đóng khi có người, hoặc giết như bị kẹp | Thấp | Mở |
-| 7 | Chưa có prefab `LevelRig` (LevelManager + camera + cổng thoát) theo 04 mục 6; `ExitGate` trong scene phải tự gán `LevelManager`. Làm khi dựng màn 1-2 thật | Thấp | Mở |
+| 7 | Chưa có prefab `LevelRig` (LevelManager + camera + cổng thoát) theo 04 mục 6; `ExitGate` trong scene phải tự gán `LevelManager`. Làm khi dựng màn 1-2 thật | Thấp | Đã sửa 25/10/2026 (prefab `LevelRig`, chứa cả Wren và ExitGate) |
 | 8 | Bệ `EchoPlatform` đi theo vị trí dự đoán của echo; tick echo va vào tường / đáp đất, bệ lệch 1 tick rồi bắt kịp (Wren đang đứng trên có thể rung nhẹ). Chưa thử Wren bị kẹp giữa echo đang nhảy lên và trần. Xem lại khi có level thật | Thấp | Mở |
 
