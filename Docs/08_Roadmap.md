@@ -57,7 +57,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
   *Xong khi:* với maxEchoes = 3, tạo echo thứ 4 thì echo cũ nhất biến mất.
 - [x] **1.11 Tín hiệu cơ bản** — `SignalSource`, `SignalReceiver`, `ActivationLogicSO` (AND / OR / TOGGLE), `PressurePlate`, `Door`, `ExitGate`.
   *Xong khi:* echo đứng trên bệ giữ cửa mở cho người chơi đi qua và chạm cổng thoát.
-- [ ] **1.12 Nguy hiểm và cái chết** — gai / vực; chết = kết thúc lượt và tạo echo; echo chạm nguy hiểm thì tan biến.
+- [x] **1.12 Nguy hiểm và cái chết** — gai / vực; chết = kết thúc lượt và tạo echo; echo chạm nguy hiểm thì tan biến.
   *Xong khi:* hai trường hợp đều hoạt động đúng sau reset.
 - [ ] **1.13 Kiểm tra desync và chốt luật** — chạy cùng một lượt 20 lần, so vị trí cuối; quyết định có cần snapshot vị trí không; thử echo rắn và không rắn.
   *Xong khi:* đã chốt hai câu hỏi mở trong GDD (echo có rắn không, có cần snapshot không) và ghi vào nhật ký quyết định.
