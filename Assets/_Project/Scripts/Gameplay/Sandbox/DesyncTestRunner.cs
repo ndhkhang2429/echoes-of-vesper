@@ -91,6 +91,12 @@ namespace EchoGame.Gameplay.Sandbox
                 return;
             }
 
+            if (_levelManager.CurrentStateId == LevelStateId.Completed)
+            {
+                Debug.LogWarning("[Desync] The level is completed. Press R, play a new run, end it with F, then start the test.", this);
+                return;
+            }
+
             _isTesting = true;
             _isIterationActive = false;
             _iteration = 0;
