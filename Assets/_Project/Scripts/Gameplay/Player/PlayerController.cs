@@ -14,6 +14,7 @@ namespace EchoGame.Gameplay.Player
     /// so every command belongs to exactly one tick (needed for recording and echoes).
     /// A command is issued only when input changes, which keeps recordings small.
     /// Resettable: every run starts from the spot and state Wren had when the level loaded.
+    /// Dies when the HazardSensor on the same GameObject (optional) touches a hazard.
     /// </summary>
     [RequireComponent(typeof(CharacterMotor))]
     public class PlayerController : MonoBehaviour, ICommandSource, IResettable
@@ -31,6 +32,7 @@ namespace EchoGame.Gameplay.Player
         [SerializeField] private VoidEventChannelSO _playerDied;
 
         private CharacterMotor _motor;
+        private HazardSensor _hazardSensor;
         private PlayerState _currentState;
         private MoveCommand _lastMove;
         private MotorSnapshot _spawnState;
@@ -69,6 +71,7 @@ namespace EchoGame.Gameplay.Player
         private void Awake()
         {
             _motor = GetComponent<CharacterMotor>();
+            TryGetComponent(out _hazardSensor);
 
             IdleState = new PlayerIdleState(this);
             RunState = new PlayerRunState(this);
@@ -88,6 +91,10 @@ namespace EchoGame.Gameplay.Player
             _inputReader.OnJumpPressed += HandleJumpPressed;
             _inputReader.OnJumpReleased += HandleJumpReleased;
             _inputReader.OnInteractPressed += HandleInteractPressed;
+            if (_hazardSensor != null)
+            {
+                _hazardSensor.OnHazardTouched += Kill;
+            }
         }
 
         private void OnDisable()
@@ -95,6 +102,11 @@ namespace EchoGame.Gameplay.Player
             _inputReader.OnJumpPressed -= HandleJumpPressed;
             _inputReader.OnJumpReleased -= HandleJumpReleased;
             _inputReader.OnInteractPressed -= HandleInteractPressed;
+            if (_hazardSensor != null)
+            {
+                _hazardSensor.OnHazardTouched -= Kill;
+            }
+
             ClearPendingInput();
         }
 

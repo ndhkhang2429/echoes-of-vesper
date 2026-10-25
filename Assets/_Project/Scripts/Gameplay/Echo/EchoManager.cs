@@ -41,6 +41,9 @@ namespace EchoGame.Gameplay.Echo
         /// <summary>Raised when an echo has replayed its whole recording.</summary>
         public event Action<EchoController> OnEchoFinished;
 
+        /// <summary>Raised when an echo touches a hazard and vanishes for the rest of the run.</summary>
+        public event Action<EchoController> OnEchoVanished;
+
         public int Count => _slots.Count;
         public int MaxEchoes { get; private set; }
         public bool IsInitialized => _factory != null;
@@ -88,6 +91,7 @@ namespace EchoGame.Gameplay.Echo
 
             EchoController echo = _factory.Get();
             echo.OnPlaybackFinished += HandleEchoFinished;
+            echo.OnVanished += HandleEchoVanished;
             _slots.Add(new EchoSlot { Echo = echo, Recording = recording, StartState = startState });
             NotifyCountChanged();
         }
@@ -136,12 +140,18 @@ namespace EchoGame.Gameplay.Echo
             EchoController echo = _slots[index].Echo;
             _slots.RemoveAt(index);
             echo.OnPlaybackFinished -= HandleEchoFinished;
+            echo.OnVanished -= HandleEchoVanished;
             _factory.Release(echo);
         }
 
         private void HandleEchoFinished(EchoController echo)
         {
             OnEchoFinished?.Invoke(echo);
+        }
+
+        private void HandleEchoVanished(EchoController echo)
+        {
+            OnEchoVanished?.Invoke(echo);
         }
 
         private void NotifyCountChanged()

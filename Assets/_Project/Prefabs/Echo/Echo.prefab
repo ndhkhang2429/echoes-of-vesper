@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3940584371969957654}
   - component: {fileID: 370135489912956954}
   - component: {fileID: 1388644694073411756}
+  - component: {fileID: 4608869144965332786}
   m_Layer: 8
   m_Name: Echo
   m_TagString: Untagged
@@ -193,3 +194,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe9efd01972c3e24fa4e8a11460aefa0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Echo.EchoController
+--- !u!114 &4608869144965332786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5066137382636661926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03d67d5984366c3408927f022ce6eab3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Actors.HazardSensor
+  _hazardLayers:
+    serializedVersion: 2
+    m_Bits: 512

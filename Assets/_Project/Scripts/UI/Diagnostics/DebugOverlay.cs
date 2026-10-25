@@ -36,6 +36,7 @@ namespace EchoGame.UI.Diagnostics
         private const float Margin = 8f;
         private const float PanelWidthFraction = 0.28f;
         private const int UnsetValue = int.MinValue;
+        private const int VanishedValue = int.MinValue + 1;
 
         private readonly StringBuilder _builder = new StringBuilder(256);
         private readonly GUIContent _content = new GUIContent();
@@ -131,10 +132,18 @@ namespace EchoGame.UI.Diagnostics
             RebuildText();
         }
 
-        /// <summary>Replay tick of echo <paramref name="index"/>, or UnsetValue once it stands still.</summary>
+        /// <summary>
+        /// Replay tick of echo <paramref name="index"/>, UnsetValue once it stands still,
+        /// or VanishedValue after it touched a hazard.
+        /// </summary>
         private int ReadEchoTick(int index)
         {
             EchoController echo = _echoManager.GetEcho(index);
+            if (echo.IsVanished)
+            {
+                return VanishedValue;
+            }
+
             return echo.IsPlaying ? echo.CurrentTick : UnsetValue;
         }
 
@@ -171,6 +180,10 @@ namespace EchoGame.UI.Diagnostics
                     if (_shownEchoTicks[i] == UnsetValue)
                     {
                         _builder.Append("done");
+                    }
+                    else if (_shownEchoTicks[i] == VanishedValue)
+                    {
+                        _builder.Append("vanished");
                     }
                     else
                     {
