@@ -59,7 +59,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
   *Xong khi:* echo đứng trên bệ giữ cửa mở cho người chơi đi qua và chạm cổng thoát.
 - [x] **1.12 Nguy hiểm và cái chết** — gai / vực; chết = kết thúc lượt và tạo echo; echo chạm nguy hiểm thì tan biến.
   *Xong khi:* hai trường hợp đều hoạt động đúng sau reset.
-- [ ] **1.13 Kiểm tra desync và chốt luật** — chạy cùng một lượt 20 lần, so vị trí cuối; quyết định có cần snapshot vị trí không; thử echo rắn và không rắn.
+- [x] **1.13 Kiểm tra desync và chốt luật** — chạy cùng một lượt 20 lần, so vị trí cuối; quyết định có cần snapshot vị trí không; thử echo rắn và không rắn.
   *Xong khi:* đã chốt hai câu hỏi mở trong GDD (echo có rắn không, có cần snapshot không) và ghi vào nhật ký quyết định.
 
 **Kiểm tra Mốc 1:** màn 1-2 dạng graybox chơi trọn vẹn được từ đầu đến cuối.
