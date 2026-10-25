@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|---|
 | 1-1 | Post Office 9 | Di chuyển, nhảy, terminal | 0 | 0 | Đường ngắn dạy điều khiển | ARC giao nhiệm vụ, Memory Fragment 1 |
 | 1-2 | First Echo | Bệ áp lực, cửa, phím F | 1 | 1 | Một bệ giữ một cửa; đứng lên bệ, bấm F, rồi đi qua khi tiếng vọng giữ bệ | ARC giải thích Echo Recorder |
-| 1-3 | Stepping Stone | Tiếng vọng làm bệ đứng | 1 | 1 | Bức tường quá cao, phải đứng lên đầu tiếng vọng (nếu chốt echo rắn) | Thấy tiếng vọng lạ chạy qua nền |
+| 1-3 | Stepping Stone | Tiếng vọng làm bệ đứng | 1 | 1 | Bức tường cao đúng 4 ô (Wren nhảy tối đa 3.5 ô, đứng trên echo thì với tới 4.5 ô), phải đứng lên đầu tiếng vọng | Thấy tiếng vọng lạ chạy qua nền |
 | 1-4 | Two Hands | Cần gạt, 2 tiếng vọng | 2 | 2 | Hai cửa nối tiếp cần hai nguồn giữ cùng lúc | Chữ trên tường: 19:47 |
 | 1-5 | Countdown | Nút hẹn giờ, logic AND | 2 | 2 | Cửa cuối cần nút hẹn giờ và bệ áp lực cùng bật; phải căn thời điểm | Kết hồi: tiếng vọng mang túi thư |
 

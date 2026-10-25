@@ -67,7 +67,8 @@ Quan sát màn chơi
 
 ### 4.5 Tương tác vật lý
 - Tiếng vọng kích hoạt bệ áp lực, nút, cần gạt giống như Wren.
-- **[CẦN QUYẾT ĐỊNH]** Tiếng vọng là vật thể rắn với Wren (Wren có thể đứng lên đầu tiếng vọng). Đề xuất: **có**, vì mở ra nhiều dạng câu đố. Chốt sau prototype.
+- Tiếng vọng **rắn từ phía trên** (chốt ở task 1.13): Wren đứng được lên đầu tiếng vọng và được chở theo khi nó di chuyển, nhưng đi xuyên qua nó từ hai bên và từ dưới lên. Wren không đẩy được tiếng vọng, nên đứng lên đầu không làm nó lệch đường.
+- Tiếng vọng chỉ đứng được lên đầu tiếng vọng **cũ hơn** nó (những tiếng vọng đã có khi Wren chơi lượt đó), nên luôn lặp lại đúng việc Wren đã làm, kể cả khi Wren từng đứng lên tiếng vọng khác.
 - Các tiếng vọng không va chạm với nhau, để giảm rủi ro lệch đồng bộ.
 - Tiếng vọng chạm nguy hiểm (laser, gai, kẻ địch) sẽ tan biến trong lượt hiện tại và xuất hiện lại ở lượt sau.
 - Kẻ địch nhắm vào mục tiêu gần nhất, dù là Wren hay tiếng vọng, nên tiếng vọng có thể làm mồi nhử.
@@ -168,6 +169,7 @@ Chi tiết từng màn ở 06_Levels.md.
 
 ## 13. Câu hỏi mở
 
-- **[CẦN QUYẾT ĐỊNH]** Tiếng vọng có rắn với Wren không (mục 4.5).
+- ~~Tiếng vọng có rắn với Wren không~~ — đã chốt 25/10/2026: rắn từ phía trên (mục 4.5).
+- ~~Có cần snapshot vị trí để chống lệch không~~ — đã chốt 25/10/2026: không cần (03_Architecture mục 6).
 - **[CẦN QUYẾT ĐỊNH]** Có hiển thị thanh thời gian lượt hay không, hay chỉ cảnh báo khi gần hết.
 - **[CẦN BỔ SUNG]** Hạn nộp đồ án và yêu cầu chấm điểm (ghi vào 07_Progress).

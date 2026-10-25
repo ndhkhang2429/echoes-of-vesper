@@ -155,12 +155,13 @@ namespace EchoGame.Gameplay.Echo
 | `Player` | 7 | Wren |
 | `Echo` | 8 | Mọi tiếng vọng |
 | `Hazard` | 9 | Vùng nguy hiểm (gai, vực; sau này laser): collider trigger + component `Hazard`. `HazardSensor` của nhân vật lọc theo layer này |
+| `EchoPlatform` | 10 | Bệ trên đầu echo (`EchoPlatform`, tạo bằng code). Có trong `PlayerMovementSO.GroundLayers` |
 
 Thành phần giải đố: cửa (`Door`) đặt layer `Ground` để mọi nhân vật va chạm và đứng được; vùng trigger (`PressurePlate`, `ExitGate`) để layer `Default`.
 
-**Thứ tự chạy `FixedUpdate`** (`[DefaultExecutionOrder]`): `LevelManager` −100 → `HazardSensor` −60 → nguồn tín hiệu (`PressurePlate`) −50 → `PlayerController` 0 → `EchoController` 50 → `CharacterMotor` 100 → `CommandRecorder` 1000. Script mới ảnh hưởng tới vật lý phải chọn chỗ trong chuỗi này.
+**Thứ tự chạy `FixedUpdate`** (`[DefaultExecutionOrder]`): `LevelManager` −100 → `EchoPlatformRules` −95 → `HazardSensor` −60 → nguồn tín hiệu (`PressurePlate`) −50 → `PlayerController` 0 → `EchoController` 50 → `CharacterMotor` 100 → `EchoPlatform` 110 → `CommandRecorder` 1000. (Sandbox: `DesyncTestRunner` −90.) Script mới ảnh hưởng tới vật lý phải chọn chỗ trong chuỗi này.
 
-Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix): tắt `Echo`×`Echo` (GDD 4.5) và tạm tắt `Echo`×`Player` cho đến khi chốt echo rắn ở task 1.13. Các cặp còn lại để bật.
+Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix): tắt `Echo`×`Echo` (GDD 4.5) và `Echo`×`Player` (thân echo không bao giờ va Wren; echo rắn là nhờ `EchoPlatform`). `EchoPlatform` chỉ bật với `Player` và `Echo`. Các cặp còn lại để bật.
 
 ## 7. Thiết lập import sprite
 

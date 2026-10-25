@@ -26,13 +26,13 @@
 - Soạn bản nháp tài liệu 01–07
 - Tạo project Unity 6.3 LTS (Universal 2D): cấu trúc thư mục, 4 asmdef, Cinemachine, Active Input Handling = Input System
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
-- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại, 1.8 Debug overlay, 1.9 Vòng đời lượt, 1.10 EchoManager, 1.11 Tín hiệu cơ bản, 1.12 Nguy hiểm và cái chết
+- Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại, 1.8 Debug overlay, 1.9 Vòng đời lượt, 1.10 EchoManager, 1.11 Tín hiệu cơ bản, 1.12 Nguy hiểm và cái chết, 1.13 Kiểm tra desync và chốt luật
 
 **Đang làm**
-- Task 1.13 Kiểm tra desync và chốt luật
+- Kiểm tra Mốc 1: màn 1-2 dạng graybox chơi trọn vẹn
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Task 1.13 theo 08_Roadmap.md, rồi kiểm tra Mốc 1 (màn 1-2 graybox)
+1. Kiểm tra Mốc 1 (màn 1-2 graybox), rồi M2 task 2.1 Animation nhân vật
 
 ## 3. Các mốc
 
@@ -107,10 +107,20 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 25/10/2026 | Nguy hiểm: layer `Hazard` (9) + vùng trigger có component `Hazard`. Nhân vật tự phát hiện bằng `HazardSensor` dùng chung (Wren và echo), hỏi `Collider2D.Overlap` mỗi tick ở `DefaultExecutionOrder(-60)`, không dùng `OnTriggerEnter2D` | Mỗi nhân vật một truy vấn thay vì mỗi gai một truy vấn (gai bằng Tilemap sau này không cần code thêm); tất định sau reset; chết trong `FixedUpdate` nên command Stop mang đúng tick |
 | 25/10/2026 | Echo chạm nguy hiểm: ẩn GameObject đến hết lượt, giữ bản ghi, lượt sau hiện lại từ tick 0 (GDD 4.5). Echo của lượt chết tan biến đúng tick Wren chết | Echo tan biến thì không còn đè bệ; hiệu ứng tan biến làm cùng #5 |
 | 25/10/2026 | Gai graybox: collider 0.75 × 0.75 so với sprite (dễ tính với người chơi); vực = vùng `Hazard` rộng dưới khe, không có sprite | Tránh chết oan khi chạm mép; vực vẽ ô đỏ trong Scene nhờ gizmo |
+| 25/10/2026 | **Không dùng snapshot vị trí** để chống lệch echo (chốt câu hỏi mở GDD). Giữ `DesyncTestRunner` trong Sandbox làm bài test hồi quy | Phát lại 20 lần, so từng tick với đường đi gốc của Wren: lệch 0.000 px (lượt 621 tick có bệ + cửa, lượt chết vì gai, lượt đứng trên echo). Kéo echo về đường cũ trái GDD 4.4 |
+| 25/10/2026 | **Echo rắn từ phía trên** (chốt câu hỏi mở GDD 4.5): bệ Kinematic `EchoPlatform` trên đầu echo (layer 10), Wren đáp được khi chân ở trên mặt bệ, xuyên qua từ hai bên và từ dưới; Wren không đẩy được echo; echo đang di chuyển chở Wren theo | Mở ra dạng câu đố "bậc thang" (màn 1-3) mà echo vẫn tất định; xuyên ngang để echo không chặn đường hay kẹp Wren |
+| 25/10/2026 | Echo chỉ đứng lên echo **cũ hơn** nó, không đứng lên chính nó hay echo mới hơn | Đúng những echo đã có khi Wren chơi lượt đó, nên echo lặp lại chính xác cả khi Wren từng đứng trên echo khác. Echo cũ bị thay (FIFO) thì echo sau có thể đi lệch, đúng GDD 4.4 |
+| 25/10/2026 | `RunEndReason.DebugReplay` + `LevelManager.RequestDebugReplay()`: bỏ lượt, giữ nguyên echo (chỉ dùng cho công cụ dev) | Cần phát lại cùng echo nhiều lần để test desync |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 25/10/2026
+- Làm được: task 1.13 Kiểm tra desync và chốt luật (`DesyncTestRunner` trong Sandbox, `RunEndReason.DebugReplay`; `EchoPlatform` + `EchoPlatformRules`, `IMovingGround`, motor bỏ qua mặt đất bị ignore và chạy theo mặt đất di chuyển; layer `EchoPlatform` 10). Test desync PASS 20/20, lệch 0.000 px: lượt 621 tick (bệ + cửa), lượt chết vì gai (tan biến đúng tick), lượt Wren đứng lên echo 1 (echo 2 lặp lại, 200 tick).
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5 (không snapshot, echo rắn từ phía trên, echo chỉ đứng lên echo cũ hơn).
+- Buổi sau: kiểm tra Mốc 1 (màn 1-2 graybox).
 
 ### 25/10/2026
 - Làm được: task 1.12 Nguy hiểm và cái chết (layer `Hazard`, `HazardSensor` trên Wren và prefab Echo, component `Hazard`, prefab `Spike` / `Pit` trong `Prefabs/Hazards`; `EchoController.Vanish()`, `EchoManager.OnEchoVanished`; overlay hiện `vanished`; `EchoDriftProbe` so vị trí + tick lúc chết với lúc echo tan biến; bỏ `KillZoneTest`). Trong Sandbox: chạm gai hoặc rơi vực → Wren chết, thành echo; echo tan biến đúng tick Wren chết (vd. tick 441 = 441, lệch 0.000 px); lượt sau echo hiện lại; thử cả F, Q, R, nhiều echo và echo đang đè bệ.
@@ -206,4 +216,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 5 | Echo bị thay (FIFO), bị xoá (Q / R) hoặc chạm nguy hiểm (`Vanish()`) biến mất ngay, chưa có hiệu ứng tan biến (GDD 4.3, 4.5). Làm cùng shader echo (`sg_EchoGlitch`) ở giai đoạn art / juice | Thấp | Mở |
 | 6 | Cửa đóng khi có nhân vật đứng trong khung cửa: vật lý đẩy nhân vật ra theo hướng khó đoán (vẫn tất định). Quyết định khi thiết kế màn thật: chặn cửa đóng khi có người, hoặc giết như bị kẹp | Thấp | Mở |
 | 7 | Chưa có prefab `LevelRig` (LevelManager + camera + cổng thoát) theo 04 mục 6; `ExitGate` trong scene phải tự gán `LevelManager`. Làm khi dựng màn 1-2 thật | Thấp | Mở |
+| 8 | Bệ `EchoPlatform` đi theo vị trí dự đoán của echo; tick echo va vào tường / đáp đất, bệ lệch 1 tick rồi bắt kịp (Wren đang đứng trên có thể rung nhẹ). Chưa thử Wren bị kẹp giữa echo đang nhảy lên và trần. Xem lại khi có level thật | Thấp | Mở |
 
