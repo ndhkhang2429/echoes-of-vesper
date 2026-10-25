@@ -11,7 +11,9 @@ namespace EchoGame.Gameplay.Level
         /// <summary>R: every echo is removed and the level starts over from run 1.</summary>
         RestartPressed,
         /// <summary>Wren reached the exit gate. The level is finished; the run never becomes an echo.</summary>
-        LevelCompleted
+        LevelCompleted,
+        /// <summary>Dev tool (desync test): this run is thrown away and the echoes stay as they are.</summary>
+        DebugReplay
     }
 
     public static class RunEndReasonExtensions

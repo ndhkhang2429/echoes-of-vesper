@@ -168,6 +168,15 @@ namespace EchoGame.Gameplay.Level
             ChangeState(CompletedState);
         }
 
+        /// <summary>
+        /// Dev tool for the desync test (task 1.13): throws the current run away without
+        /// touching the echoes, so the next run replays exactly the same echoes again.
+        /// </summary>
+        public void RequestDebugReplay()
+        {
+            RequestDiscardRun(RunEndReason.DebugReplay);
+        }
+
         /// <summary>Stores why and how many ticks later the current run ends.</summary>
         internal void SetEndRequest(RunEndReason reason, int delayTicks)
         {
@@ -261,6 +270,9 @@ namespace EchoGame.Gameplay.Level
                     break;
                 case RunEndReason.RestartPressed:
                     _echoManager.Clear();
+                    break;
+                case RunEndReason.DebugReplay:
+                    // Same echoes again, nothing added or removed.
                     break;
                 default:
                     // Each echo keeps the state its own run started from.
