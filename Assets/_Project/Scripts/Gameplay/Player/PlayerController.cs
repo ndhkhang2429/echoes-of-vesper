@@ -33,6 +33,7 @@ namespace EchoGame.Gameplay.Player
 
         private CharacterMotor _motor;
         private HazardSensor _hazardSensor;
+        private CharacterAnimator _characterAnimator;
         private PlayerState _currentState;
         private MoveCommand _lastMove;
         private MotorSnapshot _spawnState;
@@ -72,6 +73,7 @@ namespace EchoGame.Gameplay.Player
         {
             _motor = GetComponent<CharacterMotor>();
             TryGetComponent(out _hazardSensor);
+            TryGetComponent(out _characterAnimator);
 
             IdleState = new PlayerIdleState(this);
             RunState = new PlayerRunState(this);
@@ -229,6 +231,11 @@ namespace EchoGame.Gameplay.Player
             _currentState.Exit();
             _currentState = next;
             _currentState.Enter();
+            if (_characterAnimator != null)
+            {
+                _characterAnimator.SetHurt(_currentState == DeadState);
+            }
+
             OnStateChanged?.Invoke(_currentState.Id);
         }
 

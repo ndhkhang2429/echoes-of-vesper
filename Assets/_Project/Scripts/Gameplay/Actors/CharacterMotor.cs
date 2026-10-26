@@ -140,11 +140,12 @@ namespace EchoGame.Gameplay.Actors
             _jumpBufferTicksLeft = snapshot.JumpBufferTicksLeft;
             FacingDirection = snapshot.FacingDirection;
 
-            // Recomputed at the start of the next tick.
-            IsGrounded = false;
-            GroundVelocity = Vector2.zero;
             _groundCollider = null;
             _groundMover = null;
+            // Check the ground right away, so listeners that run before this motor's next tick
+            // (PlayerController) do not see one tick of "in the air" after a reset (backlog #4).
+            // The next tick checks again, so replays are unchanged.
+            UpdateGrounded();
         }
 
         private void UpdateGrounded()
