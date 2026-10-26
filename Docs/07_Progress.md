@@ -29,6 +29,7 @@
 - Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại, 1.8 Debug overlay, 1.9 Vòng đời lượt, 1.10 EchoManager, 1.11 Tín hiệu cơ bản, 1.12 Nguy hiểm và cái chết, 1.13 Kiểm tra desync và chốt luật
 - Kiểm tra Mốc 1: màn 1-2 "First Echo" graybox chơi trọn vẹn (25/10/2026)
 - Task 2.1 Animation nhân vật (26/10/2026)
+- Task 2.2 Tilemap Khu 1 (26/10/2026)
 
 **Đang làm**
 - M2 task 2.2 Tilemap Khu 1
@@ -120,10 +121,19 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 26/10/2026 | Animation điều khiển bằng code theo motor (`CharacterAnimator`, `Animator.Play`, không transition), dùng chung cho Wren và echo; Hurt khi Wren ở state Dead; chạy/đứng tính theo vận tốc so với mặt đất | Echo không có `PlayerController`; pixel art đổi frame gọn; đứng yên trên echo đang chạy vẫn là Idle |
 | 26/10/2026 | `RestoreSnapshot()` kiểm tra mặt đất ngay sau khi dịch chuyển (sửa #4) | Wren không còn ở Fall 1 tick sau reset; motor vẫn tính lại ở tick kế nên phát lại không đổi (desync test PASS) |
 | 26/10/2026 | Bỏ `PlayerStateDebugView` khỏi `TestMotor` (Sandbox) | Animation đã thể hiện state; SpriteRenderer không còn ở gốc |
+| 26/10/2026 | Mặt đất Khu 1 là Rule Tile `tile_undercity_ground`: ruột `tileset_2`, mặt trên `tileset_13` khi phía trên trống; collider Grid | Tileset Warped City không có bộ tile mặt đất; hai ô này nối liền và có viền sáng dễ đọc |
+| 26/10/2026 | Mặt tiền nhà vẽ trên Tilemap `Decor` riêng, không collider | Trang trí không được ảnh hưởng va chạm và câu đố |
+| 26/10/2026 | Chuyển graybox sang tile thật bằng `TileSwapWindow` (thay tile tại chỗ), không tô lại | Giữ nguyên bố cục và collider đã chơi thử |
+| 26/10/2026 | `ParallaxLayer` cập nhật trong `beginCameraRendering`, làm tròn pixel; 2 lớp nền gần làm tối | Không trễ 1 khung so với Cinemachine, không rung; nền không lẫn với mặt đất |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 26/10/2026
+- Làm được: task 2.2 Tilemap Khu 1. Sorting Layer Background / Foreground; palette `pal_Undercity`; Rule Tile `tile_undercity_ground`; công cụ Swap Tile, đổi Level_1-2 sang tile thật; Tilemap `Decor`; `ParallaxLayer` + prefab `Background_Undercity` 3 lớp. Chơi thử Level_1-2 với echo: bình thường.
+- Vấn đề gặp phải: nền đen trong Game view vì `Global Light 2D` chỉ chiếu layer `Default` (sửa: Target Sorting Layers = All trong prefab LevelRig).
+- Quyết định mới: xem mục 5 (Rule Tile, Decor, Swap Tile, parallax).
+- Buổi sau: M2 task 2.3 Camera.
 
 ### 26/10/2026
 - Làm được: task 2.1 Animation nhân vật. Pivot sprite Wren, object con `Visual` trong prefab Wren và Echo, collider 0.75 × 2.875; 5 clip + `ac_Wren`; `CharacterAnimator`; Hurt khi chết; sửa #4 trong `RestoreSnapshot`. Chơi thử Level_1-2: Wren và echo chạy, nhảy, rơi, quay mặt đúng; Wren đứng được trên đầu echo. Desync test PASS.
@@ -238,4 +248,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 6 | Cửa đóng khi có nhân vật đứng trong khung cửa: vật lý đẩy nhân vật ra theo hướng khó đoán (vẫn tất định). Quyết định khi thiết kế màn thật: chặn cửa đóng khi có người, hoặc giết như bị kẹp | Thấp | Mở |
 | 7 | Chưa có prefab `LevelRig` (LevelManager + camera + cổng thoát) theo 04 mục 6; `ExitGate` trong scene phải tự gán `LevelManager`. Làm khi dựng màn 1-2 thật | Thấp | Đã sửa 25/10/2026 (prefab `LevelRig`, chứa cả Wren và ExitGate) |
 | 8 | Bệ `EchoPlatform` đi theo vị trí dự đoán của echo; tick echo va vào tường / đáp đất, bệ lệch 1 tick rồi bắt kịp (Wren đang đứng trên có thể rung nhẹ). Chưa thử Wren bị kẹp giữa echo đang nhảy lên và trần. Xem lại khi có level thật | Thấp | Mở |
+| 9 | Màn 1-2 chỉ rộng 1 màn hình, camera đứng yên nên parallax mới thử bằng cách kéo camera tay. Kiểm tra lại khi Cinemachine theo Wren (task 2.3) | Thấp | Mở |
 

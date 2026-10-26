@@ -142,7 +142,12 @@ namespace EchoGame.Gameplay.Echo
 
 - `Boot` là scene đầu tiên trong Build Settings; khởi tạo dịch vụ rồi load `MainMenu`.
 - Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, ExitGate và Wren (prefab lồng `Prefabs/Player/Wren`). Trong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và camera; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
-- Địa hình graybox: `Grid` ở (0, 0) với Tilemap `Ground` (layer `Ground`, Order in Layer −10, `TilemapCollider2D` Composite Operation = Merge, `CompositeCollider2D` Polygons, Rigidbody 2D Static). Tile Palette tên `pal_<tên>`, tile tên `tile_<tên>`, cả hai trong `Art/Tiles`. Bệ, cửa và các thành phần giải đố đặt ngoài LevelRig, vị trí gõ số theo lưới (tâm ô = số nguyên + 0.5).
+- Địa hình: `Grid` ở (0, 0) trong scene (không nằm trong LevelRig) với 2 Tilemap:
+  - `Ground`: layer `Ground`, Order in Layer −10, `TilemapCollider2D` Composite Operation = Merge, `CompositeCollider2D` Polygons, Rigidbody 2D Static. Graybox dùng `tile_graybox_block`; khi trang trí, đổi sang `tile_undercity_ground` bằng EchoGame → Tiles → Swap Tile (không tô lại, để collider giữ nguyên).
+  - `Decor`: mặt tiền nhà, cửa sổ, ống…; Sorting Layer `Default`, Order −20, **không collider**.
+- Tile Palette tên `pal_<tên>`, tile tự tạo tên `tile_<tên>`, cả hai trong `Art/Tiles`. Ngoại lệ: tile do Unity sinh từ tileset gốc nằm trong thư mục con (`Art/Tiles/Undercity/`) và giữ tên sprite gốc (`tileset_N`).
+- Bệ, cửa và các thành phần giải đố đặt ngoài LevelRig, vị trí gõ số theo lưới (tâm ô = số nguyên + 0.5).
+- Nền parallax: prefab theo khu (`Prefabs/Level/Background_Undercity`), đặt trong scene mỗi màn.
 - Đối tượng cần trở lại trạng thái đầu mỗi lượt thì implement `IResettable` (`EchoGame.Gameplay.Level`); `RestoreState()` chỉ đặt lại trạng thái, không phát command và không phát event gameplay.
 - Level data dùng trong Sandbox đặt tên `Level_Test_<tên>` (vd. `Level_Test_Sandbox`).
 - Để test một màn trực tiếp: Editor script tự load Boot trước khi vào Play mode.
@@ -157,6 +162,8 @@ namespace EchoGame.Gameplay.Echo
 | `Echo` | 8 | Mọi tiếng vọng |
 | `Hazard` | 9 | Vùng nguy hiểm (gai, vực; sau này laser): collider trigger + component `Hazard`. `HazardSensor` của nhân vật lọc theo layer này |
 | `EchoPlatform` | 10 | Bệ trên đầu echo (`EchoPlatform`, tạo bằng code). Có trong `PlayerMovementSO.GroundLayers` |
+
+**Sorting Layer** (thứ tự vẽ, từ sau ra trước): `Background` (nền parallax: Far −30, Mid −20, Near −10) → `Default` (Decor −20, Ground −10, nhân vật và giải đố) → `Foreground` (tiền cảnh, chưa dùng). Khi thêm Sorting Layer mới phải tick nó trong **Target Sorting Layers** của `Global Light 2D` (prefab LevelRig, hiện để All), nếu không sprite Lit ở layer đó sẽ đen.
 
 Thành phần giải đố: cửa (`Door`) đặt layer `Ground` để mọi nhân vật va chạm và đứng được; vùng trigger (`PressurePlate`, `ExitGate`) để layer `Default`.
 

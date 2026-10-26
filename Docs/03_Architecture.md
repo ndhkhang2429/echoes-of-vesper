@@ -65,6 +65,7 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 | `Puzzle/` | `SignalSource`, `SignalReceiver`, `ActivationLogicSO` (+ `AndActivationLogicSO`, `OrActivationLogicSO`, `ToggleActivationLogicSO`) | Hệ thống tín hiệu (mục 8). Nguồn và bộ nhận đều implement `IResettable` |
 | `Puzzle/` | `PressurePlate`, `Door`, `ExitGate` (đã có); `Lever`, `TimedButton`, `MovingPlatform`, `LaserBarrier` (sau) | Thành phần giải đố. Prefab trong `Prefabs/Puzzle` |
 | `Hazards/` | `Hazard` | Gai, vực: vùng trigger layer `Hazard`. Không có logic, chỉ kiểm tra thiết lập (trigger + layer) và vẽ ô đỏ trong Scene. Prefab `Prefabs/Hazards/Spike`, `Pit`. Xem mục 6 |
+| `Environment/` | `ParallaxLayer` | Lớp nền đi theo camera một phần (`Follow` X/Y: 0 = đứng yên theo thế giới, 1 = dính camera). SpriteRenderer Draw Mode = Tiled, rộng hơn màn hình; lặp ngang bằng cách nhảy lùi một bề rộng sprite. Cập nhật trong `RenderPipelineManager.beginCameraRendering` (sau mọi `LateUpdate`, kể cả Cinemachine) và làm tròn theo pixel. Chỉ hiển thị, không ảnh hưởng vật lý hay echo |
 | `Enemies/` | `EnemyBrain`, các state, `TargetSelector` | AI kẻ địch |
 | `Narrative/` | `TerminalTrigger`, `DialogueSO`, `MemoryFragmentSO` | Nội dung cốt truyện |
 

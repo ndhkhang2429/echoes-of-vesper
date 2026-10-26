@@ -21,12 +21,20 @@ Không dùng: bản trả phí trên Unity Asset Store, các bộ sưu tập tr�
 ### Môi trường (`ENVIRONMENT/`)
 | File | Kích thước | Ghi chú |
 |---|---|---|
-| `tileset.png` | 384 × 256 | 24 × 16 ô 16×16; cắt Multiple, Grid 16×16 |
+| `tileset.png` | 384 × 256 | 24 × 16 ô 16×16; cắt Multiple, Grid 16×16 (107 ô). **Không có bộ tile mặt đất có viền/góc**, chỉ có mảnh mặt tiền (cửa sổ, cửa cuốn, ống, thang, terminal, cửa phát sáng, bục nổi 3 ô). Mặt đất dùng `tileset_2` (tối đặc, ruột) + `tileset_13` (phiến viền xanh lơ, mặt trên) qua Rule Tile `tile_undercity_ground` |
 | `background/skyline-a.png`, `skyline-b.png` | 128 × 240 | Lớp xa nhất |
 | `background/buildings-bg.png` | 144 × 124 | Lớp giữa |
 | `background/near-buildings-bg.png` | 493 × 209 | Lớp gần |
 | `props/` tĩnh | — | antenna, banner-arrow, banner-floor, banner-open, banner-small, banners, control-box-1/2/3, hotel-sign |
 | `props/` động | — | banner-big (4), banner-coke (3), banner-neon (4), banner-scroll (4), banner-side (4), banner-sushi (3), monitorface (4) |
+
+Nền parallax Khu 1 (prefab `Background_Undercity`, Mesh Type của 3 ảnh = Full Rect để dùng Draw Mode Tiled):
+
+| Lớp | Ảnh | Follow | Màu |
+|---|---|---|---|
+| `BG_Far` | `skyline-a` | 0.9 | `FFFFFF` |
+| `BG_Mid` | `buildings-bg` | 0.7 | `9696B9` |
+| `BG_Near` | `near-buildings-bg` | 0.45 | `696987` (làm tối để mặt đất nổi rõ) |
 
 ### Nhân vật chính — Wren (`SPRITES/player/`)
 Mỗi frame là một file riêng, kích thước **71 × 67**.
