@@ -44,6 +44,18 @@ Mỗi frame là một file riêng, kích thước **71 × 67**.
 
 Không có animation chết, tương tác, tiếp đất → xử lý bằng shader và code (mục 5).
 
+Đã dựng (task 2.1, `Art/Animations/Wren/`, controller `ac_Wren` dùng chung cho Wren và echo):
+
+| Clip | Frame | Samples | Loop |
+|---|---|---|---|
+| `anim_Wren_Idle` | idle-1 … 4 | 8 | Có |
+| `anim_Wren_Run` | run-1 … 8 | 12 | Có |
+| `anim_Wren_Jump` | jump-1 … 3 | 12 | Không |
+| `anim_Wren_Fall` | jump-4 | — | Không |
+| `anim_Wren_Hurt` | hurt | — | Không |
+
+Thân Wren cao khoảng 46–51 px (≈3 ô), nên collider là 0.75 × 2.875 ô.
+
 ### Kẻ địch và hiệu ứng (`SPRITES/misc/`)
 | Thư mục | Frame | Kích thước | Dùng cho |
 |---|---|---|---|

@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 25/10/2026
+> Lần cập nhật gần nhất: 26/10/2026
 
 ---
 
@@ -28,12 +28,13 @@
 - Git + LFS, repo GitHub private `echoes-of-vesper`, nhánh `main`
 - Task 0.1–0.4 (asset, preset, Pixel Perfect) và 1.1 Event Channel, 1.2 Input, 1.3 Command, 1.4 CharacterMotor, 1.5 PlayerController, 1.6 Ghi lại, 1.7 Phát lại, 1.8 Debug overlay, 1.9 Vòng đời lượt, 1.10 EchoManager, 1.11 Tín hiệu cơ bản, 1.12 Nguy hiểm và cái chết, 1.13 Kiểm tra desync và chốt luật
 - Kiểm tra Mốc 1: màn 1-2 "First Echo" graybox chơi trọn vẹn (25/10/2026)
+- Task 2.1 Animation nhân vật (26/10/2026)
 
 **Đang làm**
-- M2 task 2.1 Animation nhân vật
+- M2 task 2.2 Tilemap Khu 1
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.1 Animation nhân vật
+1. M2 task 2.2 Tilemap Khu 1
 
 ## 3. Các mốc
 
@@ -114,10 +115,21 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 25/10/2026 | Prefab `LevelRig` chứa luôn Wren (prefab lồng) cùng LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, ExitGate | Mọi tham chiếu giữa chúng nằm trong prefab; màn mới chỉ kéo LevelRig vào, gán LevelData, dời Wren và cổng thoát |
 | 25/10/2026 | Địa hình graybox vẽ bằng Tilemap (`pal_GrayBox`, `tile_graybox_block`), `TilemapCollider2D` Merge + `CompositeCollider2D` Polygons, layer `Ground`. Lưới (Grid) luôn ở (0, 0) | Vẽ màn nhanh, collider liền một khối nên không vướng khe giữa các ô; cùng quy trình với Rule Tile ở task 2.2 |
 | 25/10/2026 | `RunEndReason.DebugReplay` + `LevelManager.RequestDebugReplay()`: bỏ lượt, giữ nguyên echo (chỉ dùng cho công cụ dev) | Cần phát lại cùng echo nhiều lần để test desync |
+| 26/10/2026 | Collider Wren và echo khớp thân sprite: 0.75 × 2.875 ô (trước là 1 × 1 graybox); giữ độ nhảy 3.5 ô. Wren trong scene đặt ở Y = mặt sàn + 1.4375 | Sprite Warped City cao ≈3 ô; collider 1 ô làm đầu xuyên trần và lọt khe 1 ô. Màn 1-2 vẫn chơi được (cửa cao 4 ô) |
+| 26/10/2026 | Sprite Wren: Single, pivot ở giữa hai bàn chân (0.5211, 0); hình ở object con `Visual` dời xuống nửa collider | Lật hình không lệch, chân khớp đáy collider; đổi collider không phải import lại sprite |
+| 26/10/2026 | Animation điều khiển bằng code theo motor (`CharacterAnimator`, `Animator.Play`, không transition), dùng chung cho Wren và echo; Hurt khi Wren ở state Dead; chạy/đứng tính theo vận tốc so với mặt đất | Echo không có `PlayerController`; pixel art đổi frame gọn; đứng yên trên echo đang chạy vẫn là Idle |
+| 26/10/2026 | `RestoreSnapshot()` kiểm tra mặt đất ngay sau khi dịch chuyển (sửa #4) | Wren không còn ở Fall 1 tick sau reset; motor vẫn tính lại ở tick kế nên phát lại không đổi (desync test PASS) |
+| 26/10/2026 | Bỏ `PlayerStateDebugView` khỏi `TestMotor` (Sandbox) | Animation đã thể hiện state; SpriteRenderer không còn ở gốc |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+
+### 26/10/2026
+- Làm được: task 2.1 Animation nhân vật. Pivot sprite Wren, object con `Visual` trong prefab Wren và Echo, collider 0.75 × 2.875; 5 clip + `ac_Wren`; `CharacterAnimator`; Hurt khi chết; sửa #4 trong `RestoreSnapshot`. Chơi thử Level_1-2: Wren và echo chạy, nhảy, rơi, quay mặt đúng; Wren đứng được trên đầu echo. Desync test PASS.
+- Vấn đề gặp phải: clip tạo mới mặc định 60 samples nên animation chạy quá nhanh (sửa: đặt Samples trước rồi thả lại sprite; Idle 8, Run 12, Jump 12).
+- Quyết định mới: xem mục 5 (kích thước collider, pivot, animation theo motor, sửa #4).
+- Buổi sau: M2 task 2.2 Tilemap Khu 1. Nhắc: task 2.3 quyết định lại độ phân giải 320 × 180.
 
 ### 25/10/2026
 - Làm được: Kiểm tra Mốc 1. Prefab `Wren` (Prefabs/Player), `PressurePlate`, `Door` (Prefabs/Puzzle, Door đổi sang layer `Ground`), `LevelRig` (Prefabs/Level); `Level_1-2` (Data/Levels: id `1-02`, "First Echo", 1 echo, par 1); scene `Levels/Level_1-2` dựng bằng Tilemap. Chơi thử: không qua được cửa nếu không có echo; đứng trên bệ, bấm F, lượt 2 echo giữ bệ, Wren qua cửa → `Completed`.
@@ -221,7 +233,7 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 1 | `EchoGame.Editor.asmdef` exclude Editor thay vì include Editor | Trung bình | Đã sửa 23/10/2026 |
 | 2 | Chưa test binding tay cầm trên thiết bị thật (không có tay cầm) | Thấp | Mở |
 | 3 | Sandbox đo lệch echo sai 1 tick khi lượt kết thúc do chết (vị trí Wren chụp trong callback va chạm, echo chạy thêm tick của command Stop). Task 1.9: `LevelManager` kết thúc lượt và so vị trí ở cùng một tick | Thấp | Đã sửa 24/10/2026 (task 1.9, đo lại 0.000 px) |
-| 4 | Sau reset (và lúc vào màn), Wren ở state Fall 1 tick trước khi về Idle vì `IsGrounded` chỉ được tính lại trong `FixedUpdate` của motor. Sửa khi làm animation (task 2.1), vd. lưu `IsGrounded` trong `MotorSnapshot` | Thấp | Mở |
+| 4 | Sau reset (và lúc vào màn), Wren ở state Fall 1 tick trước khi về Idle vì `IsGrounded` chỉ được tính lại trong `FixedUpdate` của motor. Sửa khi làm animation (task 2.1), vd. lưu `IsGrounded` trong `MotorSnapshot` | Thấp | Đã sửa 26/10/2026 (task 2.1: `RestoreSnapshot()` kiểm tra mặt đất ngay; lúc vào màn Wren chưa reset nên vẫn có thể Fall 1 tick đầu tiên, không thấy được) |
 | 5 | Echo bị thay (FIFO), bị xoá (Q / R) hoặc chạm nguy hiểm (`Vanish()`) biến mất ngay, chưa có hiệu ứng tan biến (GDD 4.3, 4.5). Làm cùng shader echo (`sg_EchoGlitch`) ở giai đoạn art / juice | Thấp | Mở |
 | 6 | Cửa đóng khi có nhân vật đứng trong khung cửa: vật lý đẩy nhân vật ra theo hướng khó đoán (vẫn tất định). Quyết định khi thiết kế màn thật: chặn cửa đóng khi có người, hoặc giết như bị kẹp | Thấp | Mở |
 | 7 | Chưa có prefab `LevelRig` (LevelManager + camera + cổng thoát) theo 04 mục 6; `ExitGate` trong scene phải tự gán `LevelManager`. Làm khi dựng màn 1-2 thật | Thấp | Đã sửa 25/10/2026 (prefab `LevelRig`, chứa cả Wren và ExitGate) |

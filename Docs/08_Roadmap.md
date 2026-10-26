@@ -66,7 +66,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 
 ## M2 — Vertical slice: Khu 1 hoàn chỉnh
 
-- [ ] **2.1 Animation nhân vật** — cắt spritesheet, Animator, animation chạy theo state của motor.
+- [x] **2.1 Animation nhân vật** — cắt spritesheet, Animator, animation chạy theo state của motor.
 - [ ] **2.2 Tilemap Khu 1** — Tile Palette, Rule Tile từ Warped City, background parallax 3 lớp.
 - [ ] **2.3 Camera** — Cinemachine theo người chơi, extension Pixel Perfect, confiner theo biên màn.
 - [ ] **2.4 Hình ảnh echo** — Shader Graph phát sáng / glitch, shader dissolve khi tan biến.

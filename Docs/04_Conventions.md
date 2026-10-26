@@ -178,6 +178,12 @@ Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix)
 
 Spritesheet: Sprite Mode = Multiple, cắt bằng Sprite Editor theo ô. Gom sprite theo khu vực vào **Sprite Atlas**.
 
+Nhân vật có mỗi frame là một file (Wren, 71 × 67): Sprite Mode = Single, **Pivot = Custom ở giữa hai bàn chân** (Wren: X `0.5211`, Y `0`, tức cột pixel 37, hàng dưới cùng), để lật trái/phải không lệch và chân khớp đáy collider.
+
+**Prefab nhân vật** (Wren, Echo): gốc chứa Rigidbody2D, BoxCollider2D (tâm collider = gốc; Wren 0.75 × 2.875), motor và các script; hình nằm ở object con `Visual` (SpriteRenderer + Animator, Position Y = −nửa chiều cao collider). `CharacterAnimator` ở gốc trỏ tới Animator và SpriteRenderer của `Visual`. Đổi collider thì chỉ dời `Visual`, không import lại sprite.
+
+**Animation:** clip `anim_<Đối tượng>_<Hành động>` và controller `ac_<đối tượng>` trong `Art/Animations/<Đối tượng>/`. Đặt **Samples** của clip trước khi thả sprite vào timeline (Unity mặc định 60). Tên state trong controller phải đúng tên `CharacterAnimator` gọi: `Idle`, `Run`, `Jump`, `Fall`, `Hurt`. Không cần transition.
+
 ## 8. Git
 
 - `.gitignore` chuẩn cho Unity (bỏ `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Build/`).
