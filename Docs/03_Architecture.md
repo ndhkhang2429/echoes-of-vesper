@@ -76,6 +76,11 @@ HUD, menu, hộp thoại, màn hình kết quả, nhật ký. Dùng **MVP** cho 
 |---|---|---|
 | `Diagnostics/` | `DebugOverlay` | Khung chữ IMGUI góc trên trái (chỉ bản Editor / Development build): trạng thái lượt, tick, số command, state của Wren, tick của echo. F3 bật/tắt. Chỉ đọc dữ liệu gameplay nên không gây lệch echo |
 
+### Editor (`EchoGame.Editor`)
+| Thư mục | Thành phần | Vai trò |
+|---|---|---|
+| `Tiles/` | `TileSwapWindow` | Menu EchoGame → Tiles → Swap Tile: thay mọi ô của một tile bằng tile khác trên một Tilemap (có Undo). Dùng để chuyển màn từ graybox sang tile thật mà không phải tô lại |
+
 ## 4. Bảng design pattern
 
 | Pattern | Dùng ở đâu | Vì sao |
@@ -90,6 +95,7 @@ HUD, menu, hộp thoại, màn hình kết quả, nhật ký. Dùng **MVP** cho 
 | **Animation theo motor** | `CharacterAnimator` gọi `Animator.Play(state)` khi trạng thái hiển thị đổi; Animator Controller chỉ chứa clip, không có transition | Echo không có `PlayerController` nhưng có motor, nên một script dùng cho cả hai; pixel art đổi frame tức thì, không trộn |
 | **Service Locator** | Audio, Save, Scene | Truy cập dịch vụ toàn cục mà không dùng Singleton |
 | **MVP** | UI | Tách hiển thị khỏi logic |
+
 
 ## 5. Interface cốt lõi (phác thảo)
 
