@@ -141,7 +141,7 @@ namespace EchoGame.Gameplay.Echo
 ## 6. Scene
 
 - `Boot` là scene đầu tiên trong Build Settings; khởi tạo dịch vụ rồi load `MainMenu`.
-- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, ExitGate và Wren (prefab lồng `Prefabs/Player/Wren`). Trong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và camera; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
+- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, ExitGate, FollowCamera (Cinemachine) và Wren (prefab lồng `Prefabs/Player/Wren`).. TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
 - Địa hình: `Grid` ở (0, 0) trong scene (không nằm trong LevelRig) với 2 Tilemap:
   - `Ground`: layer `Ground`, Order in Layer −10, `TilemapCollider2D` Composite Operation = Merge, `CompositeCollider2D` Polygons, Rigidbody 2D Static. Graybox dùng `tile_graybox_block`; khi trang trí, đổi sang `tile_undercity_ground` bằng EchoGame → Tiles → Swap Tile (không tô lại, để collider giữ nguyên).
   - `Decor`: mặt tiền nhà, cửa sổ, ống…; Sorting Layer `Default`, Order −20, **không collider**.
@@ -162,6 +162,7 @@ namespace EchoGame.Gameplay.Echo
 | `Echo` | 8 | Mọi tiếng vọng |
 | `Hazard` | 9 | Vùng nguy hiểm (gai, vực; sau này laser): collider trigger + component `Hazard`. `HazardSensor` của nhân vật lọc theo layer này |
 | `EchoPlatform` | 10 | Bệ trên đầu echo (`EchoPlatform`, tạo bằng code). Có trong `PlayerMovementSO.GroundLayers` |
+| `CameraBounds` | 11 | Biên camera của màn (`BoxCollider2D` trigger cho `CinemachineConfiner2D`). Tắt mọi va chạm trong Physics 2D → Layer Collision Matrix |
 
 **Sorting Layer** (thứ tự vẽ, từ sau ra trước): `Background` (nền parallax: Far −30, Mid −20, Near −10) → `Default` (Decor −20, Ground −10, nhân vật và giải đố) → `Foreground` (tiền cảnh, chưa dùng). Khi thêm Sorting Layer mới phải tick nó trong **Target Sorting Layers** của `Global Light 2D` (prefab LevelRig, hiện để All), nếu không sprite Lit ở layer đó sẽ đen.
 

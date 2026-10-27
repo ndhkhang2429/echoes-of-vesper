@@ -62,6 +62,7 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 | `Level/` | `LevelDataEventChannelSO` | Kênh sự kiện mang `LevelDataSO` (`EVT_LevelCompleted`); nằm ở Gameplay vì Core không biết `LevelDataSO` |
 | `Level/` | `LevelDataSO` | Dữ liệu một màn: `levelId`, `displayName`, `maxEchoes` (1–4), `par`, `maxRunDuration`. Tạo qua Create → EchoGame → Level → Level Data |
 | `Level/` | `IResettable`, `ResetRegistry` | Lưu và khôi phục trạng thái màn. `ResetRegistry` là class C# thường, quét scene **một lần** lúc load (kể cả object đang tắt) nên đối tượng chỉ cần implement `IResettable`, không cần đăng ký tay |
+| `Level/` | `CameraRig` | Nối sự kiện màn với camera Cinemachine: `EVT_RunStarted` → `PreviousStateIsValid = false` (camera cắt thẳng về Wren, không trôi qua màn); `EVT_PlayerDied` → `CinemachineImpulseSource.GenerateImpulse()` (rung nhẹ). Chỉ hiển thị, không ảnh hưởng vật lý hay echo |
 | `Puzzle/` | `SignalSource`, `SignalReceiver`, `ActivationLogicSO` (+ `AndActivationLogicSO`, `OrActivationLogicSO`, `ToggleActivationLogicSO`) | Hệ thống tín hiệu (mục 8). Nguồn và bộ nhận đều implement `IResettable` |
 | `Puzzle/` | `PressurePlate`, `Door`, `ExitGate` (đã có); `Lever`, `TimedButton`, `MovingPlatform`, `LaserBarrier` (sau) | Thành phần giải đố. Prefab trong `Prefabs/Puzzle` |
 | `Hazards/` | `Hazard` | Gai, vực: vùng trigger layer `Hazard`. Không có logic, chỉ kiểm tra thiết lập (trigger + layer) và vẽ ô đỏ trong Scene. Prefab `Prefabs/Hazards/Spike`, `Pit`. Xem mục 6 |
@@ -191,10 +192,10 @@ Paused: lớp phủ, có thể vào từ Running
 
 | Kênh | Kiểu | Phát bởi | Nghe bởi |
 |---|---|---|---|
-| `EVT_RunStarted` | void | LevelManager | HUD, Audio (đã tạo) |
-| `EVT_RunEnded` | void | LevelManager | HUD, Audio, Camera (đã tạo) |
+| `EVT_RunStarted` | void | LevelManager | HUD, Audio, CameraRig (đã tạo) |
+| `EVT_RunEnded` | void | LevelManager | HUD, Audio (đã tạo) |
 | `EVT_EchoCountChanged` | int | EchoManager | HUD, Audio (nhạc phân lớp) (đã tạo) |
-| `EVT_PlayerDied` | void | PlayerController | LevelManager, Camera |
+| `EVT_PlayerDied` | void | PlayerController | LevelManager, CameraRig (đã tạo) |
 | `EVT_LevelCompleted` | LevelDataSO | LevelManager | UI kết quả, Save (đã tạo) |
 | `EVT_FragmentCollected` | MemoryFragmentSO | MemoryFragment | Save, UI |
 | `EVT_DialogueRequested` | DialogueSO | TerminalTrigger | UI hộp thoại |
@@ -220,8 +221,12 @@ Dùng `id` dạng chuỗi trong mỗi SO (không dùng tên asset) để đổi 
 
 ## 11. Camera và hiển thị
 
-- Pixel Perfect Camera, độ phân giải tham chiếu **320 × 180** (scale ×6 lên 1920 × 1080). [CẦN QUYẾT ĐỊNH ở task 2.3] Wren cao khoảng 48 px, chiếm gần 1/3 chiều cao màn hình; cân nhắc 480 × 270.
-- Cinemachine Camera có extension Pixel Perfect, confiner theo biên màn.
+- Pixel Perfect Camera trên Main Camera: độ phân giải tham chiếu **384 × 216**, PPU 16, Grid Snapping = Upscale Render Texture, Crop Frame = Windowbox. Phóng ×5 kín 1920 × 1080, ×6 ở 2560 × 1440, ×3 ở 1280 × 720 / Steam Deck (viền mỏng). Một màn hình = 24 × 13.5 tile.
+- Main Camera có `CinemachineBrain` (mặc định). Camera ảo `FollowCamera` (con của `LevelRig`): Tracking Target = Wren, Priority 10, Lens Orthographic Size **6.75** (= 216 / 2 / 16, phải đặt tay: Confiner tính biên theo lens lúc khởi động).
+  - Position Composer: Damping X 0.3 / Y 0.5, Screen Position (0, 0.1) (Y dương = thấp hơn giữa màn), Dead Zone 0.08 × 0.2, không Lookahead (dễ rung với Pixel Perfect).
+  - Extension: `CinemachinePixelPerfect`, `CinemachineConfiner2D` (Damping 0, Slowing Distance 1; Bounding Shape gán trong từng scene), `CinemachineImpulseListener`.
+  - `CinemachineImpulseSource` (Bump, Uniform, 0.2 s, Default Velocity (0.1, −0.2)) + `CameraRig`.
+- Mỗi scene có object `CameraBounds` (layer `CameraBounds`, `BoxCollider2D` Is Trigger) ôm mép ngoài toàn bộ tile của màn.
 
 ## 12. Kiểm thử và công cụ
 

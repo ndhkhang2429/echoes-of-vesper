@@ -12,7 +12,7 @@
 2. **Giới thiệu → kiểm tra → biến tấu.** Màn đầu dạy an toàn, màn sau kiểm tra, màn sau nữa thêm một biến số.
 3. **Nhìn là hiểu.** Người chơi thấy được toàn bộ câu đố (hoặc gần hết) ngay khi vào màn.
 4. **Par hợp lý.** Par = số tiếng vọng tối thiểu. Thiết kế để giải được với par, và vẫn giải được (vụng hơn) với số tiếng vọng tối đa.
-5. **Kích thước nhỏ.** Một màn rộng 1–3 màn hình (1 màn hình = 20 × 11 tile ở 320 × 180).
+5. **Kích thước nhỏ.** Một màn rộng 1–3 màn hình (1 màn hình = 24 × 13.5 tile ở 384 × 216; màn nhỏ nhất 24 × 14 tile để camera không lộ ra ngoài).
 6. **Kể chuyện qua môi trường.** Mỗi màn có ít nhất một chi tiết cốt truyện: terminal, chữ trên tường, hoặc Memory Fragment.
 
 ## 2. Danh sách màn

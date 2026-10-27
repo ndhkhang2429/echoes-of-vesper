@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 26/10/2026
+> Lần cập nhật gần nhất: 27/10/2026
 
 ---
 
@@ -30,12 +30,12 @@
 - Kiểm tra Mốc 1: màn 1-2 "First Echo" graybox chơi trọn vẹn (25/10/2026)
 - Task 2.1 Animation nhân vật (26/10/2026)
 - Task 2.2 Tilemap Khu 1 (26/10/2026)
-
+- Task 2.3 Camera (27/10/2026)
 **Đang làm**
-- M2 task 2.2 Tilemap Khu 1
+- M2 task 2.4 Hình ảnh echo
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.2 Tilemap Khu 1
+1. M2 task 2.4 Hình ảnh echo
 
 ## 3. Các mốc
 
@@ -125,10 +125,20 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 26/10/2026 | Mặt tiền nhà vẽ trên Tilemap `Decor` riêng, không collider | Trang trí không được ảnh hưởng va chạm và câu đố |
 | 26/10/2026 | Chuyển graybox sang tile thật bằng `TileSwapWindow` (thay tile tại chỗ), không tô lại | Giữ nguyên bố cục và collider đã chơi thử |
 | 26/10/2026 | `ParallaxLayer` cập nhật trong `beginCameraRendering`, làm tròn pixel; 2 lớp nền gần làm tối | Không trễ 1 khung so với Cinemachine, không rung; nền không lẫn với mặt đất |
+| 27/10/2026 | Độ phân giải Pixel Perfect đổi 320 × 180 → 384 × 216 (chốt mục [CẦN QUYẾT ĐỊNH] của 03) | Wren 46 px chỉ còn 21 % chiều cao màn; thấy 24 × 13.5 tile để tính đường echo; vẫn ×5 ở 1080p, ×3 ở Steam Deck. 480 × 270 chỉ ×2 trên Deck (viền dày) và nền Warped City không đủ cao |
+| 27/10/2026 | Camera: `FollowCamera` (Cinemachine) trong LevelRig, Confiner 2D theo object `CameraBounds` của từng scene (layer riêng, không va chạm); Lens đặt tay 6.75 | Biên khác nhau mỗi màn; lens sai làm Confiner ghim camera vào tâm |
+| 27/10/2026 | `CameraRig`: cắt camera về Wren khi lượt bắt đầu, rung Impulse 0.2 s khi chết | Không trôi qua cả màn sau reset; rung khi chết theo GDD |
+| 27/10/2026 | Level_1-2 thêm hành lang 12 ô bên trái (Wren xuất phát ở x = −19.5) và 2 hàng đất dưới; màn 33 × 14 tile | Phòng cũ 21 × 12 nhỏ hơn 1 màn hình ở 384 × 216; câu đố giữ nguyên |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 27/10/2026
+- Làm được: task 2.3 Camera. Pixel Perfect 384 × 216; `FollowCamera` (Position Composer, Pixel Perfect, Confiner 2D, Impulse Listener) trong LevelRig; layer `CameraBounds` + object `CameraBounds` trong Level_1-2; `CameraRig` (cắt camera khi reset, rung khi chết); Level_1-2 thêm hành lang trái. Chơi thử: camera theo Wren, dừng ở biên, parallax trôi đúng, câu đố với echo vẫn qua được.
+- Vấn đề gặp phải: Screen Position Y của Cinemachine 3 tính theo màn hình (âm = lên trên); Lens 13.79 làm Confiner ghim camera vào tâm khung, chỉ chạy đúng khi chọn FollowCamera trước khi Play (sửa: Lens Orthographic Size = 6.75).
+- Quyết định mới: xem mục 5 (độ phân giải, camera, CameraRig, Level_1-2).
+- Buổi sau: M2 task 2.4 Hình ảnh echo.
+
 ### 26/10/2026
 - Làm được: task 2.2 Tilemap Khu 1. Sorting Layer Background / Foreground; palette `pal_Undercity`; Rule Tile `tile_undercity_ground`; công cụ Swap Tile, đổi Level_1-2 sang tile thật; Tilemap `Decor`; `ParallaxLayer` + prefab `Background_Undercity` 3 lớp. Chơi thử Level_1-2 với echo: bình thường.
 - Vấn đề gặp phải: nền đen trong Game view vì `Global Light 2D` chỉ chiếu layer `Default` (sửa: Target Sorting Layers = All trong prefab LevelRig).
@@ -248,5 +258,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 6 | Cửa đóng khi có nhân vật đứng trong khung cửa: vật lý đẩy nhân vật ra theo hướng khó đoán (vẫn tất định). Quyết định khi thiết kế màn thật: chặn cửa đóng khi có người, hoặc giết như bị kẹp | Thấp | Mở |
 | 7 | Chưa có prefab `LevelRig` (LevelManager + camera + cổng thoát) theo 04 mục 6; `ExitGate` trong scene phải tự gán `LevelManager`. Làm khi dựng màn 1-2 thật | Thấp | Đã sửa 25/10/2026 (prefab `LevelRig`, chứa cả Wren và ExitGate) |
 | 8 | Bệ `EchoPlatform` đi theo vị trí dự đoán của echo; tick echo va vào tường / đáp đất, bệ lệch 1 tick rồi bắt kịp (Wren đang đứng trên có thể rung nhẹ). Chưa thử Wren bị kẹp giữa echo đang nhảy lên và trần. Xem lại khi có level thật | Thấp | Mở |
-| 9 | Màn 1-2 chỉ rộng 1 màn hình, camera đứng yên nên parallax mới thử bằng cách kéo camera tay. Kiểm tra lại khi Cinemachine theo Wren (task 2.3) | Thấp | Mở |
+| 9 | Màn 1-2 chỉ rộng 1 màn hình, camera đứng yên nên parallax mới thử bằng cách kéo camera tay. Kiểm tra lại khi Cinemachine theo Wren (task 2.3) | Thấp | Mở | Đã sửa 27/10/2026 (task 2.3: Level_1-2 rộng 33 ô, camera theo Wren, parallax trôi đúng)
 
