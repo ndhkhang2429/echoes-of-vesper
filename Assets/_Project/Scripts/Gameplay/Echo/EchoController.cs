@@ -28,6 +28,7 @@ namespace EchoGame.Gameplay.Echo
         private CharacterMotor _motor;
         private HazardSensor _hazardSensor;
         private EchoPlatform _platform;
+        private SpriteRenderer _renderer;
         private bool _isPlaying;
 
         /// <summary>Raised once, on the first tick after the last recorded tick. Passes this echo.</summary>
@@ -49,11 +50,15 @@ namespace EchoGame.Gameplay.Echo
 
         /// <summary>The solid top, or null when this echo has none.</summary>
         public EchoPlatform Platform => _platform;
+        
+        /// <summary>The echo's sprite (child Visual). Read by visual effects only.</summary>
+        public SpriteRenderer Renderer => _renderer;
 
         private void Awake()
         {
             _motor = GetComponent<CharacterMotor>();
             TryGetComponent(out _hazardSensor);
+            _renderer = GetComponentInChildren<SpriteRenderer>(true);
 
             if (_hasPlatform && TryGetComponent(out BoxCollider2D body))
             {
@@ -141,7 +146,7 @@ namespace EchoGame.Gameplay.Echo
             IsVanished = true;
             // Raised while still active, so listeners can read the final position.
             OnVanished?.Invoke(this);
-            // TODO (polish): dissolve effect (backlog #5).
+            // EchoVanishEffect copies the last pose from OnVanished and dissolves it (task 2.4).
             gameObject.SetActive(false);
         }
 

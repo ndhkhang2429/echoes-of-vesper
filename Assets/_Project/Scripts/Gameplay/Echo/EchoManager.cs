@@ -44,6 +44,12 @@ namespace EchoGame.Gameplay.Echo
         /// <summary>Raised when an echo touches a hazard and vanishes for the rest of the run.</summary>
         public event Action<EchoController> OnEchoVanished;
 
+        /// <summary>
+        /// Raised just before a visible echo is replaced (FIFO) or removed (Q / R),
+        /// while it still shows its last pose. Vanished echoes are already hidden and are skipped.
+        /// </summary>
+        public event Action<EchoController> OnEchoRemoved;
+
         public int Count => _slots.Count;
         public int MaxEchoes { get; private set; }
         public bool IsInitialized => _factory != null;
@@ -85,7 +91,6 @@ namespace EchoGame.Gameplay.Echo
 
             if (_slots.Count >= MaxEchoes)
             {
-                // TODO (polish): dissolve effect for the replaced echo (GDD 4.3).
                 ReleaseSlot(0);
             }
 
@@ -141,6 +146,11 @@ namespace EchoGame.Gameplay.Echo
             _slots.RemoveAt(index);
             echo.OnPlaybackFinished -= HandleEchoFinished;
             echo.OnVanished -= HandleEchoVanished;
+            if (echo.gameObject.activeSelf)
+            {
+                OnEchoRemoved?.Invoke(echo);
+            }
+
             _factory.Release(echo);
         }
 

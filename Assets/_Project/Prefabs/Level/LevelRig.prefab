@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3682101559086210007}
   - component: {fileID: 3194458919569379694}
   - component: {fileID: 2809629278389098906}
+  - component: {fileID: 6082721429200855268}
   m_Layer: 0
   m_Name: EchoManager
   m_TagString: Untagged
@@ -64,6 +65,20 @@ MonoBehaviour:
   _player: {fileID: 5107963301967150174}
   _landTolerance: 0.05
   _keepTolerance: 0.25
+--- !u!114 &6082721429200855268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780462233587578765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45e331bf1b282334c9eac72ec654fcd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Echo.EchoVanishEffect
+  _duration: 0.4
+  _poolSize: 4
 --- !u!1 &1667464738413649165
 GameObject:
   m_ObjectHideFlags: 0
@@ -179,7 +194,7 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: -0.028645834
+    x: 0.0171875
     y: 0.49814814
     width: 0.20000002
     height: 0.2
