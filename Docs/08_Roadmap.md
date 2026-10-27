@@ -71,7 +71,8 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 *Xong khi:* màn 1-2 dùng tile thật thay graybox, va chạm không đổi, nền 3 lớp trôi parallax khi camera di chuyển.
 - [x] **2.3 Camera** — Cinemachine theo người chơi, extension Pixel Perfect, confiner theo biên màn.
 - [x] **2.4 Hình ảnh echo** — Shader Graph phát sáng / glitch, shader dissolve khi tan biến.
-- [ ] **2.5 Ánh sáng và hậu kỳ** — 2D Lights cho neon và nhân vật, Volume với bloom và vignette.
+- [x] **2.5 Ánh sáng và hậu kỳ** — 2D Lights cho neon và nhân vật, Volume với bloom và vignette.
+ *Xong khi:* màn 1-2 có ánh sáng môi trường tối, quầng sáng quanh Wren, neon và cổng thoát phát sáng; viền echo và neon có bloom; có vignette; chromatic aberration ngắn khi hết lượt; echo vẫn khớp 0 px.
 - [ ] **2.6 Giải đố Khu 1 còn lại** — `Lever` (tương tác E, echo cũng gạt được), `TimedButton`.
 - [ ] **2.7 Gizmo tín hiệu** — vẽ đường nối nguồn → bộ nhận trong Scene view.
 - [ ] **2.8 Boot và chuyển cảnh** — scene Boot, `ServiceLocator`, `SceneService` với fade; tự load Boot khi Play từ scene bất kỳ.

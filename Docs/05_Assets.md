@@ -133,7 +133,8 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Chết / tan biến | Echo: ✅ dissolve theo pixel trong `sg_EchoGlitch` (không cần noise texture). Wren: frame `hurt` (chưa dissolve) |
 | Tương tác | Idle + tia sáng / particle nhỏ |
 | Tiếp đất | Squash nhẹ bằng code + bụi particle |
-| Ánh sáng | URP 2D Light (Spot, Point, Freeform) |
+| Ánh sáng | ✅ URP 2D Light (task 2.5): Global Light ×2, Spot Light 2D cho Wren / echo / cổng / neon (prefab `NeonLight`); Freeform để sau cho laser |
+| Hậu kỳ | ✅ Volume: Bloom + Vignette (`vol_Undercity`), Chromatic Aberration khi hết lượt (`vol_RunEnd`) |
 | Chuyển cảnh | Fullscreen shader hoặc UI fade |
 
 ## 6. Âm thanh

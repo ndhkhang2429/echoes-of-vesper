@@ -32,11 +32,13 @@
 - Task 2.2 Tilemap Khu 1 (26/10/2026)
 - Task 2.3 Camera (27/10/2026)
 - Task 2.4 Hình ảnh echo (27/10/2026)
+- Task 2.5 Ánh sáng và hậu kỳ (27/10/2026)
+
 **Đang làm**
--M2 task 2.5 Ánh sáng và hậu kỳ.
+- M2 task 2.6 Giải đố Khu 1 còn lại.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.5 Ánh sáng và hậu kỳ.
+1. M2 task 2.6 Giải đố Khu 1 còn lại.
 
 ## 3. Các mốc
 
@@ -135,10 +137,22 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 27/10/2026 | Dissolve bằng noise hash theo từng pixel sprite, không dùng noise texture | Tan theo ô pixel hợp pixel art, không cần asset mới |
 | 27/10/2026 | Echo vẫn ẩn ngay đúng tick; `EchoVanishEffect` cho một "bóng" chỉ để nhìn tan biến tại chỗ | Gameplay và bệ `EchoPlatform` không đổi, không thể gây desync (sửa #5) |
 | 27/10/2026 | Chấp nhận 2D SRP Batcher bỏ qua `mat_EchoGlitch` (dùng `_MainTex_TexelSize`) | Viền và giật ngang cần kích thước pixel; tối đa 4 echo nên chỉ thêm vài draw call |
+| 27/10/2026 | Hai Global Light 2D: `Global Light 2D` (Default + Foreground, 8C88B8, 0.55) và `Background Light 2D` (Background, trắng, 0.8) | Mỗi sorting layer chỉ nhận một Global Light; nhân vật và tile tối, lạnh như dưới lòng thành phố mà nền vẫn giữ màu đã chỉnh ở 2.2 |
+| 27/10/2026 | Đèn neon của biển trên ảnh nền là con của lớp nền chứa biển, trong prefab `Background_Undercity`, chỉ chiếu `Background` | Biển là một phần của sprite parallax: đèn phải trôi cùng nền; mọi màn Khu 1 có sẵn đèn |
+| 27/10/2026 | Bloom Threshold 1, không Tonemapping | Chỉ màu HDR (viền echo, chỗ đèn > 1) mới toả; tile thường không loá; giữ đúng màu pixel art |
+| 27/10/2026 | Chromatic aberration khi hết lượt bằng Volume riêng `vol_RunEnd` (Priority 1, Weight 0) + `RunEndFx` | GDD 11; không sửa profile của màn bằng code nên Khu 2–3 đổi profile vẫn chạy |
+| 27/10/2026 | `RunEndFx` đăng ký event ở `Awake` / `OnDestroy` (ngoại lệ quy ước OnEnable/OnDisable) | Component tự tắt giữa các lần loé để `Update` không tốn gì; OnDisable sẽ huỷ đăng ký |
+| 27/10/2026 | Renderer2D Light Render Texture Scale 0.5 → 1 | Màn hình chỉ 384 × 216 nên rẻ; viền đèn khớp lưới pixel hơn |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 27/10/2026
+- Làm được: task 2.5 Ánh sáng và hậu kỳ. `vol_Undercity` (Bloom, Vignette) + Global Volume trong LevelRig, Post Processing trên Main Camera; tách Global Light 2D / Background Light 2D; `Aura Light` trên Wren, `Glow Light` trên Echo, `Gate Light` trên ExitGate; prefab `NeonLight` (`Prefabs/Environment`), đèn neon trong `Background_Undercity` và đèn cửa cuốn trong Level_1-2; `vol_RunEnd` + `RunEndFx` (chromatic aberration khi hết lượt). Desync test PASS.
+- Vấn đề gặp phải: đèn neon target `Default` không sáng biển BAR/HOTEL vì biển nằm trên ảnh nền (layer `Background`) — sửa: đèn làm con của lớp nền, target `Background`.
+- Quyết định mới: xem mục 5 (hai Global Light, đèn neon trong nền, bloom, RunEndFx, light texture scale).
+- Buổi sau: M2 task 2.6 Giải đố Khu 1 còn lại.
+
 ### 27/10/2026
 - Làm được: task 2.4 Hình ảnh echo. `EchoSprite.hlsl` + `sg_EchoGlitch` (Sprite Unlit, Custom Function) + `mat_EchoGlitch` gán cho prefab Echo; sprite Wren Full Rect; `EchoVanishEffect` (bóng dissolve), `EchoManager.OnEchoRemoved`, `EchoController.Renderer`. Chơi thử: echo tan biến khi chạm nguy hiểm, Q, R, FIFO. Desync test PASS.
 - Vấn đề gặp phải: menu tạo nằm ở Create → Shader Graph (không phải Create → Shader); cảnh báo 2D SRP Batcher do `_TexelSize` (chấp nhận).

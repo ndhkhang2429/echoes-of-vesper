@@ -17,11 +17,12 @@ Assets/
 │   │   ├── Shaders/          ← Shader Graph (sg_) và file HLSL dùng chung cho Custom Function
 │   │   └── VFX/
 │   ├── Audio/
-│   │   ├── Music/
+│   │   ├── Music/            
 │   │   ├── SFX/
 │   │   └── Mixers/
 │   ├── Data/                 ← toàn bộ asset ScriptableObject
-│   │   ├── Levels/
+│   │   ├── Levels/           ← camera rig, level manager, exit
+│   │   ├── Environment/      ← NeonLight, đồ trang trí dùng lại
 │   │   ├── Events/
 │   │   ├── Dialogue/
 │   │   ├── Fragments/
@@ -45,7 +46,7 @@ Assets/
 │   │   ├── Gameplay/         ← EchoGame.Gameplay.asmdef
 │   │   ├── UI/               ← EchoGame.UI.asmdef
 │   │   └── Editor/           ← EchoGame.Editor.asmdef
-│   ├── Settings/             ← URP asset, Input Actions, Presets
+│   ├── Settings/             ← Input Actions, Presets, Volumes (profile hậu kỳ)
 │   └── Fonts/
 ├── ThirdParty/
 │   ├── WarpedCity/           ← asset gốc, KHÔNG sửa
@@ -85,7 +86,7 @@ Lưu ý: tránh đặt class tên `Echo` trùng với namespace. Dùng `EchoCont
 - Dấu ngoặc nhọn xuống dòng (chuẩn C#).
 - Thứ tự trong class: hằng số → field serialize → field private → property → Unity callback (`Awake`, `OnEnable`, `Start`, `FixedUpdate`, `Update`, `OnDisable`) → method public → method private.
 - `[SerializeField] private` thay cho `public` field. Dùng `[Header]` và `[Tooltip]` cho Inspector gọn gàng.
-- Đăng ký event trong `OnEnable`, huỷ trong `OnDisable`.
+- Đăng ký event trong `OnEnable`, huỷ trong `OnDisable`. Ngoại lệ: component tự bật/tắt (`enabled`) để tiết kiệm `Update` (vd. `RunEndFx`) thì đăng ký ở `Awake`, huỷ ở `OnDestroy`.
 - Không dùng LINQ, `new`, closure trong `FixedUpdate` / `Update`.
 - Không dùng `Find`, `FindObjectOfType`, `GetComponent` trong vòng lặp; cache ở `Awake`.
 - Comment bằng tiếng Anh; method public có XML doc (`/// <summary>`).
@@ -133,6 +134,7 @@ namespace EchoGame.Gameplay.Echo
 | Event channel | `EVT_<tên>` | `EVT_EchoCountChanged` |
 | Logic tín hiệu | `Logic_<luật>` | `Logic_And` |
 | Physics Material 2D | `phy_<tên>` | `phy_NoFriction` |
+| Volume Profile | `vol_<khu hoặc tên>` | `vol_Undercity`, `vol_RunEnd` |
 | Audio cue | `Cue_<tên>` | `Cue_Jump` |
 | Dialogue | `DLG_<màn>_<tên>` | `DLG_1-01_Intro` |
 | Memory Fragment | `FRG_<số>` | `FRG_05` |
@@ -142,7 +144,7 @@ namespace EchoGame.Gameplay.Echo
 ## 6. Scene
 
 - `Boot` là scene đầu tiên trong Build Settings; khởi tạo dịch vụ rồi load `MainMenu`.
-- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, ExitGate, FollowCamera (Cinemachine) và Wren (prefab lồng `Prefabs/Player/Wren`).. TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
+- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, Background Light 2D, Global Volume, RunEnd Volume, ExitGate, FollowCamera (Cinemachine) và Wren (prefab lồng `Prefabs/Player/Wren`).. TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
 - Địa hình: `Grid` ở (0, 0) trong scene (không nằm trong LevelRig) với 2 Tilemap:
   - `Ground`: layer `Ground`, Order in Layer −10, `TilemapCollider2D` Composite Operation = Merge, `CompositeCollider2D` Polygons, Rigidbody 2D Static. Graybox dùng `tile_graybox_block`; khi trang trí, đổi sang `tile_undercity_ground` bằng EchoGame → Tiles → Swap Tile (không tô lại, để collider giữ nguyên).
   - `Decor`: mặt tiền nhà, cửa sổ, ống…; Sorting Layer `Default`, Order −20, **không collider**.
@@ -165,7 +167,7 @@ namespace EchoGame.Gameplay.Echo
 | `EchoPlatform` | 10 | Bệ trên đầu echo (`EchoPlatform`, tạo bằng code). Có trong `PlayerMovementSO.GroundLayers` |
 | `CameraBounds` | 11 | Biên camera của màn (`BoxCollider2D` trigger cho `CinemachineConfiner2D`). Tắt mọi va chạm trong Physics 2D → Layer Collision Matrix |
 
-**Sorting Layer** (thứ tự vẽ, từ sau ra trước): `Background` (nền parallax: Far −30, Mid −20, Near −10) → `Default` (Decor −20, Ground −10, nhân vật và giải đố) → `Foreground` (tiền cảnh, chưa dùng). Khi thêm Sorting Layer mới phải tick nó trong **Target Sorting Layers** của `Global Light 2D` (prefab LevelRig, hiện để All), nếu không sprite Lit ở layer đó sẽ đen.
+**Sorting Layer** (thứ tự vẽ, từ sau ra trước): `Background` (nền parallax: Far −30, Mid −20, Near −10) → `Default` (Decor −20, Ground −10, nhân vật và giải đố) → `Foreground` (tiền cảnh, chưa dùng). Khi thêm Sorting Layer mới phải tick nó trong **Target Sorting Layers** của đúng một Global Light trong prefab LevelRig (`Global Light 2D` cho lớp gameplay, `Background Light 2D` cho lớp nền), nếu không sprite Lit ở layer đó sẽ đen.
 
 Thành phần giải đố: cửa (`Door`) đặt layer `Ground` để mọi nhân vật va chạm và đứng được; vùng trigger (`PressurePlate`, `ExitGate`) để layer `Default`.
 

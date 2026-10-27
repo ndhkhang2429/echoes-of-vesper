@@ -64,6 +64,7 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 | `Level/` | `LevelDataSO` | Dữ liệu một màn: `levelId`, `displayName`, `maxEchoes` (1–4), `par`, `maxRunDuration`. Tạo qua Create → EchoGame → Level → Level Data |
 | `Level/` | `IResettable`, `ResetRegistry` | Lưu và khôi phục trạng thái màn. `ResetRegistry` là class C# thường, quét scene **một lần** lúc load (kể cả object đang tắt) nên đối tượng chỉ cần implement `IResettable`, không cần đăng ký tay |
 | `Level/` | `CameraRig` | Nối sự kiện màn với camera Cinemachine: `EVT_RunStarted` → `PreviousStateIsValid = false` (camera cắt thẳng về Wren, không trôi qua màn); `EVT_PlayerDied` → `CinemachineImpulseSource.GenerateImpulse()` (rung nhẹ). Chỉ hiển thị, không ảnh hưởng vật lý hay echo |
+| `Level/` | `RunEndFx` | Trên object `RunEnd Volume` (LevelRig, cần component `Volume`). Nghe `EVT_RunEnded`, đẩy `Volume.weight` theo `AnimationCurve` 1 → 0 trong 0.35 s (unscaled time) rồi tự tắt. Profile `vol_RunEnd` chỉ có Chromatic Aberration. Chỉ hiển thị, không ảnh hưởng vật lý hay echo |
 | `Puzzle/` | `SignalSource`, `SignalReceiver`, `ActivationLogicSO` (+ `AndActivationLogicSO`, `OrActivationLogicSO`, `ToggleActivationLogicSO`) | Hệ thống tín hiệu (mục 8). Nguồn và bộ nhận đều implement `IResettable` |
 | `Puzzle/` | `PressurePlate`, `Door`, `ExitGate` (đã có); `Lever`, `TimedButton`, `MovingPlatform`, `LaserBarrier` (sau) | Thành phần giải đố. Prefab trong `Prefabs/Puzzle` |
 | `Hazards/` | `Hazard` | Gai, vực: vùng trigger layer `Hazard`. Không có logic, chỉ kiểm tra thiết lập (trigger + layer) và vẽ ô đỏ trong Scene. Prefab `Prefabs/Hazards/Spike`, `Pit`. Xem mục 6 |
@@ -194,7 +195,7 @@ Paused: lớp phủ, có thể vào từ Running
 | Kênh | Kiểu | Phát bởi | Nghe bởi |
 |---|---|---|---|
 | `EVT_RunStarted` | void | LevelManager | HUD, Audio, CameraRig (đã tạo) |
-| `EVT_RunEnded` | void | LevelManager | HUD, Audio (đã tạo) |
+| `EVT_RunEnded` | void | LevelManager | HUD, Audio, RunEndFx (đã tạo) |
 | `EVT_EchoCountChanged` | int | EchoManager | HUD, Audio (nhạc phân lớp) (đã tạo) |
 | `EVT_PlayerDied` | void | PlayerController | LevelManager, CameraRig (đã tạo) |
 | `EVT_LevelCompleted` | LevelDataSO | LevelManager | UI kết quả, Save (đã tạo) |
@@ -229,7 +230,8 @@ Dùng `id` dạng chuỗi trong mỗi SO (không dùng tên asset) để đổi 
   - `CinemachineImpulseSource` (Bump, Uniform, 0.2 s, Default Velocity (0.1, −0.2)) + `CameraRig`.
 - Mỗi scene có object `CameraBounds` (layer `CameraBounds`, `BoxCollider2D` Is Trigger) ôm mép ngoài toàn bộ tile của màn.
 - Shader echo `sg_EchoGlitch` (Sprite Unlit, `Art/Shaders`): toàn bộ logic trong `EchoSprite.hlsl`, gọi qua Custom Function node `EchoSprite`. Tint xanh lơ giữ sáng tối của sprite, alpha 0.6, viền 1 px (HDR, để bloom), sọc ngang 4 px trôi, dải 3 px thỉnh thoảng giật 1 px, dissolve theo noise từng pixel của sprite (`_Dissolve` 0–1). Unlit nên không bị 2D Light làm tối. Viền cần sprite Mesh Type = Full Rect (đã đặt cho mọi sprite trong `SPRITES/player`). Material dùng `_MainTex_TexelSize` nên 2D SRP Batcher bỏ qua material này (cảnh báo vàng trong Console, chấp nhận được với ≤ 4 echo).
-
+- Hậu kỳ: Main Camera bật Post Processing (HDR theo URP asset). `Global Volume` (LevelRig, Priority 0) dùng profile theo khu `vol_Undercity` (`_Project/Settings/Volumes`): Bloom Threshold 1, Intensity 1.2, Scatter 0.5; Vignette 0.3, Smoothness 0.45; không Tonemapping. `RunEnd Volume` (Priority 1, Weight 0, `vol_RunEnd`) do `RunEndFx` điều khiển.
+- Ánh sáng 2D (Renderer2D: Light Render Texture Scale 1): `Global Light 2D` (Default + Foreground, 8C88B8, 0.55), `Background Light 2D` (Background, trắng, 0.8), cả hai trong LevelRig. Spot Light 2D: `Aura Light` trên Wren (FFC890, 0.7, bán kính 0.5/4), `Glow Light` trên Echo (78DCFF, 0.5, 0.25/2.5, tắt theo echo), `Gate Light` trên ExitGate (6BFFB0, 1.3). Đèn neon dùng prefab `NeonLight` (`Prefabs/Environment`): đèn cho biển trên ảnh nền là con của lớp nền trong `Background_Undercity` (target Background, 1.8); đèn cho Decor đặt trong object `Lights` của scene (target Default). Muốn neon toả bloom thì Intensity > 1.
 ## 12. Kiểm thử và công cụ
 
 - **EditMode test (tuỳ chọn):** ghi một chuỗi command rồi phát lại, kiểm tra thứ tự và tick; `ResetRegistry`; luật AND / OR / TOGGLE (`ActivationLogicTests`); lưu / tải `SaveData`.
