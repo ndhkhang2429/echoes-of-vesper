@@ -70,7 +70,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **2.2 Tilemap Khu 1** — Tile Palette, Rule Tile từ Warped City, background parallax 3 lớp.
 *Xong khi:* màn 1-2 dùng tile thật thay graybox, va chạm không đổi, nền 3 lớp trôi parallax khi camera di chuyển.
 - [x] **2.3 Camera** — Cinemachine theo người chơi, extension Pixel Perfect, confiner theo biên màn.
-- [ ] **2.4 Hình ảnh echo** — Shader Graph phát sáng / glitch, shader dissolve khi tan biến.
+- [x] **2.4 Hình ảnh echo** — Shader Graph phát sáng / glitch, shader dissolve khi tan biến.
 - [ ] **2.5 Ánh sáng và hậu kỳ** — 2D Lights cho neon và nhân vật, Volume với bloom và vignette.
 - [ ] **2.6 Giải đố Khu 1 còn lại** — `Lever` (tương tác E, echo cũng gạt được), `TimedButton`.
 - [ ] **2.7 Gizmo tín hiệu** — vẽ đường nối nguồn → bộ nhận trong Scene view.

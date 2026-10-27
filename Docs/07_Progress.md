@@ -31,11 +31,12 @@
 - Task 2.1 Animation nhân vật (26/10/2026)
 - Task 2.2 Tilemap Khu 1 (26/10/2026)
 - Task 2.3 Camera (27/10/2026)
+- Task 2.4 Hình ảnh echo (27/10/2026)
 **Đang làm**
-- M2 task 2.4 Hình ảnh echo
+-M2 task 2.5 Ánh sáng và hậu kỳ.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.4 Hình ảnh echo
+1. M2 task 2.5 Ánh sáng và hậu kỳ.
 
 ## 3. Các mốc
 
@@ -101,7 +102,7 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 24/10/2026 | `LevelManager` tạm giữ một echo phát lại lượt gần nhất; `RecordingTestDriver` thay bằng `EchoDriftProbe` (Sandbox) | Đủ để kiểm tra vòng đời lượt; nhiều echo làm ở task 1.10 |
 | 24/10/2026 | Q = xoá echo mới nhất **và bỏ lượt đang chơi**, bắt đầu lượt mới; Q khi chưa có echo không làm gì. R = xoá hết echo, bỏ lượt, đếm lại từ Run 1 (reset bằng `ResetRegistry`, không tải lại scene). Q / R dùng được cả lúc Wren đang chết (lượt chết không thành echo) | Lượt hiện tại được chơi khi echo đó còn tồn tại, giữ lại sẽ tạo echo đi lệch khó hiểu; Q thành "undo lần thử trước". Đã cập nhật GDD 4.3 |
 | 24/10/2026 | `EchoManager` giữ slot dạng `List` (cũ nhất ở đầu, tối đa 4 nên `RemoveAt(0)` rẻ); mỗi slot lưu `MotorSnapshot` đầu lượt của chính lượt đó. `EchoFactory` bọc `UnityEngine.Pool.ObjectPool`, tạo sẵn `maxEchoes` echo lúc vào màn | Không `Instantiate` / `Destroy` khi đang chơi; echo cũ vẫn đúng nếu sau này các lượt bắt đầu từ trạng thái khác nhau |
-| 24/10/2026 | Prefab Echo màu xanh lơ `78DCFF`, alpha 140 (tạm, trước khi có shader echo) | Phân biệt Wren và nhiều echo chồng lên nhau; khớp GDD phần hình ảnh (echo phát sáng xanh lơ) |
+| 24/10/2026 | Prefab Echo màu xanh lơ `78DCFF`, alpha 140 (tạm, trước khi có shader echo) | Phân biệt Wren và nhiều echo chồng lên nhau; khớp GDD phần hình ảnh (echo phát sáng xanh lơ)(thay bằng shader ở task 2.4)|
 | 24/10/2026 | Tín hiệu: `SignalSource` / `SignalReceiver` là lớp trừu tượng, nối bằng tham chiếu serialize + C# event; bộ nhận tính lại ngay trong tick nguồn đổi. `ActivationLogicSO` là Strategy, mỗi luật một lớp con (AND / OR / TOGGLE), asset dùng chung không lưu dữ liệu | Không cần Event Channel toàn cục cho liên kết trong scene; đổi luật bằng kéo thả; test được bằng EditMode |
 | 24/10/2026 | `PressurePlate` tự kiểm tra vùng trigger mỗi tick (`Collider2D.Overlap`, `DefaultExecutionOrder(-50)`), không đếm `OnTriggerEnter/Exit` | Reset dịch chuyển tức thời không có callback Exit nên bộ đếm dễ kẹt; cùng vị trí luôn cho cùng kết quả nên echo không lệch |
 | 24/10/2026 | Mọi nguồn bắt đầu lượt ở trạng thái tắt; reset nguồn và bộ nhận không phát event. TOGGLE đổi trạng thái khi một nguồn bật lên, bắt đầu ở tắt | Trạng thái đầu lượt giống hệt nhau, không phụ thuộc thứ tự khôi phục |
@@ -129,10 +130,21 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 27/10/2026 | Camera: `FollowCamera` (Cinemachine) trong LevelRig, Confiner 2D theo object `CameraBounds` của từng scene (layer riêng, không va chạm); Lens đặt tay 6.75 | Biên khác nhau mỗi màn; lens sai làm Confiner ghim camera vào tâm |
 | 27/10/2026 | `CameraRig`: cắt camera về Wren khi lượt bắt đầu, rung Impulse 0.2 s khi chết | Không trôi qua cả màn sau reset; rung khi chết theo GDD |
 | 27/10/2026 | Level_1-2 thêm hành lang 12 ô bên trái (Wren xuất phát ở x = −19.5) và 2 hàng đất dưới; màn 33 × 14 tile | Phòng cũ 21 × 12 nhỏ hơn 1 màn hình ở 384 × 216; câu đố giữ nguyên |
+| 27/10/2026 | Shader echo là Sprite **Unlit**, viền màu HDR | Echo là "ánh sáng": không bị 2D Light (task 2.5) làm tối; bloom làm viền toả sáng |
+| 27/10/2026 | Logic shader echo trong `EchoSprite.hlsl` (Custom Function), graph chỉ nối property | Ít node nối tay, dễ đọc và diff trên Git |
+| 27/10/2026 | Dissolve bằng noise hash theo từng pixel sprite, không dùng noise texture | Tan theo ô pixel hợp pixel art, không cần asset mới |
+| 27/10/2026 | Echo vẫn ẩn ngay đúng tick; `EchoVanishEffect` cho một "bóng" chỉ để nhìn tan biến tại chỗ | Gameplay và bệ `EchoPlatform` không đổi, không thể gây desync (sửa #5) |
+| 27/10/2026 | Chấp nhận 2D SRP Batcher bỏ qua `mat_EchoGlitch` (dùng `_MainTex_TexelSize`) | Viền và giật ngang cần kích thước pixel; tối đa 4 echo nên chỉ thêm vài draw call |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 27/10/2026
+- Làm được: task 2.4 Hình ảnh echo. `EchoSprite.hlsl` + `sg_EchoGlitch` (Sprite Unlit, Custom Function) + `mat_EchoGlitch` gán cho prefab Echo; sprite Wren Full Rect; `EchoVanishEffect` (bóng dissolve), `EchoManager.OnEchoRemoved`, `EchoController.Renderer`. Chơi thử: echo tan biến khi chạm nguy hiểm, Q, R, FIFO. Desync test PASS.
+- Vấn đề gặp phải: menu tạo nằm ở Create → Shader Graph (không phải Create → Shader); cảnh báo 2D SRP Batcher do `_TexelSize` (chấp nhận).
+- Quyết định mới: xem mục 5 (shader Unlit, HLSL, dissolve theo pixel, bóng tan biến, SRP Batcher).
+- Buổi sau: M2 task 2.5 Ánh sáng và hậu kỳ.
+
 ### 27/10/2026
 - Làm được: task 2.3 Camera. Pixel Perfect 384 × 216; `FollowCamera` (Position Composer, Pixel Perfect, Confiner 2D, Impulse Listener) trong LevelRig; layer `CameraBounds` + object `CameraBounds` trong Level_1-2; `CameraRig` (cắt camera khi reset, rung khi chết); Level_1-2 thêm hành lang trái. Chơi thử: camera theo Wren, dừng ở biên, parallax trôi đúng, câu đố với echo vẫn qua được.
 - Vấn đề gặp phải: Screen Position Y của Cinemachine 3 tính theo màn hình (âm = lên trên); Lens 13.79 làm Confiner ghim camera vào tâm khung, chỉ chạy đúng khi chọn FollowCamera trước khi Play (sửa: Lens Orthographic Size = 6.75).
@@ -254,7 +266,7 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 2 | Chưa test binding tay cầm trên thiết bị thật (không có tay cầm) | Thấp | Mở |
 | 3 | Sandbox đo lệch echo sai 1 tick khi lượt kết thúc do chết (vị trí Wren chụp trong callback va chạm, echo chạy thêm tick của command Stop). Task 1.9: `LevelManager` kết thúc lượt và so vị trí ở cùng một tick | Thấp | Đã sửa 24/10/2026 (task 1.9, đo lại 0.000 px) |
 | 4 | Sau reset (và lúc vào màn), Wren ở state Fall 1 tick trước khi về Idle vì `IsGrounded` chỉ được tính lại trong `FixedUpdate` của motor. Sửa khi làm animation (task 2.1), vd. lưu `IsGrounded` trong `MotorSnapshot` | Thấp | Đã sửa 26/10/2026 (task 2.1: `RestoreSnapshot()` kiểm tra mặt đất ngay; lúc vào màn Wren chưa reset nên vẫn có thể Fall 1 tick đầu tiên, không thấy được) |
-| 5 | Echo bị thay (FIFO), bị xoá (Q / R) hoặc chạm nguy hiểm (`Vanish()`) biến mất ngay, chưa có hiệu ứng tan biến (GDD 4.3, 4.5). Làm cùng shader echo (`sg_EchoGlitch`) ở giai đoạn art / juice | Thấp | Mở |
+| 5 | Echo bị thay (FIFO), bị xoá (Q / R) hoặc chạm nguy hiểm (`Vanish()`) biến mất ngay, chưa có hiệu ứng tan biến (GDD 4.3, 4.5). Làm cùng shader echo (`sg_EchoGlitch`) ở giai đoạn art / juice | Thấp | Đã sửa 27/10/2026 (task 2.4: EchoVanishEffect).|
 | 6 | Cửa đóng khi có nhân vật đứng trong khung cửa: vật lý đẩy nhân vật ra theo hướng khó đoán (vẫn tất định). Quyết định khi thiết kế màn thật: chặn cửa đóng khi có người, hoặc giết như bị kẹp | Thấp | Mở |
 | 7 | Chưa có prefab `LevelRig` (LevelManager + camera + cổng thoát) theo 04 mục 6; `ExitGate` trong scene phải tự gán `LevelManager`. Làm khi dựng màn 1-2 thật | Thấp | Đã sửa 25/10/2026 (prefab `LevelRig`, chứa cả Wren và ExitGate) |
 | 8 | Bệ `EchoPlatform` đi theo vị trí dự đoán của echo; tick echo va vào tường / đáp đất, bệ lệch 1 tick rồi bắt kịp (Wren đang đứng trên có thể rung nhẹ). Chưa thử Wren bị kẹp giữa echo đang nhảy lên và trần. Xem lại khi có level thật | Thấp | Mở |

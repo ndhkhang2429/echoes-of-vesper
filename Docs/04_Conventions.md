@@ -14,7 +14,7 @@ Assets/
 │   │   ├── Tiles/            ← Tile, Rule Tile, Tile Palette
 │   │   ├── Animations/       ← .anim và Animator Controller
 │   │   ├── Materials/
-│   │   ├── Shaders/          ← Shader Graph (echo, dissolve, glitch)
+│   │   ├── Shaders/          ← Shader Graph (sg_) và file HLSL dùng chung cho Custom Function
 │   │   └── VFX/
 │   ├── Audio/
 │   │   ├── Music/
@@ -126,8 +126,9 @@ namespace EchoGame.Gameplay.Echo
 | Animation clip | `anim_<đối tượng>_<hành động>` | `anim_Wren_Jump` |
 | Animator Controller | `ac_<đối tượng>` | `ac_Wren` |
 | Prefab | PascalCase | `PressurePlate.prefab` |
-| Material | `mat_<tên>` | `mat_EchoGlow` |
+| Material | `mat_<tên>` | `mat_EchoGlitch` |
 | Shader Graph | `sg_<tên>` | `sg_EchoGlitch` |
+| HLSL cho Custom Function | PascalCase, tên hàm `<Tên>_float` | `EchoSprite.hlsl` |
 | Level data | `Level_<khu>-<số>` | `Level_1-03` |
 | Event channel | `EVT_<tên>` | `EVT_EchoCountChanged` |
 | Logic tín hiệu | `Logic_<luật>` | `Logic_And` |

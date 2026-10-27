@@ -129,8 +129,8 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 
 | Hiệu ứng | Cách làm |
 |---|---|
-| Echo | Shader Graph: tint xanh lơ, alpha 0.6, viền sáng, nhiễu sọc theo thời gian |
-| Chết / tan biến | Frame `hurt` → shader dissolve với noise texture |
+| Echo | ✅ `sg_EchoGlitch` + `mat_EchoGlitch` (task 2.4): tint xanh lơ, alpha 0.6, viền sáng, sọc nhiễu + giật ngang |
+| Chết / tan biến | Echo: ✅ dissolve theo pixel trong `sg_EchoGlitch` (không cần noise texture). Wren: frame `hurt` (chưa dissolve) |
 | Tương tác | Idle + tia sáng / particle nhỏ |
 | Tiếp đất | Squash nhẹ bằng code + bụi particle |
 | Ánh sáng | URP 2D Light (Spot, Point, Freeform) |
