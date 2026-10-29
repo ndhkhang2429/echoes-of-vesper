@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Warped City | Luis Zuno (ansimuz) | CC0, không bắt buộc ghi credit | Khu 1; nhân vật chính Wren |
 | Warped City 2 | Luis Zuno (ansimuz) | CC0, không bắt buộc ghi credit | Khu 2; kèm 2 bản nhạc |
-| Kenney audio packs | Kenney | CC0 | SFX bổ sung (chưa tải) |
+| Kenney audio packs | Kenney | CC0 | Dự phòng, chưa dùng (SFX hiện tại tự tổng hợp, xem mục 6) |
 
 Không dùng: bản trả phí trên Unity Asset Store, các bộ sưu tập trả phí, Kenney Pixel Platformer (khác kích thước tile).
 
@@ -146,8 +146,9 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Nhạc Khu 3 | [CẦN BỔ SUNG] | ❌ |
 | Nhạc menu | [CẦN BỔ SUNG] | ❌ |
 | Nhạc kết | [CẦN BỔ SUNG] — nhẹ nhàng, khác hẳn | ❌ |
-| SFX nhân vật, giải đố, UI | Kenney / jsfxr | ❌ |
-| SFX echo | jsfxr + reverb trong Audio Mixer | ❌ |
+| SFX nhân vật, giải đố, cấp màn (18 file `Audio/SFX/sfx_*`) | Tự tổng hợp bằng script (kiểu jsfxr), CC0 của dự án; script `synth_sfx.py` lưu ở thư mục task-2.9 | ✅ |
+| SFX UI | Tự tổng hợp hoặc Kenney (task 2.13) | ❌ |
+| SFX echo | Dùng lại SFX nhân vật, qua nhóm `Echo` của mixer (lọc + vang) | ✅ |
 | Âm thanh môi trường | Freesound / Pixabay | ❌ |
 
 Khi thêm nhạc từ nguồn khác: kiểm tra license từng bài và ghi vào mục 8.

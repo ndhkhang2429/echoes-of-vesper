@@ -79,7 +79,8 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
  *Xong khi:* Scene view vẽ mũi tên từ mỗi nguồn tới bộ nhận (vàng = tắt, xanh = bật, cập nhật lúc Play); cạnh bộ nhận có nhãn luật và số nguồn đang bật (`OR 1/3`); chọn một nguồn hoặc bộ nhận thì đường của nó đậm lên, đường khác mờ đi; nối sai hiện chữ đỏ (thiếu logic, không có nguồn, ô trống, nguồn chưa nối); code gizmo nằm trong assembly Editor, không vào bản build.
 - [x] **2.8 Boot và chuyển cảnh** — scene Boot, `ServiceLocator`, `SceneService` với fade; tự load Boot khi Play từ scene bất kỳ.
  *Xong khi:* bấm Play ở bất kỳ scene nào (màn hay Sandbox) thì game đi qua Boot rồi vào đúng scene đó, hiện dần từ màn đen; lượt đầu chỉ bắt đầu khi đã hiện xong; F5 (Dev) tải lại màn với fade ra/vào và chơi lại bình thường (echo lệch 0 px, Console sạch); tắt được bằng menu EchoGame → Play From Boot; Build Profiles: Boot đứng đầu, không có scene Sandbox; `ServiceLocator` có EditMode test.
-- [ ] **2.9 Âm thanh** — `AudioService`, `AudioCueSO`, Audio Mixer (Music / SFX / UI); SFX cơ bản; nhạc Khu 1.
+- [x] **2.9 Âm thanh** — `AudioService`, `AudioCueSO`, Audio Mixer (Music / SFX / UI); SFX cơ bản; nhạc Khu 1.
+ *Xong khi:* Play từ bất kỳ màn nào thì nhạc Khu 1 hiện dần và chạy liền mạch qua F5 / chuyển màn; Wren có tiếng bước chân, nhảy, tiếp đất; echo có cùng các tiếng đó, nhỏ hơn và có tiếng vang (nhóm Echo); bệ, cần gạt, nút hẹn giờ, cửa kêu khi bật / tắt; kết thúc lượt, echo xuất hiện / tan biến, chết, hoàn thành màn đều có âm thanh; reset lượt không phát tiếng thừa; mixer có Music / SFX (con: Echo) / UI với 4 tham số âm lượng được expose; echo lệch 0 px; GC Alloc 0 B khi chơi; EditMode test xanh.
 - [ ] **2.10 HUD** — số echo / tối đa, thanh thời gian lượt, tên màn (MVP).
 - [ ] **2.11 Terminal và hội thoại** — `DialogueSO`, hộp thoại chữ chạy, terminal ARC.
 - [ ] **2.12 Memory Fragments** — vật phẩm, lưu lại đã nhặt, màn hình nhật ký.

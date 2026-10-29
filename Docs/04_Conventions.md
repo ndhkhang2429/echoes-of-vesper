@@ -140,10 +140,11 @@ namespace EchoGame.Gameplay.Echo
 | Memory Fragment | `FRG_<số>` | `FRG_05` |
 | Scene màn | `L<khu>-<số>_<TênNgắn>` | `L1-02_FirstPlate` |
 | Audio file | `mus_` / `sfx_` + tên | `sfx_jump_01` |
+| Audio Mixer | `mx_<tên>` | `mx_Main` |
 
 ## 6. Scene
 
-- `Boot` (`Scenes/Boot.unity`) là scene số 0 trong File → Build Profiles → Scene List: object gốc `Services` (`Bootstrapper`, `SceneService`, con `FadeCanvas`) sống suốt game nhờ `DontDestroyOnLoad`; khởi tạo dịch vụ rồi load *First Scene* (`MainMenu` từ task 2.13, trước đó `Level_1-2`). Dịch vụ toàn cục mới (Audio, Save) thêm vào object `Services` và đăng ký trong `Bootstrapper`.
+- `Boot` (`Scenes/Boot.unity`) là scene số 0 trong File → Build Profiles → Scene List: object gốc `Services` (`Bootstrapper`, `SceneService`, `AudioService`, con `FadeCanvas`) sống suốt game nhờ `DontDestroyOnLoad`; khởi tạo dịch vụ rồi load *First Scene* (`MainMenu` từ task 2.13, trước đó `Level_1-2`). Dịch vụ toàn cục mới (Audio, Save) thêm vào object `Services` và đăng ký trong `Bootstrapper`.
 - Code lấy dịch vụ bằng `ServiceLocator.TryGet` khi dịch vụ là tuỳ chọn (màn vẫn chạy khi tắt Play From Boot), `Get` khi bắt buộc.
 - Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, Background Light 2D, Global Volume, RunEnd Volume, ExitGate, FollowCamera (Cinemachine) và Wren (prefab lồng `Prefabs/Player/Wren`).. TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
 - Địa hình: `Grid` ở (0, 0) trong scene (không nằm trong LevelRig) với 2 Tilemap:
@@ -176,6 +177,13 @@ Thành phần giải đố: cửa (`Door`) đặt layer `Ground` để mọi nh�
 **Thứ tự chạy `FixedUpdate`** (`[DefaultExecutionOrder]`): `LevelManager` −100 → `EchoPlatformRules` −95 → `HazardSensor` −60 → nguồn tín hiệu (`PressurePlate`, `TimedButton`) −50 → `PlayerController` 0 → `EchoController` 50 → `CharacterMotor` 100 → `EchoPlatform` 110 → `CommandRecorder` 1000. (Sandbox: `DesyncTestRunner` −90.) Script mới ảnh hưởng tới vật lý phải chọn chỗ trong chuỗi này. `Lever` không có `FixedUpdate`: nó đổi trong lệnh Interact của controller (0) hoặc echo (50).
 
 Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix): tắt `Echo`×`Echo` (GDD 4.5) và `Echo`×`Player` (thân echo không bao giờ va Wren; echo rắn là nhờ `EchoPlatform`). `EchoPlatform` chỉ bật với `Player` và `Echo`. Các cặp còn lại để bật.
+
+### Âm thanh
+- Code chỉ phát `AudioCueSO` (`Data/Audio/Cue_<Tên>`), không cầm `AudioClip`. Đổi tiếng = kéo clip khác vào cue.
+- Mixer `Audio/Mixers/mx_Main`: `Master` → `Music`, `SFX` (→ `Echo`), `UI`. Tham số expose: `MasterVolume`, `MusicVolume`, `SfxVolume`, `UiVolume` (tên phải khớp với `AudioService`).
+- Tiếng do echo tạo ra đi kênh `Echo` (-6 dB, Lowpass 2500 Hz, Echo 120 ms / decay 0.35 / wet 0.45).
+- SFX: WAV mono 44.1 kHz, Load Type *Decompress On Load*, PCM. Nhạc: Load Type *Streaming*, Vorbis.
+- Thành phần giải đố mới: gắn `SignalAudio` vào prefab. Nhân vật mới: `CharacterAudio`. Âm thanh cấp màn thêm vào `LevelAudio`.
 
 ## 7. Thiết lập import sprite
 

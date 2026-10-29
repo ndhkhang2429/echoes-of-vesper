@@ -36,12 +36,13 @@
 - Task 2.6 Giải đố Khu 1 còn lại (29/10/2026)
 - Task 2.7 Gizmo tín hiệu (29/10/2026)
 - Task 2.8 Boot và chuyển cảnh (29/10/2026)
+- Task 2.9 Âm thanh (29/10/2026)
 
 **Đang làm**
-M2 task 2.9 Âm thanh.
+M2 task 2.10 HUD.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.9 Âm thanh.
+1. M2 task 2.10 HUD.
 
 ## 3. Các mốc
 
@@ -158,10 +159,24 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 29/10/2026 | Trước MainMenu (2.13), Boot load thẳng `Level_1-2`; scene Sandbox bỏ khỏi Scene List (Editor vẫn load theo đường dẫn) | Chưa có menu; Sandbox không vào build (04) |
 | 29/10/2026 | Lượt đầu chờ fade xong mới bắt đầu, input gameplay tắt trong lúc chờ | Thời gian lượt không bị trừ khi màn còn tối; Wren không đi trước tick 0 |
 | 29/10/2026 | F5 (map Dev) tải lại scene, xử lý trong `DebugOverlay` | Thử chuyển cảnh và bắt lỗi khi vào lại màn (static, event chưa gỡ); tự gỡ trong bản release |
+| 29/10/2026 | SFX tự tổng hợp bằng script (kiểu jsfxr, CC0), giao kèm cue qua `.unitypackage` | Không tải được Kenney từ môi trường làm việc; một "giọng" retro-cyber thống nhất; đổi tiếng sau chỉ cần thay clip trong cue |
+| 29/10/2026 | `AudioService` là dịch vụ trong Boot: pool 24 nguồn, nhạc 2 nguồn crossfade, `PlayMusic` cùng cue thì không phát lại | Không cấp phát khi chơi; nhạc liền mạch qua F5 và các màn cùng khu |
+| 29/10/2026 | Âm thanh 2D: pan theo vị trí trên màn hình, tắt dần ngoài màn hình | Định hướng được echo ở đâu; echo ở xa không làm rối |
+| 29/10/2026 | Tiếng echo đi nhóm mixer `Echo` (con của SFX, -6 dB, lọc + vang) | Nghe ra đâu là Wren, đâu là bản ghi; núm SFX vẫn chỉnh được cả hai |
+| 29/10/2026 | `AudioService` dùng `System.Random` riêng; motor chỉ thêm event để nghe (`OnJumped`, `OnLanded`) | Âm thanh không thể làm lệch echo |
+| 29/10/2026 | Nhạc theo màn nằm trong `LevelDataSO.music` | LevelRig dùng chung cho mọi khu |
+| 29/10/2026 | Mix mặc định: nhạc 0.35, bước chân 0.7, tiếp đất 0.9 | Nhạc gốc master to, át tiếng chân |
+| 29/10/2026 | Menu cài đặt (2.13) có thanh Music / SFX dùng `IAudioService.SetVolume` (tham số đã expose sẵn) | Người chơi tự chỉnh nhạc nền và hiệu ứng |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 29/10/2026
+- Làm được: task 2.9 Âm thanh. Core/Audio: `IAudioService`, `AudioService` (pool 24, crossfade nhạc, pan theo màn hình), `AudioCueSO`, `AudioChannel` / `AudioBus`, `AudioMath`; `Bootstrapper` đăng ký Audio. Mixer `mx_Main` (Music, SFX → Echo, UI; 4 tham số expose). `CharacterAudio` (Wren + Echo), `SignalAudio` (4 prefab giải đố), `LevelAudio` (LevelRig), `LevelDataSO.music`; motor thêm `OnJumped` / `OnLanded`; `SignalReceiver.OnActiveChanged`. 18 SFX + 17 cue; nhạc Khu 1 streaming. `AudioTests` 7 test xanh. Desync 20 lần PASS 0.000 px; GC Alloc 0 B khi chơi.
+- Vấn đề gặp phải: gói `.unitypackage` đầu tiên thiếu mục thư mục cha nên Unity 6 không mở được (NullReferenceException), đã tạo lại. Nhạc mặc định át tiếng chân, đã hạ.
+- Quyết định mới: xem mục 5 (SFX tự tổng hợp, AudioService, pan, nhóm Echo, random riêng, nhạc trong LevelData, mix mặc định, thanh âm lượng ở 2.13).
+- Buổi sau: M2 task 2.10 HUD.
+
 ### 29/10/2026
 - Làm được: task 2.8 Boot và chuyển cảnh. Core: `ServiceLocator`, `ISceneService` + `SceneService` (fade đen 0.35 s), `Bootstrapper`; scene `Boot` (BootCamera, Services, FadeCanvas); Scene List = Boot, Level_1-2. Editor `PlayFromBoot` (Play ở scene nào cũng qua Boot, menu bật/tắt). Lượt đầu chờ fade; F5 (Dev) tải lại scene. `ServiceLocatorTests` 4 test xanh. Desync 20 lần PASS 0.000 px, cả sau F5.
 - Vấn đề gặp phải: không.
