@@ -85,7 +85,7 @@ HUD, menu, hộp thoại, màn hình kết quả, nhật ký. Dùng **MVP** cho 
 | Thư mục | Thành phần | Vai trò |
 |---|---|---|
 | `Tiles/` | `TileSwapWindow` | Menu EchoGame → Tiles → Swap Tile: thay mọi ô của một tile bằng tile khác trên một Tilemap (có Undo). Dùng để chuyển màn từ graybox sang tile thật mà không phải tô lại |
-
+| `Puzzle/` | `SignalLinkGizmos` | `[DrawGizmo]` cho `SignalReceiver` và `SignalSource`: mũi tên nguồn → bộ nhận (vàng = tắt, xanh = bật, cập nhật lúc Play), nhãn `OR 1/3` trên bộ nhận; chọn nguồn/bộ nhận thì đường của nó đậm, đường khác mờ; chữ đỏ khi nối sai (`NO LOGIC`, `NO SOURCES`, `EMPTY SLOT`, `NOT LINKED`). Không vẽ trong Prefab Mode |
 ## 4. Bảng design pattern
 
 | Pattern | Dùng ở đâu | Vì sao |
@@ -192,7 +192,7 @@ Paused: lớp phủ, có thể vào từ Running
 - `Door`: mở = tắt collider rắn (layer `Ground`) và làm mờ sprite (alpha × `_openAlpha`); bản graybox, chưa có animation trượt.
 - `ExitGate`: trigger, lọc layer bằng `LayerMask` (chỉ `Player`) trong `OnTriggerEnter2D`, không `GetComponent`.
 - Liên kết trong cùng scene dùng tham chiếu serialize (kéo thả), không qua Event Channel toàn cục.
-- `SignalReceiver.OnDrawGizmos` vẽ đường từ mỗi nguồn tới bộ nhận trong Scene view (vàng = nguồn tắt, xanh = bật).
+- Gizmo tín hiệu nằm ở Editor (`SignalLinkGizmos`), không trong gameplay. `SignalReceiver` chỉ mở cho nó đọc `SourceCount`, `GetSource(i)` và `Logic` (không trả mảng, không cấp phát).
 
 ## 9. Danh sách Event Channel
 

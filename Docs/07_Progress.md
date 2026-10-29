@@ -34,12 +34,13 @@
 - Task 2.4 Hình ảnh echo (27/10/2026)
 - Task 2.5 Ánh sáng và hậu kỳ (27/10/2026)
 - Task 2.6 Giải đố Khu 1 còn lại (29/10/2026)
+- Task 2.7 Gizmo tín hiệu (29/10/2026)
 
 **Đang làm**
-M2 task 2.7 Gizmo tín hiệu.
+M2 task 2.8 Boot và chuyển cảnh.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.7 Gizmo tín hiệu.
+1. M2 task 2.8 Boot và chuyển cảnh.
 
 ## 3. Các mốc
 
@@ -149,10 +150,18 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 28/10/2026 | Wren và echo cùng gạt một cần gạt trong một tick thì nó đảo hai lần | Hệ quả đúng của luật, tất định; không thêm luật đặc biệt |
 | 28/10/2026 | Nút hẹn giờ: cửa sổ cố định từ lúc bấm (chạm thêm không cộng giờ), hết giờ phải rời ra rồi chạm lại | Câu đố căn thời điểm (1-5); echo đứng yên trên nút lúc hết input không giữ nút bật mãi |
 | 28/10/2026 | Thời lượng nút đổi ra số tick nguyên ở `Awake`; luật trong `ButtonTimer` (C# thuần) | Tắt đúng cùng tick mọi lượt, không lệch echo; test được bằng EditMode |
+| 29/10/2026 | Gizmo tín hiệu viết bằng `[DrawGizmo]` trong assembly Editor thay vì `OnDrawGizmos` trong `SignalReceiver` | Cần `Handles`/`Selection` (chỉ có trong UnityEditor); gameplay không phụ thuộc Editor, build không mang theo |
+| 29/10/2026 | Đầu mũi tên đặt giữa đoạn nối, kích thước cố định trên màn hình; chỉ làm mờ đường khác khi đang chọn object thuộc mạng tín hiệu; Prefab Mode không vẽ | Đầu ở bộ nhận bị sprite cửa che; zoom xa vẫn đọc được; tránh báo lỗi giả trong prefab |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 29/10/2026
+- Làm được: task 2.7 Gizmo tín hiệu. `Editor/Puzzle/SignalLinkGizmos` (mũi tên, nhãn luật + số nguồn bật, làm nổi đường đang chọn, cảnh báo đỏ khi nối sai); `SignalReceiver` thêm `SourceCount`, `GetSource`, `Logic`, bỏ `OnDrawGizmos`. Đã thử ở Sandbox_Movement và Level_1-2.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5 (gizmo trong Editor, cách vẽ).
+- Buổi sau: M2 task 2.8 Boot và chuyển cảnh.
+
 ### 29/10/2026
 - Làm được: task 2.6 Giải đố Khu 1 còn lại. `IInteractable`, `CharacterInteractor` (gắn Wren + Echo), `CharacterMotor.OnInteractPressed`; `Lever` + prefab; `ButtonTimer`, `TimedButton` + prefab (thanh đếm giờ); `ButtonTimerTests` (6 test); layer `Interactable` = 12; Sandbox có Lever và TimedButton nối vào Door (Logic_Or). Desync test PASS.
 - Vấn đề gặp phải: không.
