@@ -333,7 +333,7 @@ Transform:
   m_GameObject: {fileID: 3026180013911786608}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10, y: -1.2125, z: -10}
+  m_LocalPosition: {x: 0.40949965, y: 1.7072198, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -366,10 +366,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
+    x: -0.022916667
+    y: 0.49814814
+    width: 0.20000002
+    height: 0.2
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -830,6 +830,7 @@ Transform:
   - {fileID: 7013703199224252428}
   - {fileID: 6787693926945611392}
   - {fileID: 8756485615961380799}
+  - {fileID: 3328344343274588604}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6579675209556430872
@@ -916,6 +917,61 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!1 &7573285561491215148
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3328344343274588604}
+  - component: {fileID: 6182756385064686166}
+  m_Layer: 0
+  m_Name: LevelAudio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3328344343274588604
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7573285561491215148}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1647874486944201906}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6182756385064686166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7573285561491215148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f00f071337635695aaa42a8639bc6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Level.LevelAudio
+  _levelManager: {fileID: 119024789830038602}
+  _echoManager: {fileID: 3194458919569379694}
+  _runStarted: {fileID: 11400000, guid: b2946cbd060ccc84e9782cc1c2b6f8ac, type: 2}
+  _runEnded: {fileID: 11400000, guid: 461d46a01179b934ba8f55880f5e39c6, type: 2}
+  _playerDied: {fileID: 11400000, guid: 7740902e9e399e448a529c0fb0e7bdce, type: 2}
+  _levelCompleted: {fileID: 11400000, guid: a718a214fc71f004297dc3574a58bf85, type: 2}
+  _runEndCue: {fileID: 11400000, guid: 152ef7abc800b760c7dd5cb052ede890, type: 2}
+  _echoSpawnCue: {fileID: 11400000, guid: 1f725db7d754a8809451b369679d343b, type: 2}
+  _echoVanishCue: {fileID: 11400000, guid: cc8217d2a7f596d8b584d7991f748fa9, type: 2}
+  _deathCue: {fileID: 11400000, guid: 01e8dcd367288494fbeae53fd52628eb, type: 2}
+  _levelCompleteCue: {fileID: 11400000, guid: ca07aa04d02c4ae877f7c166bffafc03, type: 2}
 --- !u!1 &8467075959474103795
 GameObject:
   m_ObjectHideFlags: 0

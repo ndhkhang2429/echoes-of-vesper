@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 374728751828503640}
   - component: {fileID: 3444132960900828401}
   - component: {fileID: 177856288235699328}
+  - component: {fileID: 3833237014322403518}
   m_Layer: 6
   m_Name: PressurePlate
   m_TagString: Untagged
@@ -157,3 +158,17 @@ MonoBehaviour:
   _renderer: {fileID: 374728751828503640}
   _releasedColor: {r: 0.55, g: 0.25, b: 0.3, a: 1}
   _pressedColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+--- !u!114 &3833237014322403518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7016830142682966527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2c747553ae378e89e48cacf67b49896, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Puzzle.SignalAudio
+  _onCue: {fileID: 11400000, guid: 926e9f43f7dbc3f113de4c876791bf7b, type: 2}
+  _offCue: {fileID: 11400000, guid: e11b4852794c85ad8876ccd1e43875cf, type: 2}

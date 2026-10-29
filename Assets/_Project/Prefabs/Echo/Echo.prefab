@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 4608869144965332786}
   - component: {fileID: 3162372786311469220}
   - component: {fileID: 8070362008988303095}
+  - component: {fileID: 5327012258813293592}
   m_Layer: 8
   m_Name: Echo
   m_TagString: Untagged
@@ -297,3 +298,21 @@ MonoBehaviour:
   _interactableLayers:
     serializedVersion: 2
     m_Bits: 4096
+--- !u!114 &5327012258813293592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5066137382636661926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d0cf50523e46ef0487d35826ad212b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Actors.CharacterAudio
+  _stepCue: {fileID: 11400000, guid: f83c781fc1e616ec2b52f1a8bfcef8c0, type: 2}
+  _jumpCue: {fileID: 11400000, guid: 1b9e7efd1d95d0c16cf5393acd9f9d5a, type: 2}
+  _landCue: {fileID: 11400000, guid: 041f2b7fffabcd44346e1e9c2f38edbd, type: 2}
+  _channel: 1
+  _stepInterval: 0.5
+  _minLandSpeed: 3

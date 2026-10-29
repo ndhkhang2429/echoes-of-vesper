@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 6852056881057738669}
   - component: {fileID: 8638808079885624593}
   - component: {fileID: 4648630682955597184}
+  - component: {fileID: 7974067153738814983}
   m_Layer: 12
   m_Name: Lever
   m_TagString: Untagged
@@ -190,6 +191,20 @@ MonoBehaviour:
   _onAngle: -35
   _offColor: {r: 0.55, g: 0.25, b: 0.3, a: 1}
   _onColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+--- !u!114 &7974067153738814983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2591124338805085798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2c747553ae378e89e48cacf67b49896, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Puzzle.SignalAudio
+  _onCue: {fileID: 11400000, guid: 17063a65056c904b154f6d1a146f0e18, type: 2}
+  _offCue: {fileID: 11400000, guid: 463ff0986297292bc823232fb2b79700, type: 2}
 --- !u!1 &7671054942671861345
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System;
 using EchoGame.Gameplay.Level;
 using UnityEngine;
 
@@ -21,6 +22,9 @@ namespace EchoGame.Gameplay.Puzzle
 
         /// <summary>True while the receiver is switched on (e.g. a door is open).</summary>
         public bool IsActive { get; private set; }
+
+        /// <summary>Raised with the new value when the receiver switches during a run. A reset never raises it.</summary>
+        public event Action<bool> OnActiveChanged;
 
         /// <summary>Number of source slots, including empty ones. Read by editor tools (signal gizmos).</summary>
         public int SourceCount => _sources.Length;
@@ -107,6 +111,7 @@ namespace EchoGame.Gameplay.Puzzle
 
             IsActive = next;
             ApplyState(next);
+            OnActiveChanged?.Invoke(next);
         }
 
         private int CountActiveSources()

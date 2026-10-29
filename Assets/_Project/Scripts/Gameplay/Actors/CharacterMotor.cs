@@ -33,6 +33,8 @@ namespace EchoGame.Gameplay.Actors
         private ContactFilter2D _groundFilter;
         private Collider2D _groundCollider;
         private IMovingGround _groundMover;
+        // Vertical speed set on the last tick. The physics step zeroes it on impact, so landing reads this.
+        private float _lastVelocityY;
 
         /// <summary>True when standing on a Ground layer collider this tick.</summary>
         public bool IsGrounded { get; private set; }
@@ -55,6 +57,15 @@ namespace EchoGame.Gameplay.Actors
         /// <summary>Raised on the tick the interact command runs. CharacterInteractor listens to it.</summary>
         public event Action OnInteractPressed;
 
+        /// <summary>Raised on the tick a jump starts. For sound and effects only: never change movement here.</summary>
+        public event Action OnJumped;
+
+        /// <summary>
+        /// Raised on the tick the character touches ground after being in the air, with the fall speed
+        /// (units/s, positive) just before impact. Not raised by RestoreSnapshot. For sound and effects only.
+        /// </summary>
+        public event Action<float> OnLanded;
+
         private void Awake()
         {
             _body = GetComponent<Rigidbody2D>();
@@ -72,13 +83,20 @@ namespace EchoGame.Gameplay.Actors
         {
             float dt = Time.fixedDeltaTime;
 
+            bool wasGrounded = IsGrounded;
             UpdateGrounded();
+            if (IsGrounded && !wasGrounded)
+            {
+                OnLanded?.Invoke(GroundVelocity.y - _lastVelocityY);
+            }
+
             UpdateCoyote();
 
             Vector2 velocity = _body.linearVelocity;
             velocity.x = ComputeHorizontalSpeed(velocity.x, dt);
             velocity.y = ComputeVerticalSpeed(velocity.y, dt);
             _body.linearVelocity = velocity;
+            _lastVelocityY = velocity.y;
         }
 
         /// <inheritdoc />
@@ -143,6 +161,7 @@ namespace EchoGame.Gameplay.Actors
             _coyoteTicksLeft = snapshot.CoyoteTicksLeft;
             _jumpBufferTicksLeft = snapshot.JumpBufferTicksLeft;
             FacingDirection = snapshot.FacingDirection;
+            _lastVelocityY = snapshot.Velocity.y;
 
             _groundCollider = null;
             _groundMover = null;
@@ -299,6 +318,7 @@ namespace EchoGame.Gameplay.Actors
             _coyoteTicksLeft = 0;
             _jumpBufferTicksLeft = 0;
             GroundVelocity = Vector2.zero;
+            OnJumped?.Invoke();
             return _settings.JumpVelocity + boost;
         }
 

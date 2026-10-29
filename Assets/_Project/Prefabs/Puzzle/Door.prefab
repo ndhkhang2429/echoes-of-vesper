@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 9107564477296622835}
   - component: {fileID: 39655890896037531}
   - component: {fileID: 4661038638429386160}
+  - component: {fileID: 1600116883043581174}
   m_Layer: 6
   m_Name: Door
   m_TagString: Untagged
@@ -156,3 +157,17 @@ MonoBehaviour:
   _logic: {fileID: 11400000, guid: b7b2cedde42e95042aafa7951ddea67d, type: 2}
   _renderer: {fileID: 9107564477296622835}
   _openAlpha: 0.2
+--- !u!114 &1600116883043581174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3175995779392591169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2c747553ae378e89e48cacf67b49896, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Puzzle.SignalAudio
+  _onCue: {fileID: 11400000, guid: b064e0b776f3ec29a06e1b58b3dbc7b5, type: 2}
+  _offCue: {fileID: 11400000, guid: f53c9e67f37c3058bb274e0664e02d04, type: 2}

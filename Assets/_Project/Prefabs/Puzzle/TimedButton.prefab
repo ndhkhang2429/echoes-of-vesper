@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 374728751828503640}
   - component: {fileID: 3444132960900828401}
   - component: {fileID: -284079614505289951}
+  - component: {fileID: 4101159469910721035}
   m_Layer: 6
   m_Name: TimedButton
   m_TagString: Untagged
@@ -251,3 +252,17 @@ MonoBehaviour:
   _releasedColor: {r: 0.55, g: 0.25, b: 0.3, a: 1}
   _pressedColor: {r: 0.4, g: 0.9, b: 1, a: 1}
   _timerBar: {fileID: 2088761666414337821}
+--- !u!114 &4101159469910721035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7016830142682966527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2c747553ae378e89e48cacf67b49896, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Puzzle.SignalAudio
+  _onCue: {fileID: 11400000, guid: def0564ef61a4d3e49226e0e33720f12, type: 2}
+  _offCue: {fileID: 11400000, guid: 295cd91f1fdb99e90e60d055018e1169, type: 2}

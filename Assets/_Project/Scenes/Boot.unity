@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 180599716}
   - component: {fileID: 180599715}
   - component: {fileID: 180599714}
+  - component: {fileID: 180599717}
   m_Layer: 0
   m_Name: Services
   m_TagString: Untagged
@@ -150,6 +151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: EchoGame.Core::EchoGame.Core.Boot.Bootstrapper
   _sceneService: {fileID: 180599715}
+  _audioService: {fileID: 180599717}
   _firstScene: Level_1-2
 --- !u!114 &180599715
 MonoBehaviour:
@@ -182,6 +184,27 @@ Transform:
   - {fileID: 2000579773}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &180599717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180599713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e5ac935168e9de89f12f13fdaba3ee4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Core::EchoGame.Core.Audio.AudioService
+  _mixer: {fileID: 24100000, guid: f8d8caf33597a7d4994dbbbdce25966d, type: 2}
+  _sfxGroup: {fileID: -3895693790982891811, guid: f8d8caf33597a7d4994dbbbdce25966d, type: 2}
+  _echoGroup: {fileID: 7784334621011680104, guid: f8d8caf33597a7d4994dbbbdce25966d, type: 2}
+  _uiGroup: {fileID: 447277729122048234, guid: f8d8caf33597a7d4994dbbbdce25966d, type: 2}
+  _musicGroup: {fileID: 7826296837440525387, guid: f8d8caf33597a7d4994dbbbdce25966d, type: 2}
+  _voiceCount: 24
+  _panAmount: 0.5
+  _silentDistance: 2
+  _musicFadeTime: 1.5
 --- !u!1 &528971385
 GameObject:
   m_ObjectHideFlags: 0

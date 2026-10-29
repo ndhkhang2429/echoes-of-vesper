@@ -1,3 +1,4 @@
+using EchoGame.Core.Audio;
 using UnityEngine;
 
 namespace EchoGame.Gameplay.Level
@@ -27,11 +28,16 @@ namespace EchoGame.Gameplay.Level
         [Tooltip("A run ends by itself after this many seconds (GDD 4.1).")]
         [SerializeField, Min(1f)] private float _maxRunDuration = 60f;
 
+        [Header("Audio")]
+        [Tooltip("Music for this level (Cue_Music_...). Levels of the same area share one cue, so it keeps playing between them.")]
+        [SerializeField] private AudioCueSO _music;
+
         public string LevelId => _levelId;
         public string DisplayName => _displayName;
         public int MaxEchoes => _maxEchoes;
         public int Par => _par;
         public float MaxRunDuration => _maxRunDuration;
+        public AudioCueSO Music => _music;
 
         private void OnValidate()
         {

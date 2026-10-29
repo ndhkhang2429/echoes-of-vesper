@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 7648277382605489420}
   - component: {fileID: 2549052962597795790}
   - component: {fileID: 4886801485217914972}
+  - component: {fileID: 7179167094534610502}
   m_Layer: 7
   m_Name: Wren
   m_TagString: Untagged
@@ -281,6 +282,24 @@ MonoBehaviour:
   _interactableLayers:
     serializedVersion: 2
     m_Bits: 4096
+--- !u!114 &7179167094534610502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6172642874868017268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d0cf50523e46ef0487d35826ad212b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Actors.CharacterAudio
+  _stepCue: {fileID: 11400000, guid: f83c781fc1e616ec2b52f1a8bfcef8c0, type: 2}
+  _jumpCue: {fileID: 11400000, guid: 1b9e7efd1d95d0c16cf5393acd9f9d5a, type: 2}
+  _landCue: {fileID: 11400000, guid: 041f2b7fffabcd44346e1e9c2f38edbd, type: 2}
+  _channel: 0
+  _stepInterval: 0.5
+  _minLandSpeed: 3
 --- !u!1 &7996603944647707288
 GameObject:
   m_ObjectHideFlags: 0

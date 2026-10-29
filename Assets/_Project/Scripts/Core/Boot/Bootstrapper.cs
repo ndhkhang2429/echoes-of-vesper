@@ -1,3 +1,4 @@
+using EchoGame.Core.Audio;
 using EchoGame.Core.Scenes;
 using EchoGame.Core.Services;
 using UnityEngine;
@@ -18,6 +19,7 @@ namespace EchoGame.Core.Boot
 
         [Header("Services")]
         [SerializeField] private SceneService _sceneService;
+        [SerializeField] private AudioService _audioService;
 
         [Header("Flow")]
         [Tooltip("Scene loaded after boot, by name. Becomes MainMenu once the menu exists (task 2.13).")]
@@ -34,9 +36,9 @@ namespace EchoGame.Core.Boot
                 return;
             }
 
-            if (_sceneService == null)
+            if (_sceneService == null || _audioService == null)
             {
-                Debug.LogError($"{nameof(Bootstrapper)} needs a Scene Service.", this);
+                Debug.LogError($"{nameof(Bootstrapper)} needs a Scene Service and an Audio Service.", this);
                 enabled = false;
                 return;
             }
@@ -44,6 +46,7 @@ namespace EchoGame.Core.Boot
             _isOriginal = true;
             DontDestroyOnLoad(gameObject); // Must be a root object.
             ServiceLocator.Register<ISceneService>(_sceneService);
+            ServiceLocator.Register<IAudioService>(_audioService);
         }
 
         private void Start()
@@ -56,6 +59,7 @@ namespace EchoGame.Core.Boot
             if (_isOriginal)
             {
                 ServiceLocator.Unregister<ISceneService>(_sceneService);
+                ServiceLocator.Unregister<IAudioService>(_audioService);
             }
         }
 
