@@ -43,7 +43,7 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 | `Services/ServiceLocator` | Danh bạ tĩnh dịch vụ toàn cục, khoá theo interface: `Register<T>`, `TryGet<T>`, `Get<T>` (báo lỗi nếu thiếu), `Unregister<T>` (chỉ gỡ khi đúng instance đã đăng ký). Tự xoá sạch mỗi lần Play (`SubsystemRegistration`, vì domain reload tắt). Lấy dịch vụ một lần trong Awake / Start / OnEnable rồi cache |
 | `Scenes/ISceneService`, `Scenes/SceneService` | Load scene sau màn đen: tối dần → `LoadSceneAsync` (Single) → chờ 1 frame → sáng dần (0.35 s mỗi chiều, unscaled time, mỗi bước tối đa 1/30 s). `LoadScene(name hoặc đường dẫn .unity)`, `ReloadActiveScene()`, `IsTransitioning`; đang chuyển thì bỏ qua yêu cầu mới. Màn đen là `CanvasGroup` trên Canvas Overlay Sort Order 1000. Trong Editor, đường dẫn `.unity` load được cả scene không có trong build (Sandbox) |
 | `IAudioService`, `AudioService`, `AudioCueSO` | Phát âm thanh qua cue có cấu hình |
-| `ISceneService`, `SceneService` | Load scene có hiệu ứng chuyển cảnh |
+| `ISaveService`, `JsonSaveService` | Lưu / tải JSON tại `Application.persistentDataPath` |
 | `Boot/Bootstrapper` | Trên object gốc `Services` của scene Boot (`[DefaultExecutionOrder(-1000)]`): `DontDestroyOnLoad`, đăng ký `ISceneService`, rồi load *First Scene* (tạm `Level_1-2`, đổi thành `MainMenu` ở task 2.13). Trong Editor, nếu `SessionState` có scene yêu cầu (`EditorStartSceneKey`) thì load scene đó. Boot bị load lần nữa thì tự huỷ bản mới |
 
 ### Gameplay (`EchoGame.Gameplay`)
