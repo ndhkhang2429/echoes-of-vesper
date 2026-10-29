@@ -77,7 +77,8 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
  *Xong khi:* bấm E cạnh cần gạt thì nó bật/tắt và cửa phản ứng; echo lặp lại E cũng gạt được ở đúng tick đó; nút hẹn giờ bật N giây sau khi được chạm (có thanh đếm giờ), hết giờ thì tắt và phải rời ra chạm lại mới bật lại; cả hai về trạng thái tắt mỗi lượt; test EditMode qua; echo vẫn khớp 0 px.
 - [x] **2.7 Gizmo tín hiệu** — vẽ đường nối nguồn → bộ nhận trong Scene view.
  *Xong khi:* Scene view vẽ mũi tên từ mỗi nguồn tới bộ nhận (vàng = tắt, xanh = bật, cập nhật lúc Play); cạnh bộ nhận có nhãn luật và số nguồn đang bật (`OR 1/3`); chọn một nguồn hoặc bộ nhận thì đường của nó đậm lên, đường khác mờ đi; nối sai hiện chữ đỏ (thiếu logic, không có nguồn, ô trống, nguồn chưa nối); code gizmo nằm trong assembly Editor, không vào bản build.
-- [ ] **2.8 Boot và chuyển cảnh** — scene Boot, `ServiceLocator`, `SceneService` với fade; tự load Boot khi Play từ scene bất kỳ.
+- [x] **2.8 Boot và chuyển cảnh** — scene Boot, `ServiceLocator`, `SceneService` với fade; tự load Boot khi Play từ scene bất kỳ.
+ *Xong khi:* bấm Play ở bất kỳ scene nào (màn hay Sandbox) thì game đi qua Boot rồi vào đúng scene đó, hiện dần từ màn đen; lượt đầu chỉ bắt đầu khi đã hiện xong; F5 (Dev) tải lại màn với fade ra/vào và chơi lại bình thường (echo lệch 0 px, Console sạch); tắt được bằng menu EchoGame → Play From Boot; Build Profiles: Boot đứng đầu, không có scene Sandbox; `ServiceLocator` có EditMode test.
 - [ ] **2.9 Âm thanh** — `AudioService`, `AudioCueSO`, Audio Mixer (Music / SFX / UI); SFX cơ bản; nhạc Khu 1.
 - [ ] **2.10 HUD** — số echo / tối đa, thanh thời gian lượt, tên màn (MVP).
 - [ ] **2.11 Terminal và hội thoại** — `DialogueSO`, hộp thoại chữ chạy, terminal ARC.

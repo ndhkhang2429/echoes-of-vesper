@@ -35,12 +35,13 @@
 - Task 2.5 Ánh sáng và hậu kỳ (27/10/2026)
 - Task 2.6 Giải đố Khu 1 còn lại (29/10/2026)
 - Task 2.7 Gizmo tín hiệu (29/10/2026)
+- Task 2.8 Boot và chuyển cảnh (29/10/2026)
 
 **Đang làm**
-M2 task 2.8 Boot và chuyển cảnh.
+M2 task 2.9 Âm thanh.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.8 Boot và chuyển cảnh.
+1. M2 task 2.9 Âm thanh.
 
 ## 3. Các mốc
 
@@ -152,10 +153,21 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 28/10/2026 | Thời lượng nút đổi ra số tick nguyên ở `Awake`; luật trong `ButtonTimer` (C# thuần) | Tắt đúng cùng tick mọi lượt, không lệch echo; test được bằng EditMode |
 | 29/10/2026 | Gizmo tín hiệu viết bằng `[DrawGizmo]` trong assembly Editor thay vì `OnDrawGizmos` trong `SignalReceiver` | Cần `Handles`/`Selection` (chỉ có trong UnityEditor); gameplay không phụ thuộc Editor, build không mang theo |
 | 29/10/2026 | Đầu mũi tên đặt giữa đoạn nối, kích thước cố định trên màn hình; chỉ làm mờ đường khác khi đang chọn object thuộc mạng tín hiệu; Prefab Mode không vẽ | Đầu ở bộ nhận bị sprite cửa che; zoom xa vẫn đọc được; tránh báo lỗi giả trong prefab |
+| 29/10/2026 | `ServiceLocator` tĩnh, khoá theo interface, tự xoá mỗi lần Play; dịch vụ là MonoBehaviour trên object `Services` (DontDestroyOnLoad) trong Boot | Không Singleton (03); test đăng ký được bản giả; domain reload tắt nên phải tự xoá static |
+| 29/10/2026 | Play ở scene bất kỳ đi qua Boot bằng `playModeStartScene` + `SessionState`; hỏi lưu scene trước khi Play; có menu bật/tắt | Editor giống bản build (dịch vụ luôn có); Boot load scene từ đĩa nên thay đổi chưa lưu sẽ mất |
+| 29/10/2026 | Trước MainMenu (2.13), Boot load thẳng `Level_1-2`; scene Sandbox bỏ khỏi Scene List (Editor vẫn load theo đường dẫn) | Chưa có menu; Sandbox không vào build (04) |
+| 29/10/2026 | Lượt đầu chờ fade xong mới bắt đầu, input gameplay tắt trong lúc chờ | Thời gian lượt không bị trừ khi màn còn tối; Wren không đi trước tick 0 |
+| 29/10/2026 | F5 (map Dev) tải lại scene, xử lý trong `DebugOverlay` | Thử chuyển cảnh và bắt lỗi khi vào lại màn (static, event chưa gỡ); tự gỡ trong bản release |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 29/10/2026
+- Làm được: task 2.8 Boot và chuyển cảnh. Core: `ServiceLocator`, `ISceneService` + `SceneService` (fade đen 0.35 s), `Bootstrapper`; scene `Boot` (BootCamera, Services, FadeCanvas); Scene List = Boot, Level_1-2. Editor `PlayFromBoot` (Play ở scene nào cũng qua Boot, menu bật/tắt). Lượt đầu chờ fade; F5 (Dev) tải lại scene. `ServiceLocatorTests` 4 test xanh. Desync 20 lần PASS 0.000 px, cả sau F5.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5 (Service Locator, Play From Boot, First Scene tạm, lượt đầu chờ fade, F5).
+- Buổi sau: M2 task 2.9 Âm thanh.
+
 ### 29/10/2026
 - Làm được: task 2.7 Gizmo tín hiệu. `Editor/Puzzle/SignalLinkGizmos` (mũi tên, nhãn luật + số nguồn bật, làm nổi đường đang chọn, cảnh báo đỏ khi nối sai); `SignalReceiver` thêm `SourceCount`, `GetSource`, `Logic`, bỏ `OnDrawGizmos`. Đã thử ở Sandbox_Movement và Level_1-2.
 - Vấn đề gặp phải: không.

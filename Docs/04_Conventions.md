@@ -93,7 +93,7 @@ Lưu ý: tránh đặt class tên `Echo` trùng với namespace. Dùng `EchoCont
 - Không để magic number; đưa vào SO hoặc hằng số có tên.
 - `[CreateAssetMenu]` dùng menu gốc `EchoGame/<Nhóm>/...`, ví dụ `EchoGame/Events/Int Event Channel`.
 - Script thử nghiệm đặt ở `Scripts/Gameplay/Sandbox/` (namespace `EchoGame.Gameplay.Sandbox`), chỉ dùng trong scene Sandbox; asset thử đặt tên `EVT_Test_...`.
-- Công cụ debug chạy trong game đặt ở `Scripts/UI/Diagnostics/` (namespace `EchoGame.UI.Diagnostics`; không đặt namespace `...Debug` vì sẽ che `UnityEngine.Debug`). Chúng tự gỡ khi `!Debug.isDebugBuild` và chỉ đọc, không sửa trạng thái gameplay. Phím debug nằm ở map `Dev` của `EchoInputActions`.
+- Công cụ debug chạy trong game đặt ở `Scripts/UI/Diagnostics/` (namespace `EchoGame.UI.Diagnostics`; không đặt namespace `...Debug` vì sẽ che `UnityEngine.Debug`). Chúng tự gỡ khi `!Debug.isDebugBuild` và chỉ đọc, không sửa trạng thái gameplay. Phím debug nằm ở map `Dev` của `EchoInputActions` (F3 overlay, F5 tải lại scene).
 - File C# sinh tự động (`Scripts/Gameplay/Input/EchoInputActions.cs`) không sửa tay; muốn đổi action hay phím thì sửa asset `_Project/Settings/EchoInputActions` (Auto-Save), Unity tự sinh lại.
 
 Ví dụ:
@@ -143,7 +143,8 @@ namespace EchoGame.Gameplay.Echo
 
 ## 6. Scene
 
-- `Boot` là scene đầu tiên trong Build Settings; khởi tạo dịch vụ rồi load `MainMenu`.
+- `Boot` (`Scenes/Boot.unity`) là scene số 0 trong File → Build Profiles → Scene List: object gốc `Services` (`Bootstrapper`, `SceneService`, con `FadeCanvas`) sống suốt game nhờ `DontDestroyOnLoad`; khởi tạo dịch vụ rồi load *First Scene* (`MainMenu` từ task 2.13, trước đó `Level_1-2`). Dịch vụ toàn cục mới (Audio, Save) thêm vào object `Services` và đăng ký trong `Bootstrapper`.
+- Code lấy dịch vụ bằng `ServiceLocator.TryGet` khi dịch vụ là tuỳ chọn (màn vẫn chạy khi tắt Play From Boot), `Get` khi bắt buộc.
 - Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, Background Light 2D, Global Volume, RunEnd Volume, ExitGate, FollowCamera (Cinemachine) và Wren (prefab lồng `Prefabs/Player/Wren`).. TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
 - Địa hình: `Grid` ở (0, 0) trong scene (không nằm trong LevelRig) với 2 Tilemap:
   - `Ground`: layer `Ground`, Order in Layer −10, `TilemapCollider2D` Composite Operation = Merge, `CompositeCollider2D` Polygons, Rigidbody 2D Static. Graybox dùng `tile_graybox_block`; khi trang trí, đổi sang `tile_undercity_ground` bằng EchoGame → Tiles → Swap Tile (không tô lại, để collider giữ nguyên).
@@ -153,7 +154,7 @@ namespace EchoGame.Gameplay.Echo
 - Nền parallax: prefab theo khu (`Prefabs/Level/Background_Undercity`), đặt trong scene mỗi màn.
 - Đối tượng cần trở lại trạng thái đầu mỗi lượt thì implement `IResettable` (`EchoGame.Gameplay.Level`); `RestoreState()` chỉ đặt lại trạng thái, không phát command và không phát event gameplay.
 - Level data dùng trong Sandbox đặt tên `Level_Test_<tên>` (vd. `Level_Test_Sandbox`).
-- Để test một màn trực tiếp: Editor script tự load Boot trước khi vào Play mode.
+- Để test một màn: mở scene rồi bấm Play. `PlayFromBoot` (Editor) tự chạy Boot trước rồi load đúng scene đang mở (kể cả Sandbox). Tắt ở EchoGame → Play From Boot khi cần chạy thẳng scene.
 - Scene trong `Sandbox/` không đưa vào build.
 
 **Physics layer** (Project Settings → Tags and Layers):

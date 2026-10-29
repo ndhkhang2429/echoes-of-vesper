@@ -40,11 +40,11 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 | Thành phần | Vai trò |
 |---|---|
 | `EventChannelSO<T>`, `VoidEventChannelSO`, `IntEventChannelSO`, `BoolEventChannelSO` | Kênh sự kiện dạng ScriptableObject; tạo asset qua Create → EchoGame → Events |
-| `ServiceLocator` | Đăng ký và lấy dịch vụ toàn cục |
-| `ISaveService`, `JsonSaveService` | Lưu / tải JSON tại `Application.persistentDataPath` |
+| `Services/ServiceLocator` | Danh bạ tĩnh dịch vụ toàn cục, khoá theo interface: `Register<T>`, `TryGet<T>`, `Get<T>` (báo lỗi nếu thiếu), `Unregister<T>` (chỉ gỡ khi đúng instance đã đăng ký). Tự xoá sạch mỗi lần Play (`SubsystemRegistration`, vì domain reload tắt). Lấy dịch vụ một lần trong Awake / Start / OnEnable rồi cache |
+| `Scenes/ISceneService`, `Scenes/SceneService` | Load scene sau màn đen: tối dần → `LoadSceneAsync` (Single) → chờ 1 frame → sáng dần (0.35 s mỗi chiều, unscaled time, mỗi bước tối đa 1/30 s). `LoadScene(name hoặc đường dẫn .unity)`, `ReloadActiveScene()`, `IsTransitioning`; đang chuyển thì bỏ qua yêu cầu mới. Màn đen là `CanvasGroup` trên Canvas Overlay Sort Order 1000. Trong Editor, đường dẫn `.unity` load được cả scene không có trong build (Sandbox) |
 | `IAudioService`, `AudioService`, `AudioCueSO` | Phát âm thanh qua cue có cấu hình |
 | `ISceneService`, `SceneService` | Load scene có hiệu ứng chuyển cảnh |
-| `Bootstrapper` | Chạy trong scene Boot, khởi tạo và đăng ký dịch vụ |
+| `Boot/Bootstrapper` | Trên object gốc `Services` của scene Boot (`[DefaultExecutionOrder(-1000)]`): `DontDestroyOnLoad`, đăng ký `ISceneService`, rồi load *First Scene* (tạm `Level_1-2`, đổi thành `MainMenu` ở task 2.13). Trong Editor, nếu `SessionState` có scene yêu cầu (`EditorStartSceneKey`) thì load scene đó. Boot bị load lần nữa thì tự huỷ bản mới |
 
 ### Gameplay (`EchoGame.Gameplay`)
 | Thư mục | Thành phần | Vai trò |
@@ -86,6 +86,8 @@ HUD, menu, hộp thoại, màn hình kết quả, nhật ký. Dùng **MVP** cho 
 |---|---|---|
 | `Tiles/` | `TileSwapWindow` | Menu EchoGame → Tiles → Swap Tile: thay mọi ô của một tile bằng tile khác trên một Tilemap (có Undo). Dùng để chuyển màn từ graybox sang tile thật mà không phải tô lại |
 | `Puzzle/` | `SignalLinkGizmos` | `[DrawGizmo]` cho `SignalReceiver` và `SignalSource`: mũi tên nguồn → bộ nhận (vàng = tắt, xanh = bật, cập nhật lúc Play), nhãn `OR 1/3` trên bộ nhận; chọn nguồn/bộ nhận thì đường của nó đậm, đường khác mờ; chữ đỏ khi nối sai (`NO LOGIC`, `NO SOURCES`, `EMPTY SLOT`, `NOT LINKED`). Không vẽ trong Prefab Mode |
+| `Boot/` | `PlayFromBoot` | `[InitializeOnLoad]`: đặt `EditorSceneManager.playModeStartScene` = Boot, nên Play ở scene nào cũng qua Boot. Lúc bấm Play: hỏi lưu scene chưa lưu (Cancel = không vào Play), ghi đường dẫn scene đang mở vào `SessionState` cho `Bootstrapper`. Bật/tắt ở EchoGame → Play From Boot (lưu trong EditorPrefs, mặc định bật) |
+
 ## 4. Bảng design pattern
 
 | Pattern | Dùng ở đâu | Vì sao |
@@ -173,7 +175,7 @@ Paused: lớp phủ, có thể vào từ Running
 ```
 
 - **Loading:** trong `Start`, `ResetRegistry` quét scene và gọi `CaptureState()` trên mọi `IResettable`.
-- **Ready → Running:** lượt đầu bắt đầu ở bước vật lý đầu tiên. `Running` bắt đầu ghi, chụp `MotorSnapshot` của Wren, gọi `EchoManager.PlayAll()` (mọi echo phát lại từ tick 0), phát `EVT_RunStarted`.
+- **Ready → Running:** lượt đầu bắt đầu ở bước vật lý đầu tiên, hoặc khi màn đã sáng hẳn nếu vừa chuyển cảnh (`ISceneService.IsTransitioning`; không có Boot thì không chờ). Trong lúc chờ, Ready tắt input gameplay nên Wren không đi trước tick 0. `Running` bắt đầu ghi, chụp `MotorSnapshot` của Wren, gọi `EchoManager.PlayAll()` (mọi echo phát lại từ tick 0), phát `EVT_RunStarted`.
 - **EndingRun:** lượt đã xong nhưng vẫn ghi tiếp trong lúc chờ. Chết: chờ `_deathResetDelay` (0.5 s, tối thiểu 1 tick vì command Stop lúc chết mang tick kế tiếp). Bấm F, Q, R hoặc hết `maxRunDuration`: không chờ. Q và R vào được từ Running lẫn EndingRun (ghi đè lý do chết); F chỉ từ Running.
 - **Resetting:** dừng ghi, phát C# event `OnRunEnded(reason, recording)`, rồi cập nhật echo theo lý do: F / chết / hết giờ → `AddEcho` (FIFO); Q (`DeleteEchoPressed`) → `RemoveNewest`, bỏ lượt; R (`RestartPressed`) → `Clear`, bỏ lượt, `RunNumber` về 0. Sau đó phát `EVT_RunEnded`, gọi `RestoreState()` trên mọi `IResettable` (Wren về điểm xuất phát), rồi vào Running ngay trong cùng bước. R không tải lại scene.
 - **Ranh giới tick:** `LevelManager` có `[DefaultExecutionOrder(-100)]`, chạy **đầu tiên** mỗi bước vật lý và nối nhiều chuyển trạng thái trong một bước. Vì vậy `LastTick` của bản ghi là bước cuối đã mô phỏng xong, và tick 0 của lượt mới là cùng một bước cho Wren và mọi echo. Thử trong Sandbox: echo dừng lệch 0.000 px cả khi bấm F lẫn khi chết.
@@ -238,7 +240,7 @@ Dùng `id` dạng chuỗi trong mỗi SO (không dùng tên asset) để đổi 
 - Ánh sáng 2D (Renderer2D: Light Render Texture Scale 1): `Global Light 2D` (Default + Foreground, 8C88B8, 0.55), `Background Light 2D` (Background, trắng, 0.8), cả hai trong LevelRig. Spot Light 2D: `Aura Light` trên Wren (FFC890, 0.7, bán kính 0.5/4), `Glow Light` trên Echo (78DCFF, 0.5, 0.25/2.5, tắt theo echo), `Gate Light` trên ExitGate (6BFFB0, 1.3). Đèn neon dùng prefab `NeonLight` (`Prefabs/Environment`): đèn cho biển trên ảnh nền là con của lớp nền trong `Background_Undercity` (target Background, 1.8); đèn cho Decor đặt trong object `Lights` của scene (target Default). Muốn neon toả bloom thì Intensity > 1.
 ## 12. Kiểm thử và công cụ
 
-- **EditMode test (tuỳ chọn):** ghi một chuỗi command rồi phát lại, kiểm tra thứ tự và tick; `ResetRegistry`; luật AND / OR / TOGGLE (`ActivationLogicTests`); lưu / tải `SaveData`.
-- **Debug overlay** (`UI/Diagnostics/DebugOverlay`, phím F3): hiển thị trạng thái lượt, tick hiện tại, số command đã ghi, state của Wren và danh sách echo từ `EchoManager` (`Echoes: 2/3`, mỗi echo một dòng `tick N` hoặc `done`, dòng 1 là echo cũ nhất). Echo phát lại đúng thì tick của echo bằng tick của lượt mới. Gán `LevelManager` thì dòng đầu hiện số lượt và state (`Run 3: Running`).
+- **EditMode test (tuỳ chọn):** ghi một chuỗi command rồi phát lại, kiểm tra thứ tự và tick; `ResetRegistry`; luật AND / OR / TOGGLE (`ActivationLogicTests`); `ServiceLocator` (`ServiceLocatorTests`); lưu / tải `SaveData`.
+- **Debug overlay** (`UI/Diagnostics/DebugOverlay`, phím F3; F5 tải lại scene qua `ISceneService`, cần Boot): hiển thị trạng thái lượt, tick hiện tại, số command đã ghi, state của Wren và danh sách echo từ `EchoManager` (`Echoes: 2/3`, mỗi echo một dòng `tick N` hoặc `done`, dòng 1 là echo cũ nhất). Echo phát lại đúng thì tick của echo bằng tick của lượt mới. Gán `LevelManager` thì dòng đầu hiện số lượt và state (`Run 3: Running`).
 - **`EchoDriftProbe`** (Sandbox): in tóm tắt mỗi lượt (lý do, giữ hay bỏ), số echo mỗi khi đổi, và khoảng cách (px) giữa điểm echo **mới nhất** dừng và điểm Wren lúc lượt đó kết thúc.
 - **Gizmo:** vẽ quỹ đạo đã ghi của từng tiếng vọng trong Scene view.
