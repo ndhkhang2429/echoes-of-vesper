@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace EchoGame.Gameplay.Actors
@@ -50,6 +51,9 @@ namespace EchoGame.Gameplay.Actors
 
         /// <summary>Last horizontal direction faced: -1 (left) or 1 (right).</summary>
         public int FacingDirection { get; private set; } = 1;
+
+        /// <summary>Raised on the tick the interact command runs. CharacterInteractor listens to it.</summary>
+        public event Action OnInteractPressed;
 
         private void Awake()
         {
@@ -105,7 +109,7 @@ namespace EchoGame.Gameplay.Actors
         /// <inheritdoc />
         public void Interact()
         {
-            // Interaction targets (terminals, levers) arrive in later tasks.
+            OnInteractPressed?.Invoke();
         }
 
         /// <summary>Captures the full movement state, e.g. at the start of a run.</summary>

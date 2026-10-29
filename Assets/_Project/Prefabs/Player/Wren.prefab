@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 245829035939413071}
   - component: {fileID: 7648277382605489420}
   - component: {fileID: 2549052962597795790}
+  - component: {fileID: 4886801485217914972}
   m_Layer: 7
   m_Name: Wren
   m_TagString: Untagged
@@ -265,6 +266,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Actors.CharacterAnimator
   _animator: {fileID: 7217301703350568370}
   _renderer: {fileID: 193838821067427201}
+--- !u!114 &4886801485217914972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6172642874868017268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e26b92c3a4c7bcd40b240169345fbd04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Actors.CharacterInteractor
+  _interactableLayers:
+    serializedVersion: 2
+    m_Bits: 4096
 --- !u!1 &7996603944647707288
 GameObject:
   m_ObjectHideFlags: 0

@@ -129,6 +129,7 @@ GameObject:
   - component: {fileID: 1388644694073411756}
   - component: {fileID: 4608869144965332786}
   - component: {fileID: 3162372786311469220}
+  - component: {fileID: 8070362008988303095}
   m_Layer: 8
   m_Name: Echo
   m_TagString: Untagged
@@ -281,3 +282,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Actors.CharacterAnimator
   _animator: {fileID: 3817619640352634607}
   _renderer: {fileID: 9154948756719199206}
+--- !u!114 &8070362008988303095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5066137382636661926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e26b92c3a4c7bcd40b240169345fbd04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Actors.CharacterInteractor
+  _interactableLayers:
+    serializedVersion: 2
+    m_Bits: 4096
