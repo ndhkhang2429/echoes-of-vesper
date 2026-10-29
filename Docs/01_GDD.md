@@ -99,8 +99,8 @@ Cảm giác điều khiển: có coyote time và jump buffer (thông số trong 
 |---|---|---|
 | Bệ áp lực | Kích hoạt khi có Wren hoặc tiếng vọng đứng trên | Khu 1 |
 | Cửa | Mở khi nhận tín hiệu, đóng khi mất tín hiệu | Khu 1 |
-| Cần gạt | Bật/tắt khi tương tác (E) | Khu 1 |
-| Nút hẹn giờ | Kích hoạt trong N giây sau khi được chạm | Khu 1 |
+| Cần gạt | Bật/tắt khi Wren hoặc tiếng vọng bấm E trong vùng của nó (mỗi lần E chỉ dùng vật gần nhất) | Khu 1 |
+| Nút hẹn giờ | Bật đúng N giây kể từ lúc được chạm (chạm thêm không cộng giờ); hết giờ thì tắt, phải rời ra rồi chạm lại mới bật lại | Khu 1 |
 | Nền di động | Chạy giữa các điểm khi nhận tín hiệu | Khu 2 |
 | Rào laser | Giết khi chạm, tắt khi nhận tín hiệu | Khu 2 |
 | Cổng thoát | Hoàn thành màn khi Wren chạm vào | Khu 1 |

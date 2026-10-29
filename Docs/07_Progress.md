@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 27/10/2026
+> Lần cập nhật gần nhất: 29/10/2026
 
 ---
 
@@ -33,12 +33,13 @@
 - Task 2.3 Camera (27/10/2026)
 - Task 2.4 Hình ảnh echo (27/10/2026)
 - Task 2.5 Ánh sáng và hậu kỳ (27/10/2026)
+- Task 2.6 Giải đố Khu 1 còn lại (29/10/2026)
 
 **Đang làm**
-- M2 task 2.6 Giải đố Khu 1 còn lại.
+M2 task 2.7 Gizmo tín hiệu.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.6 Giải đố Khu 1 còn lại.
+1. M2 task 2.7 Gizmo tín hiệu.
 
 ## 3. Các mốc
 
@@ -143,10 +144,21 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 27/10/2026 | Chromatic aberration khi hết lượt bằng Volume riêng `vol_RunEnd` (Priority 1, Weight 0) + `RunEndFx` | GDD 11; không sửa profile của màn bằng code nên Khu 2–3 đổi profile vẫn chạy |
 | 27/10/2026 | `RunEndFx` đăng ký event ở `Awake` / `OnDestroy` (ngoại lệ quy ước OnEnable/OnDisable) | Component tự tắt giữa các lần loé để `Update` không tốn gì; OnDisable sẽ huỷ đăng ký |
 | 27/10/2026 | Renderer2D Light Render Texture Scale 0.5 → 1 | Màn hình chỉ 384 × 216 nên rẻ; viền đèn khớp lưới pixel hơn |
+| 28/10/2026 | Tương tác qua `IInteractable` + `CharacterInteractor` (trên Wren và Echo), motor chỉ phát `OnInteractPressed` | Motor không biết gì về giải đố; Player và Echo vẫn chỉ khác nguồn command; echo lặp E là gạt được |
+| 28/10/2026 | Một lần E chỉ dùng vật gần nhất; layer mới `Interactable` = 12 | Hai cần gạt sát nhau không cùng đổi; lọc Overlap rẻ, không đụng ma trận va chạm |
+| 28/10/2026 | Wren và echo cùng gạt một cần gạt trong một tick thì nó đảo hai lần | Hệ quả đúng của luật, tất định; không thêm luật đặc biệt |
+| 28/10/2026 | Nút hẹn giờ: cửa sổ cố định từ lúc bấm (chạm thêm không cộng giờ), hết giờ phải rời ra rồi chạm lại | Câu đố căn thời điểm (1-5); echo đứng yên trên nút lúc hết input không giữ nút bật mãi |
+| 28/10/2026 | Thời lượng nút đổi ra số tick nguyên ở `Awake`; luật trong `ButtonTimer` (C# thuần) | Tắt đúng cùng tick mọi lượt, không lệch echo; test được bằng EditMode |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 29/10/2026
+- Làm được: task 2.6 Giải đố Khu 1 còn lại. `IInteractable`, `CharacterInteractor` (gắn Wren + Echo), `CharacterMotor.OnInteractPressed`; `Lever` + prefab; `ButtonTimer`, `TimedButton` + prefab (thanh đếm giờ); `ButtonTimerTests` (6 test); layer `Interactable` = 12; Sandbox có Lever và TimedButton nối vào Door (Logic_Or). Desync test PASS.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5 (tương tác, vật gần nhất, luật nút hẹn giờ).
+- Buổi sau: M2 task 2.7 Gizmo tín hiệu.
+
 ### 27/10/2026
 - Làm được: task 2.5 Ánh sáng và hậu kỳ. `vol_Undercity` (Bloom, Vignette) + Global Volume trong LevelRig, Post Processing trên Main Camera; tách Global Light 2D / Background Light 2D; `Aura Light` trên Wren, `Glow Light` trên Echo, `Gate Light` trên ExitGate; prefab `NeonLight` (`Prefabs/Environment`), đèn neon trong `Background_Undercity` và đèn cửa cuốn trong Level_1-2; `vol_RunEnd` + `RunEndFx` (chromatic aberration khi hết lượt). Desync test PASS.
 - Vấn đề gặp phải: đèn neon target `Default` không sáng biển BAR/HOTEL vì biển nằm trên ảnh nền (layer `Background`) — sửa: đèn làm con của lớp nền, target `Background`.

@@ -73,7 +73,8 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **2.4 Hình ảnh echo** — Shader Graph phát sáng / glitch, shader dissolve khi tan biến.
 - [x] **2.5 Ánh sáng và hậu kỳ** — 2D Lights cho neon và nhân vật, Volume với bloom và vignette.
  *Xong khi:* màn 1-2 có ánh sáng môi trường tối, quầng sáng quanh Wren, neon và cổng thoát phát sáng; viền echo và neon có bloom; có vignette; chromatic aberration ngắn khi hết lượt; echo vẫn khớp 0 px.
-- [ ] **2.6 Giải đố Khu 1 còn lại** — `Lever` (tương tác E, echo cũng gạt được), `TimedButton`.
+- [x] **2.6 Giải đố Khu 1 còn lại** — `Lever` (tương tác E, echo cũng gạt được), `TimedButton`.
+ *Xong khi:* bấm E cạnh cần gạt thì nó bật/tắt và cửa phản ứng; echo lặp lại E cũng gạt được ở đúng tick đó; nút hẹn giờ bật N giây sau khi được chạm (có thanh đếm giờ), hết giờ thì tắt và phải rời ra chạm lại mới bật lại; cả hai về trạng thái tắt mỗi lượt; test EditMode qua; echo vẫn khớp 0 px.
 - [ ] **2.7 Gizmo tín hiệu** — vẽ đường nối nguồn → bộ nhận trong Scene view.
 - [ ] **2.8 Boot và chuyển cảnh** — scene Boot, `ServiceLocator`, `SceneService` với fade; tự load Boot khi Play từ scene bất kỳ.
 - [ ] **2.9 Âm thanh** — `AudioService`, `AudioCueSO`, Audio Mixer (Music / SFX / UI); SFX cơ bản; nhạc Khu 1.
