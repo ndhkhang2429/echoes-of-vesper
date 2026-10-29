@@ -22,6 +22,18 @@ namespace EchoGame.Gameplay.Puzzle
         /// <summary>True while the receiver is switched on (e.g. a door is open).</summary>
         public bool IsActive { get; private set; }
 
+        /// <summary>Number of source slots, including empty ones. Read by editor tools (signal gizmos).</summary>
+        public int SourceCount => _sources.Length;
+
+        /// <summary>The logic asset, or null if not assigned yet. Read by editor tools.</summary>
+        public ActivationLogicSO Logic => _logic;
+
+        /// <summary>The source in slot <paramref name="index"/>; null if the slot is empty.</summary>
+        public SignalSource GetSource(int index)
+        {
+            return _sources[index];
+        }
+
         protected virtual void Awake()
         {
             if (_logic == null)
@@ -114,16 +126,6 @@ namespace EchoGame.Gameplay.Puzzle
         // Level design aid: a line from every source to this receiver, green while the source is on.
         private void OnDrawGizmos()
         {
-            for (int i = 0; i < _sources.Length; i++)
-            {
-                if (_sources[i] == null)
-                {
-                    continue;
-                }
-
-                Gizmos.color = _sources[i].IsActive ? Color.green : Color.yellow;
-                Gizmos.DrawLine(_sources[i].transform.position, transform.position);
-            }
         }
     }
 }
