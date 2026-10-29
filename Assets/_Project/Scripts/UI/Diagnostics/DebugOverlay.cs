@@ -1,4 +1,6 @@
-using System.Text;
+﻿using System.Text;
+using EchoGame.Core.Scenes;
+using EchoGame.Core.Services;
 using EchoGame.Gameplay.Commands;
 using EchoGame.Gameplay.Echo;
 using EchoGame.Gameplay.Input;
@@ -11,6 +13,7 @@ namespace EchoGame.UI.Diagnostics
     /// <summary>
     /// Development-only text panel showing the run's tick, recorded command count,
     /// run state, player state and the playback of every echo. Toggled with the Dev/ToggleOverlay action (F3).
+    /// Dev/ReloadScene (F5) reloads the scene through the scene service.
     /// Only reads gameplay objects, never changes them, so it cannot cause echo desync.
     /// The text is rebuilt only when a shown value changes, never in OnGUI.
     /// Removes itself in release builds.
@@ -69,11 +72,13 @@ namespace EchoGame.UI.Diagnostics
         {
             _inputReader.EnableDevInput();
             _inputReader.OnToggleOverlayPressed += HandleTogglePressed;
+            _inputReader.OnReloadScenePressed += HandleReloadScenePressed;
         }
 
         private void OnDisable()
         {
             _inputReader.OnToggleOverlayPressed -= HandleTogglePressed;
+            _inputReader.OnReloadScenePressed -= HandleReloadScenePressed;
         }
 
         private void OnDestroy()
@@ -87,6 +92,18 @@ namespace EchoGame.UI.Diagnostics
         private void HandleTogglePressed()
         {
             _isVisible = !_isVisible;
+        }
+
+        private void HandleReloadScenePressed()
+        {
+            if (ServiceLocator.TryGet(out ISceneService scenes))
+            {
+                scenes.ReloadActiveScene();
+            }
+            else
+            {
+                Debug.LogWarning("F5 needs the Boot scene: turn on EchoGame → Play From Boot.", this);
+            }
         }
 
         // LateUpdate runs after this frame's physics steps, so the values are final for the frame.

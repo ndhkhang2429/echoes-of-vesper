@@ -8,16 +8,30 @@ namespace EchoGame.Gameplay.Level
         public override LevelStateId Id => LevelStateId.Loading;
     }
 
-    /// <summary>Everything is in its starting state; the first run starts on the next physics step.</summary>
+    /// <summary>
+    /// Everything is in its starting state. The first run starts on the next physics step,
+    /// or, after a scene transition, once the screen has finished fading in.
+    /// Gameplay input is off while waiting, so Wren cannot move before tick 0.
+    /// </summary>
     public sealed class LevelReadyState : LevelState
     {
         public LevelReadyState(LevelManager manager) : base(manager) { }
 
         public override LevelStateId Id => LevelStateId.Ready;
 
+        public override void Enter()
+        {
+            Manager.SetGameplayInput(false);
+        }
+
         public override LevelState FixedTick()
         {
-            return Manager.RunningState;
+            return Manager.IsSceneTransitioning ? this : Manager.RunningState;
+        }
+
+        public override void Exit()
+        {
+            Manager.SetGameplayInput(true);
         }
     }
 

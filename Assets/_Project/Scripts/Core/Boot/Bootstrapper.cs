@@ -1,0 +1,74 @@
+using EchoGame.Core.Scenes;
+using EchoGame.Core.Services;
+using UnityEngine;
+
+namespace EchoGame.Core.Boot
+{
+    /// <summary>
+    /// First thing that runs in the game (Boot scene). Keeps the Services object alive across
+    /// scenes, registers the global services in the ServiceLocator, then loads the first scene.
+    /// In the Editor, Play from any scene comes through here (see PlayFromBoot) and the
+    /// scene that was open is loaded instead of the first scene.
+    /// </summary>
+    [DefaultExecutionOrder(-1000)]
+    public class Bootstrapper : MonoBehaviour
+    {
+        /// <summary>SessionState key the Editor uses to ask Boot to load a given scene path.</summary>
+        public const string EditorStartSceneKey = "EchoGame.EditorStartScene";
+
+        [Header("Services")]
+        [SerializeField] private SceneService _sceneService;
+
+        [Header("Flow")]
+        [Tooltip("Scene loaded after boot, by name. Becomes MainMenu once the menu exists (task 2.13).")]
+        [SerializeField] private string _firstScene = "Level_1-2";
+
+        private bool _isOriginal;
+
+        private void Awake()
+        {
+            // Booted already (Boot loaded a second time): keep the running services.
+            if (ServiceLocator.TryGet(out ISceneService _))
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            if (_sceneService == null)
+            {
+                Debug.LogError($"{nameof(Bootstrapper)} needs a Scene Service.", this);
+                enabled = false;
+                return;
+            }
+
+            _isOriginal = true;
+            DontDestroyOnLoad(gameObject); // Must be a root object.
+            ServiceLocator.Register<ISceneService>(_sceneService);
+        }
+
+        private void Start()
+        {
+            _sceneService.LoadScene(ResolveFirstScene());
+        }
+
+        private void OnDestroy()
+        {
+            if (_isOriginal)
+            {
+                ServiceLocator.Unregister<ISceneService>(_sceneService);
+            }
+        }
+
+        private string ResolveFirstScene()
+        {
+#if UNITY_EDITOR
+            string requested = UnityEditor.SessionState.GetString(EditorStartSceneKey, string.Empty);
+            if (!string.IsNullOrEmpty(requested))
+            {
+                return requested;
+            }
+#endif
+            return _firstScene;
+        }
+    }
+}

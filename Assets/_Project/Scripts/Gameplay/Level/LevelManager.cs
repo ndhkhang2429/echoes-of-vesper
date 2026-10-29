@@ -1,5 +1,7 @@
 using System;
 using EchoGame.Core.Events;
+using EchoGame.Core.Scenes;
+using EchoGame.Core.Services;
 using EchoGame.Gameplay.Actors;
 using EchoGame.Gameplay.Commands;
 using EchoGame.Gameplay.Echo;
@@ -51,6 +53,7 @@ namespace EchoGame.Gameplay.Level
         private MotorSnapshot _runStartState;
         private int _maxRunTicks;
         private RunEndReason _endReason;
+        private ISceneService _sceneService;
 
         /// <summary>
         /// Raised on a tick boundary when a run is over, before anything is reset.
@@ -80,6 +83,9 @@ namespace EchoGame.Gameplay.Level
 
         /// <summary>Whole ticks EndingRun waits before resetting.</summary>
         internal int EndDelayTicks { get; private set; }
+
+        /// <summary>True while the screen is still fading in. False when started without Boot.</summary>
+        internal bool IsSceneTransitioning => _sceneService != null && _sceneService.IsTransitioning;
 
         internal bool IsOutOfTime => _recorder.CurrentTick >= _maxRunTicks;
 
@@ -134,6 +140,8 @@ namespace EchoGame.Gameplay.Level
             _registry.CollectFromScene(gameObject.scene);
             _registry.CaptureAll();
             ChangeState(ReadyState);
+            // Optional: missing when Play From Boot is off, then the first run starts at once.
+            ServiceLocator.TryGet(out _sceneService);
         }
 
         private void FixedUpdate()
@@ -249,6 +257,20 @@ namespace EchoGame.Gameplay.Level
                 _levelCompleted.Raise(_levelData);
             }
         }
+
+        /// <summary>Turns gameplay input on or off (Ready state holds it off while the screen fades in).</summary>
+        internal void SetGameplayInput(bool isOn)
+        {
+            if (isOn)
+            {
+                _inputReader.EnableGameplayInput();
+            }
+            else
+            {
+                _inputReader.DisableGameplayInput();
+            }
+        }
+
 
         /// <summary>Puts every IResettable in the level back into its starting state.</summary>
         internal void ResetLevel()

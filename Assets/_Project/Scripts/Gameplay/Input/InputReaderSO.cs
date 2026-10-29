@@ -29,6 +29,9 @@ namespace EchoGame.Gameplay.Input
         /// <summary>Dev map: show or hide the debug overlay.</summary>
         public event Action OnToggleOverlayPressed;
 
+        /// <summary>Dev map: reload the current scene through the scene service.</summary>
+        public event Action OnReloadScenePressed;
+
         /// <summary>Latest horizontal axis value, for polling once per tick.</summary>
         public float MoveValue { get; private set; }
 
@@ -157,6 +160,14 @@ namespace EchoGame.Gameplay.Input
             if (context.performed)
             {
                 OnToggleOverlayPressed?.Invoke();
+            }
+        }
+
+        public void OnReloadScene(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                OnReloadScenePressed?.Invoke();
             }
         }
     }

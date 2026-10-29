@@ -390,6 +390,16 @@ namespace EchoGame.Gameplay.Input
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""ReloadScene"",
+                    ""type"": ""Button"",
+                    ""id"": ""f42f8eae-b39d-4f8a-8d06-17898a6e33e0"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -401,6 +411,17 @@ namespace EchoGame.Gameplay.Input
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ToggleOverlay"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d60c2ba8-b5b9-4a3f-808f-272b156a69ec"",
+                    ""path"": ""<Keyboard>/f5"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ReloadScene"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -421,6 +442,7 @@ namespace EchoGame.Gameplay.Input
             // Dev
             m_Dev = asset.FindActionMap("Dev", throwIfNotFound: true);
             m_Dev_ToggleOverlay = m_Dev.FindAction("ToggleOverlay", throwIfNotFound: true);
+            m_Dev_ReloadScene = m_Dev.FindAction("ReloadScene", throwIfNotFound: true);
         }
 
         ~@EchoInputActions()
@@ -665,6 +687,7 @@ namespace EchoGame.Gameplay.Input
         private readonly InputActionMap m_Dev;
         private List<IDevActions> m_DevActionsCallbackInterfaces = new List<IDevActions>();
         private readonly InputAction m_Dev_ToggleOverlay;
+        private readonly InputAction m_Dev_ReloadScene;
         /// <summary>
         /// Provides access to input actions defined in input action map "Dev".
         /// </summary>
@@ -680,6 +703,10 @@ namespace EchoGame.Gameplay.Input
             /// Provides access to the underlying input action "Dev/ToggleOverlay".
             /// </summary>
             public InputAction @ToggleOverlay => m_Wrapper.m_Dev_ToggleOverlay;
+            /// <summary>
+            /// Provides access to the underlying input action "Dev/ReloadScene".
+            /// </summary>
+            public InputAction @ReloadScene => m_Wrapper.m_Dev_ReloadScene;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -709,6 +736,9 @@ namespace EchoGame.Gameplay.Input
                 @ToggleOverlay.started += instance.OnToggleOverlay;
                 @ToggleOverlay.performed += instance.OnToggleOverlay;
                 @ToggleOverlay.canceled += instance.OnToggleOverlay;
+                @ReloadScene.started += instance.OnReloadScene;
+                @ReloadScene.performed += instance.OnReloadScene;
+                @ReloadScene.canceled += instance.OnReloadScene;
             }
 
             /// <summary>
@@ -723,6 +753,9 @@ namespace EchoGame.Gameplay.Input
                 @ToggleOverlay.started -= instance.OnToggleOverlay;
                 @ToggleOverlay.performed -= instance.OnToggleOverlay;
                 @ToggleOverlay.canceled -= instance.OnToggleOverlay;
+                @ReloadScene.started -= instance.OnReloadScene;
+                @ReloadScene.performed -= instance.OnReloadScene;
+                @ReloadScene.canceled -= instance.OnReloadScene;
             }
 
             /// <summary>
@@ -827,6 +860,13 @@ namespace EchoGame.Gameplay.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnToggleOverlay(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "ReloadScene" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnReloadScene(InputAction.CallbackContext context);
         }
     }
 }
