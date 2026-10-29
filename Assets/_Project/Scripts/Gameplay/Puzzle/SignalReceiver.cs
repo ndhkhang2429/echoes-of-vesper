@@ -122,10 +122,5 @@ namespace EchoGame.Gameplay.Puzzle
 
             return count;
         }
-
-        // Level design aid: a line from every source to this receiver, green while the source is on.
-        private void OnDrawGizmos()
-        {
-        }
     }
 }
