@@ -236,7 +236,8 @@ namespace EchoGame.UI.Diagnostics
 
             float width = Screen.width * PanelWidthFraction;
             float height = _style.CalcHeight(_content, width);
-            GUI.Label(new Rect(Margin, Margin, width, height), _content, _style);
+            // Bottom left, so it never covers the HUD's echo slots in the top left corner.
+            GUI.Label(new Rect(Margin, Screen.height - height - Margin, width, height), _content, _style);
         }
 
         // GUI.skin can only be read inside OnGUI, so the style is created on the first draw.

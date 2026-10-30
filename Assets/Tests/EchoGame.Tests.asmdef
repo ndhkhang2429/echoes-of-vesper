@@ -5,7 +5,8 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "EchoGame.Gameplay",
-        "EchoGame.Core"
+        "EchoGame.Core",
+        "EchoGame.UI"
     ],
     "includePlatforms": [
         "Editor"

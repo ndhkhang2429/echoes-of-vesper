@@ -15,4 +15,10 @@
 - Not imported: Characters (duplicates of Sprites), the pack's own player
   character, Aseprite sources, previews, .wav/.mp3 versions of the music
 
+## Silkscreen font — The Silkscreen Project Authors (Jason Kottke)
+- Source: https://github.com/google/fonts/tree/main/ofl/silkscreen
+- License: SIL Open Font License 1.1 (full text in Assets/_Project/Fonts/Silkscreen/OFL.txt).
+  Free to use and ship in a commercial game; the font file may not be sold on its own.
+- Location: Assets/_Project/Fonts/Silkscreen (Silkscreen-Regular.ttf, TMP asset fnt_Silkscreen)
+
 Credits in-game are optional for CC0 but will be included as a courtesy.

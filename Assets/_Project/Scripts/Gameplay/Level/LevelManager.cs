@@ -71,6 +71,14 @@ namespace EchoGame.Gameplay.Level
         /// <summary>1 for the first run of the level. 0 before it starts.</summary>
         public int RunNumber { get; private set; }
 
+        /// <summary>
+        /// Seconds left before the current run ends by itself (GDD 4.1), counted in whole ticks.
+        /// 0 when no run is recording. The HUD's time bar reads this.
+        /// </summary>
+        public float RunTimeLeft => _recorder.IsRecording
+            ? Mathf.Max(0, _maxRunTicks - _recorder.CurrentTick) * Time.fixedDeltaTime
+            : 0f;
+
         /// <summary>Number of IResettable objects found in the level.</summary>
         public int ResettableCount => _registry.Count;
 
