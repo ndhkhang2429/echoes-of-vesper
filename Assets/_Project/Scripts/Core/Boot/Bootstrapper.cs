@@ -1,4 +1,5 @@
 using EchoGame.Core.Audio;
+using EchoGame.Core.Save;
 using EchoGame.Core.Scenes;
 using EchoGame.Core.Services;
 using UnityEngine;
@@ -7,7 +8,8 @@ namespace EchoGame.Core.Boot
 {
     /// <summary>
     /// First thing that runs in the game (Boot scene). Keeps the Services object alive across
-    /// scenes, registers the global services in the ServiceLocator, then loads the first scene.
+    /// scenes, registers the global services in the ServiceLocator (scene, audio, save), then loads
+    /// the first scene. The save is plain C# (JsonSaveService), created and loaded here, before any level.
     /// In the Editor, Play from any scene comes through here (see PlayFromBoot) and the
     /// scene that was open is loaded instead of the first scene.
     /// </summary>
@@ -25,6 +27,7 @@ namespace EchoGame.Core.Boot
         [Tooltip("Scene loaded after boot, by name. Becomes MainMenu once the menu exists (task 2.13).")]
         [SerializeField] private string _firstScene = "Level_1-2";
 
+        private JsonSaveService _saveService;
         private bool _isOriginal;
 
         private void Awake()
@@ -47,6 +50,8 @@ namespace EchoGame.Core.Boot
             DontDestroyOnLoad(gameObject); // Must be a root object.
             ServiceLocator.Register<ISceneService>(_sceneService);
             ServiceLocator.Register<IAudioService>(_audioService);
+            _saveService = new JsonSaveService(Application.persistentDataPath);
+            ServiceLocator.Register<ISaveService>(_saveService);
         }
 
         private void Start()
@@ -60,6 +65,7 @@ namespace EchoGame.Core.Boot
             {
                 ServiceLocator.Unregister<ISceneService>(_sceneService);
                 ServiceLocator.Unregister<IAudioService>(_audioService);
+                ServiceLocator.Unregister<ISaveService>(_saveService);
             }
         }
 

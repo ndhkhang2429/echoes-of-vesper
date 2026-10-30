@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef5ae94a8e311bc31e36451381dc0995, type: 3}
+  m_Name: FRG_02
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Narrative.MemoryFragmentSO
+  _id: frag_02
+  _number: 2
+  _title: "My Sister"
+  _levelId: 1-02
+  _body: "Wren came to the tower today with a parcel for the front desk. She still rides that old courier bike everywhere, rain or not. She asked what we build up here. I said, \"Clocks.\" She laughed and did not believe me. One day I will show her the core."

@@ -12,10 +12,11 @@ namespace EchoGame.Gameplay.Input
     /// while gameplay input is off (e.g. after death or in menus).
     /// The Dialogue map (advance the dialogue box) is only on while a dialogue is open, and Gameplay is
     /// off then, so E / Space that advance the text never reach Wren.
+    /// The Journal map (choose a page, close) works the same way while the journal is open.
     /// </summary>
     [CreateAssetMenu(fileName = "InputReader", menuName = "EchoGame/Input/Input Reader")]
     public class InputReaderSO : ScriptableObject, EchoInputActions.IGameplayActions, EchoInputActions.IDevActions,
-        EchoInputActions.IDialogueActions
+        EchoInputActions.IDialogueActions, EchoInputActions.IJournalActions
     {
         private EchoInputActions _actions;
 
@@ -29,6 +30,9 @@ namespace EchoGame.Gameplay.Input
         public event Action OnRestartPressed;
         public event Action OnPausePressed;
 
+        /// <summary>Gameplay map: open Iris's journal (J / Tab).</summary>
+        public event Action OnOpenJournalPressed;
+
         /// <summary>Dev map: show or hide the debug overlay.</summary>
         public event Action OnToggleOverlayPressed;
 
@@ -37,6 +41,15 @@ namespace EchoGame.Gameplay.Input
 
         /// <summary>Dialogue map: show the whole line, or go to the next one.</summary>
         public event Action OnAdvanceDialoguePressed;
+
+        /// <summary>Journal map: select the page above.</summary>
+        public event Action OnPreviousEntryPressed;
+
+        /// <summary>Journal map: select the page below.</summary>
+        public event Action OnNextEntryPressed;
+
+        /// <summary>Journal map: close the journal (J / Tab / Esc).</summary>
+        public event Action OnCloseJournalPressed;
 
         /// <summary>Latest horizontal axis value, for polling once per tick.</summary>
         public float MoveValue { get; private set; }
@@ -49,6 +62,7 @@ namespace EchoGame.Gameplay.Input
                 _actions.Gameplay.AddCallbacks(this);
                 _actions.Dev.AddCallbacks(this);
                 _actions.Dialogue.AddCallbacks(this);
+                _actions.Journal.AddCallbacks(this);
             }
 
             EnableGameplayInput();
@@ -64,6 +78,7 @@ namespace EchoGame.Gameplay.Input
             _actions.Gameplay.RemoveCallbacks(this);
             _actions.Dev.RemoveCallbacks(this);
             _actions.Dialogue.RemoveCallbacks(this);
+            _actions.Journal.RemoveCallbacks(this);
             _actions.Disable();
             if (Application.isPlaying)
             {
@@ -108,6 +123,21 @@ namespace EchoGame.Gameplay.Input
         public void DisableDialogueInput()
         {
             _actions.Dialogue.Disable();
+        }
+
+        /// <summary>
+        /// Turns on the Journal action map. Like the Dialogue map, the J still held from opening the
+        /// journal does not count as a press, so it does not close it again at once.
+        /// </summary>
+        public void EnableJournalInput()
+        {
+            _actions.Journal.Enable();
+        }
+
+        /// <summary>Turns off the Journal action map.</summary>
+        public void DisableJournalInput()
+        {
+            _actions.Journal.Disable();
         }
 
         // IGameplayActions callbacks (called by the generated class).
@@ -176,6 +206,14 @@ namespace EchoGame.Gameplay.Input
             }
         }
 
+        public void OnOpenJournal(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                OnOpenJournalPressed?.Invoke();
+            }
+        }
+
         // IDevActions callbacks.
 
         public void OnToggleOverlay(InputAction.CallbackContext context)
@@ -201,6 +239,32 @@ namespace EchoGame.Gameplay.Input
             if (context.performed)
             {
                 OnAdvanceDialoguePressed?.Invoke();
+            }
+        }
+
+        // IJournalActions callbacks.
+
+        public void OnPreviousEntry(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                OnPreviousEntryPressed?.Invoke();
+            }
+        }
+
+        public void OnNextEntry(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                OnNextEntryPressed?.Invoke();
+            }
+        }
+
+        public void OnCloseJournal(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                OnCloseJournalPressed?.Invoke();
             }
         }
     }

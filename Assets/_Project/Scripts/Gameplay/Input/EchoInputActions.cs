@@ -163,6 +163,16 @@ namespace EchoGame.Gameplay.Input
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""OpenJournal"",
+                    ""type"": ""Button"",
+                    ""id"": ""245ca16e-9a71-3f5e-846c-17e66beddd43"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -374,6 +384,39 @@ namespace EchoGame.Gameplay.Input
                     ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""60bd80d3-6b49-4f6e-dfbb-8f4281854330"",
+                    ""path"": ""<Keyboard>/j"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OpenJournal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c24b8b47-3f66-7647-a3da-2153c84196a6"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OpenJournal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b767cf83-53b9-f8b0-3c54-c457323bbd49"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OpenJournal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -510,6 +553,198 @@ namespace EchoGame.Gameplay.Input
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""Journal"",
+            ""id"": ""79388bbf-086b-ae0a-06b3-f30e1dbb3926"",
+            ""actions"": [
+                {
+                    ""name"": ""PreviousEntry"",
+                    ""type"": ""Button"",
+                    ""id"": ""575fd305-bedb-a4c1-8814-1713e0d455b6"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""NextEntry"",
+                    ""type"": ""Button"",
+                    ""id"": ""a18e3d81-81d2-9dd1-8104-3eb34f56d1fc"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""CloseJournal"",
+                    ""type"": ""Button"",
+                    ""id"": ""6d948c78-1d69-3d04-b48f-c857d012c96e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""70a5526a-6500-318a-f4bc-d90dbaa7d335"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PreviousEntry"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a3a87b91-38f1-1b0d-a30e-db78f70966f1"",
+                    ""path"": ""<Keyboard>/upArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PreviousEntry"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6be1beec-478d-b5fc-e083-cc6e82aadaf5"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PreviousEntry"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c992d88f-4cad-8040-a40f-137c8c62a4a0"",
+                    ""path"": ""<Gamepad>/leftStick/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PreviousEntry"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""83dcf72e-5f4f-9ee9-8b1a-2e96c9b0df59"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""NextEntry"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2b28d887-7dda-35a4-aad3-f7a3b11bc21b"",
+                    ""path"": ""<Keyboard>/downArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""NextEntry"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c2b168f0-b9c1-c81a-7c8f-b03fd8be2f70"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""NextEntry"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""04585f33-57a7-b748-bab3-bd8dd61afb81"",
+                    ""path"": ""<Gamepad>/leftStick/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""NextEntry"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8e63c58f-b0a0-fdd5-e335-beed46688318"",
+                    ""path"": ""<Keyboard>/j"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CloseJournal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c00daddf-2e18-b5fe-8219-6ebc34143755"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CloseJournal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c084e38f-d755-d505-3dad-de6d7b22990d"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CloseJournal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""78097fd2-99f5-a2a4-93cb-ffda5296dcfc"",
+                    ""path"": ""<Keyboard>/backspace"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CloseJournal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c37c3daa-1acd-245e-1646-70a9aba41bf0"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CloseJournal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b544f79d-7f27-2d0f-49d9-006a5f211e22"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CloseJournal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -523,6 +758,7 @@ namespace EchoGame.Gameplay.Input
             m_Gameplay_DeleteEcho = m_Gameplay.FindAction("DeleteEcho", throwIfNotFound: true);
             m_Gameplay_Restart = m_Gameplay.FindAction("Restart", throwIfNotFound: true);
             m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
+            m_Gameplay_OpenJournal = m_Gameplay.FindAction("OpenJournal", throwIfNotFound: true);
             // Dev
             m_Dev = asset.FindActionMap("Dev", throwIfNotFound: true);
             m_Dev_ToggleOverlay = m_Dev.FindAction("ToggleOverlay", throwIfNotFound: true);
@@ -530,6 +766,11 @@ namespace EchoGame.Gameplay.Input
             // Dialogue
             m_Dialogue = asset.FindActionMap("Dialogue", throwIfNotFound: true);
             m_Dialogue_Advance = m_Dialogue.FindAction("Advance", throwIfNotFound: true);
+            // Journal
+            m_Journal = asset.FindActionMap("Journal", throwIfNotFound: true);
+            m_Journal_PreviousEntry = m_Journal.FindAction("PreviousEntry", throwIfNotFound: true);
+            m_Journal_NextEntry = m_Journal.FindAction("NextEntry", throwIfNotFound: true);
+            m_Journal_CloseJournal = m_Journal.FindAction("CloseJournal", throwIfNotFound: true);
         }
 
         ~@EchoInputActions()
@@ -537,6 +778,7 @@ namespace EchoGame.Gameplay.Input
             UnityEngine.Debug.Assert(!m_Gameplay.enabled, "This will cause a leak and performance issues, EchoInputActions.Gameplay.Disable() has not been called.");
             UnityEngine.Debug.Assert(!m_Dev.enabled, "This will cause a leak and performance issues, EchoInputActions.Dev.Disable() has not been called.");
             UnityEngine.Debug.Assert(!m_Dialogue.enabled, "This will cause a leak and performance issues, EchoInputActions.Dialogue.Disable() has not been called.");
+            UnityEngine.Debug.Assert(!m_Journal.enabled, "This will cause a leak and performance issues, EchoInputActions.Journal.Disable() has not been called.");
         }
 
         /// <summary>
@@ -619,6 +861,7 @@ namespace EchoGame.Gameplay.Input
         private readonly InputAction m_Gameplay_DeleteEcho;
         private readonly InputAction m_Gameplay_Restart;
         private readonly InputAction m_Gameplay_Pause;
+        private readonly InputAction m_Gameplay_OpenJournal;
         /// <summary>
         /// Provides access to input actions defined in input action map "Gameplay".
         /// </summary>
@@ -658,6 +901,10 @@ namespace EchoGame.Gameplay.Input
             /// Provides access to the underlying input action "Gameplay/Pause".
             /// </summary>
             public InputAction @Pause => m_Wrapper.m_Gameplay_Pause;
+            /// <summary>
+            /// Provides access to the underlying input action "Gameplay/OpenJournal".
+            /// </summary>
+            public InputAction @OpenJournal => m_Wrapper.m_Gameplay_OpenJournal;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -705,6 +952,9 @@ namespace EchoGame.Gameplay.Input
                 @Pause.started += instance.OnPause;
                 @Pause.performed += instance.OnPause;
                 @Pause.canceled += instance.OnPause;
+                @OpenJournal.started += instance.OnOpenJournal;
+                @OpenJournal.performed += instance.OnOpenJournal;
+                @OpenJournal.canceled += instance.OnOpenJournal;
             }
 
             /// <summary>
@@ -737,6 +987,9 @@ namespace EchoGame.Gameplay.Input
                 @Pause.started -= instance.OnPause;
                 @Pause.performed -= instance.OnPause;
                 @Pause.canceled -= instance.OnPause;
+                @OpenJournal.started -= instance.OnOpenJournal;
+                @OpenJournal.performed -= instance.OnOpenJournal;
+                @OpenJournal.canceled -= instance.OnOpenJournal;
             }
 
             /// <summary>
@@ -972,6 +1225,123 @@ namespace EchoGame.Gameplay.Input
         /// Provides a new <see cref="DialogueActions" /> instance referencing this action map.
         /// </summary>
         public DialogueActions @Dialogue => new DialogueActions(this);
+        // Journal
+        private readonly InputActionMap m_Journal;
+        private List<IJournalActions> m_JournalActionsCallbackInterfaces = new List<IJournalActions>();
+        private readonly InputAction m_Journal_PreviousEntry;
+        private readonly InputAction m_Journal_NextEntry;
+        private readonly InputAction m_Journal_CloseJournal;
+        /// <summary>
+        /// Provides access to input actions defined in input action map "Journal".
+        /// </summary>
+        public struct JournalActions
+        {
+            private @EchoInputActions m_Wrapper;
+
+            /// <summary>
+            /// Construct a new instance of the input action map wrapper class.
+            /// </summary>
+            public JournalActions(@EchoInputActions wrapper) { m_Wrapper = wrapper; }
+            /// <summary>
+            /// Provides access to the underlying input action "Journal/PreviousEntry".
+            /// </summary>
+            public InputAction @PreviousEntry => m_Wrapper.m_Journal_PreviousEntry;
+            /// <summary>
+            /// Provides access to the underlying input action "Journal/NextEntry".
+            /// </summary>
+            public InputAction @NextEntry => m_Wrapper.m_Journal_NextEntry;
+            /// <summary>
+            /// Provides access to the underlying input action "Journal/CloseJournal".
+            /// </summary>
+            public InputAction @CloseJournal => m_Wrapper.m_Journal_CloseJournal;
+            /// <summary>
+            /// Provides access to the underlying input action map instance.
+            /// </summary>
+            public InputActionMap Get() { return m_Wrapper.m_Journal; }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+            public void Enable() { Get().Enable(); }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+            public void Disable() { Get().Disable(); }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+            public bool enabled => Get().enabled;
+            /// <summary>
+            /// Implicitly converts an <see ref="JournalActions" /> to an <see ref="InputActionMap" /> instance.
+            /// </summary>
+            public static implicit operator InputActionMap(JournalActions set) { return set.Get(); }
+            /// <summary>
+            /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+            /// </summary>
+            /// <param name="instance">Callback instance.</param>
+            /// <remarks>
+            /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+            /// </remarks>
+            /// <seealso cref="JournalActions" />
+            public void AddCallbacks(IJournalActions instance)
+            {
+                if (instance == null || m_Wrapper.m_JournalActionsCallbackInterfaces.Contains(instance)) return;
+                m_Wrapper.m_JournalActionsCallbackInterfaces.Add(instance);
+                @PreviousEntry.started += instance.OnPreviousEntry;
+                @PreviousEntry.performed += instance.OnPreviousEntry;
+                @PreviousEntry.canceled += instance.OnPreviousEntry;
+                @NextEntry.started += instance.OnNextEntry;
+                @NextEntry.performed += instance.OnNextEntry;
+                @NextEntry.canceled += instance.OnNextEntry;
+                @CloseJournal.started += instance.OnCloseJournal;
+                @CloseJournal.performed += instance.OnCloseJournal;
+                @CloseJournal.canceled += instance.OnCloseJournal;
+            }
+
+            /// <summary>
+            /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+            /// </summary>
+            /// <remarks>
+            /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+            /// </remarks>
+            /// <seealso cref="JournalActions" />
+            private void UnregisterCallbacks(IJournalActions instance)
+            {
+                @PreviousEntry.started -= instance.OnPreviousEntry;
+                @PreviousEntry.performed -= instance.OnPreviousEntry;
+                @PreviousEntry.canceled -= instance.OnPreviousEntry;
+                @NextEntry.started -= instance.OnNextEntry;
+                @NextEntry.performed -= instance.OnNextEntry;
+                @NextEntry.canceled -= instance.OnNextEntry;
+                @CloseJournal.started -= instance.OnCloseJournal;
+                @CloseJournal.performed -= instance.OnCloseJournal;
+                @CloseJournal.canceled -= instance.OnCloseJournal;
+            }
+
+            /// <summary>
+            /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="JournalActions.UnregisterCallbacks(IJournalActions)" />.
+            /// </summary>
+            /// <seealso cref="JournalActions.UnregisterCallbacks(IJournalActions)" />
+            public void RemoveCallbacks(IJournalActions instance)
+            {
+                if (m_Wrapper.m_JournalActionsCallbackInterfaces.Remove(instance))
+                    UnregisterCallbacks(instance);
+            }
+
+            /// <summary>
+            /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+            /// </summary>
+            /// <remarks>
+            /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+            /// </remarks>
+            /// <seealso cref="JournalActions.AddCallbacks(IJournalActions)" />
+            /// <seealso cref="JournalActions.RemoveCallbacks(IJournalActions)" />
+            /// <seealso cref="JournalActions.UnregisterCallbacks(IJournalActions)" />
+            public void SetCallbacks(IJournalActions instance)
+            {
+                foreach (var item in m_Wrapper.m_JournalActionsCallbackInterfaces)
+                    UnregisterCallbacks(item);
+                m_Wrapper.m_JournalActionsCallbackInterfaces.Clear();
+                AddCallbacks(instance);
+            }
+        }
+        /// <summary>
+        /// Provides a new <see cref="JournalActions" /> instance referencing this action map.
+        /// </summary>
+        public JournalActions @Journal => new JournalActions(this);
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Gameplay" which allows adding and removing callbacks.
         /// </summary>
@@ -1028,6 +1398,13 @@ namespace EchoGame.Gameplay.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnPause(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "OpenJournal" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnOpenJournal(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Dev" which allows adding and removing callbacks.
@@ -1065,6 +1442,35 @@ namespace EchoGame.Gameplay.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnAdvance(InputAction.CallbackContext context);
+        }
+        /// <summary>
+        /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Journal" which allows adding and removing callbacks.
+        /// </summary>
+        /// <seealso cref="JournalActions.AddCallbacks(IJournalActions)" />
+        /// <seealso cref="JournalActions.RemoveCallbacks(IJournalActions)" />
+        public interface IJournalActions
+        {
+            /// <summary>
+            /// Method invoked when associated input action "PreviousEntry" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnPreviousEntry(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "NextEntry" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnNextEntry(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "CloseJournal" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnCloseJournal(InputAction.CallbackContext context);
         }
     }
 }

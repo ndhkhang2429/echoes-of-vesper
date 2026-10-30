@@ -18,8 +18,8 @@ namespace EchoGame.Gameplay.Level
     /// Runs first in every physics step (order -100), so a run always ends, resets and
     /// starts on a tick boundary: the recording's last tick is the last fully simulated step,
     /// and the new run's tick 0 is the very next step for the player and every echo alike.
-    /// Also owns pausing: while the dialogue box is open, time scale is 0 (no ticks run, so the run
-    /// timer, recording and every echo freeze together) and gameplay input is off.
+    /// Also owns pausing: while the dialogue box or the journal is open, time scale is 0 (no ticks run,
+    /// so the run timer, recording and every echo freeze together) and gameplay input is off.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class LevelManager : MonoBehaviour
@@ -43,6 +43,8 @@ namespace EchoGame.Gameplay.Level
         [SerializeField] private VoidEventChannelSO _playerDied;
         [Tooltip("Optional. EVT_DialogueToggled: the level pauses while the dialogue box is open.")]
         [SerializeField] private BoolEventChannelSO _dialogueToggled;
+        [Tooltip("Optional. EVT_JournalToggled: the level pauses while the journal is open.")]
+        [SerializeField] private BoolEventChannelSO _journalToggled;
 
         [Header("Broadcasting on")]
         [Tooltip("Optional.")]
@@ -58,6 +60,8 @@ namespace EchoGame.Gameplay.Level
         private int _maxRunTicks;
         private RunEndReason _endReason;
         private ISceneService _sceneService;
+        // Overlays (dialogue box, journal) open right now; the level stays paused while any is open.
+        private int _openOverlays;
 
         /// <summary>
         /// Raised on a tick boundary when a run is over, before anything is reset.
@@ -72,7 +76,7 @@ namespace EchoGame.Gameplay.Level
         public LevelDataSO LevelData => _levelData;
         public EchoManager Echoes => _echoManager;
 
-        /// <summary>True while the level is paused (dialogue box open): time scale 0, gameplay input off.</summary>
+        /// <summary>True while the level is paused (dialogue box or journal open): time scale 0, gameplay input off.</summary>
         public bool IsPaused { get; private set; }
 
         /// <summary>1 for the first run of the level. 0 before it starts.</summary>
@@ -134,7 +138,12 @@ namespace EchoGame.Gameplay.Level
 
             if (_dialogueToggled != null)
             {
-                _dialogueToggled.OnRaised += SetPaused;
+                _dialogueToggled.OnRaised += HandleOverlayToggled;
+            }
+
+            if (_journalToggled != null)
+            {
+                _journalToggled.OnRaised += HandleOverlayToggled;
             }
         }
 
@@ -150,8 +159,15 @@ namespace EchoGame.Gameplay.Level
 
             if (_dialogueToggled != null)
             {
-                _dialogueToggled.OnRaised -= SetPaused;
+                _dialogueToggled.OnRaised -= HandleOverlayToggled;
             }
+
+            if (_journalToggled != null)
+            {
+                _journalToggled.OnRaised -= HandleOverlayToggled;
+            }
+
+            _openOverlays = 0;
 
             // Leaving the level while paused (e.g. F5 during a dialogue) must not freeze the next scene.
             if (IsPaused)
@@ -355,6 +371,13 @@ namespace EchoGame.Gameplay.Level
                     _echoManager.AddEcho(recording, _runStartState);
                     break;
             }
+        }
+
+        // Counts open overlays, so closing one while another is still open keeps the level paused.
+        private void HandleOverlayToggled(bool isOpen)
+        {
+            _openOverlays = Mathf.Max(0, _openOverlays + (isOpen ? 1 : -1));
+            SetPaused(_openOverlays > 0);
         }
 
         private void HandleEndRunPressed()
