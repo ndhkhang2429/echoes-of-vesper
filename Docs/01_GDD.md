@@ -141,7 +141,7 @@ Chi tiết từng màn ở 06_Levels.md.
 
 ## 10. Giao diện
 
-- **HUD:** biểu tượng số tiếng vọng hiện có / tối đa; thanh thời gian lượt; tên màn (hiện khi vào màn rồi mờ dần).
+- **HUD:** biểu tượng số tiếng vọng hiện có / tối đa (góc trên trái, mỗi ô một viên kim cương; khi đã đầy, ô của tiếng vọng cũ nhất nhấp nháy vì lượt này kết thúc sẽ thay nó); thanh thời gian lượt (giữa phía trên, chuyển đỏ và nhấp nháy ở 10 giây cuối); tên màn (hiện khi vào màn rồi mờ dần, không hiện lại khi đặt lại lượt).
 - **Menu:** màn hình chính, chọn màn, tạm dừng, cài đặt (âm lượng nhạc / hiệu ứng, toàn màn hình), credits.
 - **Màn hình kết quả:** số tiếng vọng đã dùng / par, Memory Fragment đã nhặt.
 

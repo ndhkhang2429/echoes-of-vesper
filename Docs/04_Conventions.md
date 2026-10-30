@@ -10,7 +10,7 @@
 Assets/
 ├── _Project/
 │   ├── Art/
-│   │   ├── Sprites/          ← sprite đã cắt, đã chỉnh import
+│   │   ├── Sprites/          ← sprite đã cắt, đã chỉnh import (UI/ = sprite HUD, menu)
 │   │   ├── Tiles/            ← Tile, Rule Tile, Tile Palette
 │   │   ├── Animations/       ← .anim và Animator Controller
 │   │   ├── Materials/
@@ -47,7 +47,8 @@ Assets/
 │   │   ├── UI/               ← EchoGame.UI.asmdef
 │   │   └── Editor/           ← EchoGame.Editor.asmdef
 │   ├── Settings/             ← Input Actions, Presets, Volumes (profile hậu kỳ)
-│   └── Fonts/
+│   └── Fonts/            ← mỗi font một thư mục: .ttf + license + Font Asset TMP (fnt_)
+├── TextMesh Pro/          ← TMP Essential Resources (Unity tạo, commit, không sửa)
 ├── ThirdParty/
 │   ├── WarpedCity/           ← asset gốc, KHÔNG sửa
 │   ├── WarpedCity2/
@@ -132,6 +133,8 @@ namespace EchoGame.Gameplay.Echo
 | HLSL cho Custom Function | PascalCase, tên hàm `<Tên>_float` | `EchoSprite.hlsl` |
 | Level data | `Level_<khu>-<số>` | `Level_1-03` |
 | Event channel | `EVT_<tên>` | `EVT_EchoCountChanged` |
+| Sprite UI | `spr_ui_<tên>`, trong `Art/Sprites/UI` | `spr_ui_echo_full` |
+| Font Asset (TextMeshPro) | `fnt_<tên font>`, cạnh file .ttf | `fnt_Silkscreen` |
 | Logic tín hiệu | `Logic_<luật>` | `Logic_And` |
 | Physics Material 2D | `phy_<tên>` | `phy_NoFriction` |
 | Volume Profile | `vol_<khu hoặc tên>` | `vol_Undercity`, `vol_RunEnd` |
@@ -196,6 +199,10 @@ Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix)
 | Filter Mode | Point (no filter) |
 | Compression | None |
 | Generate Mip Maps | Tắt |
+
+**Ngoại lệ sprite UI** (`Art/Sprites/UI`): Pixels Per Unit = **100** (bằng Reference Pixels Per Unit của Canvas), để 1 pixel sprite = 1 đơn vị Canvas = 1 pixel game; các ô khác giữ như bảng. `HudPrefabBuilder` tự đặt.
+
+**UI và chữ:** Canvas Screen Space - Overlay + `CanvasScaler` Constant Pixel Size + `PixelCanvasScaler` (hệ số nguyên như Pixel Perfect Camera); mọi vị trí, kích thước UI là số nguyên pixel trên khung 384 × 216; `Raycast Target` tắt cho hình / chữ không bấm được. Font Asset pixel: Render Mode RASTER_HINTED, Sampling Point Size = lưới gốc của font (Silkscreen: 8), cỡ chữ dùng bội số của nó (8, 16).
 
 Spritesheet: Sprite Mode = Multiple, cắt bằng Sprite Editor theo ô. Gom sprite theo khu vực vào **Sprite Atlas**.
 

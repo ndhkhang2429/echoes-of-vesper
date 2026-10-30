@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 29/10/2026
+> Lần cập nhật gần nhất: 30/10/2026
 
 ---
 
@@ -37,12 +37,14 @@
 - Task 2.7 Gizmo tín hiệu (29/10/2026)
 - Task 2.8 Boot và chuyển cảnh (29/10/2026)
 - Task 2.9 Âm thanh (29/10/2026)
+- Task 2.10 HUD (30/10/2026)
 
 **Đang làm**
-M2 task 2.10 HUD.
+M2 task 2.11 Terminal và hội thoại.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.10 HUD.
+1. M2 task 2.11 Terminal và hội thoại (chọn thêm font có chữ thường cho hội thoại).
+2. M2 task 2.12 Memory Fragments.
 
 ## 3. Các mốc
 
@@ -167,10 +169,25 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 29/10/2026 | Nhạc theo màn nằm trong `LevelDataSO.music` | LevelRig dùng chung cho mọi khu |
 | 29/10/2026 | Mix mặc định: nhạc 0.35, bước chân 0.7, tiếp đất 0.9 | Nhạc gốc master to, át tiếng chân |
 | 29/10/2026 | Menu cài đặt (2.13) có thanh Music / SFX dùng `IAudioService.SetVolume` (tham số đã expose sẵn) | Người chơi tự chỉnh nhạc nền và hiệu ứng |
+| 29/10/2026 | Nhóm mixer `Music` hạ xuống −3.5 dB (chỉnh lúc kiểm tra 2.9) | Nhạc vẫn hơi to so với SFX khi nghe thật |
+| 30/10/2026 | HUD theo MVP: `HudPresenter` nghe Event Channel + đọc `LevelManager` (chỉ đọc), `HudView` chỉ hiển thị; prefab `Hud` lồng trong LevelRig | Đổi giao diện không đụng logic; HUD không thể làm lệch echo; màn mới tự có HUD |
+| 30/10/2026 | Canvas Screen Space - Overlay, phóng hệ số nguyên giống Pixel Perfect Camera (`PixelCanvasScaler`), UI trong khung 384 × 216 | Chữ không bị bloom / vignette / chromatic aberration; pixel HUD khớp pixel game và nằm trong windowbox |
+| 30/10/2026 | Khi đủ echo, ô của echo cũ nhất nhấp nháy trong lượt | Người chơi biết trước lượt này sẽ thay echo nào (FIFO) mà không cần chữ |
+| 30/10/2026 | Thanh thời gian đỏ + nhấp nháy ở 10 s cuối; đứng yên khi hoàn thành màn; tên màn chỉ hiện ở lượt đầu | Cảnh báo trước khi lượt tự hết; không làm phiền khi reset liên tục |
+| 30/10/2026 | Font tiêu đề / HUD: Silkscreen (OFL), Font Asset raster sampling 8 | Font pixel lưới 8 px hợp 384 × 216, sắc nét ở mọi hệ số phóng; font hội thoại chọn ở 2.11 vì Silkscreen chỉ có chữ in hoa |
+| 30/10/2026 | Sprite UI dùng PPU 100 (ngoại lệ của preset PPU 16) | 1 pixel sprite = 1 đơn vị Canvas |
+| 30/10/2026 | Prefab HUD dựng bằng công cụ Editor `HudPrefabBuilder` thay vì tạo tay | ~20 object UI với anchor dễ sai; dựng lại được khi cần |
+| 30/10/2026 | Debug overlay chuyển xuống góc dưới trái | Không che ô echo của HUD |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 30/10/2026
+- Làm được: task 2.10 HUD. `UI/Hud`: `HudPresenter`, `HudView`, `HudMath`; `UI/Common/PixelCanvasScaler`; `Editor/UI/HudPrefabBuilder` (menu EchoGame → UI → Build HUD Prefab) → `Prefabs/UI/Hud` lồng trong LevelRig và thêm vào Sandbox. `LevelManager.RunTimeLeft`. Sprite `spr_ui_echo_full` / `_empty`; font Silkscreen + `fnt_Silkscreen`; TMP Essential Resources. Debug overlay xuống góc dưới trái. `HudTests` 11 test xanh. Chơi thử Sandbox (3 echo) và Level_1-2: tên màn, ô echo, nhấp nháy FIFO, Q / R, thanh thời gian, đổi kích thước cửa sổ đều đúng. Echo lệch 0 px; GC Alloc 0 B.
+- Vấn đề gặp phải: nút Generate Font Atlas bị khoá khi chưa import TMP Essential Resources.
+- Quyết định mới: xem mục 5 (MVP, Canvas Overlay phóng nguyên, nhấp nháy echo cũ nhất, thanh thời gian, font Silkscreen, PPU 100 cho UI, builder, vị trí debug overlay; Music −3.5 dB từ 2.9).
+- Buổi sau: M2 task 2.11 Terminal và hội thoại.
+
 ### 29/10/2026
 - Làm được: task 2.9 Âm thanh. Core/Audio: `IAudioService`, `AudioService` (pool 24, crossfade nhạc, pan theo màn hình), `AudioCueSO`, `AudioChannel` / `AudioBus`, `AudioMath`; `Bootstrapper` đăng ký Audio. Mixer `mx_Main` (Music, SFX → Echo, UI; 4 tham số expose). `CharacterAudio` (Wren + Echo), `SignalAudio` (4 prefab giải đố), `LevelAudio` (LevelRig), `LevelDataSO.music`; motor thêm `OnJumped` / `OnLanded`; `SignalReceiver.OnActiveChanged`. 18 SFX + 17 cue; nhạc Khu 1 streaming. `AudioTests` 7 test xanh. Desync 20 lần PASS 0.000 px; GC Alloc 0 B khi chơi.
 - Vấn đề gặp phải: gói `.unitypackage` đầu tiên thiếu mục thư mục cha nên Unity 6 không mở được (NullReferenceException), đã tạo lại. Nhạc mặc định át tiếng chân, đã hạ.

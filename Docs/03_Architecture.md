@@ -32,7 +32,7 @@ EchoGame.Editor    (dùng tất cả, chỉ chạy trong Editor)
 EchoGame.Tests     (EditMode tests, tuỳ chọn)
 ```
 
-Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay không được tham chiếu UI. UI chỉ đọc trạng thái qua Event Channel hoặc interface.
+Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay không được tham chiếu UI. UI chỉ đọc trạng thái qua Event Channel, interface hoặc thuộc tính chỉ đọc của component Gameplay được gán bằng reference (vd. `HudPresenter` đọc `LevelManager.RunTimeLeft`); UI không bao giờ gọi hàm làm đổi trạng thái gameplay.
 
 ## 3. Các hệ thống
 
@@ -62,7 +62,7 @@ Quy tắc: Core không được biết Gameplay hay UI tồn tại. Gameplay kh�
 | `Echo/` | `EchoPlatform`, `EchoPlatformRules` | `EchoPlatform`: bệ mỏng 2 px trên đầu echo, GameObject riêng, Rigidbody2D Kinematic, layer `EchoPlatform`, `[DefaultExecutionOrder(110)]` `MovePosition` theo echo (không bị đẩy). `EchoPlatformRules` (trên object `EchoManager`, `[DefaultExecutionOrder(-95)]`) mỗi tick bật / tắt va chạm từng cặp: chân ở trên mặt bệ thì rắn; Wren đứng lên mọi echo, echo chỉ đứng lên echo cũ hơn |
 | `Echo/` | `EchoManager`, `EchoFactory` | `EchoManager` giữ tối đa `maxEchoes` slot (cũ nhất trước), mỗi slot gồm echo + `Recording` + `MotorSnapshot` đầu lượt **của chính lượt đó**. `AddEcho` (đầy thì thay echo cũ nhất, FIFO), `RemoveNewest` (Q), `Clear` (R), `PlayAll`; event `OnEchoCountChanged`, `OnEchoFinished`, `OnEchoVanished`, `OnEchoRemoved`(bắn ngay trước khi echo đang hiện bị thay / Q / R), kênh `EVT_EchoCountChanged`. Chỉ đổi slot khi `LevelManager` gọi, ở ranh giới tick. `EchoFactory` (class C# thường) bọc `UnityEngine.Pool.ObjectPool`, tạo sẵn `maxEchoes` echo lúc vào màn (`Prewarm`), nên không `Instantiate` khi đang chơi |
 | `Echo/` | `EchoVanishEffect` | Trên object `EchoManager` (LevelRig). Khi echo tan biến (`OnEchoVanished`) hoặc bị thay / xoá (`OnEchoRemoved`), lấy một "bóng" SpriteRenderer tạo sẵn (pool 4), chép sprite, hướng, vị trí, material của echo rồi tăng `_Dissolve` 0 → 1 trong 0.4 s bằng `MaterialPropertyBlock`. Echo thật vẫn ẩn đúng tick; chỉ hiển thị, không ảnh hưởng vật lý hay echo |
-| `Level/` | `LevelManager`, `LevelState`, `LevelStates`, `LevelStateId`, `RunEndReason` | Vòng đời lượt (State pattern, xem mục 7). Gọi `EchoManager.Initialize(maxEchoes)` lúc Start, cập nhật echo khi lượt kết thúc và `PlayAll()` khi lượt bắt đầu. `RunEndReason.CreatesEcho()` cho biết lượt có thành echo không |
+| `Level/` | `LevelManager`, `LevelState`, `LevelStates`, `LevelStateId`, `RunEndReason` | Vòng đời lượt (State pattern, xem mục 7). Gọi `EchoManager.Initialize(maxEchoes)` lúc Start, cập nhật echo khi lượt kết thúc và `PlayAll()` khi lượt bắt đầu. `RunEndReason.CreatesEcho()` cho biết lượt có thành echo không. `RunTimeLeft` (chỉ đọc): số giây còn lại của lượt tính theo tick, 0 khi không ghi; HUD đọc |
 | `Level/` | `LevelDataEventChannelSO` | Kênh sự kiện mang `LevelDataSO` (`EVT_LevelCompleted`); nằm ở Gameplay vì Core không biết `LevelDataSO` |
 | `Level/` | `LevelDataSO` | Dữ liệu một màn: `levelId`, `displayName`, `maxEchoes` (1–4), `par`, `maxRunDuration`, `music` (`AudioCueSO`; các màn cùng khu dùng chung một cue). Tạo qua Create → EchoGame → Level → Level Data |
 | `Level/` | `LevelAudio` | Object con `LevelAudio` của LevelRig. Start: `PlayMusic(LevelData.Music)`. Nghe `EVT_RunEnded` (tua ngược), `EVT_RunStarted` (chuông khi có echo), `EVT_PlayerDied`, `EVT_LevelCompleted`, và `EchoManager.OnEchoVanished` / `OnEchoRemoved` (tan biến, tại vị trí echo). Chỉ phát âm thanh |
@@ -82,13 +82,16 @@ HUD, menu, hộp thoại, màn hình kết quả, nhật ký. Dùng **MVP** cho 
 
 | Thư mục | Thành phần | Vai trò |
 |---|---|---|
-| `Diagnostics/` | `DebugOverlay` | Khung chữ IMGUI góc trên trái (chỉ bản Editor / Development build): trạng thái lượt, tick, số command, state của Wren, tick của echo. F3 bật/tắt. Chỉ đọc dữ liệu gameplay nên không gây lệch echo |
+| `Hud/` | `HudPresenter`, `HudView`, `HudMath` | HUD trong màn (MVP), prefab `Prefabs/UI/Hud` lồng trong LevelRig. **Presenter** nghe `EVT_RunStarted`, `EVT_RunEnded`, `EVT_EchoCountChanged`, `EVT_LevelCompleted`, đọc `LevelManager` (`LevelData`, `RunTimeLeft`, trong `LateUpdate`) rồi gọi View; không sửa gameplay nên không gây lệch echo. **View**: góc trên trái `MaxEchoes` ô kim cương (sáng = có echo, tối = trống; khi đầy, ô 0 = echo cũ nhất nhấp nháy vì lượt này sẽ thay nó); giữa phía trên thanh thời gian 122 px (độ dài theo pixel nguyên, đỏ + nhấp nháy khi ≤ 10 s, đứng yên khi hoàn thành màn); tên màn (`DisplayName`) hiện ở lượt đầu tiên sau fade, giữ 2 s, mờ 1 s, không hiện lại khi reset. Chỉ đổi Graphic khi hình thay đổi; nhấp nháy / mờ dùng unscaled time. `HudMath`: hàm thuần cho EditMode test |
+| `Common/` | `PixelCanvasScaler` | Trên Canvas Overlay (cần `CanvasScaler` Constant Pixel Size): đặt `scaleFactor` = hệ số nguyên giống Pixel Perfect Camera (`min(W / 384, H / 216)`, ≥ 1), nên 1 đơn vị Canvas = 1 pixel game. UI đặt trong object con `Frame` 384 × 216 ở giữa để nằm trong windowbox. Dùng lại cho menu (2.13) |
+| `Diagnostics/` | `DebugOverlay` | Khung chữ IMGUI góc dưới trái (để không che HUD) (chỉ bản Editor / Development build): trạng thái lượt, tick, số command, state của Wren, tick của echo. F3 bật/tắt. Chỉ đọc dữ liệu gameplay nên không gây lệch echo |
 
 ### Editor (`EchoGame.Editor`)
 | Thư mục | Thành phần | Vai trò |
 |---|---|---|
 | `Tiles/` | `TileSwapWindow` | Menu EchoGame → Tiles → Swap Tile: thay mọi ô của một tile bằng tile khác trên một Tilemap (có Undo). Dùng để chuyển màn từ graybox sang tile thật mà không phải tô lại |
 | `Puzzle/` | `SignalLinkGizmos` | `[DrawGizmo]` cho `SignalReceiver` và `SignalSource`: mũi tên nguồn → bộ nhận (vàng = tắt, xanh = bật, cập nhật lúc Play), nhãn `OR 1/3` trên bộ nhận; chọn nguồn/bộ nhận thì đường của nó đậm, đường khác mờ; chữ đỏ khi nối sai (`NO LOGIC`, `NO SOURCES`, `EMPTY SLOT`, `NOT LINKED`). Không vẽ trong Prefab Mode |
+| `UI/` | `HudPrefabBuilder` | Menu EchoGame → UI → Build HUD Prefab: dựng `Prefabs/UI/Hud.prefab` (Canvas Overlay Sort Order 10, dưới màn fade 1000 của Boot; `PixelCanvasScaler`; ô echo, thanh thời gian, tên màn có bóng 1 px), chỉnh import sprite UI (PPU 100, Point, None), ép atlas font sang Point, nối mọi reference trừ `LevelManager`. Chạy lại = dựng lại từ đầu (mất chỉnh tay và override trong LevelRig) |
 | `Boot/` | `PlayFromBoot` | `[InitializeOnLoad]`: đặt `EditorSceneManager.playModeStartScene` = Boot, nên Play ở scene nào cũng qua Boot. Lúc bấm Play: hỏi lưu scene chưa lưu (Cancel = không vào Play), ghi đường dẫn scene đang mở vào `SessionState` cho `Bootstrapper`. Bật/tắt ở EchoGame → Play From Boot (lưu trong EditorPrefs, mặc định bật) |
 
 ## 4. Bảng design pattern
@@ -209,7 +212,7 @@ Paused: lớp phủ, có thể vào từ Running
 | `EVT_RunEnded` | void | LevelManager | HUD, LevelAudio, RunEndFx (đã tạo) |
 | `EVT_EchoCountChanged` | int | EchoManager | HUD, Audio (nhạc phân lớp) (đã tạo) |
 | `EVT_PlayerDied` | void | PlayerController | LevelManager, CameraRig, LevelAudio (đã tạo) |
-| `EVT_LevelCompleted` | LevelDataSO | LevelManager | UI kết quả, Save, LevelAudio (đã tạo) |
+| `EVT_LevelCompleted` | LevelDataSO | LevelManager | HUD, UI kết quả, Save, LevelAudio (đã tạo) |
 | `EVT_FragmentCollected` | MemoryFragmentSO | MemoryFragment | Save, UI |
 | `EVT_DialogueRequested` | DialogueSO | TerminalTrigger | UI hộp thoại |
 | `EVT_PauseToggled` | bool | Input / UI | LevelManager, UI |
@@ -245,7 +248,7 @@ Dùng `id` dạng chuỗi trong mỗi SO (không dùng tên asset) để đổi 
 - Ánh sáng 2D (Renderer2D: Light Render Texture Scale 1): `Global Light 2D` (Default + Foreground, 8C88B8, 0.55), `Background Light 2D` (Background, trắng, 0.8), cả hai trong LevelRig. Spot Light 2D: `Aura Light` trên Wren (FFC890, 0.7, bán kính 0.5/4), `Glow Light` trên Echo (78DCFF, 0.5, 0.25/2.5, tắt theo echo), `Gate Light` trên ExitGate (6BFFB0, 1.3). Đèn neon dùng prefab `NeonLight` (`Prefabs/Environment`): đèn cho biển trên ảnh nền là con của lớp nền trong `Background_Undercity` (target Background, 1.8); đèn cho Decor đặt trong object `Lights` của scene (target Default). Muốn neon toả bloom thì Intensity > 1.
 ## 12. Kiểm thử và công cụ
 
-- **EditMode test (tuỳ chọn):** ghi một chuỗi command rồi phát lại, kiểm tra thứ tự và tick; `ResetRegistry`; luật AND / OR / TOGGLE (`ActivationLogicTests`); `ServiceLocator` (`ServiceLocatorTests`); đổi dB và chọn clip không lặp (`AudioTests`); lưu / tải `SaveData`.
-- **Debug overlay** (`UI/Diagnostics/DebugOverlay`, phím F3; F5 tải lại scene qua `ISceneService`, cần Boot): hiển thị trạng thái lượt, tick hiện tại, số command đã ghi, state của Wren và danh sách echo từ `EchoManager` (`Echoes: 2/3`, mỗi echo một dòng `tick N` hoặc `done`, dòng 1 là echo cũ nhất). Echo phát lại đúng thì tick của echo bằng tick của lượt mới. Gán `LevelManager` thì dòng đầu hiện số lượt và state (`Run 3: Running`).
+- **EditMode test (tuỳ chọn):** ghi một chuỗi command rồi phát lại, kiểm tra thứ tự và tick; `ResetRegistry`; luật AND / OR / TOGGLE (`ActivationLogicTests`); `ServiceLocator` (`ServiceLocatorTests`); đổi dB và chọn clip không lặp (`AudioTests`); hệ số phóng UI, độ dài thanh, nhấp nháy, mờ tên màn (`HudTests`); lưu / tải `SaveData`.
+- **Debug overlay** (`UI/Diagnostics/DebugOverlay`, góc dưới trái, phím F3; F5 tải lại scene qua `ISceneService`, cần Boot): hiển thị trạng thái lượt, tick hiện tại, số command đã ghi, state của Wren và danh sách echo từ `EchoManager` (`Echoes: 2/3`, mỗi echo một dòng `tick N` hoặc `done`, dòng 1 là echo cũ nhất). Echo phát lại đúng thì tick của echo bằng tick của lượt mới. Gán `LevelManager` thì dòng đầu hiện số lượt và state (`Run 3: Running`).
 - **`EchoDriftProbe`** (Sandbox): in tóm tắt mỗi lượt (lý do, giữ hay bỏ), số echo mỗi khi đổi, và khoảng cách (px) giữa điểm echo **mới nhất** dừng và điểm Wren lúc lượt đó kết thúc.
 - **Gizmo:** vẽ quỹ đạo đã ghi của từng tiếng vọng trong Scene view.

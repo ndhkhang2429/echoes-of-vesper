@@ -159,12 +159,13 @@ Game dùng tiếng Anh: chỉ cần font pixel hỗ trợ Latin cơ bản. Tạo
 
 | Mục đích | Font | License | Trạng thái |
 |---|---|---|---|
-| Tiêu đề | [CẦN BỔ SUNG] | | ❌ |
-| Nội dung, hội thoại | [CẦN BỔ SUNG] | | ❌ |
+| Tiêu đề, HUD | Silkscreen (Jason Kottke, Google Fonts) — `Fonts/Silkscreen`, Font Asset `fnt_Silkscreen`: Sampling 8, Padding 2, 256 × 256, ASCII, RASTER_HINTED. Chỉ có chữ in hoa; lưới 8 px nên dùng cỡ 8 hoặc 16 | SIL Open Font License 1.1 (kèm `OFL.txt`; dùng thương mại được, không bán riêng font) | ✅ |
+| Nội dung, hội thoại | [CẦN BỔ SUNG] (chọn ở task 2.11; cần có chữ thường) | | ❌ |
 
 ## 8. Credits
 
 ```
 Art & Music: "Warped City" and "Warped City 2" by Luis Zuno (ansimuz) — CC0
+Font: "Silkscreen", Copyright 2001 The Silkscreen Project Authors (Jason Kottke) — SIL Open Font License 1.1
 [Bổ sung từng nguồn khi thêm]
 ```
