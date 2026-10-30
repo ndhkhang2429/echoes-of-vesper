@@ -24,12 +24,13 @@ Assets/
 │   │   ├── Levels/           ← camera rig, level manager, exit
 │   │   ├── Environment/      ← NeonLight, đồ trang trí dùng lại
 │   │   ├── Events/
-│   │   ├── Dialogue/
+│   │   ├── Dialogue/         ← DialogueSO (DLG_); Speakers/ ← SpeakerSO (SPK_)
 │   │   ├── Fragments/
 │   │   ├── Audio/            ← AudioCueSO
 │   │   └── Settings/         ← PlayerMovementSO, ActivationLogicSO...
 │   ├── Prefabs/
 │   │   ├── Player/
+│   │   ├── Narrative/        ← Terminal
 │   │   ├── Echo/
 │   │   ├── Puzzle/
 │   │   ├── Hazards/          ← Spike, Pit
@@ -140,6 +141,7 @@ namespace EchoGame.Gameplay.Echo
 | Volume Profile | `vol_<khu hoặc tên>` | `vol_Undercity`, `vol_RunEnd` |
 | Audio cue | `Cue_<tên>` | `Cue_Jump` |
 | Dialogue | `DLG_<màn>_<tên>` | `DLG_1-01_Intro` |
+| Người nói (SpeakerSO) | `SPK_<tên>` | `SPK_ARC` |
 | Memory Fragment | `FRG_<số>` | `FRG_05` |
 | Scene màn | `L<khu>-<số>_<TênNgắn>` | `L1-02_FirstPlate` |
 | Audio file | `mus_` / `sfx_` + tên | `sfx_jump_01` |
@@ -149,7 +151,7 @@ namespace EchoGame.Gameplay.Echo
 
 - `Boot` (`Scenes/Boot.unity`) là scene số 0 trong File → Build Profiles → Scene List: object gốc `Services` (`Bootstrapper`, `SceneService`, `AudioService`, con `FadeCanvas`) sống suốt game nhờ `DontDestroyOnLoad`; khởi tạo dịch vụ rồi load *First Scene* (`MainMenu` từ task 2.13, trước đó `Level_1-2`). Dịch vụ toàn cục mới (Audio, Save) thêm vào object `Services` và đăng ký trong `Bootstrapper`.
 - Code lấy dịch vụ bằng `ServiceLocator.TryGet` khi dịch vụ là tuỳ chọn (màn vẫn chạy khi tắt Play From Boot), `Get` khi bắt buộc.
-- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, Background Light 2D, Global Volume, RunEnd Volume, ExitGate, FollowCamera (Cinemachine) và Wren (prefab lồng `Prefabs/Player/Wren`).. TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
+- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, Background Light 2D, Global Volume, RunEnd Volume, ExitGate, FollowCamera (Cinemachine), LevelAudio, LevelDialogue (`LevelIntroDialogue`), Hud và DialogueBox (prefab lồng `Prefabs/UI`) và Wren (prefab lồng `Prefabs/Player/Wren`). TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
 - Địa hình: `Grid` ở (0, 0) trong scene (không nằm trong LevelRig) với 2 Tilemap:
   - `Ground`: layer `Ground`, Order in Layer −10, `TilemapCollider2D` Composite Operation = Merge, `CompositeCollider2D` Polygons, Rigidbody 2D Static. Graybox dùng `tile_graybox_block`; khi trang trí, đổi sang `tile_undercity_ground` bằng EchoGame → Tiles → Swap Tile (không tô lại, để collider giữ nguyên).
   - `Decor`: mặt tiền nhà, cửa sổ, ống…; Sorting Layer `Default`, Order −20, **không collider**.
@@ -171,7 +173,7 @@ namespace EchoGame.Gameplay.Echo
 | `Hazard` | 9 | Vùng nguy hiểm (gai, vực; sau này laser): collider trigger + component `Hazard`. `HazardSensor` của nhân vật lọc theo layer này |
 | `EchoPlatform` | 10 | Bệ trên đầu echo (`EchoPlatform`, tạo bằng code). Có trong `PlayerMovementSO.GroundLayers` |
 | `CameraBounds` | 11 | Biên camera của màn (`BoxCollider2D` trigger cho `CinemachineConfiner2D`). Tắt mọi va chạm trong Physics 2D → Layer Collision Matrix |
-| `Interactable` | 12 | Vùng trigger của vật bấm E được (`Lever`; sau này terminal). `CharacterInteractor` lọc theo layer này |
+| `Interactable` | 12 | Vùng trigger của vật bấm E được (`Lever`, `Terminal`). `CharacterInteractor` lọc theo layer này |
 
 **Sorting Layer** (thứ tự vẽ, từ sau ra trước): `Background` (nền parallax: Far −30, Mid −20, Near −10) → `Default` (Decor −20, Ground −10, nhân vật và giải đố) → `Foreground` (tiền cảnh, chưa dùng). Khi thêm Sorting Layer mới phải tick nó trong **Target Sorting Layers** của đúng một Global Light trong prefab LevelRig (`Global Light 2D` cho lớp gameplay, `Background Light 2D` cho lớp nền), nếu không sprite Lit ở layer đó sẽ đen.
 
@@ -202,7 +204,9 @@ Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix)
 
 **Ngoại lệ sprite UI** (`Art/Sprites/UI`): Pixels Per Unit = **100** (bằng Reference Pixels Per Unit của Canvas), để 1 pixel sprite = 1 đơn vị Canvas = 1 pixel game; các ô khác giữ như bảng. `HudPrefabBuilder` tự đặt.
 
-**UI và chữ:** Canvas Screen Space - Overlay + `CanvasScaler` Constant Pixel Size + `PixelCanvasScaler` (hệ số nguyên như Pixel Perfect Camera); mọi vị trí, kích thước UI là số nguyên pixel trên khung 384 × 216; `Raycast Target` tắt cho hình / chữ không bấm được. Font Asset pixel: Render Mode RASTER_HINTED, Sampling Point Size = lưới gốc của font (Silkscreen: 8), cỡ chữ dùng bội số của nó (8, 16).
+**UI và chữ:** Canvas Screen Space - Overlay + `CanvasScaler` Constant Pixel Size + `PixelCanvasScaler` (hệ số nguyên như Pixel Perfect Camera); mọi vị trí, kích thước UI là số nguyên pixel trên khung 384 × 216; `Raycast Target` tắt cho hình / chữ không bấm được. Font Asset pixel: Render Mode RASTER_HINTED, Sampling Point Size = lưới gốc của font (Silkscreen, Tiny5: 8), cỡ chữ dùng bội số của nó (8, 16). Silkscreen (chỉ chữ hoa) cho tiêu đề / HUD; Tiny5 cho hội thoại và chữ dài, kể cả tên người nói. Chữ trong hộp thoại tối đa 3 dòng (~180 ký tự mỗi câu). UI, hiệu ứng và mọi thứ phải chạy trong lúc tạm dừng dùng `Time.unscaledTime` / `unscaledDeltaTime`.
+
+**Terminal:** đặt prefab `Terminal` ở gốc scene (ngoài LevelRig), gốc prefab là chân nên Y = mặt sàn; mỗi terminal gán một `DLG_`. Đoạn mở đầu màn gán ở ô *Intro Dialogue* của `LevelDataSO`.
 
 Spritesheet: Sprite Mode = Multiple, cắt bằng Sprite Editor theo ô. Gom sprite theo khu vực vào **Sprite Atlas**.
 

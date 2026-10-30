@@ -66,10 +66,10 @@ Không dùng cutscene hoạt hình. Câu chuyện được kể qua:
 
 | Kênh | Mô tả | Giới hạn |
 |---|---|---|
-| Terminal ARC | Bấm E để đọc, hiển thị từng chữ | Tối đa 3 dòng mỗi lần |
+| Terminal ARC | Bấm E để đọc, hiển thị từng chữ; màn tạm dừng khi đọc. Mỗi terminal một `DialogueSO` (`DLG_<màn>_<tên>`) | Tối đa 3 dòng mỗi lần (khoảng 180 ký tự mỗi lượt hiện) |
 | Chữ trên tường | Sprite hoặc text trong môi trường | Câu ngắn |
 | Memory Fragments | Vật phẩm tuỳ chọn, mở nhật ký của Iris trong menu | 3–6 câu mỗi trang |
-| Đối thoại đầu / cuối màn | Wren và ARC, hiện trong hộp thoại | 2–4 câu |
+| Đối thoại đầu / cuối màn | Wren và ARC, hiện trong hộp thoại. Đầu màn: ô *Intro Dialogue* của `LevelDataSO`, hiện một lần khi lượt đầu bắt đầu (không hiện lại khi R). Cuối màn: làm cùng màn hình kết quả (2.14) | 2–4 câu |
 | Màn kết | Camera di chuyển trong engine + text | — |
 
 ## 7. Giọng văn (tiếng Anh)

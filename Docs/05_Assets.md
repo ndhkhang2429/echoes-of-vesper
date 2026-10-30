@@ -119,7 +119,7 @@ Nhân vật chính riêng của bộ này **không dùng** (game chỉ có Wren)
 | Nền di động | Ghép tile | ✅ |
 | Rào laser | LineRenderer + 2D Light | 🛠️ |
 | Cổng thoát | 🛠️ cửa phát sáng, hoặc dùng `hotel-sign` / banner neon làm điểm nhận biết | 🛠️ |
-| Terminal ARC | `monitorface` (4 frame) + `control-box` | ✅ |
+| Terminal ARC | `control-box-1` (thân) + `monitorface` (4 frame, màn hình nổi phía trên, vật liệu Unlit; cũng là chân dung ARC trong hộp thoại). Phím E `Art/Sprites/Narrative/spr_prompt_e` (9 × 10) tự vẽ | ✅ |
 | Memory Fragment | 🛠️ sprite nhỏ phát sáng + particle | 🛠️ |
 | Gai | [CẦN BỔ SUNG] kiểm tra trong tileset khi cắt | ❓ |
 
@@ -147,7 +147,8 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Nhạc menu | [CẦN BỔ SUNG] | ❌ |
 | Nhạc kết | [CẦN BỔ SUNG] — nhẹ nhàng, khác hẳn | ❌ |
 | SFX nhân vật, giải đố, cấp màn (18 file `Audio/SFX/sfx_*`) | Tự tổng hợp bằng script (kiểu jsfxr), CC0 của dự án; script `synth_sfx.py` lưu ở thư mục task-2.9 | ✅ |
-| SFX UI | Tự tổng hợp hoặc Kenney (task 2.13) | ❌ |
+| SFX hội thoại (`sfx_dialogue_open_01`, `sfx_voice_blip_01`; cue `Cue_DialogueOpen`, `Cue_VoiceArc`, `Cue_VoiceWren` = cùng blip, cao độ 0.72) | Tự tổng hợp (task 2.11), CC0 của dự án | ✅ |
+| SFX UI menu | Tự tổng hợp hoặc Kenney (task 2.13) | ❌ |
 | SFX echo | Dùng lại SFX nhân vật, qua nhóm `Echo` của mixer (lọc + vang) | ✅ |
 | Âm thanh môi trường | Freesound / Pixabay | ❌ |
 
@@ -160,12 +161,13 @@ Game dùng tiếng Anh: chỉ cần font pixel hỗ trợ Latin cơ bản. Tạo
 | Mục đích | Font | License | Trạng thái |
 |---|---|---|---|
 | Tiêu đề, HUD | Silkscreen (Jason Kottke, Google Fonts) — `Fonts/Silkscreen`, Font Asset `fnt_Silkscreen`: Sampling 8, Padding 2, 256 × 256, ASCII, RASTER_HINTED. Chỉ có chữ in hoa; lưới 8 px nên dùng cỡ 8 hoặc 16 | SIL Open Font License 1.1 (kèm `OFL.txt`; dùng thương mại được, không bán riêng font) | ✅ |
-| Nội dung, hội thoại | [CẦN BỔ SUNG] (chọn ở task 2.11; cần có chữ thường) | | ❌ |
+| Nội dung, hội thoại | Tiny5 (Gissio, Google Fonts) — `Fonts/Tiny5`, Font Asset `fnt_Tiny5`: Sampling 8, Padding 2, 256 × 256, Unicode Range `20-7E,2014,2026,2018,2019,201C,201D,25BC` (ASCII + — … ‘ ’ “ ” ▼), RASTER_HINTED. Có chữ thường; chữ hoa cao 5 px như Silkscreen; dòng 9 px | SIL Open Font License 1.1 (kèm `OFL.txt`) | ✅ |
 
 ## 8. Credits
 
 ```
 Art & Music: "Warped City" and "Warped City 2" by Luis Zuno (ansimuz) — CC0
 Font: "Silkscreen", Copyright 2001 The Silkscreen Project Authors (Jason Kottke) — SIL Open Font License 1.1
+Font: "Tiny5", Copyright 2026 The Tiny5 Project Authors (Gissio) — SIL Open Font License 1.1
 [Bổ sung từng nguồn khi thêm]
 ```

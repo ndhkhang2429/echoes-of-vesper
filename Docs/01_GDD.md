@@ -85,6 +85,7 @@ Quan sát màn chơi
 | Di chuyển | A / D hoặc ← / → | Cần trái |
 | Nhảy (giữ để nhảy cao hơn) | Space | Nút South (A) |
 | Tương tác (terminal, cần gạt) | E | Nút West (X) |
+| Đọc tiếp hội thoại (hiện hết dòng / sang dòng sau) | E, Space hoặc Enter | Nút South (A) hoặc West (X) |
 | Kết thúc lượt → tạo tiếng vọng | F | Nút North (Y) |
 | Xoá tiếng vọng gần nhất | Q | LB |
 | Chơi lại màn (xoá hết) | R | Select / Back |
@@ -104,7 +105,7 @@ Cảm giác điều khiển: có coyote time và jump buffer (thông số trong 
 | Nền di động | Chạy giữa các điểm khi nhận tín hiệu | Khu 2 |
 | Rào laser | Giết khi chạm, tắt khi nhận tín hiệu | Khu 2 |
 | Cổng thoát | Hoàn thành màn khi Wren chạm vào | Khu 1 |
-| Terminal ARC | Hiển thị đoạn văn bản cốt truyện | Khu 1 |
+| Terminal ARC | Wren bấm E thì hiện đoạn hội thoại của ARC; cả màn tạm dừng khi đọc. Tiếng vọng lặp lại E ở terminal không có tác dụng | Khu 1 |
 | Memory Fragment | Vật phẩm tuỳ chọn, mở khoá nhật ký của Dr. Iris Vale | Khu 1 |
 
 Một vật nhận tín hiệu có thể nghe nhiều nguồn với logic **AND / OR / TOGGLE**:
@@ -142,6 +143,7 @@ Chi tiết từng màn ở 06_Levels.md.
 ## 10. Giao diện
 
 - **HUD:** biểu tượng số tiếng vọng hiện có / tối đa (góc trên trái, mỗi ô một viên kim cương; khi đã đầy, ô của tiếng vọng cũ nhất nhấp nháy vì lượt này kết thúc sẽ thay nó); thanh thời gian lượt (giữa phía trên, chuyển đỏ và nhấp nháy ở 10 giây cuối); tên màn (hiện khi vào màn rồi mờ dần, không hiện lại khi đặt lại lượt).
+- **Hộp thoại:** khung ở đáy màn hình, tên người nói (màu riêng), chân dung nhỏ nếu có (ARC: mặt trên màn hình), tối đa 3 dòng chữ chạy từng chữ kèm tiếng "blip"; bấm một lần hiện hết dòng, bấm nữa sang dòng sau. Khi hộp mở, cả màn tạm dừng (Wren, tiếng vọng, thời gian lượt). Gần terminal hiện phím **E**; terminal chưa đọc thì màn hình nhấp nháy.
 - **Menu:** màn hình chính, chọn màn, tạm dừng, cài đặt (âm lượng nhạc / hiệu ứng, toàn màn hình), credits.
 - **Màn hình kết quả:** số tiếng vọng đã dùng / par, Memory Fragment đã nhặt.
 

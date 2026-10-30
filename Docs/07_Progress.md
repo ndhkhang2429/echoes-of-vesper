@@ -38,13 +38,14 @@
 - Task 2.8 Boot và chuyển cảnh (29/10/2026)
 - Task 2.9 Âm thanh (29/10/2026)
 - Task 2.10 HUD (30/10/2026)
+- Task 2.11 Terminal và hội thoại (30/10/2026)
 
 **Đang làm**
-M2 task 2.11 Terminal và hội thoại.
+M2 task 2.12 Memory Fragments.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.11 Terminal và hội thoại (chọn thêm font có chữ thường cho hội thoại).
-2. M2 task 2.12 Memory Fragments.
+1. M2 task 2.12 Memory Fragments.
+2. M2 task 2.13 Save và menu (menu tạm dừng dùng lại `LevelManager.SetPaused`).
 
 ## 3. Các mốc
 
@@ -178,10 +179,24 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 30/10/2026 | Sprite UI dùng PPU 100 (ngoại lệ của preset PPU 16) | 1 pixel sprite = 1 đơn vị Canvas |
 | 30/10/2026 | Prefab HUD dựng bằng công cụ Editor `HudPrefabBuilder` thay vì tạo tay | ~20 object UI với anchor dễ sai; dựng lại được khi cần |
 | 30/10/2026 | Debug overlay chuyển xuống góc dưới trái | Không che ô echo của HUD |
+| 30/10/2026 | Hộp thoại mở thì cả màn tạm dừng: `LevelManager` nghe `EVT_DialogueToggled`, đặt `Time.timeScale = 0` và tắt input gameplay | Đọc không mất thời gian lượt; không có tick nào chạy nên bản ghi, đồng hồ và echo dừng cùng nhau, không thể lệch; menu tạm dừng (2.13) dùng chung |
+| 30/10/2026 | Action map riêng `Dialogue` (`Advance`: E / Space / Enter), Gameplay tắt khi hộp mở; bật lại gameplay một frame sau khi đóng | Phím đọc tiếp không làm Wren nhảy hay mở lại terminal |
+| 30/10/2026 | Terminal chỉ cho Wren đọc (lọc layer Player trong `Interact`) | Echo lặp E ở đúng tick đó nhưng không mở hộp thoại; vẫn tất định |
+| 30/10/2026 | Font hội thoại Tiny5 (OFL), lưới 8 px như Silkscreen; tên người nói cũng dùng Tiny5 | Có chữ thường, sắc nét ở mọi hệ số phóng; ascender Silkscreen 8.24 px dễ lệch nửa pixel khi canh trên |
+| 30/10/2026 | Chân dung ARC = `monitor-face` (4 frame), Wren không có chân dung | Có sẵn asset; mặt ARC "nói" khi chữ chạy |
+| 30/10/2026 | Chữ chạy dừng sau dấu câu chỉ khi ở cuối từ (`19:47` không dừng), dấu — và … luôn dừng | Nhịp đọc tự nhiên; câu glitch của ARC có khoảng ngắt |
+| 30/10/2026 | Đoạn mở đầu màn nằm trong `LevelDataSO.introDialogue`, phát bởi `LevelIntroDialogue` ở lượt đầu; đoạn cuối màn làm cùng 2.14 | Dữ liệu theo màn, LevelRig dùng chung; cuối màn gắn với màn hình kết quả |
+| 30/10/2026 | Prefab DialogueBox và Terminal dựng bằng builder Editor; asset mẫu (event, speaker, thoại 1-2, cue) tạo sẵn | Giống HUD: tránh sai anchor / vị trí pixel, dựng lại được |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 30/10/2026
+- Làm được: task 2.11 Terminal và hội thoại. `Gameplay/Narrative`: `SpeakerSO`, `DialogueLine`, `DialogueSO`, `DialogueEventChannelSO`, `TerminalTrigger`, `LevelIntroDialogue`; `UI/Dialogue`: `DialoguePresenter`, `DialogueView`, `DialogueMath`; Editor: `DialogueBoxPrefabBuilder`, `TerminalPrefabBuilder` → `Prefabs/UI/DialogueBox` (lồng trong LevelRig cùng object `LevelDialogue`), `Prefabs/Narrative/Terminal`. Input map `Dialogue`; `LevelManager.SetPaused` / `IsPaused`; `LevelDataSO.introDialogue`. Kênh `EVT_DialogueRequested`, `EVT_DialogueToggled`; `SPK_ARC`, `SPK_Wren`; `DLG_1-02_Intro`, `DLG_1-02_Recorder`; 2 SFX + 3 cue; font Tiny5 + `fnt_Tiny5`. Level_1-2 có đoạn mở đầu và một terminal. `DialogueTests` 6 test xanh. Chơi thử đúng bảng kiểm tra; echo lệch 0 px; GC Alloc 0 B khi chữ chạy.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5 (tạm dừng khi đọc, map Dialogue, terminal chỉ cho Wren, font Tiny5, chân dung ARC, nhịp dấu câu, đoạn mở đầu trong LevelData, builder).
+- Buổi sau: M2 task 2.12 Memory Fragments.
+
 ### 30/10/2026
 - Làm được: task 2.10 HUD. `UI/Hud`: `HudPresenter`, `HudView`, `HudMath`; `UI/Common/PixelCanvasScaler`; `Editor/UI/HudPrefabBuilder` (menu EchoGame → UI → Build HUD Prefab) → `Prefabs/UI/Hud` lồng trong LevelRig và thêm vào Sandbox. `LevelManager.RunTimeLeft`. Sprite `spr_ui_echo_full` / `_empty`; font Silkscreen + `fnt_Silkscreen`; TMP Essential Resources. Debug overlay xuống góc dưới trái. `HudTests` 11 test xanh. Chơi thử Sandbox (3 echo) và Level_1-2: tên màn, ô echo, nhấp nháy FIFO, Q / R, thanh thời gian, đổi kích thước cửa sổ đều đúng. Echo lệch 0 px; GC Alloc 0 B.
 - Vấn đề gặp phải: nút Generate Font Atlas bị khoá khi chưa import TMP Essential Resources.
