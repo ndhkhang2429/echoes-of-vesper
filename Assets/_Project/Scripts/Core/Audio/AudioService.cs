@@ -52,6 +52,10 @@ namespace EchoGame.Core.Audio
         private System.Random _random;
         private Camera _camera;
 
+        // Mixer level of each AudioBus before the settings changed it (index = (int)AudioBus).
+        private readonly float[] _defaultDecibels = new float[4];
+        private readonly bool[] _hasDefaultDecibels = new bool[4];
+
         private void Awake()
         {
             _random = new System.Random();
@@ -151,10 +155,14 @@ namespace EchoGame.Core.Audio
         /// <inheritdoc />
         public void SetVolume(AudioBus bus, float volume)
         {
-            if (_mixer != null)
+            if (_mixer == null)
             {
-                _mixer.SetFloat(ParamFor(bus), AudioMath.LinearToDecibels(Mathf.Clamp01(volume)));
+                return;
             }
+
+            // Relative to the mix set in the mixer (e.g. Music at -3.5 dB), so 1 keeps that mix.
+            float decibels = DefaultDecibels(bus) + AudioMath.LinearToDecibels(Mathf.Clamp01(volume));
+            _mixer.SetFloat(ParamFor(bus), Mathf.Max(AudioMath.MinDecibels, decibels));
         }
 
         /// <inheritdoc />
@@ -162,10 +170,24 @@ namespace EchoGame.Core.Audio
         {
             if (_mixer != null && _mixer.GetFloat(ParamFor(bus), out float decibels))
             {
-                return AudioMath.DecibelsToLinear(decibels);
+                return Mathf.Clamp01(AudioMath.DecibelsToLinear(decibels - DefaultDecibels(bus)));
             }
 
             return 1f;
+        }
+
+        // Reads each bus's level from the mixer the first time it is needed, before anything has changed it.
+        // Not read in Awake: the mixer may not answer that early.
+        private float DefaultDecibels(AudioBus bus)
+        {
+            int index = (int)bus;
+            if (!_hasDefaultDecibels[index])
+            {
+                _hasDefaultDecibels[index] = true;
+                _defaultDecibels[index] = _mixer.GetFloat(ParamFor(bus), out float decibels) ? decibels : 0f;
+            }
+
+            return _defaultDecibels[index];
         }
 
         private void PlayVoice(AudioCueSO cue, AudioChannel channel, float pan, float gain)

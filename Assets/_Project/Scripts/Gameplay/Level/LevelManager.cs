@@ -1,5 +1,6 @@
 using System;
 using EchoGame.Core.Events;
+using EchoGame.Core.Save;
 using EchoGame.Core.Scenes;
 using EchoGame.Core.Services;
 using EchoGame.Gameplay.Actors;
@@ -18,8 +19,9 @@ namespace EchoGame.Gameplay.Level
     /// Runs first in every physics step (order -100), so a run always ends, resets and
     /// starts on a tick boundary: the recording's last tick is the last fully simulated step,
     /// and the new run's tick 0 is the very next step for the player and every echo alike.
-    /// Also owns pausing: while the dialogue box or the journal is open, time scale is 0 (no ticks run,
-    /// so the run timer, recording and every echo freeze together) and gameplay input is off.
+    /// Also owns pausing: while the dialogue box, the journal or the pause menu is open, time scale is 0
+    /// (no ticks run, so the run timer, recording and every echo freeze together) and gameplay input is off.
+    /// Saves the level as completed (with the fewest echoes used) when Wren reaches the exit gate.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class LevelManager : MonoBehaviour
@@ -45,6 +47,8 @@ namespace EchoGame.Gameplay.Level
         [SerializeField] private BoolEventChannelSO _dialogueToggled;
         [Tooltip("Optional. EVT_JournalToggled: the level pauses while the journal is open.")]
         [SerializeField] private BoolEventChannelSO _journalToggled;
+        [Tooltip("Optional. EVT_PauseToggled: the level pauses while the pause menu is open.")]
+        [SerializeField] private BoolEventChannelSO _pauseToggled;
 
         [Header("Broadcasting on")]
         [Tooltip("Optional.")]
@@ -60,7 +64,8 @@ namespace EchoGame.Gameplay.Level
         private int _maxRunTicks;
         private RunEndReason _endReason;
         private ISceneService _sceneService;
-        // Overlays (dialogue box, journal) open right now; the level stays paused while any is open.
+        private ISaveService _save;
+        // Overlays (dialogue box, journal, pause menu) open right now; the level stays paused while any is open.
         private int _openOverlays;
 
         /// <summary>
@@ -76,7 +81,7 @@ namespace EchoGame.Gameplay.Level
         public LevelDataSO LevelData => _levelData;
         public EchoManager Echoes => _echoManager;
 
-        /// <summary>True while the level is paused (dialogue box or journal open): time scale 0, gameplay input off.</summary>
+        /// <summary>True while the level is paused (dialogue box, journal or pause menu open): time scale 0, gameplay input off.</summary>
         public bool IsPaused { get; private set; }
 
         /// <summary>1 for the first run of the level. 0 before it starts.</summary>
@@ -145,6 +150,11 @@ namespace EchoGame.Gameplay.Level
             {
                 _journalToggled.OnRaised += HandleOverlayToggled;
             }
+
+            if (_pauseToggled != null)
+            {
+                _pauseToggled.OnRaised += HandleOverlayToggled;
+            }
         }
 
         private void OnDisable()
@@ -165,6 +175,11 @@ namespace EchoGame.Gameplay.Level
             if (_journalToggled != null)
             {
                 _journalToggled.OnRaised -= HandleOverlayToggled;
+            }
+
+            if (_pauseToggled != null)
+            {
+                _pauseToggled.OnRaised -= HandleOverlayToggled;
             }
 
             _openOverlays = 0;
@@ -188,8 +203,10 @@ namespace EchoGame.Gameplay.Level
             _registry.CollectFromScene(gameObject.scene);
             _registry.CaptureAll();
             ChangeState(ReadyState);
-            // Optional: missing when Play From Boot is off, then the first run starts at once.
+            // Optional: missing when Play From Boot is off, then the first run starts at once
+            // and nothing is saved.
             ServiceLocator.TryGet(out _sceneService);
+            ServiceLocator.TryGet(out _save);
         }
 
         private void FixedUpdate()
@@ -299,6 +316,7 @@ namespace EchoGame.Gameplay.Level
 
             int echoCount = _echoManager != null ? _echoManager.Count : 0;
             Debug.Log($"[Level] {_levelData.DisplayName} completed on run {RunNumber} with {echoCount} echo(es), par {_levelData.Par}. Press R to play again.", this);
+            SaveCompletion(echoCount);
 
             if (_levelCompleted != null)
             {
@@ -346,6 +364,20 @@ namespace EchoGame.Gameplay.Level
         internal void ResetLevel()
         {
             _registry.RestoreAll();
+        }
+
+        // Once per completed level, so writing the file here is fine even though it runs inside a tick.
+        private void SaveCompletion(int echoCount)
+        {
+            if (_save == null)
+            {
+                return;
+            }
+
+            if (_save.Data.RecordLevelCompleted(_levelData.LevelId, echoCount))
+            {
+                _save.Save();
+            }
         }
 
         private void UpdateEchoes(Recording recording)

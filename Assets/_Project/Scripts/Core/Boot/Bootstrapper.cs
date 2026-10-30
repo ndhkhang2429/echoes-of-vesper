@@ -2,14 +2,16 @@ using EchoGame.Core.Audio;
 using EchoGame.Core.Save;
 using EchoGame.Core.Scenes;
 using EchoGame.Core.Services;
+using EchoGame.Core.Settings;
 using UnityEngine;
 
 namespace EchoGame.Core.Boot
 {
     /// <summary>
     /// First thing that runs in the game (Boot scene). Keeps the Services object alive across
-    /// scenes, registers the global services in the ServiceLocator (scene, audio, save), then loads
-    /// the first scene. The save is plain C# (JsonSaveService), created and loaded here, before any level.
+    /// scenes, registers the global services in the ServiceLocator (scene, audio, save), applies the saved
+    /// settings (volumes, fullscreen), then loads the first scene (the main menu).
+    /// The save is plain C# (JsonSaveService), created and loaded here, before any level.
     /// In the Editor, Play from any scene comes through here (see PlayFromBoot) and the
     /// scene that was open is loaded instead of the first scene.
     /// </summary>
@@ -24,8 +26,8 @@ namespace EchoGame.Core.Boot
         [SerializeField] private AudioService _audioService;
 
         [Header("Flow")]
-        [Tooltip("Scene loaded after boot, by name. Becomes MainMenu once the menu exists (task 2.13).")]
-        [SerializeField] private string _firstScene = "Level_1-2";
+        [Tooltip("Scene loaded after boot, by name.")]
+        [SerializeField] private string _firstScene = "MainMenu";
 
         private JsonSaveService _saveService;
         private bool _isOriginal;
@@ -56,6 +58,13 @@ namespace EchoGame.Core.Boot
 
         private void Start()
         {
+            if (!_isOriginal)
+            {
+                return;
+            }
+
+            // In Start, not Awake: the Audio Mixer ignores volume changes made during Awake.
+            GameSettings.Apply(_saveService.Data.Settings, _audioService);
             _sceneService.LoadScene(ResolveFirstScene());
         }
 

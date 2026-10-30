@@ -20,6 +20,8 @@ namespace EchoGame.Gameplay.Level
         [SerializeField] private string _levelId = "";
         [Tooltip("Name shown to the player, in English.")]
         [SerializeField] private string _displayName = "";
+        [Tooltip("Scene file of this level, by name (e.g. \"Level_1-2\"). Must be in File → Build Profiles → Scene List.")]
+        [SerializeField] private string _sceneName = "";
 
         [Header("Echo rules")]
         [Tooltip("Most echoes alive at once (GDD 4.3). The oldest is replaced when full.")]
@@ -39,6 +41,7 @@ namespace EchoGame.Gameplay.Level
 
         public string LevelId => _levelId;
         public string DisplayName => _displayName;
+        public string SceneName => _sceneName;
         public int MaxEchoes => _maxEchoes;
         public int Par => _par;
         public float MaxRunDuration => _maxRunDuration;

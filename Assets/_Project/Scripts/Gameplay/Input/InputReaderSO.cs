@@ -13,10 +13,12 @@ namespace EchoGame.Gameplay.Input
     /// The Dialogue map (advance the dialogue box) is only on while a dialogue is open, and Gameplay is
     /// off then, so E / Space that advance the text never reach Wren.
     /// The Journal map (choose a page, close) works the same way while the journal is open.
+    /// The Menu map (Back) is on while a menu is shown; moving and choosing in menus goes through the
+    /// EventSystem's own UI input module in the Boot scene.
     /// </summary>
     [CreateAssetMenu(fileName = "InputReader", menuName = "EchoGame/Input/Input Reader")]
     public class InputReaderSO : ScriptableObject, EchoInputActions.IGameplayActions, EchoInputActions.IDevActions,
-        EchoInputActions.IDialogueActions, EchoInputActions.IJournalActions
+        EchoInputActions.IDialogueActions, EchoInputActions.IJournalActions, EchoInputActions.IMenuActions
     {
         private EchoInputActions _actions;
 
@@ -51,6 +53,9 @@ namespace EchoGame.Gameplay.Input
         /// <summary>Journal map: close the journal (J / Tab / Esc).</summary>
         public event Action OnCloseJournalPressed;
 
+        /// <summary>Menu map: leave the current menu screen (Esc / Backspace).</summary>
+        public event Action OnMenuBackPressed;
+
         /// <summary>Latest horizontal axis value, for polling once per tick.</summary>
         public float MoveValue { get; private set; }
 
@@ -63,6 +68,7 @@ namespace EchoGame.Gameplay.Input
                 _actions.Dev.AddCallbacks(this);
                 _actions.Dialogue.AddCallbacks(this);
                 _actions.Journal.AddCallbacks(this);
+                _actions.Menu.AddCallbacks(this);
             }
 
             EnableGameplayInput();
@@ -79,6 +85,7 @@ namespace EchoGame.Gameplay.Input
             _actions.Dev.RemoveCallbacks(this);
             _actions.Dialogue.RemoveCallbacks(this);
             _actions.Journal.RemoveCallbacks(this);
+            _actions.Menu.RemoveCallbacks(this);
             _actions.Disable();
             if (Application.isPlaying)
             {
@@ -138,6 +145,21 @@ namespace EchoGame.Gameplay.Input
         public void DisableJournalInput()
         {
             _actions.Journal.Disable();
+        }
+
+        /// <summary>
+        /// Turns on the Menu action map. Like the other overlay maps, the Esc still held from opening
+        /// the pause menu does not count as a press, so it does not close the menu again at once.
+        /// </summary>
+        public void EnableMenuInput()
+        {
+            _actions.Menu.Enable();
+        }
+
+        /// <summary>Turns off the Menu action map.</summary>
+        public void DisableMenuInput()
+        {
+            _actions.Menu.Disable();
         }
 
         // IGameplayActions callbacks (called by the generated class).
@@ -265,6 +287,16 @@ namespace EchoGame.Gameplay.Input
             if (context.performed)
             {
                 OnCloseJournalPressed?.Invoke();
+            }
+        }
+
+        // IMenuActions callbacks.
+
+        public void OnBack(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                OnMenuBackPressed?.Invoke();
             }
         }
     }

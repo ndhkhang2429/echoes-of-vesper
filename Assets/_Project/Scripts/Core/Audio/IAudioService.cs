@@ -20,10 +20,13 @@ namespace EchoGame.Core.Audio
         /// <summary>Fades the music out.</summary>
         void StopMusic();
 
-        /// <summary>Sets a volume from 0 (silent) to 1 (full). For the settings menu.</summary>
+        /// <summary>
+        /// Sets a volume from 0 (silent) to 1 (the level set in the Audio Mixer). For the settings menu.
+        /// Relative to the mixer, so the designed mix (e.g. Music at -3.5 dB) stays as it is at 1.
+        /// </summary>
         void SetVolume(AudioBus bus, float volume);
 
-        /// <summary>Current volume of a bus, from 0 to 1.</summary>
+        /// <summary>Current volume of a bus, from 0 to 1, as SetVolume uses it.</summary>
         float GetVolume(AudioBus bus);
     }
 }

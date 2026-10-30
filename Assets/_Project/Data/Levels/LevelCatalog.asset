@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf99cff00451dcaf436a1898c8a8945, type: 3}
+  m_Name: LevelCatalog
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Level.LevelCatalogSO
+  _areas:
+  - Name: The Undercity
+    Levels:
+    - {fileID: 11400000, guid: 26e0d1a2880a1044f80a3366b36e3123, type: 2}
