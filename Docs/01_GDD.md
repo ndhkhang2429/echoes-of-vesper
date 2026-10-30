@@ -90,6 +90,8 @@ Quan sát màn chơi
 | Xoá tiếng vọng gần nhất | Q | LB |
 | Chơi lại màn (xoá hết) | R | Select / Back |
 | Tạm dừng | Esc | Start |
+| Mở nhật ký (Memory Fragments) | J hoặc Tab | RB |
+| Trong nhật ký: chọn trang / đóng | W / S hoặc ↑ / ↓; J, Tab hoặc Esc | D-pad lên / xuống; B hoặc RB |
 Di chuyển là kỹ thuật số: cần analog được làm tròn về trái / đứng yên / phải, giống bàn phím.
 
 Cảm giác điều khiển: có coyote time và jump buffer (thông số trong `PlayerMovementSO`).
@@ -106,7 +108,7 @@ Cảm giác điều khiển: có coyote time và jump buffer (thông số trong 
 | Rào laser | Giết khi chạm, tắt khi nhận tín hiệu | Khu 2 |
 | Cổng thoát | Hoàn thành màn khi Wren chạm vào | Khu 1 |
 | Terminal ARC | Wren bấm E thì hiện đoạn hội thoại của ARC; cả màn tạm dừng khi đọc. Tiếng vọng lặp lại E ở terminal không có tác dụng | Khu 1 |
-| Memory Fragment | Vật phẩm tuỳ chọn, mở khoá nhật ký của Dr. Iris Vale | Khu 1 |
+| Memory Fragment | Vật phẩm tuỳ chọn (mỗi màn một mảnh), Wren chạm vào thì nhặt một trang nhật ký của Dr. Iris Vale; tiếng vọng đi qua không nhặt. Nhặt rồi thì không hiện lại khi đặt lại lượt; lần sau vào màn hiện mờ, không nhặt lại | Khu 1 |
 
 Một vật nhận tín hiệu có thể nghe nhiều nguồn với logic **AND / OR / TOGGLE**:
 - **AND:** bật khi mọi nguồn cùng bật.
@@ -137,13 +139,14 @@ Chi tiết từng màn ở 06_Levels.md.
 ## 9. Tiến trình và lưu game
 
 - Màn mở khoá tuần tự; có màn hình chọn màn cho các màn đã mở.
-- Lưu tự động khi hoàn thành màn: màn đã mở, Memory Fragment đã nhặt, số tiếng vọng ít nhất từng dùng, cài đặt.
+- Lưu tự động: Memory Fragment lưu **ngay khi nhặt** (thoát màn giữa chừng không mất); màn đã mở và số tiếng vọng ít nhất từng dùng lưu khi hoàn thành màn; cài đặt lưu khi đổi.
 - Một slot lưu duy nhất.
 
 ## 10. Giao diện
 
 - **HUD:** biểu tượng số tiếng vọng hiện có / tối đa (góc trên trái, mỗi ô một viên kim cương; khi đã đầy, ô của tiếng vọng cũ nhất nhấp nháy vì lượt này kết thúc sẽ thay nó); thanh thời gian lượt (giữa phía trên, chuyển đỏ và nhấp nháy ở 10 giây cuối); tên màn (hiện khi vào màn rồi mờ dần, không hiện lại khi đặt lại lượt).
 - **Hộp thoại:** khung ở đáy màn hình, tên người nói (màu riêng), chân dung nhỏ nếu có (ARC: mặt trên màn hình), tối đa 3 dòng chữ chạy từng chữ kèm tiếng "blip"; bấm một lần hiện hết dòng, bấm nữa sang dòng sau. Khi hộp mở, cả màn tạm dừng (Wren, tiếng vọng, thời gian lượt). Gần terminal hiện phím **E**; terminal chưa đọc thì màn hình nhấp nháy.
+- **Nhật ký (Memory Fragments):** phím J mở; cả màn tạm dừng như hộp thoại. Danh sách mọi trang (đã nhặt hiện tên, chưa nhặt hiện `? ? ?`), số trang đã nhặt / tổng, trang đang chọn hiện tiêu đề, màn tìm thấy và nội dung. Nhặt một mảnh thì góc trên phải hiện thông báo "MEMORY FRAGMENT" + tên trang vài giây. Menu chính và menu tạm dừng (2.13) cũng mở được nhật ký.
 - **Menu:** màn hình chính, chọn màn, tạm dừng, cài đặt (âm lượng nhạc / hiệu ứng, toàn màn hình), credits.
 - **Màn hình kết quả:** số tiếng vọng đã dùng / par, Memory Fragment đã nhặt.
 

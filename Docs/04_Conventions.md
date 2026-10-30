@@ -25,12 +25,12 @@ Assets/
 │   │   ├── Environment/      ← NeonLight, đồ trang trí dùng lại
 │   │   ├── Events/
 │   │   ├── Dialogue/         ← DialogueSO (DLG_); Speakers/ ← SpeakerSO (SPK_)
-│   │   ├── Fragments/
+│   │   ├── Fragments/        ← MemoryFragmentSO (FRG_), FragmentCatalog
 │   │   ├── Audio/            ← AudioCueSO
 │   │   └── Settings/         ← PlayerMovementSO, ActivationLogicSO...
 │   ├── Prefabs/
 │   │   ├── Player/
-│   │   ├── Narrative/        ← Terminal
+│   │   ├── Narrative/        ← Terminal, MemoryFragment
 │   │   ├── Echo/
 │   │   ├── Puzzle/
 │   │   ├── Hazards/          ← Spike, Pit
@@ -142,7 +142,7 @@ namespace EchoGame.Gameplay.Echo
 | Audio cue | `Cue_<tên>` | `Cue_Jump` |
 | Dialogue | `DLG_<màn>_<tên>` | `DLG_1-01_Intro` |
 | Người nói (SpeakerSO) | `SPK_<tên>` | `SPK_ARC` |
-| Memory Fragment | `FRG_<số>` | `FRG_05` |
+| Memory Fragment | `FRG_<số>` (id trong asset: `frag_<số>`, không đổi sau khi phát hành) | `FRG_05` |
 | Scene màn | `L<khu>-<số>_<TênNgắn>` | `L1-02_FirstPlate` |
 | Audio file | `mus_` / `sfx_` + tên | `sfx_jump_01` |
 | Audio Mixer | `mx_<tên>` | `mx_Main` |
@@ -151,7 +151,7 @@ namespace EchoGame.Gameplay.Echo
 
 - `Boot` (`Scenes/Boot.unity`) là scene số 0 trong File → Build Profiles → Scene List: object gốc `Services` (`Bootstrapper`, `SceneService`, `AudioService`, con `FadeCanvas`) sống suốt game nhờ `DontDestroyOnLoad`; khởi tạo dịch vụ rồi load *First Scene* (`MainMenu` từ task 2.13, trước đó `Level_1-2`). Dịch vụ toàn cục mới (Audio, Save) thêm vào object `Services` và đăng ký trong `Bootstrapper`.
 - Code lấy dịch vụ bằng `ServiceLocator.TryGet` khi dịch vụ là tuỳ chọn (màn vẫn chạy khi tắt Play From Boot), `Get` khi bắt buộc.
-- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, Background Light 2D, Global Volume, RunEnd Volume, ExitGate, FollowCamera (Cinemachine), LevelAudio, LevelDialogue (`LevelIntroDialogue`), Hud và DialogueBox (prefab lồng `Prefabs/UI`) và Wren (prefab lồng `Prefabs/Player/Wren`). TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
+- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, Background Light 2D, Global Volume, RunEnd Volume, ExitGate, FollowCamera (Cinemachine), LevelAudio, LevelDialogue (`LevelIntroDialogue`), Hud, DialogueBox và Journal (prefab lồng `Prefabs/UI`) và Wren (prefab lồng `Prefabs/Player/Wren`). TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
 - Địa hình: `Grid` ở (0, 0) trong scene (không nằm trong LevelRig) với 2 Tilemap:
   - `Ground`: layer `Ground`, Order in Layer −10, `TilemapCollider2D` Composite Operation = Merge, `CompositeCollider2D` Polygons, Rigidbody 2D Static. Graybox dùng `tile_graybox_block`; khi trang trí, đổi sang `tile_undercity_ground` bằng EchoGame → Tiles → Swap Tile (không tô lại, để collider giữ nguyên).
   - `Decor`: mặt tiền nhà, cửa sổ, ống…; Sorting Layer `Default`, Order −20, **không collider**.
@@ -162,6 +162,8 @@ namespace EchoGame.Gameplay.Echo
 - Level data dùng trong Sandbox đặt tên `Level_Test_<tên>` (vd. `Level_Test_Sandbox`).
 - Để test một màn: mở scene rồi bấm Play. `PlayFromBoot` (Editor) tự chạy Boot trước rồi load đúng scene đang mở (kể cả Sandbox). Tắt ở EchoGame → Play From Boot khi cần chạy thẳng scene.
 - Scene trong `Sandbox/` không đưa vào build.
+
+- Memory Fragment của màn: kéo prefab `MemoryFragment` (`Prefabs/Narrative`) vào gốc scene, đặt tâm ở toạ độ `.5` (mép sprite 16 × 16 nằm đúng lưới), gán `FRG_` của màn. Mỗi màn tối đa một mảnh (02_Story 9).
 
 **Physics layer** (Project Settings → Tags and Layers):
 
@@ -174,6 +176,7 @@ namespace EchoGame.Gameplay.Echo
 | `EchoPlatform` | 10 | Bệ trên đầu echo (`EchoPlatform`, tạo bằng code). Có trong `PlayerMovementSO.GroundLayers` |
 | `CameraBounds` | 11 | Biên camera của màn (`BoxCollider2D` trigger cho `CinemachineConfiner2D`). Tắt mọi va chạm trong Physics 2D → Layer Collision Matrix |
 | `Interactable` | 12 | Vùng trigger của vật bấm E được (`Lever`, `Terminal`). `CharacterInteractor` lọc theo layer này |
+| `Pickup` | 13 | Vật nhặt bằng cách chạm (`MemoryFragment`). Chỉ va chạm với `Player` trong Layer Collision Matrix, nên echo không bao giờ chạm |
 
 **Sorting Layer** (thứ tự vẽ, từ sau ra trước): `Background` (nền parallax: Far −30, Mid −20, Near −10) → `Default` (Decor −20, Ground −10, nhân vật và giải đố) → `Foreground` (tiền cảnh, chưa dùng). Khi thêm Sorting Layer mới phải tick nó trong **Target Sorting Layers** của đúng một Global Light trong prefab LevelRig (`Global Light 2D` cho lớp gameplay, `Background Light 2D` cho lớp nền), nếu không sprite Lit ở layer đó sẽ đen.
 
@@ -181,7 +184,7 @@ Thành phần giải đố: cửa (`Door`) đặt layer `Ground` để mọi nh�
 
 **Thứ tự chạy `FixedUpdate`** (`[DefaultExecutionOrder]`): `LevelManager` −100 → `EchoPlatformRules` −95 → `HazardSensor` −60 → nguồn tín hiệu (`PressurePlate`, `TimedButton`) −50 → `PlayerController` 0 → `EchoController` 50 → `CharacterMotor` 100 → `EchoPlatform` 110 → `CommandRecorder` 1000. (Sandbox: `DesyncTestRunner` −90.) Script mới ảnh hưởng tới vật lý phải chọn chỗ trong chuỗi này. `Lever` không có `FixedUpdate`: nó đổi trong lệnh Interact của controller (0) hoặc echo (50).
 
-Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix): tắt `Echo`×`Echo` (GDD 4.5) và `Echo`×`Player` (thân echo không bao giờ va Wren; echo rắn là nhờ `EchoPlatform`). `EchoPlatform` chỉ bật với `Player` và `Echo`. Các cặp còn lại để bật.
+Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix): tắt `Echo`×`Echo` (GDD 4.5) và `Echo`×`Player` (thân echo không bao giờ va Wren; echo rắn là nhờ `EchoPlatform`). `EchoPlatform` chỉ bật với `Player` và `Echo`. `Pickup` chỉ bật với `Player`. Các cặp còn lại để bật.
 
 ### Âm thanh
 - Code chỉ phát `AudioCueSO` (`Data/Audio/Cue_<Tên>`), không cầm `AudioClip`. Đổi tiếng = kéo clip khác vào cue.

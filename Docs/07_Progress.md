@@ -39,13 +39,14 @@
 - Task 2.9 Âm thanh (29/10/2026)
 - Task 2.10 HUD (30/10/2026)
 - Task 2.11 Terminal và hội thoại (30/10/2026)
+- Task 2.12 Memory Fragments (30/10/2026)
 
 **Đang làm**
-M2 task 2.12 Memory Fragments.
+M2 task 2.13 Save và menu.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.12 Memory Fragments.
-2. M2 task 2.13 Save và menu (menu tạm dừng dùng lại `LevelManager.SetPaused`).
+1. M2 task 2.13 Save và menu (mở rộng `SaveData` có sẵn; menu tạm dừng phát một kênh bool riêng, `LevelManager` thêm vào bộ đếm lớp phủ như `EVT_JournalToggled`; menu chính và menu tạm dừng gọi `JournalPresenter.Open()`).
+2. M2 task 2.14 Màn hình kết quả.
 
 ## 3. Các mốc
 
@@ -187,10 +188,24 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 30/10/2026 | Chữ chạy dừng sau dấu câu chỉ khi ở cuối từ (`19:47` không dừng), dấu — và … luôn dừng | Nhịp đọc tự nhiên; câu glitch của ARC có khoảng ngắt |
 | 30/10/2026 | Đoạn mở đầu màn nằm trong `LevelDataSO.introDialogue`, phát bởi `LevelIntroDialogue` ở lượt đầu; đoạn cuối màn làm cùng 2.14 | Dữ liệu theo màn, LevelRig dùng chung; cuối màn gắn với màn hình kết quả |
 | 30/10/2026 | Prefab DialogueBox và Terminal dựng bằng builder Editor; asset mẫu (event, speaker, thoại 1-2, cue) tạo sẵn | Giống HUD: tránh sai anchor / vị trí pixel, dựng lại được |
+| 30/10/2026 | `JsonSaveService` làm ở task 2.12 (chỉ phần fragment); 2.13 thêm màn đã mở, kỷ lục, cài đặt (bạn chọn trên thẻ quyết định) | "Lưu lại đã nhặt" cần file lưu thật; không phải viết code tạm rồi bỏ |
+| 30/10/2026 | Memory Fragment lưu **ngay khi nhặt**, không đợi qua màn (sửa GDD 9) | Thứ khám phá thêm; nhặt xong thoát màn mà mất là cảm giác tệ. Chỉ một lần ghi file nhỏ mỗi mảnh |
+| 30/10/2026 | Ghi save an toàn: file tạm → `File.Replace`, giữ `save.json.bak`; file hỏng thì đọc backup, vẫn hỏng thì bắt đầu trống | Tắt máy / crash lúc lưu không mất tiến độ |
+| 30/10/2026 | Layer `Pickup` (13) chỉ va chạm `Player`; fragment không reset theo lượt, không collider rắn | Echo không nhặt hộ; fragment không ảnh hưởng tick nên không thể làm lệch echo |
+| 30/10/2026 | Nhật ký mở bằng J / Tab (RB), tạm dừng màn như hộp thoại, map phím riêng `Journal`; `LevelManager` đếm số lớp phủ đang mở | Đọc không mất thời gian lượt; W/S chọn trang không tới Wren; nhiều lớp phủ (sau này menu) không mở khoá nhau |
+| 30/10/2026 | Fragment đã nhặt ở lần chơi trước hiện mờ (alpha 0.3), đứng yên, không nhặt lại | Người chơi biết chỗ đó đã nhặt |
+| 30/10/2026 | Viết nháp 5 trang Khu 1 (FRG_01–05) theo dàn ý 02_Story 9; Level_1-2 đặt tạm FRG_02 ở (-12.5, 1.5) | Có nội dung thật để thử nhật ký; lời sửa ở 3.9, vị trí chọn lại ở 2.15 |
+| 30/10/2026 | Prefab MemoryFragment và Journal dựng bằng builder Editor; sprite, SFX, cue, event, catalog tạo sẵn | Như HUD / hộp thoại: dựng lại được, không sai vị trí pixel |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 30/10/2026
+- Làm được: task 2.12 Memory Fragments. `Core/Save`: `SaveData`, `ISaveService`, `JsonSaveService` (đăng ký trong `Bootstrapper`); `Gameplay/Narrative`: `MemoryFragmentSO`, `MemoryFragmentCatalogSO`, `FragmentEventChannelSO`, `MemoryFragment`; `UI/Journal`: `JournalPresenter`, `JournalView`, `JournalMath`; Editor: `MemoryFragmentPrefabBuilder`, `JournalPrefabBuilder`, `SaveMenu` → `Prefabs/Narrative/MemoryFragment`, `Prefabs/UI/Journal` (lồng trong LevelRig). Input: Gameplay `OpenJournal`, map `Journal`; `LevelManager` nghe `EVT_JournalToggled`, đếm lớp phủ. Layer `Pickup` (13). Kênh `EVT_FragmentCollected`, `EVT_JournalToggled`; `FRG_01`–`FRG_05` + `FragmentCatalog`; 4 sprite + hạt; 2 SFX + 4 cue. Level_1-2 có fragment "My Sister". `SaveTests` 7 + `JournalTests` 3 xanh. Chơi thử đúng bảng kiểm tra.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5 (save ở 2.12, lưu ngay khi nhặt, ghi save an toàn, layer Pickup, nhật ký tạm dừng + map Journal, fragment đã nhặt hiện mờ, 5 trang nháp, builder).
+- Buổi sau: M2 task 2.13 Save và menu.
+
 ### 30/10/2026
 - Làm được: task 2.11 Terminal và hội thoại. `Gameplay/Narrative`: `SpeakerSO`, `DialogueLine`, `DialogueSO`, `DialogueEventChannelSO`, `TerminalTrigger`, `LevelIntroDialogue`; `UI/Dialogue`: `DialoguePresenter`, `DialogueView`, `DialogueMath`; Editor: `DialogueBoxPrefabBuilder`, `TerminalPrefabBuilder` → `Prefabs/UI/DialogueBox` (lồng trong LevelRig cùng object `LevelDialogue`), `Prefabs/Narrative/Terminal`. Input map `Dialogue`; `LevelManager.SetPaused` / `IsPaused`; `LevelDataSO.introDialogue`. Kênh `EVT_DialogueRequested`, `EVT_DialogueToggled`; `SPK_ARC`, `SPK_Wren`; `DLG_1-02_Intro`, `DLG_1-02_Recorder`; 2 SFX + 3 cue; font Tiny5 + `fnt_Tiny5`. Level_1-2 có đoạn mở đầu và một terminal. `DialogueTests` 6 test xanh. Chơi thử đúng bảng kiểm tra; echo lệch 0 px; GC Alloc 0 B khi chữ chạy.
 - Vấn đề gặp phải: không.

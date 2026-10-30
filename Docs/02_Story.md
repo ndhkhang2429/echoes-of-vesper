@@ -68,7 +68,7 @@ Không dùng cutscene hoạt hình. Câu chuyện được kể qua:
 |---|---|---|
 | Terminal ARC | Bấm E để đọc, hiển thị từng chữ; màn tạm dừng khi đọc. Mỗi terminal một `DialogueSO` (`DLG_<màn>_<tên>`) | Tối đa 3 dòng mỗi lần (khoảng 180 ký tự mỗi lượt hiện) |
 | Chữ trên tường | Sprite hoặc text trong môi trường | Câu ngắn |
-| Memory Fragments | Vật phẩm tuỳ chọn, mở nhật ký của Iris trong menu | 3–6 câu mỗi trang |
+| Memory Fragments | Vật phẩm tuỳ chọn, Wren nhặt trong màn; đọc trong nhật ký (phím J, sau này cả từ menu). Mỗi trang một `MemoryFragmentSO` (`FRG_<số>`, id `frag_<số>`), thứ tự trong `FragmentCatalog` | 3–6 câu mỗi trang (tối đa ~480 ký tự) |
 | Đối thoại đầu / cuối màn | Wren và ARC, hiện trong hộp thoại. Đầu màn: ô *Intro Dialogue* của `LevelDataSO`, hiện một lần khi lượt đầu bắt đầu (không hiện lại khi R). Cuối màn: làm cùng màn hình kết quả (2.14) | 2–4 câu |
 | Màn kết | Camera di chuyển trong engine + text | — |
 
@@ -89,7 +89,7 @@ Không dùng cutscene hoạt hình. Câu chuyện được kể qua:
 
 ## 9. Danh sách Memory Fragments (dàn ý)
 
-Mỗi màn có một mảnh. Nội dung chi tiết **[CẦN BỔ SUNG]** khi viết text.
+Mỗi màn có một mảnh. Khu 1 (1–5) đã có **bản nháp** trong `Data/Fragments/FRG_01` … `FRG_05` (task 2.12), sửa lời thoải mái ở task 3.9. Nội dung Khu 2–3 **[CẦN BỔ SUNG]** khi viết text.
 
 | # | Màn | Tiêu đề | Nội dung chính |
 |---|---|---|---|
