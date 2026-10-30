@@ -317,7 +317,7 @@ PrefabInstance:
     - target: {fileID: 9011491716356222658, guid: 091c9f49601c30948970885d322b6cbc, type: 3}
       propertyPath: _dialogue
       value: 
-      objectReference: {fileID: 11400000, guid: 01d642e071fa4a71fe1e8f51e5f91ab6, type: 2}
+      objectReference: {fileID: 11400000, guid: aba55f1d3a1082024c6004aeb48f2d71, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
