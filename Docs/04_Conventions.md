@@ -149,9 +149,9 @@ namespace EchoGame.Gameplay.Echo
 
 ## 6. Scene
 
-- `Boot` (`Scenes/Boot.unity`) là scene số 0 trong File → Build Profiles → Scene List: object gốc `Services` (`Bootstrapper`, `SceneService`, `AudioService`, con `FadeCanvas`) sống suốt game nhờ `DontDestroyOnLoad`; khởi tạo dịch vụ rồi load *First Scene* (`MainMenu` từ task 2.13, trước đó `Level_1-2`). Dịch vụ toàn cục mới (Audio, Save) thêm vào object `Services` và đăng ký trong `Bootstrapper`.
+- `Boot` (`Scenes/Boot.unity`) là scene số 0 trong File → Build Profiles → Scene List: object gốc `Services` (`Bootstrapper`, `SceneService`, `AudioService`, con `FadeCanvas` và `EventSystem` với `Input System UI Input Module`) sống suốt game nhờ `DontDestroyOnLoad`; khởi tạo dịch vụ rồi load *First Scene* = `MainMenu`. Scene List: `Boot` (0), `MainMenu` (1), rồi các màn. `MainMenu` dựng bằng EchoGame → UI → Build Main Menu Scene, không sửa tay. Dịch vụ toàn cục mới (Audio, Save) thêm vào object `Services` và đăng ký trong `Bootstrapper`.
 - Code lấy dịch vụ bằng `ServiceLocator.TryGet` khi dịch vụ là tuỳ chọn (màn vẫn chạy khi tắt Play From Boot), `Get` khi bắt buộc.
-- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, Background Light 2D, Global Volume, RunEnd Volume, ExitGate, FollowCamera (Cinemachine), LevelAudio, LevelDialogue (`LevelIntroDialogue`), Hud, DialogueBox và Journal (prefab lồng `Prefabs/UI`) và Wren (prefab lồng `Prefabs/Player/Wren`). TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
+- Mỗi màn là một scene riêng trong `Scenes/Levels`, tên `Level_<khu>-<số>` (vd. `Level_1-2`), chứa prefab `LevelRig` (`Prefabs/Level`): LevelManager, EchoManager, DebugOverlay, Main Camera, Global Light 2D, Background Light 2D, Global Volume, RunEnd Volume, ExitGate, FollowCamera (Cinemachine), LevelAudio, LevelDialogue (`LevelIntroDialogue`), Hud, DialogueBox, Journal và PauseMenu (prefab lồng `Prefabs/UI`; ô Journal của PauseMenu trỏ tới Journal trong LevelRig) và Wren (prefab lồng `Prefabs/Player/Wren`). TTrong mỗi scene chỉ chỉnh: `LevelManager.LevelData`, vị trí Wren, ExitGate và `FollowCamera` → Confiner 2D → Bounding Shape 2D = object `CameraBounds` của scene; không Apply các chỉnh này vào prefab. Điểm xuất phát là vị trí đặt Wren trong scene (`PlayerController` tự lưu lúc load qua `IResettable`).
 - Địa hình: `Grid` ở (0, 0) trong scene (không nằm trong LevelRig) với 2 Tilemap:
   - `Ground`: layer `Ground`, Order in Layer −10, `TilemapCollider2D` Composite Operation = Merge, `CompositeCollider2D` Polygons, Rigidbody 2D Static. Graybox dùng `tile_graybox_block`; khi trang trí, đổi sang `tile_undercity_ground` bằng EchoGame → Tiles → Swap Tile (không tô lại, để collider giữ nguyên).
   - `Decor`: mặt tiền nhà, cửa sổ, ống…; Sorting Layer `Default`, Order −20, **không collider**.
@@ -159,6 +159,7 @@ namespace EchoGame.Gameplay.Echo
 - Bệ, cửa và các thành phần giải đố đặt ngoài LevelRig, vị trí gõ số theo lưới (tâm ô = số nguyên + 0.5).
 - Nền parallax: prefab theo khu (`Prefabs/Level/Background_Undercity`), đặt trong scene mỗi màn.
 - Đối tượng cần trở lại trạng thái đầu mỗi lượt thì implement `IResettable` (`EchoGame.Gameplay.Level`); `RestoreState()` chỉ đặt lại trạng thái, không phát command và không phát event gameplay.
+- Màn mới: tạo `Level_<khu>-<số>` trong `Data/Levels` (điền `Level Id` dạng `1-02`, `Scene Name` = tên scene), thêm scene vào Scene List, rồi kéo level data vào đúng khu trong `Data/Levels/LevelCatalog` theo thứ tự chơi. Không đổi `Level Id` sau khi phát hành (save lưu theo id).
 - Level data dùng trong Sandbox đặt tên `Level_Test_<tên>` (vd. `Level_Test_Sandbox`).
 - Để test một màn: mở scene rồi bấm Play. `PlayFromBoot` (Editor) tự chạy Boot trước rồi load đúng scene đang mở (kể cả Sandbox). Tắt ở EchoGame → Play From Boot khi cần chạy thẳng scene.
 - Scene trong `Sandbox/` không đưa vào build.
@@ -191,6 +192,7 @@ Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix)
 - Mixer `Audio/Mixers/mx_Main`: `Master` → `Music`, `SFX` (→ `Echo`), `UI`. Tham số expose: `MasterVolume`, `MusicVolume`, `SfxVolume`, `UiVolume` (tên phải khớp với `AudioService`).
 - Tiếng do echo tạo ra đi kênh `Echo` (-6 dB, Lowpass 2500 Hz, Echo 120 ms / decay 0.35 / wet 0.45).
 - SFX: WAV mono 44.1 kHz, Load Type *Decompress On Load*, PCM. Nhạc: Load Type *Streaming*, Vorbis.
+- Tiếng menu: `Cue_UiMove` (chọn dòng), `Cue_UiConfirm` (bấm / mở menu tạm dừng), `Cue_UiBack` (quay lại / đóng), `Cue_UiLocked` (màn bị khoá), kênh `Ui`. Thanh Sound chỉnh cả bus `Sfx` và `Ui`.
 - Thành phần giải đố mới: gắn `SignalAudio` vào prefab. Nhân vật mới: `CharacterAudio`. Âm thanh cấp màn thêm vào `LevelAudio`.
 
 ## 7. Thiết lập import sprite

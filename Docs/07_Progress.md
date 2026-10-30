@@ -40,13 +40,14 @@
 - Task 2.10 HUD (30/10/2026)
 - Task 2.11 Terminal và hội thoại (30/10/2026)
 - Task 2.12 Memory Fragments (30/10/2026)
+- Task 2.13 Save và menu (30/10/2026)
 
 **Đang làm**
-M2 task 2.13 Save và menu.
+M2 task 2.14 Màn hình kết quả.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.13 Save và menu (mở rộng `SaveData` có sẵn; menu tạm dừng phát một kênh bool riêng, `LevelManager` thêm vào bộ đếm lớp phủ như `EVT_JournalToggled`; menu chính và menu tạm dừng gọi `JournalPresenter.Open()`).
-2. M2 task 2.14 Màn hình kết quả.
+1. M2 task 2.14 Màn hình kết quả (nghe `EVT_LevelCompleted`; kỷ lục đã nằm trong save trước khi kênh phát; nút màn tiếp theo dùng `LevelCatalogSO.IndexOf` + 1, về menu dùng `ISceneService.LoadScene("MainMenu")`).
+2. M2 task 2.15 Thiết kế màn 1-1 đến 1-5 (mỗi màn mới: thêm vào Scene List và `LevelCatalog`).
 
 ## 3. Các mốc
 
@@ -196,10 +197,25 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 30/10/2026 | Fragment đã nhặt ở lần chơi trước hiện mờ (alpha 0.3), đứng yên, không nhặt lại | Người chơi biết chỗ đó đã nhặt |
 | 30/10/2026 | Viết nháp 5 trang Khu 1 (FRG_01–05) theo dàn ý 02_Story 9; Level_1-2 đặt tạm FRG_02 ở (-12.5, 1.5) | Có nội dung thật để thử nhật ký; lời sửa ở 3.9, vị trí chọn lại ở 2.15 |
 | 30/10/2026 | Prefab MemoryFragment và Journal dựng bằng builder Editor; sprite, SFX, cue, event, catalog tạo sẵn | Như HUD / hộp thoại: dựng lại được, không sai vị trí pixel |
+| 30/10/2026 | Không lưu "màn đã mở": save chỉ lưu màn đã qua + ít echo nhất (`LevelRecords`); màn mở = màn đầu, màn trước đã qua, hoặc chính nó đã qua (`LevelProgress`) theo thứ tự `LevelCatalog` | Một nguồn sự thật; thêm màn 1-1 trước 1-2 ở 2.15 không khoá lại màn người chơi đã qua |
+| 30/10/2026 | `SaveData` version 2 (`LevelRecords`, `Settings`); file v1 nhận cài đặt mặc định, giữ fragment | Save của 2.12 vẫn dùng được |
+| 30/10/2026 | Kỷ lục ghi khi Wren chạm cổng (trong `LevelManager.CompleteLevel`), chỉ ghi file khi là lần đầu hoặc ít echo hơn | GDD 4.6 / 9; màn kết quả 2.14 đọc được ngay |
+| 30/10/2026 | `SetVolume` tương đối với mức trong mixer (1 = mix gốc); thanh âm lượng 10 nấc; Sound chỉnh cả SFX và UI | Không ghi đè Music −3.5 dB (2.9); người chơi hiểu "Sound" là mọi thứ trừ nhạc |
+| 30/10/2026 | Cài đặt áp ngay, ghi file khi đóng trang cài đặt; Fullscreen tắt = cửa sổ bội số nguyên của 384 × 216 (≤ 85% chiều cao màn hình) | Kéo chuột không ghi file mỗi nấc; hình pixel không méo, không viền |
+| 30/10/2026 | Menu tạm dừng phát `EVT_PauseToggled`, `LevelManager` cộng vào bộ đếm lớp phủ; map phím `Menu` (`Back`) riêng; chọn / bấm dùng EventSystem + `InputSystemUIInputModule` (trong `Services` của Boot) | Tạm dừng không có tick nên echo không lệch; Esc vừa mở menu không đóng ngay; có chuột + tay cầm sẵn |
+| 30/10/2026 | Menu chính: New Game / Continue, Levels, Journal, Settings, Quit; tạm dừng: Resume, Journal, Settings, Main Menu. Không có nút Restart (phím R); credits để M4 | GDD 10; 08 ghi credits ở M4 |
+| 30/10/2026 | Component dòng menu tên `MenuRow` (không phải `MenuItem`) | `MenuItem` trùng attribute `UnityEditor.MenuItem`, builder không compile được |
+| 30/10/2026 | Menu chính và menu tạm dừng dựng bằng builder (`MainMenuSceneBuilder`, `PauseMenuPrefabBuilder`); nền menu là 3 lớp Warped City dạng UI Tiled trượt ngang; 4 tiếng UI tự tổng hợp | Dựng lại được; không cần camera / Pixel Perfect cho menu |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 30/10/2026
+- Làm được: task 2.13 Save và menu. `Core/Save`: `SaveData` v2 (`LevelRecords`, `Settings`), `LevelRecord`, `SettingsData`; `Core/Settings/GameSettings`; `AudioService.SetVolume` tương đối với mixer; `Bootstrapper` áp cài đặt, First Scene = `MainMenu`. `Gameplay/Level`: `LevelCatalogSO` (`Data/Levels/LevelCatalog`), `LevelProgress`, `LevelDataSO.sceneName`; `LevelManager` ghi kỷ lục, nghe `EVT_PauseToggled`. Input map `Menu`. `UI/Menu`: `MenuRow`, `MenuScreen`, `MenuMath`, `MenuBackdrop`, `SettingsMenu`, `PauseMenuPresenter`, `MainMenuPresenter`, `LevelSelectMenu`; Editor `MenuBuildKit`, `PauseMenuPrefabBuilder`, `MainMenuSceneBuilder` → `Prefabs/UI/PauseMenu` (lồng trong LevelRig), `Scenes/MainMenu`. EventSystem trong `Services` của Boot. Scene List: Boot, MainMenu, Level_1-2. 4 SFX UI + 4 cue. `ProgressTests` 8 + `MenuTests` 3 xanh. Chơi thử đúng bảng kiểm tra (tạm dừng, nhật ký, cài đặt nhớ sau khi thoát, menu chính, chọn màn, Continue / New Game, kỷ lục).
+- Vấn đề gặp phải: lần đầu dựng MainMenu, `MainMenuPresenter` và `LevelSelectMenu` báo thiếu reference (menu không hiện); gán lại tay rồi chạy đúng. Chưa thử được màn bị khoá vì catalog mới có 1-2 (luật đã có EditMode test).
+- Quyết định mới: xem mục 5 (không lưu màn đã mở, save v2, kỷ lục khi chạm cổng, âm lượng tương đối, lưu cài đặt khi đóng, menu tạm dừng + map Menu + EventSystem, nút menu, `MenuRow`, builder).
+- Buổi sau: M2 task 2.14 Màn hình kết quả.
+
 ### 30/10/2026
 - Làm được: task 2.12 Memory Fragments. `Core/Save`: `SaveData`, `ISaveService`, `JsonSaveService` (đăng ký trong `Bootstrapper`); `Gameplay/Narrative`: `MemoryFragmentSO`, `MemoryFragmentCatalogSO`, `FragmentEventChannelSO`, `MemoryFragment`; `UI/Journal`: `JournalPresenter`, `JournalView`, `JournalMath`; Editor: `MemoryFragmentPrefabBuilder`, `JournalPrefabBuilder`, `SaveMenu` → `Prefabs/Narrative/MemoryFragment`, `Prefabs/UI/Journal` (lồng trong LevelRig). Input: Gameplay `OpenJournal`, map `Journal`; `LevelManager` nghe `EVT_JournalToggled`, đếm lớp phủ. Layer `Pickup` (13). Kênh `EVT_FragmentCollected`, `EVT_JournalToggled`; `FRG_01`–`FRG_05` + `FragmentCatalog`; 4 sprite + hạt; 2 SFX + 4 cue. Level_1-2 có fragment "My Sister". `SaveTests` 7 + `JournalTests` 3 xanh. Chơi thử đúng bảng kiểm tra.
 - Vấn đề gặp phải: không.

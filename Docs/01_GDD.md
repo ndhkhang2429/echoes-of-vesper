@@ -89,9 +89,12 @@ Quan sát màn chơi
 | Kết thúc lượt → tạo tiếng vọng | F | Nút North (Y) |
 | Xoá tiếng vọng gần nhất | Q | LB |
 | Chơi lại màn (xoá hết) | R | Select / Back |
-| Tạm dừng | Esc | Start |
+| Tạm dừng (mở menu tạm dừng) | Esc | Start |
 | Mở nhật ký (Memory Fragments) | J hoặc Tab | RB |
 | Trong nhật ký: chọn trang / đóng | W / S hoặc ↑ / ↓; J, Tab hoặc Esc | D-pad lên / xuống; B hoặc RB |
+| Trong menu: chọn / xác nhận / quay lại | W / S hoặc ↑ / ↓ (chuột rê); Enter, Space hoặc click; Esc hoặc Backspace | D-pad / cần trái; South (A); East (B) hoặc Start |
+| Trong menu cài đặt: chỉnh thanh âm lượng | A / D hoặc ← / → (hoặc kéo chuột) | D-pad trái / phải |
+
 Di chuyển là kỹ thuật số: cần analog được làm tròn về trái / đứng yên / phải, giống bàn phím.
 
 Cảm giác điều khiển: có coyote time và jump buffer (thông số trong `PlayerMovementSO`).
@@ -138,8 +141,9 @@ Chi tiết từng màn ở 06_Levels.md.
 
 ## 9. Tiến trình và lưu game
 
-- Màn mở khoá tuần tự; có màn hình chọn màn cho các màn đã mở.
-- Lưu tự động: Memory Fragment lưu **ngay khi nhặt** (thoát màn giữa chừng không mất); màn đã mở và số tiếng vọng ít nhất từng dùng lưu khi hoàn thành màn; cài đặt lưu khi đổi.
+- Màn mở khoá tuần tự: màn đầu luôn mở, các màn sau mở khi màn ngay trước đã qua (màn đã qua thì luôn mở). Màn hình chọn màn liệt kê mọi màn; màn chưa mở hiện `? ? ?` và không vào được.
+- Lưu tự động: Memory Fragment lưu **ngay khi nhặt** (thoát màn giữa chừng không mất); màn đã qua và số tiếng vọng ít nhất từng dùng (kỷ lục) lưu khi Wren chạm cổng thoát; cài đặt áp dụng ngay và lưu khi đóng màn cài đặt.
+- **Continue** ở màn hình chính vào màn đã mở đầu tiên chưa qua (qua hết thì màn cuối đã mở). Save trống thì nút này là **New Game**.
 - Một slot lưu duy nhất.
 
 ## 10. Giao diện
@@ -147,7 +151,12 @@ Chi tiết từng màn ở 06_Levels.md.
 - **HUD:** biểu tượng số tiếng vọng hiện có / tối đa (góc trên trái, mỗi ô một viên kim cương; khi đã đầy, ô của tiếng vọng cũ nhất nhấp nháy vì lượt này kết thúc sẽ thay nó); thanh thời gian lượt (giữa phía trên, chuyển đỏ và nhấp nháy ở 10 giây cuối); tên màn (hiện khi vào màn rồi mờ dần, không hiện lại khi đặt lại lượt).
 - **Hộp thoại:** khung ở đáy màn hình, tên người nói (màu riêng), chân dung nhỏ nếu có (ARC: mặt trên màn hình), tối đa 3 dòng chữ chạy từng chữ kèm tiếng "blip"; bấm một lần hiện hết dòng, bấm nữa sang dòng sau. Khi hộp mở, cả màn tạm dừng (Wren, tiếng vọng, thời gian lượt). Gần terminal hiện phím **E**; terminal chưa đọc thì màn hình nhấp nháy.
 - **Nhật ký (Memory Fragments):** phím J mở; cả màn tạm dừng như hộp thoại. Danh sách mọi trang (đã nhặt hiện tên, chưa nhặt hiện `? ? ?`), số trang đã nhặt / tổng, trang đang chọn hiện tiêu đề, màn tìm thấy và nội dung. Nhặt một mảnh thì góc trên phải hiện thông báo "MEMORY FRAGMENT" + tên trang vài giây. Menu chính và menu tạm dừng (2.13) cũng mở được nhật ký.
-- **Menu:** màn hình chính, chọn màn, tạm dừng, cài đặt (âm lượng nhạc / hiệu ứng, toàn màn hình), credits.
+- **Màn hình chính:** nền Undercity 3 lớp trôi chậm, tên game, câu tagline; New Game / Continue, Levels, Journal, Settings, Quit. Nhạc Khu 1 bắt đầu từ đây và chạy liền vào màn.
+- **Chọn màn:** danh sách màn (đã qua: `CLEAR`; chưa mở: `? ? ?` `LOCKED`), bên phải: khu, tên màn, kỷ lục tiếng vọng / par, Memory Fragment của màn đã nhặt chưa.
+- **Menu tạm dừng** (Esc): Resume, Journal, Settings, Main Menu; cả màn đứng yên như khi mở hộp thoại. Không có nút chơi lại (phím R).
+- **Cài đặt:** Music và Sound (10 nấc, 100% = mix gốc), Fullscreen bật / tắt (tắt = cửa sổ bội số nguyên của 384 × 216). Dùng chung cho màn hình chính và menu tạm dừng.
+- Menu dùng được bằng chuột, bàn phím, tay cầm; rê chuột lên dòng nào là chọn dòng đó; có tiếng tick khi chọn, tiếng xác nhận, tiếng quay lại, tiếng báo khi chọn màn bị khoá.
+- **Credits:** làm ở M4.
 - **Màn hình kết quả:** số tiếng vọng đã dùng / par, Memory Fragment đã nhặt.
 
 ## 11. Hình ảnh và âm thanh (juice)
