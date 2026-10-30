@@ -21,7 +21,8 @@ namespace EchoGame.Gameplay.Level
     /// and the new run's tick 0 is the very next step for the player and every echo alike.
     /// Also owns pausing: while the dialogue box, the journal or the pause menu is open, time scale is 0
     /// (no ticks run, so the run timer, recording and every echo freeze together) and gameplay input is off.
-    /// Saves the level as completed (with the fewest echoes used) when Wren reaches the exit gate.
+    /// Saves the level as completed (with the fewest echoes used) when Wren reaches the exit gate,
+    /// and keeps that result (echoes used, best, new best) for the results screen.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class LevelManager : MonoBehaviour
@@ -94,6 +95,15 @@ namespace EchoGame.Gameplay.Level
         public float RunTimeLeft => _recorder.IsRecording
             ? Mathf.Max(0, _maxRunTicks - _recorder.CurrentTick) * Time.fixedDeltaTime
             : 0f;
+
+        /// <summary>Echoes alive when Wren last reached the exit gate (the "echoes used" of the results screen).</summary>
+        public int CompletedEchoes { get; private set; }
+
+        /// <summary>Fewest echoes this level was ever completed with, this completion included.</summary>
+        public int BestEchoes { get; private set; }
+
+        /// <summary>True when the last completion beat an earlier record. False the first time.</summary>
+        public bool IsNewBest { get; private set; }
 
         /// <summary>Number of IResettable objects found in the level.</summary>
         public int ResettableCount => _registry.Count;
@@ -242,6 +252,15 @@ namespace EchoGame.Gameplay.Level
         }
 
         /// <summary>
+        /// Starts the level over from run 1, all echoes cleared, like R. Works from Running, EndingRun and
+        /// Completed (the results screen's Replay). The reset waits for the next tick boundary.
+        /// </summary>
+        public void RequestRestart()
+        {
+            RequestDiscardRun(RunEndReason.RestartPressed);
+        }
+
+        /// <summary>
         /// Dev tool for the desync test (task 1.13): throws the current run away without
         /// touching the echoes, so the next run replays exactly the same echoes again.
         /// </summary>
@@ -315,7 +334,7 @@ namespace EchoGame.Gameplay.Level
             _player.Finish();
 
             int echoCount = _echoManager != null ? _echoManager.Count : 0;
-            Debug.Log($"[Level] {_levelData.DisplayName} completed on run {RunNumber} with {echoCount} echo(es), par {_levelData.Par}. Press R to play again.", this);
+            Debug.Log($"[Level] {_levelData.DisplayName} completed on run {RunNumber} with {echoCount} echo(es), par {_levelData.Par}.", this);
             SaveCompletion(echoCount);
 
             if (_levelCompleted != null)
@@ -338,8 +357,9 @@ namespace EchoGame.Gameplay.Level
 
             IsPaused = isPaused;
             Time.timeScale = isPaused ? 0f : 1f;
-            // Ready keeps input off until the screen has faded in; every later state takes input.
-            bool isInputState = _currentState != LoadingState && _currentState != ReadyState;
+            // Ready keeps input off until the screen has faded in, Completed keeps it off for the results screen;
+            // every other state takes input.
+            bool isInputState = _currentState != LoadingState && _currentState != ReadyState && _currentState != CompletedState;
             SetGameplayInput(!isPaused && isInputState);
         }
 
@@ -367,11 +387,21 @@ namespace EchoGame.Gameplay.Level
         }
 
         // Once per completed level, so writing the file here is fine even though it runs inside a tick.
+        // Without a save (Play From Boot off) the best is only this completion.
         private void SaveCompletion(int echoCount)
         {
+            CompletedEchoes = echoCount;
+            BestEchoes = echoCount;
+            IsNewBest = false;
             if (_save == null)
             {
                 return;
+            }
+
+            if (_save.Data.TryGetBestEchoes(_levelData.LevelId, out int previousBest))
+            {
+                IsNewBest = echoCount < previousBest;
+                BestEchoes = Mathf.Min(previousBest, echoCount);
             }
 
             if (_save.Data.RecordLevelCompleted(_levelData.LevelId, echoCount))
@@ -455,7 +485,7 @@ namespace EchoGame.Gameplay.Level
 
         /// <summary>
         /// Q and R throw the current run away, so they also work while Wren lies dead
-        /// (the death run then never becomes an echo). R also restarts a completed level.
+        /// (the death run then never becomes an echo). A restart also leaves a completed level (Replay).
         /// The reset still waits for the next tick boundary, like every other run end.
         /// </summary>
         private void RequestDiscardRun(RunEndReason reason)

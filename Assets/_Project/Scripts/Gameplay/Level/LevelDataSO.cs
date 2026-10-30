@@ -26,7 +26,7 @@ namespace EchoGame.Gameplay.Level
         [Header("Echo rules")]
         [Tooltip("Most echoes alive at once (GDD 4.3). The oldest is replaced when full.")]
         [SerializeField, Range(MinEchoes, MaxEchoesLimit)] private int _maxEchoes = 3;
-        [Tooltip("Fewest echoes the designer needed. Shown on the results screen.")]
+        [Tooltip("Fewest echoes the designer needed. The results screen compares the player's echoes with it.")]
         [SerializeField, Range(0, MaxEchoesLimit)] private int _par = 1;
         [Tooltip("A run ends by itself after this many seconds (GDD 4.1).")]
         [SerializeField, Min(1f)] private float _maxRunDuration = 60f;
@@ -38,6 +38,8 @@ namespace EchoGame.Gameplay.Level
         [Header("Story")]
         [Tooltip("Optional. Wren and ARC's opening lines (DLG_<level>_Intro), shown once when the first run starts.")]
         [SerializeField] private DialogueSO _introDialogue;
+        [Tooltip("Optional. Wren and ARC's closing lines (DLG_<level>_Outro), shown after Wren reaches the exit gate, before the results screen.")]
+        [SerializeField] private DialogueSO _outroDialogue;
 
         public string LevelId => _levelId;
         public string DisplayName => _displayName;
@@ -47,6 +49,7 @@ namespace EchoGame.Gameplay.Level
         public float MaxRunDuration => _maxRunDuration;
         public AudioCueSO Music => _music;
         public DialogueSO IntroDialogue => _introDialogue;
+        public DialogueSO OutroDialogue => _outroDialogue;
 
         private void OnValidate()
         {
