@@ -18,6 +18,8 @@ namespace EchoGame.Gameplay.Level
     /// Runs first in every physics step (order -100), so a run always ends, resets and
     /// starts on a tick boundary: the recording's last tick is the last fully simulated step,
     /// and the new run's tick 0 is the very next step for the player and every echo alike.
+    /// Also owns pausing: while the dialogue box is open, time scale is 0 (no ticks run, so the run
+    /// timer, recording and every echo freeze together) and gameplay input is off.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class LevelManager : MonoBehaviour
@@ -39,6 +41,8 @@ namespace EchoGame.Gameplay.Level
 
         [Header("Listening to")]
         [SerializeField] private VoidEventChannelSO _playerDied;
+        [Tooltip("Optional. EVT_DialogueToggled: the level pauses while the dialogue box is open.")]
+        [SerializeField] private BoolEventChannelSO _dialogueToggled;
 
         [Header("Broadcasting on")]
         [Tooltip("Optional.")]
@@ -67,6 +71,9 @@ namespace EchoGame.Gameplay.Level
         public LevelStateId CurrentStateId => _currentState.Id;
         public LevelDataSO LevelData => _levelData;
         public EchoManager Echoes => _echoManager;
+
+        /// <summary>True while the level is paused (dialogue box open): time scale 0, gameplay input off.</summary>
+        public bool IsPaused { get; private set; }
 
         /// <summary>1 for the first run of the level. 0 before it starts.</summary>
         public int RunNumber { get; private set; }
@@ -124,6 +131,11 @@ namespace EchoGame.Gameplay.Level
             {
                 _playerDied.OnRaised += HandlePlayerDied;
             }
+
+            if (_dialogueToggled != null)
+            {
+                _dialogueToggled.OnRaised += SetPaused;
+            }
         }
 
         private void OnDisable()
@@ -134,6 +146,18 @@ namespace EchoGame.Gameplay.Level
             if (_playerDied != null)
             {
                 _playerDied.OnRaised -= HandlePlayerDied;
+            }
+
+            if (_dialogueToggled != null)
+            {
+                _dialogueToggled.OnRaised -= SetPaused;
+            }
+
+            // Leaving the level while paused (e.g. F5 during a dialogue) must not freeze the next scene.
+            if (IsPaused)
+            {
+                IsPaused = false;
+                Time.timeScale = 1f;
             }
         }
 
@@ -266,10 +290,32 @@ namespace EchoGame.Gameplay.Level
             }
         }
 
-        /// <summary>Turns gameplay input on or off (Ready state holds it off while the screen fades in).</summary>
+        /// <summary>
+        /// Pauses or resumes the level. Time scale 0 stops FixedUpdate, so no tick runs while paused:
+        /// the recording, the run timer and every echo stop on the same tick and go on from the next
+        /// one, which keeps echoes in sync. The tick that opened the dialogue finishes first.
+        /// </summary>
+        public void SetPaused(bool isPaused)
+        {
+            if (IsPaused == isPaused)
+            {
+                return;
+            }
+
+            IsPaused = isPaused;
+            Time.timeScale = isPaused ? 0f : 1f;
+            // Ready keeps input off until the screen has faded in; every later state takes input.
+            bool isInputState = _currentState != LoadingState && _currentState != ReadyState;
+            SetGameplayInput(!isPaused && isInputState);
+        }
+
+        /// <summary>
+        /// Turns gameplay input on or off (Ready state holds it off while the screen fades in).
+        /// Stays off while paused; SetPaused turns it back on.
+        /// </summary>
         internal void SetGameplayInput(bool isOn)
         {
-            if (isOn)
+            if (isOn && !IsPaused)
             {
                 _inputReader.EnableGameplayInput();
             }

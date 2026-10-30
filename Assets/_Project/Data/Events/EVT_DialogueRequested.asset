@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f21910962ea1f4b408f83d54820ed40f, type: 3}
+  m_Name: EVT_DialogueRequested
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Narrative.DialogueEventChannelSO
+  _description: Ask the dialogue box to show a DialogueSO. Raised by TerminalTrigger and LevelIntroDialogue; heard by DialoguePresenter.

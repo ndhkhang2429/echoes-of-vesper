@@ -1,4 +1,5 @@
 using EchoGame.Core.Audio;
+using EchoGame.Gameplay.Narrative;
 using UnityEngine;
 
 namespace EchoGame.Gameplay.Level
@@ -32,12 +33,17 @@ namespace EchoGame.Gameplay.Level
         [Tooltip("Music for this level (Cue_Music_...). Levels of the same area share one cue, so it keeps playing between them.")]
         [SerializeField] private AudioCueSO _music;
 
+        [Header("Story")]
+        [Tooltip("Optional. Wren and ARC's opening lines (DLG_<level>_Intro), shown once when the first run starts.")]
+        [SerializeField] private DialogueSO _introDialogue;
+
         public string LevelId => _levelId;
         public string DisplayName => _displayName;
         public int MaxEchoes => _maxEchoes;
         public int Par => _par;
         public float MaxRunDuration => _maxRunDuration;
         public AudioCueSO Music => _music;
+        public DialogueSO IntroDialogue => _introDialogue;
 
         private void OnValidate()
         {

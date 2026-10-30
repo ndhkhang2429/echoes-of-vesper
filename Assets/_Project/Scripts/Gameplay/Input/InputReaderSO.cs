@@ -10,9 +10,12 @@ namespace EchoGame.Gameplay.Input
     /// touches the Input System directly.
     /// The Dev map (debug tools) is separate from Gameplay, so it keeps working
     /// while gameplay input is off (e.g. after death or in menus).
+    /// The Dialogue map (advance the dialogue box) is only on while a dialogue is open, and Gameplay is
+    /// off then, so E / Space that advance the text never reach Wren.
     /// </summary>
     [CreateAssetMenu(fileName = "InputReader", menuName = "EchoGame/Input/Input Reader")]
-    public class InputReaderSO : ScriptableObject, EchoInputActions.IGameplayActions, EchoInputActions.IDevActions
+    public class InputReaderSO : ScriptableObject, EchoInputActions.IGameplayActions, EchoInputActions.IDevActions,
+        EchoInputActions.IDialogueActions
     {
         private EchoInputActions _actions;
 
@@ -32,6 +35,9 @@ namespace EchoGame.Gameplay.Input
         /// <summary>Dev map: reload the current scene through the scene service.</summary>
         public event Action OnReloadScenePressed;
 
+        /// <summary>Dialogue map: show the whole line, or go to the next one.</summary>
+        public event Action OnAdvanceDialoguePressed;
+
         /// <summary>Latest horizontal axis value, for polling once per tick.</summary>
         public float MoveValue { get; private set; }
 
@@ -42,6 +48,7 @@ namespace EchoGame.Gameplay.Input
                 _actions = new EchoInputActions();
                 _actions.Gameplay.AddCallbacks(this);
                 _actions.Dev.AddCallbacks(this);
+                _actions.Dialogue.AddCallbacks(this);
             }
 
             EnableGameplayInput();
@@ -56,6 +63,7 @@ namespace EchoGame.Gameplay.Input
 
             _actions.Gameplay.RemoveCallbacks(this);
             _actions.Dev.RemoveCallbacks(this);
+            _actions.Dialogue.RemoveCallbacks(this);
             _actions.Disable();
             if (Application.isPlaying)
             {
@@ -85,6 +93,21 @@ namespace EchoGame.Gameplay.Input
         public void EnableDevInput()
         {
             _actions.Dev.Enable();
+        }
+
+        /// <summary>
+        /// Turns on the Dialogue action map. A key already held when it turns on (the E that opened
+        /// the terminal) does not count as a press; it must be pressed again.
+        /// </summary>
+        public void EnableDialogueInput()
+        {
+            _actions.Dialogue.Enable();
+        }
+
+        /// <summary>Turns off the Dialogue action map.</summary>
+        public void DisableDialogueInput()
+        {
+            _actions.Dialogue.Disable();
         }
 
         // IGameplayActions callbacks (called by the generated class).
@@ -168,6 +191,16 @@ namespace EchoGame.Gameplay.Input
             if (context.performed)
             {
                 OnReloadScenePressed?.Invoke();
+            }
+        }
+
+        // IDialogueActions callbacks.
+
+        public void OnAdvance(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                OnAdvanceDialoguePressed?.Invoke();
             }
         }
     }
