@@ -341,6 +341,18 @@ namespace EchoGame.Editor.Level
 
             ground.SetTiles(groundCells.ToArray(), tiles);
             ground.CompressBounds();
+            // The colliders keep the template level's shape until rebuilt, and a scene saved in the same
+            // frame would keep it too: Wren would fall through the new floor. Rebuild them now.
+            if (ground.TryGetComponent(out TilemapCollider2D tilemapCollider))
+            {
+                tilemapCollider.ProcessTilemapChanges();
+            }
+
+            if (ground.TryGetComponent(out CompositeCollider2D composite))
+            {
+                composite.GenerateGeometry();
+            }
+
             EditorUtility.SetDirty(ground);
 
             WireDoors(blueprint, doors, sources);
