@@ -15,8 +15,8 @@ MonoBehaviour:
   _id: 1-04_Terminal
   _lines:
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "Warning: the shaft behind you is deep. There is no way back up."
+    _text: "The lever opens the near door. The plate holds the far one."
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "If you get stuck, press F. The run is not wasted."
+    _text: "Your first echo must open the way for the second."
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
-    _text: "Comforting."
+    _text: "A tower of me. Lovely."

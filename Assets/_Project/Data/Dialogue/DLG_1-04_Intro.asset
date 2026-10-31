@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Narrative.DialogueSO
   _id: 1-04_Intro
   _lines:
-  - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "Two doors. Two locks. You have two hands, Courier 9."
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
-    _text: "And two echoes, I hope."
+    _text: "That ledge is too high. Even from an echo."
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "Correct. Levers stay where you leave them. Press E to pull. Order matters."
+    _text: "Then stand on two. An echo can stand on an older echo."
+  - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
+    _text: "Levers stay where you leave them. Press E to pull. Order matters."
