@@ -42,13 +42,14 @@
 - Task 2.12 Memory Fragments (30/10/2026)
 - Task 2.13 Save và menu (30/10/2026)
 - Task 2.14 Màn hình kết quả (31/10/2026)
+- Task 2.15 Thiết kế màn 1-1 đến 1-5 (31/10/2026)
 
 **Đang làm**
-M2 task 2.15 Thiết kế màn 1-1 đến 1-5.
+M2 task 2.16 Chơi thử Khu 1.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.15 Thiết kế màn 1-1 đến 1-5 (mỗi màn mới: thêm vào Scene List và `LevelCatalog`; viết `DLG_<màn>_Intro` / `_Outro` nếu cần; khi có màn sau 1-2 thì kiểm tra nút Next Level của màn hình kết quả).
-2. M2 task 2.16 Chơi thử Khu 1.
+1. M2 task 2.16 Chơi thử Khu 1 (ít nhất 2 người, không gợi ý; sửa bố cục bằng tay vì các màn đã trang trí).
+2. Kiểm tra Mốc 2: bản build Windows chơi Khu 1 từ menu tới hết 1-5.
 
 ## 3. Các mốc
 
@@ -212,10 +213,21 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 31/10/2026 | State Completed tắt input gameplay (R, Esc, J, F, Q không làm gì); chơi lại bằng nút Replay → `LevelManager.RequestRestart()` (như R, không tải lại scene), gọi một frame sau khi bấm | Thay quyết định 24/10 "tạm thời R chơi lại từ Completed"; bấm R lúc bảng sắp hiện không reset màn dưới bảng; Space/Enter không làm Wren nhảy |
 | 31/10/2026 | Bảng kết quả: Echoes used / par + nhãn Under / On / Over par, Best (+ `NEW BEST` chỉ khi phá kỷ lục cũ), Fragment (chỉ khi màn có); nút Next Level (ẩn ở màn cuối catalog), Replay, Main Menu. Không có nút Journal, số lượt hay thời gian | GDD 10; giữ đúng phạm vi |
 | 31/10/2026 | Prefab Results dựng bằng `ResultsPrefabBuilder`, builder tự lồng vào LevelRig và gán LevelManager | Bớt thao tác tay, không quên gán reference |
+| 31/10/2026 | **Tổng số màn 13–14 → 18**: Khu 1 giữ 5, Khu 2 lên 7, Khu 3 lên 5 + màn kết (6). Màn thêm dùng lại cơ chế có sẵn, không thêm cơ chế mới; thời lượng dự kiến 2–2.5 giờ | Người làm muốn độ khó trải dài và chơi lâu hơn; mỗi cơ chế Khu 2–3 có thêm màn kiểm tra trước màn ghép. Đổi số màn trong 01, 02 (mảnh 17), 06, 08 (3.5, 3.7) |
+| 31/10/2026 | `maxEchoes` cho phép 0 (`LevelDataSO.UsesEchoes`): F bị bỏ qua, lượt không hết giờ, chết không tạo echo, HUD ẩn ô echo và thanh thời gian. Chỉ dùng cho 1-1 | 06 hẹn 1-1 có 0 echo; Echo Recorder chỉ được giới thiệu ở 1-2 |
+| 31/10/2026 | Màn mới dựng bằng `LevelGrayboxBuilder` từ sơ đồ chữ (copy `Level_1-2` làm khuôn); trang trí sau khi chốt bố cục, không chạy lại builder nữa | Vẽ tay 4 màn × 700–900 ô dễ lệch một ô (Wren cao 2.875 ô); sửa bố cục chỉ cần sửa chữ rồi dựng lại |
+| 31/10/2026 | 1-4 "Two Hands" thành màn **chồng 2 echo** (gờ 8 ô, cần gạt trước cửa A, bệ ở chân gờ giữ cửa B); 1-5 cửa D dời xa cửa C (còn khoảng 0.6 s dư trong cửa sổ 3 s) | Chơi thử thấy Khu 1 dễ; chồng echo có trong GDD 4.5 nhưng chưa màn nào dạy. 1-1 đến 1-3 giữ dễ vì là màn dạy luật |
+| 31/10/2026 | Memory Fragment Khu 1 đặt ở chỗ phải dùng cơ chế khác đường chính (1-3: echo trên thùng; 1-5: echo trên nút) hoặc phải quay lại (1-1, 1-2, 1-4) | Thử thách phụ cho người chơi giỏi, không chặn người mới |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 31/10/2026
+- Làm được: task 2.15 Thiết kế màn 1-1 đến 1-5. Giấy: sơ đồ, lời giải, cách lách và thoại cho 4 màn mới (06 mục 3). Code: `LevelDataSO` cho phép 0 echo (`UsesEchoes`), `LevelManager` (F bỏ qua, không hết giờ, không thêm echo), `HudView.SetTimeBarVisible`. Editor: `LevelBlueprint`, `UndercityBlueprints`, `LevelGrayboxBuilder` (EchoGame → Level → Build Graybox Levels). Dữ liệu: `Level_1-1`, `1-3`, `1-4`, `1-5`, 12 `DLG_1-0N_Intro/Terminal/Outro`, `LevelCatalog` 5 màn. Scene `Level_1-1`, `1-3`, `1-4`, `1-5`; Scene List Boot, MainMenu, Level_1-1…1-5. 1-2: gờ 1 ô + dời FRG_02 ra sau điểm xuất phát. Chơi thử cả 5 màn qua được; Next Level nối đúng. Trang trí Decor, đèn neon, chữ 19:47 (1-4).
+- Vấn đề gặp phải: lần dựng đầu Wren rơi xuyên sàn vì scene copy từ 1-2 giữ hình collider cũ (Composite Collider chưa tính lại trước khi lưu). Sửa: builder gọi `ProcessTilemapChanges()` + `GenerateGeometry()` trước khi lưu. Chơi thử bản đầu thấy Khu 1 dễ → làm lại 1-4 (chồng echo) và siết 1-5.
+- Quyết định mới: xem mục 5 (18 màn, màn 0 echo, builder sơ đồ chữ, 1-4 chồng echo, chỗ đặt fragment).
+- Buổi sau: M2 task 2.16 Chơi thử Khu 1.
+
 ### 31/10/2026
 - Làm được: task 2.14 Màn hình kết quả. `UI/Results`: `ResultsPresenter`, `ResultsView`, `ResultsInfo`, `ResultsMath`; Editor `ResultsPrefabBuilder` → `Prefabs/UI/Results` (lồng trong LevelRig, Sort Order 24). `LevelDataSO.outroDialogue` + `DLG_1-02_Outro` (3 câu ARC / Wren); `LevelManager`: `CompletedEchoes`, `BestEchoes`, `IsNewBest`, `RequestRestart()`; state Completed tắt input gameplay. `ResultsTests` 4 xanh (tổng 93). Chơi thử đúng bảng kiểm tra: thoại cuối màn, bảng kết quả, Replay, kỷ lục, Main Menu.
 - Vấn đề gặp phải: không. Chưa thử được Next Level vì catalog mới có 1-2.
@@ -408,4 +420,6 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 7 | Chưa có prefab `LevelRig` (LevelManager + camera + cổng thoát) theo 04 mục 6; `ExitGate` trong scene phải tự gán `LevelManager`. Làm khi dựng màn 1-2 thật | Thấp | Đã sửa 25/10/2026 (prefab `LevelRig`, chứa cả Wren và ExitGate) |
 | 8 | Bệ `EchoPlatform` đi theo vị trí dự đoán của echo; tick echo va vào tường / đáp đất, bệ lệch 1 tick rồi bắt kịp (Wren đang đứng trên có thể rung nhẹ). Chưa thử Wren bị kẹp giữa echo đang nhảy lên và trần. Xem lại khi có level thật | Thấp | Mở |
 | 9 | Màn 1-2 chỉ rộng 1 màn hình, camera đứng yên nên parallax mới thử bằng cách kéo camera tay. Kiểm tra lại khi Cinemachine theo Wren (task 2.3) | Thấp | Mở | Đã sửa 27/10/2026 (task 2.3: Level_1-2 rộng 33 ô, camera theo Wren, parallax trôi đúng)
+| 10 | Bảng kết quả màn 1-1 (0 echo) vẫn hiện `ECHOES USED 0 / PAR 0 ON PAR` và `BEST 0`; có thể ẩn hai dòng này khi màn không có echo | Thấp | Mở |
+| 11 | Menu chọn màn dựng sẵn 14 dòng (`MainMenuSceneBuilder.LevelRowCount`); game giờ có 18 màn. Đổi thành 18 và dựng lại MainMenu khi catalog vượt 14 màn (M3) | Trung bình | Mở |
 
