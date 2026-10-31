@@ -20,3 +20,4 @@ MonoBehaviour:
   _maxRunDuration: 60
   _music: {fileID: 11400000, guid: a90f724f71dd6a2dba28a064ad368781, type: 2}
   _introDialogue: {fileID: 11400000, guid: 01d642e071fa4a71fe1e8f51e5f91ab6, type: 2}
+  _outroDialogue: {fileID: 11400000, guid: 1a4e703a3c0a55431301c6ef981fd710, type: 2}

@@ -111,8 +111,9 @@ namespace EchoGame.Gameplay.Level
     }
 
     /// <summary>
-    /// Wren reached the exit gate. Recording has stopped and Wren stands still;
-    /// echoes keep replaying. Only R (restart) leaves this state until the results screen exists.
+    /// Wren reached the exit gate. Recording has stopped and Wren stands still; echoes keep replaying.
+    /// Gameplay input is off (no R, Esc or J): the results screen decides what happens next and calls
+    /// LevelManager.RequestRestart for Replay.
     /// </summary>
     public sealed class LevelCompletedState : LevelState
     {
@@ -122,7 +123,13 @@ namespace EchoGame.Gameplay.Level
 
         public override void Enter()
         {
+            Manager.SetGameplayInput(false);
             Manager.CompleteLevel();
+        }
+
+        public override void Exit()
+        {
+            Manager.SetGameplayInput(true);
         }
     }
 }
