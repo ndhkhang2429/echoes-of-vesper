@@ -126,6 +126,13 @@ namespace EchoGame.UI.Hud
             SetAlpha(_echoSlots[0], 1f);
         }
 
+        /// <summary>Shows or hides the run time bar (hidden in a level without echoes, where runs never time out).</summary>
+        public void SetTimeBarVisible(bool isVisible)
+        {
+            // The fill sits inside the bar's frame; hiding the frame hides both.
+            _timeFill.parent.gameObject.SetActive(isVisible);
+        }
+
         /// <summary>
         /// Sets how full the time bar is (1 = whole run left) and whether time is almost up.
         /// Only resizes the bar when its width in whole pixels changes.

@@ -12,7 +12,19 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/MainMenu.unity
     guid: ce0455598b04f1c41bed408b6ff75e51
   - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_1-1.unity
+    guid: 210ef93340d1a644bbf80700d2cc2d2e
+  - enabled: 1
     path: Assets/_Project/Scenes/Levels/Level_1-2.unity
     guid: d3130d575d4238c44916af7e49f82a7f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_1-3.unity
+    guid: 146f8d085b6d68d4cbc12075ae955bf5
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_1-4.unity
+    guid: 8f27b32056764b14dadc4924a54f7453
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_1-5.unity
+    guid: 18108bace807369458f2bd83ede7ab3d
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

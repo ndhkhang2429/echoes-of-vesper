@@ -374,11 +374,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4927956729669578941, guid: 172624c1e68a521419ebfd7f07497653, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -12.5
+      value: -20.5
       objectReference: {fileID: 0}
     - target: {fileID: 4927956729669578941, guid: 172624c1e68a521419ebfd7f07497653, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.5
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4927956729669578941, guid: 172624c1e68a521419ebfd7f07497653, type: 3}
       propertyPath: m_LocalPosition.z
@@ -644,6 +644,14 @@ CompositeCollider2D:
     - - X: -210000000
         Y: -40000000
       - X: -210000000
+        Y: -20000000
+      - X: -200000000
+        Y: -20000000
+      - X: -200000000
+        Y: -10000000
+      - X: -210000000
+        Y: -10000000
+      - X: -210000000
         Y: 40000000
       - X: 40000000
         Y: 40000000
@@ -665,6 +673,10 @@ CompositeCollider2D:
       - {x: -21.999971, y: -6}
     - - {x: 10, y: -3.9999704}
       - {x: -21, y: -3.9999704}
+      - {x: -20.999971, y: -2}
+      - {x: -20, y: -1.9999708}
+      - {x: -20.000029, y: -1}
+      - {x: -21, y: -0.9999706}
       - {x: -20.999971, y: 4}
       - {x: 4, y: 3.9999704}
       - {x: 4.000029, y: 0}
@@ -1515,6 +1527,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 2147483650
+  - first: {x: -21, y: -2, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 0
+      m_TileSpriteIndex: 2
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 2147483650
   - first: {x: 10, y: -2, z: 0}
     second:
       serializedVersion: 2
@@ -2327,17 +2349,17 @@ Tilemap:
       m_AllTileFlags: 2147483650
   m_AnimatedTiles: {}
   m_TileAssetArray:
-  - m_RefCount: 152
+  - m_RefCount: 153
     m_Data: {fileID: 11400000, guid: 8f7d9093184ac884d9f63ac5152e89de, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 0
     m_Data: {fileID: 0}
   - m_RefCount: 88
     m_Data: {fileID: 132691278, guid: 755702dff6a1d34478454f77ca201a5c, type: 3}
-  - m_RefCount: 64
+  - m_RefCount: 65
     m_Data: {fileID: 20491988, guid: 755702dff6a1d34478454f77ca201a5c, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 152
+  - m_RefCount: 153
     m_Data:
       e00: 1
       e01: 0
@@ -2356,7 +2378,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 152
+  - m_RefCount: 153
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -2934,6 +2956,10 @@ PrefabInstance:
     - target: {fileID: 6065972557043983562, guid: 381b83185731c7f4e8331edd33300440, type: 3}
       propertyPath: m_Name
       value: LevelRig
+      objectReference: {fileID: 0}
+    - target: {fileID: 6206073016236484032, guid: 381b83185731c7f4e8331edd33300440, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 6578969212465465702, guid: 381b83185731c7f4e8331edd33300440, type: 3}
       propertyPath: BoundingShape2D
