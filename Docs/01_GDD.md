@@ -76,7 +76,7 @@ Quan sát màn chơi
 ### 4.6 Hoàn thành màn
 - Chỉ Wren chạm cổng thoát mới tính là hoàn thành. Tiếng vọng chạm cổng không có tác dụng.
 - Lượt chạm cổng không thành tiếng vọng; Wren dừng lại, các tiếng vọng vẫn tiếp tục phát lại phía sau.
-- Màn hình kết quả hiển thị số tiếng vọng đã dùng so với "par" (số tối thiểu do người thiết kế đặt).
+- Khoảng 1 giây sau khi chạm cổng (tiếng vọng vẫn chạy), hiện đoạn thoại cuối màn nếu màn có, rồi tới màn hình kết quả: số tiếng vọng đã dùng so với "par" (số tối thiểu do người thiết kế đặt). Từ lúc chạm cổng, các phím gameplay (R, Esc, J...) không còn tác dụng; chơi lại bằng nút Replay.
 
 ## 5. Điều khiển
 
@@ -157,7 +157,7 @@ Chi tiết từng màn ở 06_Levels.md.
 - **Cài đặt:** Music và Sound (10 nấc, 100% = mix gốc), Fullscreen bật / tắt (tắt = cửa sổ bội số nguyên của 384 × 216). Dùng chung cho màn hình chính và menu tạm dừng.
 - Menu dùng được bằng chuột, bàn phím, tay cầm; rê chuột lên dòng nào là chọn dòng đó; có tiếng tick khi chọn, tiếng xác nhận, tiếng quay lại, tiếng báo khi chọn màn bị khoá.
 - **Credits:** làm ở M4.
-- **Màn hình kết quả:** số tiếng vọng đã dùng / par, Memory Fragment đã nhặt.
+- **Màn hình kết quả** (2.14): bảng `LEVEL CLEAR` trên lớp tối, tiếng vọng vẫn phát lại phía sau. Tên màn + khu; `ECHOES USED x / PAR y` kèm nhãn `UNDER PAR!` / `ON PAR` / `OVER PAR`; `BEST` (kỷ lục ít echo nhất, kèm `NEW BEST` khi vừa phá kỷ lục cũ); `FRAGMENT`: tên trang hoặc `NOT FOUND` (chỉ hiện khi màn có Memory Fragment). Nút: Next Level (ẩn ở màn cuối), Replay (chơi lại từ lượt 1, xoá hết tiếng vọng, không tải lại màn), Main Menu.
 
 ## 11. Hình ảnh và âm thanh (juice)
 

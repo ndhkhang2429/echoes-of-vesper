@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 30/10/2026
+> Lần cập nhật gần nhất: 31/10/2026
 
 ---
 
@@ -41,13 +41,14 @@
 - Task 2.11 Terminal và hội thoại (30/10/2026)
 - Task 2.12 Memory Fragments (30/10/2026)
 - Task 2.13 Save và menu (30/10/2026)
+- Task 2.14 Màn hình kết quả (31/10/2026)
 
 **Đang làm**
-M2 task 2.14 Màn hình kết quả.
+M2 task 2.15 Thiết kế màn 1-1 đến 1-5.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.14 Màn hình kết quả (nghe `EVT_LevelCompleted`; kỷ lục đã nằm trong save trước khi kênh phát; nút màn tiếp theo dùng `LevelCatalogSO.IndexOf` + 1, về menu dùng `ISceneService.LoadScene("MainMenu")`).
-2. M2 task 2.15 Thiết kế màn 1-1 đến 1-5 (mỗi màn mới: thêm vào Scene List và `LevelCatalog`).
+1. M2 task 2.15 Thiết kế màn 1-1 đến 1-5 (mỗi màn mới: thêm vào Scene List và `LevelCatalog`; viết `DLG_<màn>_Intro` / `_Outro` nếu cần; khi có màn sau 1-2 thì kiểm tra nút Next Level của màn hình kết quả).
+2. M2 task 2.16 Chơi thử Khu 1.
 
 ## 3. Các mốc
 
@@ -206,10 +207,21 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 30/10/2026 | Menu chính: New Game / Continue, Levels, Journal, Settings, Quit; tạm dừng: Resume, Journal, Settings, Main Menu. Không có nút Restart (phím R); credits để M4 | GDD 10; 08 ghi credits ở M4 |
 | 30/10/2026 | Component dòng menu tên `MenuRow` (không phải `MenuItem`) | `MenuItem` trùng attribute `UnityEditor.MenuItem`, builder không compile được |
 | 30/10/2026 | Menu chính và menu tạm dừng dựng bằng builder (`MainMenuSceneBuilder`, `PauseMenuPrefabBuilder`); nền menu là 3 lớp Warped City dạng UI Tiled trượt ngang; 4 tiếng UI tự tổng hợp | Dựng lại được; không cần camera / Pixel Perfect cho menu |
+| 31/10/2026 | Chạm cổng → chờ 1.2 s (echo vẫn chạy) → thoại cuối màn (`LevelDataSO.outroDialogue`, nếu có) → bảng kết quả | Kịp thấy Wren tới đích và tiếng hoàn thành; 02_Story 6 hẹn thoại cuối màn ở 2.14 |
+| 31/10/2026 | Bảng kết quả **không tạm dừng** màn: echo vẫn phát lại sau lớp tối | GDD 4.6; màn đã xong nên không có rủi ro lệch |
+| 31/10/2026 | State Completed tắt input gameplay (R, Esc, J, F, Q không làm gì); chơi lại bằng nút Replay → `LevelManager.RequestRestart()` (như R, không tải lại scene), gọi một frame sau khi bấm | Thay quyết định 24/10 "tạm thời R chơi lại từ Completed"; bấm R lúc bảng sắp hiện không reset màn dưới bảng; Space/Enter không làm Wren nhảy |
+| 31/10/2026 | Bảng kết quả: Echoes used / par + nhãn Under / On / Over par, Best (+ `NEW BEST` chỉ khi phá kỷ lục cũ), Fragment (chỉ khi màn có); nút Next Level (ẩn ở màn cuối catalog), Replay, Main Menu. Không có nút Journal, số lượt hay thời gian | GDD 10; giữ đúng phạm vi |
+| 31/10/2026 | Prefab Results dựng bằng `ResultsPrefabBuilder`, builder tự lồng vào LevelRig và gán LevelManager | Bớt thao tác tay, không quên gán reference |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 31/10/2026
+- Làm được: task 2.14 Màn hình kết quả. `UI/Results`: `ResultsPresenter`, `ResultsView`, `ResultsInfo`, `ResultsMath`; Editor `ResultsPrefabBuilder` → `Prefabs/UI/Results` (lồng trong LevelRig, Sort Order 24). `LevelDataSO.outroDialogue` + `DLG_1-02_Outro` (3 câu ARC / Wren); `LevelManager`: `CompletedEchoes`, `BestEchoes`, `IsNewBest`, `RequestRestart()`; state Completed tắt input gameplay. `ResultsTests` 4 xanh (tổng 93). Chơi thử đúng bảng kiểm tra: thoại cuối màn, bảng kết quả, Replay, kỷ lục, Main Menu.
+- Vấn đề gặp phải: không. Chưa thử được Next Level vì catalog mới có 1-2.
+- Quyết định mới: xem mục 5 (chờ rồi thoại cuối màn, không tạm dừng khi hiện bảng, Completed tắt input + Replay, nội dung bảng, builder tự lồng).
+- Buổi sau: M2 task 2.15 Thiết kế màn 1-1 đến 1-5.
+
 ### 30/10/2026
 - Làm được: task 2.13 Save và menu. `Core/Save`: `SaveData` v2 (`LevelRecords`, `Settings`), `LevelRecord`, `SettingsData`; `Core/Settings/GameSettings`; `AudioService.SetVolume` tương đối với mixer; `Bootstrapper` áp cài đặt, First Scene = `MainMenu`. `Gameplay/Level`: `LevelCatalogSO` (`Data/Levels/LevelCatalog`), `LevelProgress`, `LevelDataSO.sceneName`; `LevelManager` ghi kỷ lục, nghe `EVT_PauseToggled`. Input map `Menu`. `UI/Menu`: `MenuRow`, `MenuScreen`, `MenuMath`, `MenuBackdrop`, `SettingsMenu`, `PauseMenuPresenter`, `MainMenuPresenter`, `LevelSelectMenu`; Editor `MenuBuildKit`, `PauseMenuPrefabBuilder`, `MainMenuSceneBuilder` → `Prefabs/UI/PauseMenu` (lồng trong LevelRig), `Scenes/MainMenu`. EventSystem trong `Services` của Boot. Scene List: Boot, MainMenu, Level_1-2. 4 SFX UI + 4 cue. `ProgressTests` 8 + `MenuTests` 3 xanh. Chơi thử đúng bảng kiểm tra (tạm dừng, nhật ký, cài đặt nhớ sau khi thoát, menu chính, chọn màn, Continue / New Game, kỷ lục).
 - Vấn đề gặp phải: lần đầu dựng MainMenu, `MainMenuPresenter` và `LevelSelectMenu` báo thiếu reference (menu không hiện); gán lại tay rồi chạy đúng. Chưa thử được màn bị khoá vì catalog mới có 1-2 (luật đã có EditMode test).

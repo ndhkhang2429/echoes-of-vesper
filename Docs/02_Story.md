@@ -69,7 +69,7 @@ Không dùng cutscene hoạt hình. Câu chuyện được kể qua:
 | Terminal ARC | Bấm E để đọc, hiển thị từng chữ; màn tạm dừng khi đọc. Mỗi terminal một `DialogueSO` (`DLG_<màn>_<tên>`) | Tối đa 3 dòng mỗi lần (khoảng 180 ký tự mỗi lượt hiện) |
 | Chữ trên tường | Sprite hoặc text trong môi trường | Câu ngắn |
 | Memory Fragments | Vật phẩm tuỳ chọn, Wren nhặt trong màn; đọc trong nhật ký (phím J, sau này cả từ menu). Mỗi trang một `MemoryFragmentSO` (`FRG_<số>`, id `frag_<số>`), thứ tự trong `FragmentCatalog` | 3–6 câu mỗi trang (tối đa ~480 ký tự) |
-| Đối thoại đầu / cuối màn | Wren và ARC, hiện trong hộp thoại. Đầu màn: ô *Intro Dialogue* của `LevelDataSO`, hiện một lần khi lượt đầu bắt đầu (không hiện lại khi R). Cuối màn: làm cùng màn hình kết quả (2.14) | 2–4 câu |
+| Đối thoại đầu / cuối màn | Wren và ARC, hiện trong hộp thoại. Đầu màn: ô *Intro Dialogue* của `LevelDataSO`, hiện một lần khi lượt đầu bắt đầu (không hiện lại khi R). Cuối màn: ô *Outro Dialogue* (`DLG_<màn>_Outro`), hiện khoảng 1 giây sau khi Wren chạm cổng, đóng thì tới màn hình kết quả | 2–4 câu |
 | Màn kết | Camera di chuyển trong engine + text | — |
 
 ## 7. Giọng văn (tiếng Anh)
