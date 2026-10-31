@@ -89,7 +89,7 @@ Không dùng cutscene hoạt hình. Câu chuyện được kể qua:
 
 ## 9. Danh sách Memory Fragments (dàn ý)
 
-Mỗi màn có một mảnh. Khu 1 (1–5) đã có **bản nháp** trong `Data/Fragments/FRG_01` … `FRG_05` (task 2.12), sửa lời thoải mái ở task 3.9. Nội dung Khu 2–3 **[CẦN BỔ SUNG]** khi viết text.
+Mỗi màn có một mảnh (trừ màn kết 3-F): 17 mảnh cho 18 màn. Từ 31/10/2026 Khu 2 có 7 màn và Khu 3 có 5 màn + màn kết, nên số màn trong bảng đã đánh lại theo 06_Levels và có thêm 4 mảnh mới **[CẦN BỔ SUNG]** tiêu đề và nội dung (task 3.9). Khu 1 (1–5) đã có **bản nháp** trong `Data/Fragments/FRG_01` … `FRG_05` (task 2.12), sửa lời thoải mái ở task 3.9. Nội dung Khu 2–3 **[CẦN BỔ SUNG]** khi viết text.
 
 | # | Màn | Tiêu đề | Nội dung chính |
 |---|---|---|---|
@@ -99,10 +99,14 @@ Mỗi màn có một mảnh. Khu 1 (1–5) đã có **bản nháp** trong `Data/
 | 4 | 1-4 | Override | Iris quyết định chạy thử dù có rủi ro |
 | 5 | 1-5 | 19:46 | Một phút trước Sự kiện, Wren đang trên đường giao hàng đến tháp |
 | 6 | 2-1 | Silence | Ghi chép đầu tiên sau Sự kiện |
-| 7 | 2-2 | Signal | Iris phát hiện echo của Wren |
-| 8 | 2-3 | One More Loop | Iris bắt đầu duy trì vòng lặp |
-| 9 | 2-4 | ARC | Iris lập trình ARC để dẫn đường cho Wren |
-| 10 | 2-5 | Loop 112 | Iris đếm số vòng lặp |
-| 11 | 3-1 | The Letter | Iris nhận ra Wren đã từng viết gì đó |
-| 12 | 3-2 | Unopened | Iris sợ nội dung lá thư |
-| 13 | 3-3 | Waiting | Ghi chép cuối: "If you make it here, I'll read it." |
+| 7 | 2-2 | **[CẦN BỔ SUNG]** | Mảnh mới (màn thêm 31/10/2026) |
+| 8 | 2-3 | Signal | Iris phát hiện echo của Wren |
+| 9 | 2-4 | One More Loop | Iris bắt đầu duy trì vòng lặp |
+| 10 | 2-5 | **[CẦN BỔ SUNG]** | Mảnh mới (màn thêm 31/10/2026) |
+| 11 | 2-6 | ARC | Iris lập trình ARC để dẫn đường cho Wren |
+| 12 | 2-7 | Loop 112 | Iris đếm số vòng lặp |
+| 13 | 3-1 | The Letter | Iris nhận ra Wren đã từng viết gì đó |
+| 14 | 3-2 | **[CẦN BỔ SUNG]** | Mảnh mới (màn thêm 31/10/2026) |
+| 15 | 3-3 | Unopened | Iris sợ nội dung lá thư |
+| 16 | 3-4 | **[CẦN BỔ SUNG]** | Mảnh mới (màn thêm 31/10/2026) |
+| 17 | 3-5 | Waiting | Ghi chép cuối: "If you make it here, I'll read it." |

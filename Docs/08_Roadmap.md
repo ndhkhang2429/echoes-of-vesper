@@ -91,7 +91,8 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
  *Xong khi:* Play từ Boot thì vào màn hình chính (nền thành phố trôi chậm, tên game), nút đầu là NEW GAME khi save trống, CONTINUE khi đã chơi; chuột, W/S, Enter, Esc đều dùng được, có tiếng tick / xác nhận; LEVELS hiện các màn (đã qua: CLEAR + kỷ lục echo / par + fragment; chưa mở: `? ? ?` LOCKED, không vào được); chọn màn thì vào qua fade, nhạc liền mạch; Esc trong màn mở menu tạm dừng, cả màn đứng yên; RESUME / Esc chơi tiếp, phím vừa bấm không tới Wren; JOURNAL mở nhật ký rồi quay lại menu; SETTINGS đổi âm lượng ngay, Fullscreen bật/tắt, thoát Play vào lại vẫn nhớ; MAIN MENU về màn hình chính; qua màn thì save ghi kỷ lục ít echo nhất và màn sau mở khoá; save cũ vẫn đọc được; Scene List: Boot, MainMenu, các màn; echo lệch 0 px sau khi tạm dừng; GC Alloc 0 B khi chơi; EditMode test xanh.
 - [x] **2.14 Màn hình kết quả** — số echo đã dùng so với par, fragment đã nhặt.
  *Xong khi:* chạm cổng thì Wren đứng lại, echo chạy thêm khoảng 1 giây, rồi hiện thoại cuối màn (nếu có); đóng thoại thì hiện bảng LEVEL CLEAR: tên màn + khu, `ECHOES USED x / PAR y` với nhãn UNDER PAR! / ON PAR / OVER PAR, BEST (+ NEW BEST khi phá kỷ lục cũ), FRAGMENT (tên trang hoặc NOT FOUND); echo vẫn phát lại phía sau; Next Level (ẩn ở màn cuối), Replay (lượt 1, không echo, phím vừa bấm không tới Wren), Main Menu; chuột / bàn phím dùng được, có tiếng; R / Esc / J không có tác dụng sau khi chạm cổng; echo lệch 0 px sau Replay; GC Alloc 0 B khi chơi; EditMode test xanh.
-- [ ] **2.15 Thiết kế màn 1-1 đến 1-5** — theo quy trình trong 06_Levels: giấy → graybox → chơi thử → trang trí.
+- [x] **2.15 Thiết kế màn 1-1 đến 1-5** — theo quy trình trong 06_Levels: giấy → graybox → chơi thử → trang trí.
+ *Xong khi:* từ Main Menu chơi liền 1-1 → 1-2 → 1-3 → 1-4 → 1-5 (Next Level nối đúng, sau 1-5 nút Next ẩn); mỗi màn giải được với đúng par và các cách lách ghi trong 06 không qua được với ít echo hơn; mỗi màn có thoại đầu, thoại cuối, một terminal và một Memory Fragment ở chỗ phải khám phá; 1-1 không dùng echo (F và Q không có tác dụng, HUD không hiện ô echo, không hết giờ lượt); cả 5 màn trang trí bằng tileset thật, đèn neon và nền parallax; echo lệch 0 px ở 1-4 và 1-5; GC Alloc 0 B khi chơi; 06_Levels điền đủ thiết kế cho 5 màn.
 - [ ] **2.16 Chơi thử Khu 1** — ít nhất 2 người chơi không được gợi ý; ghi lại chỗ kẹt và sửa.
 
 **Kiểm tra Mốc 2:** một bản build Windows chơi được Khu 1 từ menu đến hết màn 1-5, có hình ảnh, âm thanh, lưu game. Đây là bản có thể đem đi demo nếu cần.
@@ -102,11 +103,11 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [ ] **3.2 Drone tuần tra** — state machine Patrol / Chase, `TargetSelector` chọn người chơi hoặc echo gần nhất.
 - [ ] **3.3 Tháp canh** ⭐
 - [ ] **3.4 Tilemap Khu 2** — Warped City 2.
-- [ ] **3.5 Thiết kế màn 2-1 đến 2-5** (2-4 là ⭐)
+- [ ] **3.5 Thiết kế màn 2-1 đến 2-7** (2-6 Drift là ⭐; 2-2 và 2-5 là màn thêm 31/10/2026). Dựng bằng `LevelGrayboxBuilder` (thêm `SkylineBlueprints`).
 - [ ] **3.6 Phong cách Khu 3** — cùng tileset, đổi ánh sáng và màu bằng Volume.
-- [ ] **3.7 Thiết kế màn 3-1 đến 3-3** (3-2 là ⭐)
+- [ ] **3.7 Thiết kế màn 3-1 đến 3-5** (3-3 Elevator Shaft là ⭐; 3-2 và 3-4 là màn thêm 31/10/2026). Trước đó đổi menu chọn màn sang 18 dòng (07 tồn đọng #11).
 - [ ] **3.8 Màn kết 3-F và đoạn kết** — camera, text, bình minh 19:48.
-- [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 13 Memory Fragments theo 02_Story.
+- [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 17 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm).
 - [ ] **3.10 Nhạc còn lại** — Khu 2, Khu 3, menu, kết.
 
 ## M4 — Hoàn thiện
