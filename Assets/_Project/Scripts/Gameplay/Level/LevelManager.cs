@@ -121,7 +121,8 @@ namespace EchoGame.Gameplay.Level
         /// <summary>True while the screen is still fading in. False when started without Boot.</summary>
         internal bool IsSceneTransitioning => _sceneService != null && _sceneService.IsTransitioning;
 
-        internal bool IsOutOfTime => _recorder.CurrentTick >= _maxRunTicks;
+        // A level without echoes has no run time limit: nothing would be gained by ending the run.
+        internal bool IsOutOfTime => _levelData.UsesEchoes && _recorder.CurrentTick >= _maxRunTicks;
 
         private void Awake()
         {
@@ -205,7 +206,7 @@ namespace EchoGame.Gameplay.Level
         // Start runs after every Awake, so all resettables are ready to capture.
         private void Start()
         {
-            if (_echoManager != null)
+            if (_echoManager != null && _levelData.UsesEchoes)
             {
                 _echoManager.Initialize(_levelData.MaxEchoes);
             }
@@ -412,7 +413,8 @@ namespace EchoGame.Gameplay.Level
 
         private void UpdateEchoes(Recording recording)
         {
-            if (_echoManager == null)
+            // A level without echoes keeps no runs (e.g. a death in 1-1 just starts over).
+            if (_echoManager == null || !_levelData.UsesEchoes)
             {
                 return;
             }
@@ -444,6 +446,12 @@ namespace EchoGame.Gameplay.Level
 
         private void HandleEndRunPressed()
         {
+            // No echoes in this level, so F has nothing to make.
+            if (!_levelData.UsesEchoes)
+            {
+                return;
+            }
+
             RequestEndRun(RunEndReason.EndRunPressed, 0);
         }
 

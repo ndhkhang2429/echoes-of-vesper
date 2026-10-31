@@ -11,7 +11,8 @@ namespace EchoGame.Gameplay.Level
     [CreateAssetMenu(fileName = "Level_", menuName = "EchoGame/Level/Level Data")]
     public class LevelDataSO : ScriptableObject
     {
-        private const int MinEchoes = 1;
+        // 0 = a level without echoes (1-1): F does nothing and runs never time out.
+        private const int MinEchoes = 0;
         /// <summary>Most echoes any level may allow. Debug tools size their buffers with it.</summary>
         public const int MaxEchoesLimit = 4;
 
@@ -24,11 +25,11 @@ namespace EchoGame.Gameplay.Level
         [SerializeField] private string _sceneName = "";
 
         [Header("Echo rules")]
-        [Tooltip("Most echoes alive at once (GDD 4.3). The oldest is replaced when full.")]
+        [Tooltip("Most echoes alive at once (GDD 4.3). The oldest is replaced when full. 0 = no echoes: F does nothing and runs never time out.")]
         [SerializeField, Range(MinEchoes, MaxEchoesLimit)] private int _maxEchoes = 3;
         [Tooltip("Fewest echoes the designer needed. The results screen compares the player's echoes with it.")]
         [SerializeField, Range(0, MaxEchoesLimit)] private int _par = 1;
-        [Tooltip("A run ends by itself after this many seconds (GDD 4.1).")]
+        [Tooltip("A run ends by itself after this many seconds (GDD 4.1). Ignored when Max Echoes is 0.")]
         [SerializeField, Min(1f)] private float _maxRunDuration = 60f;
 
         [Header("Audio")]
@@ -45,6 +46,8 @@ namespace EchoGame.Gameplay.Level
         public string DisplayName => _displayName;
         public string SceneName => _sceneName;
         public int MaxEchoes => _maxEchoes;
+        /// <summary>False for a level without echoes (Max Echoes 0): no F, no run time limit, no echo HUD.</summary>
+        public bool UsesEchoes => _maxEchoes > 0;
         public int Par => _par;
         public float MaxRunDuration => _maxRunDuration;
         public AudioCueSO Music => _music;

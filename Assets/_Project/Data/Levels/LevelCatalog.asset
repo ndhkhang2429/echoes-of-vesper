@@ -15,4 +15,8 @@ MonoBehaviour:
   _areas:
   - Name: The Undercity
     Levels:
+    - {fileID: 11400000, guid: d7ba6f001affcbec0f88938a9d8a8114, type: 2}
     - {fileID: 11400000, guid: 26e0d1a2880a1044f80a3366b36e3123, type: 2}
+    - {fileID: 11400000, guid: cc27351c32bd0d6d4ef7471026bd8a03, type: 2}
+    - {fileID: 11400000, guid: bf1af7d51169afadada15aee4bf3fea7, type: 2}
+    - {fileID: 11400000, guid: 896abf20c6255de93834d86f640cc7de, type: 2}

@@ -61,12 +61,13 @@ namespace EchoGame.UI.Hud
             _view.SetSlotCount(_levelData.MaxEchoes);
             _view.SetEchoCount(_echoCount);
             _view.SetTimeLeft(1f, false);
+            _view.SetTimeBarVisible(_levelData.UsesEchoes);
         }
 
         // LateUpdate runs after this frame's physics steps, so the tick read here is final.
         private void LateUpdate()
         {
-            if (!_isRunActive)
+            if (!_isRunActive || !_levelData.UsesEchoes)
             {
                 return;
             }
@@ -122,7 +123,7 @@ namespace EchoGame.UI.Hud
         // When every slot is full, this run's end will push out the oldest echo (FIFO).
         private void RefreshReplaceWarning()
         {
-            _view.SetReplaceWarning(_isRunActive && _echoCount >= _levelData.MaxEchoes);
+            _view.SetReplaceWarning(_isRunActive && _levelData.UsesEchoes && _echoCount >= _levelData.MaxEchoes);
         }
     }
 }
