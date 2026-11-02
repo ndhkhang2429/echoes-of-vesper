@@ -1,6 +1,6 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.2 — 31/10/2026 (Khu 1 chốt bố cục ở task 2.15; tổng 18 màn)
+> Phiên bản: v0.2.1 — 02/11/2026 (Khu 1 thiết kế ở task 2.15, chơi thử và chốt ở 2.16; tổng 18 màn)
 > Tên màn hiển thị trong game bằng tiếng Anh.
 > Bố cục chi tiết màn Khu 2–3 **[CẦN BỔ SUNG]** khi thiết kế trên graybox (task 3.5, 3.7).
 
@@ -69,7 +69,7 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/UndercityBlueprints.c
 - Lời giải sai thường gặp và cách màn chơi phản hồi: nhấp Space không lên được gờ 3 ô → học giữ phím; rơi xuống gai → chết, về đầu màn ngay, không mất gì.
 - Chi tiết cốt truyện: `DLG_1-01_Intro` (02_Story mục 8), `DLG_1-01_Terminal` (cách nhảy, rơi thì được đặt lại), `DLG_1-01_Outro` (ARC glitch "Only ever yo— only you").
 - Vị trí Memory Fragment: FRG_01 "Day One" trên bệ lơ lửng (cột 26–28, mặt hàng 10); từ đỉnh gờ 3 ô nhảy ngược sang trái.
-- Trạng thái: Đã test (graybox tile thật, 31/10/2026). Trang trí sau task 2.16.
+- Trạng thái: Đã test (graybox dùng tile thật, 31/10/2026). Trang trí sau chơi thử 2.16.
 
 ### Màn 1-2: First Echo
 - Bố cục M1 (giữ nguyên). Memory Fragment FRG_02 dời ra sau lưng điểm xuất phát: gờ 1 ô sát tường trái (ô (-21, -2)), fragment ở (-20.5, 0.5).
@@ -82,7 +82,7 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/UndercityBlueprints.c
 - Lách thử (không qua): nhảy thẳng lên tường; nhảy từ thùng (cách tường 7 ô).
 - Chi tiết cốt truyện: `DLG_1-03_Intro`, `_Terminal` ("Higher ground makes a higher step."), `_Outro` (tiếng vọng lạ). **Đề xuất (chưa làm):** sprite tiếng vọng lạ chạy ở nền.
 - Memory Fragment FRG_03 "Warning": kệ cao (cột 2–9, mặt hàng 9). Phải cho tiếng vọng đứng **trên thùng** (cao 2) rồi leo lên đầu nó (với tới 10.4); tiếng vọng đứng dưới sàn thì chỉ tới 8.4.
-- Trạng thái: Đã test. Trang trí sau task 2.16.
+- Trạng thái: Đã test (graybox dùng tile thật, 31/10/2026). Trang trí sau chơi thử 2.16.
 
 ### Màn 1-4: Two Hands
 - Mục tiêu: qua cửa A, lên gờ cao 8 ô, qua cửa B.
@@ -94,7 +94,7 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/UndercityBlueprints.c
 - Chi tiết cốt truyện: chữ "19:47" trên tường; `DLG_1-04_Intro` (chồng tiếng vọng, thứ tự lượt), `_Terminal`, `_Outro` (19:47, "Seven years? It felt like one night.").
 - Memory Fragment FRG_04 "Override": bệ lơ lửng (cột 28–29, mặt hàng 11); từ trên gờ nhảy xa 4 ô sang trái.
 - Lịch sử: bản 1 (giếng + cần gạt, bệ giữ cửa), bản 2 (thêm gờ 5 ô) bị đánh giá dễ; bản 3 chồng tiếng vọng (31/10/2026).
-- Trạng thái: Đã test. Trang trí sau task 2.16.
+- Trạng thái: Đã test (graybox dùng tile thật, 31/10/2026). Trang trí sau chơi thử 2.16.
 
 ### Màn 1-5: Countdown
 - Mục tiêu: qua cửa D và cửa C tới cổng.
@@ -106,7 +106,7 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/UndercityBlueprints.c
 - Lách thử (không qua với 1 tiếng vọng): tiếng vọng giữ bệ, Wren tự bấm nút rồi chạy (hơn 40 ô, khoảng 6 s); tiếng vọng bấm nút, Wren tự đứng bệ (kẹt dưới hố).
 - Chi tiết cốt truyện: kết hồi 1. `DLG_1-05_Intro`, `_Terminal`, `_Outro` (tiếng vọng mang túi thư).
 - Memory Fragment FRG_05 "19:46": kệ nhỏ (cột 2–3, mặt hàng 11) bên trái nút; đứng lên đầu tiếng vọng đang ở trên nút mới tới.
-- Trạng thái: Đã test. Trang trí sau task 2.16.
+- Trạng thái: Đã test (graybox dùng tile thật, 31/10/2026). Trang trí sau chơi thử 2.16.
 
 ## 4. Mẫu thiết kế chi tiết (điền cho từng màn)
 

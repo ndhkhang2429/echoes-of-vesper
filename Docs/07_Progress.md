@@ -48,7 +48,7 @@
 M2 task 2.16 Chơi thử Khu 1.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.16 Chơi thử Khu 1 (ít nhất 2 người, không gợi ý). Bố cục 1-1, 1-3, 1-4, 1-5 chưa trang trí nên còn sửa bằng sơ đồ + Build Graybox Levels được; chốt xong thì trang trí (tồn đọng #12).
+1. M2 task 2.16 Chơi thử Khu 1 (ít nhất 2 người, không gợi ý; sửa bố cục bằng builder, chốt xong mới trang trí 1-1, 1-3, 1-4, 1-5).
 2. Kiểm tra Mốc 2: bản build Windows chơi Khu 1 từ menu tới hết 1-5.
 
 ## 3. Các mốc
@@ -218,12 +218,18 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 31/10/2026 | Màn mới dựng bằng `LevelGrayboxBuilder` từ sơ đồ chữ (copy `Level_1-2` làm khuôn); trang trí sau khi chốt bố cục, không chạy lại builder nữa | Vẽ tay 4 màn × 700–900 ô dễ lệch một ô (Wren cao 2.875 ô); sửa bố cục chỉ cần sửa chữ rồi dựng lại |
 | 31/10/2026 | 1-4 "Two Hands" thành màn **chồng 2 echo** (gờ 8 ô, cần gạt trước cửa A, bệ ở chân gờ giữ cửa B); 1-5 cửa D dời xa cửa C (còn khoảng 0.6 s dư trong cửa sổ 3 s) | Chơi thử thấy Khu 1 dễ; chồng echo có trong GDD 4.5 nhưng chưa màn nào dạy. 1-1 đến 1-3 giữ dễ vì là màn dạy luật |
 | 31/10/2026 | Memory Fragment Khu 1 đặt ở chỗ phải dùng cơ chế khác đường chính (1-3: echo trên thùng; 1-5: echo trên nút) hoặc phải quay lại (1-1, 1-2, 1-4) | Thử thách phụ cho người chơi giỏi, không chặn người mới |
+| 02/11/2026 | Trang trí 1-1, 1-3, 1-4, 1-5 (Decor, đèn neon, chữ 19:47) làm ở cuối 2.16, sau khi chốt bố cục theo chơi thử; trong lúc chơi thử vẫn sửa bố cục bằng `LevelGrayboxBuilder` | Trang trí chưa được làm ở 2.15; nếu trang trí trước thì mỗi lần sửa bố cục phải sửa tay hoặc mất trang trí. Trang trí một lần trên bố cục đã chốt |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 02/11/2026
+- Làm được: kiểm tra task 2.15 trên GitHub. Code, 4 scene mới, Scene List, `LevelCatalog` (5 màn), 12 `DLG_1-0N` đủ. Thiếu: Docs 01, 02, 03, 04, 08 của 2.15 chưa được chép vào repo (commit Docs chỉ có 06, 07) → bổ sung cùng Docs đầu 2.16. Tilemap Decor của 1-1, 1-3, 1-4, 1-5 trống, chưa có đèn neon, chưa có chữ 19:47 → dời trang trí sang cuối 2.16. Bắt đầu task 2.16 Chơi thử Khu 1.
+- Quyết định mới: xem mục 5 (trang trí sau chơi thử).
+- Buổi sau: 2.16 bước 2 (log chơi thử + bản build Windows).
+
 ### 31/10/2026
-- Làm được: task 2.15 Thiết kế màn 1-1 đến 1-5. Giấy: sơ đồ, lời giải, cách lách và thoại cho 4 màn mới (06 mục 3). Code: `LevelDataSO` cho phép 0 echo (`UsesEchoes`), `LevelManager` (F bỏ qua, không hết giờ, không thêm echo), `HudView.SetTimeBarVisible`. Editor: `LevelBlueprint`, `UndercityBlueprints`, `LevelGrayboxBuilder` (EchoGame → Level → Build Graybox Levels). Dữ liệu: `Level_1-1`, `1-3`, `1-4`, `1-5`, 12 `DLG_1-0N_Intro/Terminal/Outro`, `LevelCatalog` 5 màn. Scene `Level_1-1`, `1-3`, `1-4`, `1-5`; Scene List Boot, MainMenu, Level_1-1…1-5. 1-2: gờ 1 ô + dời FRG_02 ra sau điểm xuất phát. Chơi thử cả 5 màn qua được; Next Level nối đúng. Chưa trang trí 4 màn mới (Decor, đèn neon, chữ 19:47 ở 1-4): dời sau 2.16, xem tồn đọng #12.
+- Làm được: task 2.15 Thiết kế màn 1-1 đến 1-5. Giấy: sơ đồ, lời giải, cách lách và thoại cho 4 màn mới (06 mục 3). Code: `LevelDataSO` cho phép 0 echo (`UsesEchoes`), `LevelManager` (F bỏ qua, không hết giờ, không thêm echo), `HudView.SetTimeBarVisible`. Editor: `LevelBlueprint`, `UndercityBlueprints`, `LevelGrayboxBuilder` (EchoGame → Level → Build Graybox Levels). Dữ liệu: `Level_1-1`, `1-3`, `1-4`, `1-5`, 12 `DLG_1-0N_Intro/Terminal/Outro`, `LevelCatalog` 5 màn. Scene `Level_1-1`, `1-3`, `1-4`, `1-5`; Scene List Boot, MainMenu, Level_1-1…1-5. 1-2: gờ 1 ô + dời FRG_02 ra sau điểm xuất phát. Chơi thử cả 5 màn qua được; Next Level nối đúng. Trang trí chưa làm (dời sang 2.16, xem 02/11/2026).
 - Vấn đề gặp phải: lần dựng đầu Wren rơi xuyên sàn vì scene copy từ 1-2 giữ hình collider cũ (Composite Collider chưa tính lại trước khi lưu). Sửa: builder gọi `ProcessTilemapChanges()` + `GenerateGeometry()` trước khi lưu. Chơi thử bản đầu thấy Khu 1 dễ → làm lại 1-4 (chồng echo) và siết 1-5.
 - Quyết định mới: xem mục 5 (18 màn, màn 0 echo, builder sơ đồ chữ, 1-4 chồng echo, chỗ đặt fragment).
 - Buổi sau: M2 task 2.16 Chơi thử Khu 1.
@@ -422,5 +428,4 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 9 | Màn 1-2 chỉ rộng 1 màn hình, camera đứng yên nên parallax mới thử bằng cách kéo camera tay. Kiểm tra lại khi Cinemachine theo Wren (task 2.3) | Thấp | Mở | Đã sửa 27/10/2026 (task 2.3: Level_1-2 rộng 33 ô, camera theo Wren, parallax trôi đúng)
 | 10 | Bảng kết quả màn 1-1 (0 echo) vẫn hiện `ECHOES USED 0 / PAR 0 ON PAR` và `BEST 0`; có thể ẩn hai dòng này khi màn không có echo | Thấp | Mở |
 | 11 | Menu chọn màn dựng sẵn 14 dòng (`MainMenuSceneBuilder.LevelRowCount`); game giờ có 18 màn. Đổi thành 18 và dựng lại MainMenu khi catalog vượt 14 màn (M3) | Trung bình | Mở |
-| 12 | 1-1, 1-3, 1-4, 1-5 chưa trang trí (Decor mặt tiền, 3–4 đèn neon mỗi màn, chữ "19:47" ở 1-4; hướng dẫn `task-2.15/step4.md`). Làm sau khi chơi thử 2.16 chốt bố cục, vì Build Graybox Levels xoá trang trí | Trung bình | Mở |
 
