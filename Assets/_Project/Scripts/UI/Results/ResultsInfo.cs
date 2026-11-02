@@ -5,6 +5,8 @@ namespace EchoGame.UI.Results
     {
         public string LevelName;
         public string AreaName;
+        /// <summary>False on a level without echoes (1-1): the echoes and best lines are hidden.</summary>
+        public bool UsesEchoes;
         public int Echoes;
         public int Par;
         public int BestEchoes;

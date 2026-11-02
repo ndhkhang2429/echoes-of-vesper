@@ -23,8 +23,12 @@ namespace EchoGame.UI.Results
         [Header("Text")]
         [SerializeField] private TMP_Text _levelName;
         [SerializeField] private TMP_Text _areaName;
+        [Tooltip("Hidden with its value on a level without echoes.")]
+        [SerializeField] private TMP_Text _echoesLabel;
         [SerializeField] private TMP_Text _echoesValue;
         [SerializeField] private TMP_Text _parTag;
+        [Tooltip("Hidden with its value on a level without echoes.")]
+        [SerializeField] private TMP_Text _bestLabel;
         [SerializeField] private TMP_Text _bestValue;
         [SerializeField] private TMP_Text _bestTag;
         [SerializeField] private TMP_Text _fragmentLabel;
@@ -43,6 +47,9 @@ namespace EchoGame.UI.Results
 
         private RectTransform[] _rowRects;
         private float[] _rowSlots;
+        // Where the fragment line was built, and where it moves up to when the echo lines are hidden.
+        private float _fragmentY;
+        private float _echoesY;
         private bool _isReady;
 
         public event Action NextPressed;
@@ -76,6 +83,12 @@ namespace EchoGame.UI.Results
                 _rowSlots[i] = _rowRects[i].anchoredPosition.y;
             }
 
+            if (_fragmentLabel != null && _echoesValue != null)
+            {
+                _fragmentY = _fragmentLabel.rectTransform.anchoredPosition.y;
+                _echoesY = _echoesValue.rectTransform.anchoredPosition.y;
+            }
+
             SetBackdrop(false);
             _isReady = true;
         }
@@ -90,12 +103,7 @@ namespace EchoGame.UI.Results
             SetText(_levelName, info.LevelName);
             SetText(_areaName, info.AreaName);
 
-            ParResult par = ResultsMath.CompareToPar(info.Echoes, info.Par);
-            SetText(_echoesValue, ResultsMath.FormatEchoes(info.Echoes, info.Par));
-            SetText(_parTag, ResultsMath.ParLabel(par), par == ParResult.Over ? _plainColor : _goodColor);
-
-            SetText(_bestValue, info.BestEchoes.ToString());
-            SetText(_bestTag, info.IsNewBest ? "NEW BEST" : string.Empty, _goodColor);
+            ShowEchoLines(info);
 
             SetText(_fragmentLabel, info.HasFragment ? "FRAGMENT" : string.Empty);
             if (info.HasFragment)
@@ -141,6 +149,52 @@ namespace EchoGame.UI.Results
             {
                 _screen.KeepSelection();
             }
+        }
+
+        // A level without echoes (1-1) has nothing to compare with par: hide both echo lines
+        // and move the fragment line up into their place.
+        private void ShowEchoLines(in ResultsInfo info)
+        {
+            SetActive(_echoesLabel, info.UsesEchoes);
+            SetActive(_echoesValue, info.UsesEchoes);
+            SetActive(_parTag, info.UsesEchoes);
+            SetActive(_bestLabel, info.UsesEchoes);
+            SetActive(_bestValue, info.UsesEchoes);
+            SetActive(_bestTag, info.UsesEchoes);
+            float fragmentY = info.UsesEchoes ? _fragmentY : _echoesY;
+            SetY(_fragmentLabel, fragmentY);
+            SetY(_fragmentValue, fragmentY);
+            if (!info.UsesEchoes)
+            {
+                return;
+            }
+
+            ParResult par = ResultsMath.CompareToPar(info.Echoes, info.Par);
+            SetText(_echoesValue, ResultsMath.FormatEchoes(info.Echoes, info.Par));
+            SetText(_parTag, ResultsMath.ParLabel(par), par == ParResult.Over ? _plainColor : _goodColor);
+
+            SetText(_bestValue, info.BestEchoes.ToString());
+            SetText(_bestTag, info.IsNewBest ? "NEW BEST" : string.Empty, _goodColor);
+        }
+
+        private static void SetActive(TMP_Text text, bool isActive)
+        {
+            if (text != null)
+            {
+                text.gameObject.SetActive(isActive);
+            }
+        }
+
+        private static void SetY(TMP_Text text, float y)
+        {
+            if (text == null)
+            {
+                return;
+            }
+
+            Vector2 position = text.rectTransform.anchoredPosition;
+            position.y = y;
+            text.rectTransform.anchoredPosition = position;
         }
 
         // Shown once per completed level, so the small setup work here is fine.

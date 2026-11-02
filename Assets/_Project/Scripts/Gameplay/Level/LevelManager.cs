@@ -82,6 +82,9 @@ namespace EchoGame.Gameplay.Level
         public LevelDataSO LevelData => _levelData;
         public EchoManager Echoes => _echoManager;
 
+        /// <summary>Wren's position right now. The playtest log records it at every run end.</summary>
+        public Vector2 PlayerPosition => _player.transform.position;
+
         /// <summary>True while the level is paused (dialogue box, journal or pause menu open): time scale 0, gameplay input off.</summary>
         public bool IsPaused { get; private set; }
 

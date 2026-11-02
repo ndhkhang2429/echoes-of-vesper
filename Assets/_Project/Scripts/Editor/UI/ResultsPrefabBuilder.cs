@@ -92,9 +92,9 @@ namespace EchoGame.Editor.UI
             TMP_Text areaName = AddText(CreateRect("AreaName", panel, TopRight, TopRight, new Vector2(-Padding, -24f),
                 new Vector2(innerWidth * 0.5f, LineHeight)), font, SoftTextColor, TextAlignmentOptions.TopRight, "THE UNDERCITY");
 
-            CreateStat(panel, font, "Echoes", -38f, "ECHOES USED", valueX, tagWidth, out TMP_Text echoesValue, out TMP_Text parTag,
+            CreateStat(panel, font, "Echoes", -38f, "ECHOES USED", valueX, tagWidth, out TMP_Text echoesLabel, out TMP_Text echoesValue, out TMP_Text parTag,
                 "1 / PAR 1", "ON PAR");
-            CreateStat(panel, font, "Best", -50f, "BEST", valueX, tagWidth, out TMP_Text bestValue, out TMP_Text bestTag,
+            CreateStat(panel, font, "Best", -50f, "BEST", valueX, tagWidth, out TMP_Text bestLabel, out TMP_Text bestValue, out TMP_Text bestTag,
                 "1", "NEW BEST");
             TMP_Text fragmentLabel = AddText(CreateRect("FragmentLabel", panel, TopLeft, TopLeft, new Vector2(left, -62f),
                 new Vector2(valueX - left, LineHeight)), font, SoftTextColor, TextAlignmentOptions.TopLeft, "FRAGMENT");
@@ -117,8 +117,10 @@ namespace EchoGame.Editor.UI
             viewObject.FindProperty("_screen").objectReferenceValue = main;
             viewObject.FindProperty("_levelName").objectReferenceValue = levelName;
             viewObject.FindProperty("_areaName").objectReferenceValue = areaName;
+            viewObject.FindProperty("_echoesLabel").objectReferenceValue = echoesLabel;
             viewObject.FindProperty("_echoesValue").objectReferenceValue = echoesValue;
             viewObject.FindProperty("_parTag").objectReferenceValue = parTag;
+            viewObject.FindProperty("_bestLabel").objectReferenceValue = bestLabel;
             viewObject.FindProperty("_bestValue").objectReferenceValue = bestValue;
             viewObject.FindProperty("_bestTag").objectReferenceValue = bestTag;
             viewObject.FindProperty("_fragmentLabel").objectReferenceValue = fragmentLabel;
@@ -148,9 +150,9 @@ namespace EchoGame.Editor.UI
 
         /// <summary>A stat line: soft label, value text, and a right-aligned tag (e.g. "ON PAR").</summary>
         private static void CreateStat(RectTransform panel, TMP_FontAsset font, string name, float y, string label, float valueX,
-            float tagWidth, out TMP_Text value, out TMP_Text tag, string sampleValue, string sampleTag)
+            float tagWidth, out TMP_Text labelText, out TMP_Text value, out TMP_Text tag, string sampleValue, string sampleTag)
         {
-            AddText(CreateRect(name + "Label", panel, TopLeft, TopLeft, new Vector2(Padding, y), new Vector2(valueX - Padding, LineHeight)),
+            labelText = AddText(CreateRect(name + "Label", panel, TopLeft, TopLeft, new Vector2(Padding, y), new Vector2(valueX - Padding, LineHeight)),
                 font, SoftTextColor, TextAlignmentOptions.TopLeft, label);
             value = AddText(CreateRect(name + "Value", panel, TopLeft, TopLeft, new Vector2(valueX, y), new Vector2(50f, LineHeight)),
                 font, TextColor, TextAlignmentOptions.TopLeft, sampleValue);

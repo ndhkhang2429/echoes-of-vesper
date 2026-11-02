@@ -179,6 +179,7 @@ namespace EchoGame.UI.Results
             var info = new ResultsInfo
             {
                 LevelName = _level != null ? _level.DisplayName.ToUpperInvariant() : string.Empty,
+                UsesEchoes = _level == null || _level.UsesEchoes,
                 Echoes = _levelManager.CompletedEchoes,
                 Par = _level != null ? _level.Par : 0,
                 BestEchoes = _levelManager.BestEchoes,
