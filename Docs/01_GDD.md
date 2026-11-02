@@ -15,7 +15,7 @@
 | Góc nhìn | Side-view, pixel art 16x16 |
 | Nền tảng | PC (Windows), bàn phím + tay cầm |
 | Engine | Unity 6.3 LTS, URP 2D |
-| Thời lượng | 1–2 giờ, 13–14 màn |
+| Thời lượng | 2–2.5 giờ, 18 màn (chốt 31/10/2026, trước là 13–14) |
 | Người làm | 1 người (lập trình + thiết kế), asset có sẵn |
 
 **Tagline:** *Every time you fall, you leave a version of yourself behind. You'll need all of them to reach the top.*
@@ -54,7 +54,7 @@ Quan sát màn chơi
 - Wren quay về điểm xuất phát. **Tất cả** tiếng vọng bắt đầu phát lại từ đầu, cùng lúc với lượt mới.
 
 ### 4.3 Giới hạn số tiếng vọng
-- Mỗi màn có `LevelData.maxEchoes` (1–4).
+- Mỗi màn có `LevelData.maxEchoes` (0–4). 0 chỉ dùng cho màn hướng dẫn 1-1 (Echo Recorder chưa được giới thiệu): F không có tác dụng, lượt không bao giờ hết giờ, chết thì chơi lại mà không tạo tiếng vọng, HUD không hiện ô tiếng vọng và thanh thời gian.
 - Khi đã đủ số lượng, tiếng vọng mới sẽ thay thế tiếng vọng **cũ nhất** (FIFO), kèm hiệu ứng tan biến.
 - Bấm **Q** để xoá tiếng vọng gần nhất; lượt đang chơi bị bỏ (không thành tiếng vọng) và một lượt mới bắt đầu ngay. Khi chưa có tiếng vọng thì Q không làm gì.
 - Bấm **R** để xoá tất cả và chơi lại màn từ đầu (lượt hiện tại cũng bị bỏ, đếm lại từ lượt 1).
@@ -68,6 +68,7 @@ Quan sát màn chơi
 ### 4.5 Tương tác vật lý
 - Tiếng vọng kích hoạt bệ áp lực, nút, cần gạt giống như Wren.
 - Tiếng vọng **rắn từ phía trên** (chốt ở task 1.13): Wren đứng được lên đầu tiếng vọng và được chở theo khi nó di chuyển, nhưng đi xuyên qua nó từ hai bên và từ dưới lên. Wren không đẩy được tiếng vọng, nên đứng lên đầu không làm nó lệch đường.
+- Chồng tiếng vọng (một tiếng vọng đứng trên đầu tiếng vọng cũ hơn, Wren leo lên cả hai) được dạy ở màn 1-4.
 - Tiếng vọng chỉ đứng được lên đầu tiếng vọng **cũ hơn** nó (những tiếng vọng đã có khi Wren chơi lượt đó), nên luôn lặp lại đúng việc Wren đã làm, kể cả khi Wren từng đứng lên tiếng vọng khác.
 - Các tiếng vọng không va chạm với nhau, để giảm rủi ro lệch đồng bộ.
 - Tiếng vọng chạm nguy hiểm (laser, gai, kẻ địch) sẽ tan biến trong lượt hiện tại và xuất hiện lại ở lượt sau.
@@ -133,9 +134,11 @@ Không có tấn công. Người chơi chỉ né tránh hoặc lợi dụng.
 
 | Khu vực | Số màn | Tileset | Chủ đề cơ chế |
 |---|---|---|---|
-| Khu 1 — The Undercity | 5 | Warped City | Làm quen tiếng vọng, bệ áp lực, cửa, cần gạt, nút hẹn giờ |
-| Khu 2 — The Skyline | 5 | Warped City 2 | Nền di động, laser, kẻ địch, tiếng vọng làm mồi nhử |
-| Khu 3 — Chronos Tower | 3 + màn kết | Tái sử dụng cả hai, đổi ánh sáng và màu | Kết hợp mọi cơ chế, cao trào cốt truyện |
+| Khu 1 — The Undercity | 5 | Warped City | Làm quen tiếng vọng, bệ áp lực, cửa, cần gạt, nút hẹn giờ, chồng tiếng vọng |
+| Khu 2 — The Skyline | 7 | Warped City 2 | Nền di động, laser, kẻ địch, tiếng vọng làm mồi nhử |
+| Khu 3 — Chronos Tower | 5 + màn kết | Tái sử dụng cả hai, đổi ánh sáng và màu | Kết hợp mọi cơ chế, cao trào cốt truyện |
+
+Tổng 18 màn (chốt 31/10/2026). Mỗi cơ chế mới đi theo nhịp: màn giới thiệu → màn kiểm tra → màn ghép; độ khó tăng theo số tiếng vọng phải dùng cùng lúc (Khu 1 par 0–2, Khu 2 par 1–3, Khu 3 par 2–4).
 
 Chi tiết từng màn ở 06_Levels.md.
 
@@ -148,7 +151,7 @@ Chi tiết từng màn ở 06_Levels.md.
 
 ## 10. Giao diện
 
-- **HUD:** biểu tượng số tiếng vọng hiện có / tối đa (góc trên trái, mỗi ô một viên kim cương; khi đã đầy, ô của tiếng vọng cũ nhất nhấp nháy vì lượt này kết thúc sẽ thay nó); thanh thời gian lượt (giữa phía trên, chuyển đỏ và nhấp nháy ở 10 giây cuối); tên màn (hiện khi vào màn rồi mờ dần, không hiện lại khi đặt lại lượt).
+- **HUD:** biểu tượng số tiếng vọng hiện có / tối đa (góc trên trái, mỗi ô một viên kim cương; khi đã đầy, ô của tiếng vọng cũ nhất nhấp nháy vì lượt này kết thúc sẽ thay nó); thanh thời gian lượt (giữa phía trên, chuyển đỏ và nhấp nháy ở 10 giây cuối); tên màn (hiện khi vào màn rồi mờ dần, không hiện lại khi đặt lại lượt). Màn không có tiếng vọng (1-1) không hiện ô tiếng vọng và thanh thời gian.
 - **Hộp thoại:** khung ở đáy màn hình, tên người nói (màu riêng), chân dung nhỏ nếu có (ARC: mặt trên màn hình), tối đa 3 dòng chữ chạy từng chữ kèm tiếng "blip"; bấm một lần hiện hết dòng, bấm nữa sang dòng sau. Khi hộp mở, cả màn tạm dừng (Wren, tiếng vọng, thời gian lượt). Gần terminal hiện phím **E**; terminal chưa đọc thì màn hình nhấp nháy.
 - **Nhật ký (Memory Fragments):** phím J mở; cả màn tạm dừng như hộp thoại. Danh sách mọi trang (đã nhặt hiện tên, chưa nhặt hiện `? ? ?`), số trang đã nhặt / tổng, trang đang chọn hiện tiêu đề, màn tìm thấy và nội dung. Nhặt một mảnh thì góc trên phải hiện thông báo "MEMORY FRAGMENT" + tên trang vài giây. Menu chính và menu tạm dừng (2.13) cũng mở được nhật ký.
 - **Màn hình chính:** nền Undercity 3 lớp trôi chậm, tên game, câu tagline; New Game / Continue, Levels, Journal, Settings, Quit. Nhạc Khu 1 bắt đầu từ đây và chạy liền vào màn.

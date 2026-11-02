@@ -157,6 +157,8 @@ namespace EchoGame.Gameplay.Echo
   - `Decor`: mặt tiền nhà, cửa sổ, ống…; Sorting Layer `Default`, Order −20, **không collider**.
 - Tile Palette tên `pal_<tên>`, tile tự tạo tên `tile_<tên>`, cả hai trong `Art/Tiles`. Ngoại lệ: tile do Unity sinh từ tileset gốc nằm trong thư mục con (`Art/Tiles/Undercity/`) và giữ tên sprite gốc (`tileset_N`).
 - Bệ, cửa và các thành phần giải đố đặt ngoài LevelRig, vị trí gõ số theo lưới (tâm ô = số nguyên + 0.5).
+- Màn mới (từ 2.15) dựng bằng EchoGame → Level → Build Graybox Levels từ sơ đồ chữ trong `Scripts/Editor/Level/<Khu>Blueprints.cs` (03 mục Editor). Scene dựng ra có `Grid` với góc dưới trái sơ đồ ở ô (0, 0) và 3 object gốc: `Puzzle` (cửa `Door_<chữ>`, `PressurePlate_P`, `TimedButton_T`, `Lever_L`), `Narrative` (Terminal, MemoryFragment), `Hazards` (Spike). Chỉ trang trí (Decor, `Lights`, chữ trên tường) khi bố cục đã chốt; sau đó sửa bố cục bằng tay, không chạy lại builder. Mỗi màn có `DLG_<màn>_Intro`, `_Terminal`, `_Outro`.
+- Chữ trên tường (vd. "19:47" ở 1-4): `Text - TextMeshPro` (3D) với `fnt_Silkscreen`, Sorting Layer `Default`, Order −15, đặt ở gốc scene.
 - Nền parallax: prefab theo khu (`Prefabs/Level/Background_Undercity`), đặt trong scene mỗi màn.
 - Đối tượng cần trở lại trạng thái đầu mỗi lượt thì implement `IResettable` (`EchoGame.Gameplay.Level`); `RestoreState()` chỉ đặt lại trạng thái, không phát command và không phát event gameplay.
 - Màn mới: tạo `Level_<khu>-<số>` trong `Data/Levels` (điền `Level Id` dạng `1-02`, `Scene Name` = tên scene), thêm scene vào Scene List, rồi kéo level data vào đúng khu trong `Data/Levels/LevelCatalog` theo thứ tự chơi. Không đổi `Level Id` sau khi phát hành (save lưu theo id).
