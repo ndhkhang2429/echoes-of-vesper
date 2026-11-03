@@ -19,6 +19,8 @@ MonoBehaviour:
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
     _text: "Press F to end a run. That run plays again beside you, as an echo."
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
+    _text: "Bad run? Press Q to erase your newest echo. Press R to start the level over."
+  - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
     _text: "Your echo can stand on the plate. You walk thr\u2014 you walk through."
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
     _text: "A copy of me holding doors. Great."

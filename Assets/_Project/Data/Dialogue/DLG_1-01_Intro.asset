@@ -22,3 +22,5 @@ MonoBehaviour:
     _text: "19:47 again?"
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
     _text: "It is always 19:47."
+  - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
+    _text: "Walk with A and D, or the arrow keys. Esc pauses the route."

@@ -33,6 +33,10 @@ namespace EchoGame.UI.Hud
         [Tooltip("Blinks per second of the bar when time is almost up.")]
         [SerializeField, Min(0.1f)] private float _lowTimeBlinkRate = 3f;
 
+        [Header("Key hint")]
+        [Tooltip("Optional. Small reminder of F / Q / R at the bottom right; hidden in a level without echoes.")]
+        [SerializeField] private GameObject _keyHint;
+
         [Header("Level name")]
         [SerializeField] private CanvasGroup _levelNameGroup;
         [SerializeField] private TMP_Text _levelNameText;
@@ -131,6 +135,15 @@ namespace EchoGame.UI.Hud
         {
             // The fill sits inside the bar's frame; hiding the frame hides both.
             _timeFill.parent.gameObject.SetActive(isVisible);
+        }
+
+        /// <summary>Shows or hides the F / Q / R reminder (hidden in a level without echoes, where those keys do nothing).</summary>
+        public void SetKeyHintVisible(bool isVisible)
+        {
+            if (_keyHint != null && _keyHint.activeSelf != isVisible)
+            {
+                _keyHint.SetActive(isVisible);
+            }
         }
 
         /// <summary>

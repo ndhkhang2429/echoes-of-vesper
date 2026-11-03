@@ -44,6 +44,12 @@ namespace EchoGame.Editor.UI
         private static readonly Color TimeFillColor = new Color32(232, 238, 248, 255);
         private static readonly Color LevelNameColor = new Color32(232, 238, 248, 255);
         private static readonly Color ShadowColor = new Color32(11, 11, 26, 255);
+        // Key hint, bottom right: dim so it never competes with the level.
+        private const string KeyHintName = "KeyHint";
+        private const string KeyHintText = "F END RUN   Q UNDO ECHO   R RESTART";
+        private const float KeyHintFontSize = 8f;
+        private static readonly Vector2 KeyHintSize = new Vector2(240f, 10f);
+        private static readonly Color KeyHintColor = new Color32(150, 150, 180, 170);
 
         [MenuItem("EchoGame/UI/Build HUD Prefab")]
         private static void Build()
@@ -79,6 +85,67 @@ namespace EchoGame.Editor.UI
             Selection.activeObject = prefab;
             EditorGUIUtility.PingObject(prefab);
             Debug.Log($"Built {PrefabPath}. Put it inside LevelRig and set Level Manager on its HudPresenter.", prefab);
+        }
+
+        /// <summary>
+        /// Adds the F / Q / R key hint to the existing Hud.prefab without rebuilding it, so LevelRig's
+        /// nested Hud keeps its LevelManager reference. Does nothing if the hint is already there.
+        /// </summary>
+        [MenuItem("EchoGame/UI/Add Key Hint To HUD")]
+        private static void AddKeyHintToExistingPrefab()
+        {
+            TMP_FontAsset font = FindFont();
+            if (font == null || AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null)
+            {
+                EditorUtility.DisplayDialog("Add Key Hint To HUD", "Needs " + PrefabPath + " and a font in " + FontFolder + ".", "OK");
+                return;
+            }
+
+            GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                Transform frame = root.transform.Find("Frame");
+                var view = root.GetComponent<HudView>();
+                if (frame == null || view == null)
+                {
+                    Debug.LogError($"{PrefabPath} has no Frame or HudView. Rebuild it with EchoGame → UI → Build HUD Prefab.");
+                    return;
+                }
+
+                if (frame.Find(KeyHintName) != null)
+                {
+                    Debug.Log("HUD already has a key hint.");
+                    return;
+                }
+
+                AddKeyHint((RectTransform)frame, view, font);
+                PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+                Debug.Log($"Added the key hint to {PrefabPath}.");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        // Bottom right of the game frame, right-aligned, one line.
+        private static void AddKeyHint(RectTransform frame, HudView view, TMP_FontAsset font)
+        {
+            var bottomRight = new Vector2(1f, 0f);
+            RectTransform rect = CreateRect(KeyHintName, frame, bottomRight, bottomRight, new Vector2(-EdgeMargin, EdgeMargin - 2f), KeyHintSize);
+            var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
+            text.font = font;
+            text.fontSize = KeyHintFontSize;
+            text.color = KeyHintColor;
+            text.alignment = TextAlignmentOptions.BottomRight;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.overflowMode = TextOverflowModes.Overflow;
+            text.raycastTarget = false;
+            text.text = KeyHintText;
+
+            var viewObject = new SerializedObject(view);
+            viewObject.FindProperty("_keyHint").objectReferenceValue = rect.gameObject;
+            viewObject.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static GameObject BuildHierarchy(TMP_FontAsset font, Sprite slotFull, Sprite slotEmpty)
@@ -158,6 +225,7 @@ namespace EchoGame.Editor.UI
             presenterObject.FindProperty("_levelCompleted").objectReferenceValue = LoadEvent<LevelDataEventChannelSO>("EVT_LevelCompleted");
             presenterObject.ApplyModifiedPropertiesWithoutUndo();
 
+            AddKeyHint(frame, view, font);
             return root;
         }
 
