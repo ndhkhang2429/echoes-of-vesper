@@ -62,6 +62,7 @@ namespace EchoGame.UI.Hud
             _view.SetEchoCount(_echoCount);
             _view.SetTimeLeft(1f, false);
             _view.SetTimeBarVisible(_levelData.UsesEchoes);
+            _view.SetKeyHintVisible(_levelData.UsesEchoes);
         }
 
         // LateUpdate runs after this frame's physics steps, so the tick read here is final.

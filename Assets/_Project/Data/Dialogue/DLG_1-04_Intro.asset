@@ -20,3 +20,5 @@ MonoBehaviour:
     _text: "Then stand on two. An echo can stand on an older echo."
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
     _text: "Levers stay where you leave them. Press E to pull. Order matters."
+  - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
+    _text: "Wrong order? Q erases your newest echo. R clears them all."
