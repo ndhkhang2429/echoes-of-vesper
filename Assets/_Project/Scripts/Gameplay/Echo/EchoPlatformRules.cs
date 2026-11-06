@@ -11,6 +11,10 @@ namespace EchoGame.Gameplay.Echo
     /// - An echo can only stand on OLDER echoes. Those are exactly the echoes that existed when
     ///   Wren played that run, so the echo repeats what Wren did, standing included.
     /// - An echo never stands on itself or on a younger echo.
+    /// - An echo's head is only solid while that echo stands on something (task 2.16). A jumping or
+    ///   falling echo is not a step: riding a jumping echo and jumping off its apex reached higher
+    ///   than two stacked echoes and broke 1-4. The rule is the same for Wren and for echoes, so an
+    ///   echo still repeats exactly what Wren could do in its run.
     /// Uses Physics2D.IgnoreCollision per pair; CharacterMotor skips ignored ground too.
     /// Runs right after LevelManager (-100), so it sees the positions of this tick's start
     /// (after any reset) and is done before any motor looks for ground.
@@ -27,6 +31,8 @@ namespace EchoGame.Gameplay.Echo
         [SerializeField, Min(0f)] private float _landTolerance = 0.05f;
         [Tooltip("How far (units) the feet may sink below the top of a platform already stood on, e.g. while it rises fast.")]
         [SerializeField, Min(0f)] private float _keepTolerance = 0.25f;
+        [Tooltip("Head is solid only while the echo is grounded (GDD 4.5). Off = old rule, for comparison only.")]
+        [SerializeField] private bool _solidOnlyWhenGrounded = true;
 
         private void Awake()
         {
@@ -50,7 +56,9 @@ namespace EchoGame.Gameplay.Echo
 
                 float top = platform.Top;
                 Collider2D surface = platform.Collider;
-                SetSolid(_player.Collider, surface, top);
+                // Grounded state from the end of the last tick: the same for every rider, so replays stay exact.
+                bool isStep = !_solidOnlyWhenGrounded || _echoManager.GetEcho(owner).Motor.IsGrounded;
+                SetSolid(_player.Collider, surface, top, isStep);
 
                 // Index order is age order: 0 is the oldest echo.
                 for (int rider = 0; rider < count; rider++)
@@ -63,7 +71,7 @@ namespace EchoGame.Gameplay.Echo
 
                     if (rider > owner)
                     {
-                        SetSolid(echo.Motor.Collider, surface, top);
+                        SetSolid(echo.Motor.Collider, surface, top, isStep);
                     }
                     else
                     {
@@ -73,8 +81,14 @@ namespace EchoGame.Gameplay.Echo
             }
         }
 
-        private void SetSolid(Collider2D body, Collider2D surface, float top)
+        private void SetSolid(Collider2D body, Collider2D surface, float top, bool isStep)
         {
+            if (!isStep)
+            {
+                SetIgnored(body, surface, true);
+                return;
+            }
+
             bool isSolidNow = !Physics2D.GetIgnoreCollision(body, surface);
             // Already standing on it: allow a deeper dip, so a fast rising echo does not drop Wren.
             float tolerance = isSolidNow ? _keepTolerance : _landTolerance;

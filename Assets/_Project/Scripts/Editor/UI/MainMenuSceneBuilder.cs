@@ -116,14 +116,16 @@ namespace EchoGame.Editor.UI
             MenuRow levels = CreateButtonRow("Levels", title.transform, new Vector2(rowX, top - RowStep), width, font, "LEVELS", cues, out _);
             MenuRow journal = CreateButtonRow("Journal", title.transform, new Vector2(rowX, top - 2f * RowStep), width, font, "JOURNAL", cues, out _);
             MenuRow settingsRow = CreateButtonRow("Settings", title.transform, new Vector2(rowX, top - 3f * RowStep), width, font, "SETTINGS", cues, out _);
-            MenuRow quit = CreateButtonRow("Quit", title.transform, new Vector2(rowX, top - 4f * RowStep), width, font, "QUIT", cues, out _);
-            LinkVertical(play.AsSelectable(), levels.AsSelectable(), journal.AsSelectable(), settingsRow.AsSelectable(), quit.AsSelectable());
+            MenuRow controlsRow = CreateButtonRow("Controls", title.transform, new Vector2(rowX, top - 4f * RowStep), width, font, "CONTROLS", cues, out _);
+            MenuRow quit = CreateButtonRow("Quit", title.transform, new Vector2(rowX, top - 5f * RowStep), width, font, "QUIT", cues, out _);
+            LinkVertical(play.AsSelectable(), levels.AsSelectable(), journal.AsSelectable(), settingsRow.AsSelectable(), controlsRow.AsSelectable(), quit.AsSelectable());
             SetFirstRow(title, play);
             AddText(CreateRect("Hint", title.transform, BottomRight, BottomRight, new Vector2(-Padding, 6f), new Vector2(200f, LineHeight)),
                 font, SoftTextColor, TextAlignmentOptions.TopRight, "W/S  MOVE      ENTER  SELECT");
 
             LevelSelectMenu levelSelect = BuildLevelSelect(frame, font, cues, catalog);
             SettingsMenu settings = BuildSettings(frame, font, cues, true);
+            ControlsMenu controls = ControlsScreenBuilder.BuildControls(frame, font, cues, true);
 
             var journalInstance = (GameObject)PrefabUtility.InstantiatePrefab(journalPrefab);
             journalInstance.name = "Journal";
@@ -146,6 +148,7 @@ namespace EchoGame.Editor.UI
             presenterObject.FindProperty("_music").objectReferenceValue = LoadAsset<AudioCueSO>(MusicPath, BuilderName);
             presenterObject.FindProperty("_backCue").objectReferenceValue = cues.Back;
             presenterObject.ApplyModifiedPropertiesWithoutUndo();
+            ControlsScreenBuilder.Wire(presenter, controlsRow, controls);
         }
 
         // Sky colour, then the three Undercity layers tiled sideways and drifting at different speeds.

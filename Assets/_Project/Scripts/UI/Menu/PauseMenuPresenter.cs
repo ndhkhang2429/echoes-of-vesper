@@ -11,7 +11,7 @@ namespace EchoGame.UI.Menu
 {
     /// <summary>
     /// The pause menu (GDD 10), part of LevelRig. Esc (gamepad Start) during play opens it: Resume, Journal,
-    /// Settings, Main Menu. Raises EVT_PauseToggled so LevelManager pauses the level the same way as for the
+    /// Settings, Controls, Main Menu. Raises EVT_PauseToggled so LevelManager pauses the level the same way as for the
     /// dialogue box and the journal (no tick runs, so echoes cannot drift). Esc / Backspace go back one screen;
     /// from the first screen they resume. Like the journal, the "closed" event is raised one frame after the
     /// menu hides, so the key that closed it never reaches Wren. Never changes gameplay itself.
@@ -28,6 +28,9 @@ namespace EchoGame.UI.Menu
         [SerializeField] private Button _settingsButton;
         [SerializeField] private Button _mainMenuButton;
         [SerializeField] private SettingsMenu _settings;
+        [Tooltip("Optional. Row and screen listing every key (EchoGame → UI → Add Controls Screen).")]
+        [SerializeField] private Button _controlsButton;
+        [SerializeField] private ControlsMenu _controls;
         [Tooltip("Optional. The level's Journal (in LevelRig). Without it the Journal row does nothing.")]
         [SerializeField] private JournalPresenter _journal;
 
@@ -54,6 +57,7 @@ namespace EchoGame.UI.Menu
         private MenuRow _resumeRow;
         private MenuRow _journalRow;
         private MenuRow _settingsRow;
+        private MenuRow _controlsRow;
         private bool _isOpen;
         private bool _isResumePending;
         private bool _isInJournal;
@@ -78,6 +82,12 @@ namespace EchoGame.UI.Menu
             _journalButton.onClick.AddListener(OpenJournal);
             _settingsButton.onClick.AddListener(OpenSettings);
             _mainMenuButton.onClick.AddListener(GoToMainMenu);
+            if (_controlsButton != null && _controls != null)
+            {
+                _controlsRow = _controlsButton.GetComponent<MenuRow>();
+                _controlsButton.onClick.AddListener(OpenControls);
+            }
+
             SetBackdrop(false);
         }
 
@@ -89,6 +99,11 @@ namespace EchoGame.UI.Menu
             _inputReader.OnPausePressed += Open;
             _inputReader.OnMenuBackPressed += HandleBackPressed;
             _settings.Closed += HandleSettingsClosed;
+            if (_controls != null)
+            {
+                _controls.Closed += HandleControlsClosed;
+            }
+
             if (_journalToggled != null)
             {
                 _journalToggled.OnRaised += HandleJournalToggled;
@@ -100,6 +115,11 @@ namespace EchoGame.UI.Menu
             _inputReader.OnPausePressed -= Open;
             _inputReader.OnMenuBackPressed -= HandleBackPressed;
             _settings.Closed -= HandleSettingsClosed;
+            if (_controls != null)
+            {
+                _controls.Closed -= HandleControlsClosed;
+            }
+
             if (_journalToggled != null)
             {
                 _journalToggled.OnRaised -= HandleJournalToggled;
@@ -158,6 +178,11 @@ namespace EchoGame.UI.Menu
 
             _isOpen = false;
             _settings.Close();
+            if (_controls != null)
+            {
+                _controls.Close();
+            }
+
             _mainScreen.Hide();
             SetBackdrop(false);
             _inputReader.DisableMenuInput();
@@ -179,6 +204,13 @@ namespace EchoGame.UI.Menu
                 return;
             }
 
+            if (_controls != null && _controls.IsOpen)
+            {
+                PlayCue(_backCue);
+                _controls.Close();
+                return;
+            }
+
             Close();
         }
 
@@ -193,6 +225,20 @@ namespace EchoGame.UI.Menu
             if (_isOpen && !_isLeaving)
             {
                 _mainScreen.Show(_settingsRow);
+            }
+        }
+
+        private void OpenControls()
+        {
+            _mainScreen.Hide();
+            _controls.Open();
+        }
+
+        private void HandleControlsClosed()
+        {
+            if (_isOpen && !_isLeaving)
+            {
+                _mainScreen.Show(_controlsRow);
             }
         }
 
