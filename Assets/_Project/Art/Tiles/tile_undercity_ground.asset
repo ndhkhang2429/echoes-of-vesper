@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
   m_Name: tile_undercity_ground
   m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.RuleTile
-  m_DefaultSprite: {fileID: 132691278, guid: 755702dff6a1d34478454f77ca201a5c, type: 3}
+  m_DefaultSprite: {fileID: 21300000, guid: f56c1c22745b1727a2d3f7b8b74095b7, type: 3}
   m_DefaultGameObject: {fileID: 0}
   m_DefaultColliderType: 2
   m_TilingRules:
   - m_Id: 0
     m_Sprites:
-    - {fileID: 20491988, guid: 755702dff6a1d34478454f77ca201a5c, type: 3}
+    - {fileID: 21300000, guid: 81236cca74b722f189174ed109c1d1f6, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
