@@ -14,7 +14,7 @@ using UnityEngine.UI;
 namespace EchoGame.UI.Menu
 {
     /// <summary>
-    /// The title screen in the MainMenu scene (GDD 10): New Game / Continue, Levels, Journal, Settings, Quit.
+    /// The title screen in the MainMenu scene (GDD 10): New Game / Continue, Levels, Journal, Settings, Controls, Quit.
     /// Continue starts the first open level not completed yet (LevelProgress). Esc / Backspace go back from
     /// the level select and the settings. Starts the area music so it carries on into the first level.
     /// Gameplay input stays off here; only the menu keys and the EventSystem (Boot scene) are used.
@@ -34,6 +34,9 @@ namespace EchoGame.UI.Menu
         [SerializeField] private Button _quitButton;
         [SerializeField] private LevelSelectMenu _levelSelect;
         [SerializeField] private SettingsMenu _settings;
+        [Tooltip("Optional. Row and screen listing every key (EchoGame → UI → Add Controls Screen).")]
+        [SerializeField] private Button _controlsButton;
+        [SerializeField] private ControlsMenu _controls;
         [Tooltip("Optional. The Journal prefab in this scene. Without it the Journal row does nothing.")]
         [SerializeField] private JournalPresenter _journal;
 
@@ -53,6 +56,7 @@ namespace EchoGame.UI.Menu
         private MenuRow _levelsRow;
         private MenuRow _journalRow;
         private MenuRow _settingsRow;
+        private MenuRow _controlsRow;
         private bool _isInJournal;
         private bool _isLeaving;
 
@@ -76,6 +80,11 @@ namespace EchoGame.UI.Menu
             _journalButton.onClick.AddListener(OpenJournal);
             _settingsButton.onClick.AddListener(OpenSettings);
             _quitButton.onClick.AddListener(Quit);
+            if (_controlsButton != null && _controls != null)
+            {
+                _controlsRow = _controlsButton.GetComponent<MenuRow>();
+                _controlsButton.onClick.AddListener(OpenControls);
+            }
         }
 
         private void OnEnable()
@@ -90,6 +99,11 @@ namespace EchoGame.UI.Menu
             _levelSelect.Closed += HandleLevelSelectClosed;
             _levelSelect.LevelChosen += Load;
             _settings.Closed += HandleSettingsClosed;
+            if (_controls != null)
+            {
+                _controls.Closed += HandleControlsClosed;
+            }
+
             if (_journalToggled != null)
             {
                 _journalToggled.OnRaised += HandleJournalToggled;
@@ -103,6 +117,11 @@ namespace EchoGame.UI.Menu
             _levelSelect.Closed -= HandleLevelSelectClosed;
             _levelSelect.LevelChosen -= Load;
             _settings.Closed -= HandleSettingsClosed;
+            if (_controls != null)
+            {
+                _controls.Closed -= HandleControlsClosed;
+            }
+
             if (_journalToggled != null)
             {
                 _journalToggled.OnRaised -= HandleJournalToggled;
@@ -174,6 +193,20 @@ namespace EchoGame.UI.Menu
             }
         }
 
+        private void OpenControls()
+        {
+            _titleScreen.Hide();
+            _controls.Open();
+        }
+
+        private void HandleControlsClosed()
+        {
+            if (!_isLeaving)
+            {
+                _titleScreen.Show(_controlsRow);
+            }
+        }
+
         private void OpenJournal()
         {
             if (_journal == null)
@@ -217,6 +250,11 @@ namespace EchoGame.UI.Menu
             {
                 PlayCue(_backCue);
                 _settings.Close();
+            }
+            else if (_controls != null && _controls.IsOpen)
+            {
+                PlayCue(_backCue);
+                _controls.Close();
             }
         }
 

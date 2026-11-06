@@ -12,7 +12,7 @@ namespace EchoGame.Editor.UI
     /// <summary>
     /// Builds Prefabs/UI/PauseMenu.prefab in one click (menu EchoGame → UI → Build Pause Menu Prefab):
     /// an overlay canvas above the dialogue box with a dimmed backdrop, the pause panel (Resume, Journal,
-    /// Settings, Main Menu) and the settings screen, every reference wired except the level's Journal.
+    /// Settings, Controls, Main Menu) and the settings screen, every reference wired except the level's Journal.
     /// Running it again rebuilds the prefab from scratch, so hand edits to it are lost.
     /// </summary>
     public static class PauseMenuPrefabBuilder
@@ -22,7 +22,7 @@ namespace EchoGame.Editor.UI
 
         // Above the HUD (10) and the dialogue box (20), below the journal (30) it can open, and the Boot fade (1000).
         private const int CanvasSortOrder = 25;
-        private static readonly Vector2 PanelSize = new Vector2(112f, 84f);
+        private static readonly Vector2 PanelSize = new Vector2(112f, 96f);
 
         [MenuItem("EchoGame/UI/Build Pause Menu Prefab")]
         private static void Build()
@@ -81,11 +81,13 @@ namespace EchoGame.Editor.UI
             MenuRow resume = CreateButtonRow("Resume", panel, new Vector2(rowX, top), width, font, "RESUME", cues, out _);
             MenuRow journal = CreateButtonRow("Journal", panel, new Vector2(rowX, top - RowStep), width, font, "JOURNAL", cues, out _);
             MenuRow settingsRow = CreateButtonRow("Settings", panel, new Vector2(rowX, top - 2f * RowStep), width, font, "SETTINGS", cues, out _);
-            MenuRow mainMenu = CreateButtonRow("MainMenu", panel, new Vector2(rowX, top - 3f * RowStep), width, font, "MAIN MENU", cues, out _);
-            LinkVertical(resume.AsSelectable(), journal.AsSelectable(), settingsRow.AsSelectable(), mainMenu.AsSelectable());
+            MenuRow controlsRow = CreateButtonRow("Controls", panel, new Vector2(rowX, top - 3f * RowStep), width, font, "CONTROLS", cues, out _);
+            MenuRow mainMenu = CreateButtonRow("MainMenu", panel, new Vector2(rowX, top - 4f * RowStep), width, font, "MAIN MENU", cues, out _);
+            LinkVertical(resume.AsSelectable(), journal.AsSelectable(), settingsRow.AsSelectable(), controlsRow.AsSelectable(), mainMenu.AsSelectable());
             SetFirstRow(main, resume);
 
             SettingsMenu settings = BuildSettings(frame, font, cues, false);
+            ControlsMenu controls = ControlsScreenBuilder.BuildControls(frame, font, cues, false);
 
             var presenterObject = new SerializedObject(presenter);
             presenterObject.FindProperty("_inputReader").objectReferenceValue = LoadAsset<InputReaderSO>(InputReaderPath, BuilderName);
@@ -103,6 +105,7 @@ namespace EchoGame.Editor.UI
             presenterObject.FindProperty("_openCue").objectReferenceValue = cues.Confirm;
             presenterObject.FindProperty("_backCue").objectReferenceValue = cues.Back;
             presenterObject.ApplyModifiedPropertiesWithoutUndo();
+            ControlsScreenBuilder.Wire(presenter, controlsRow, controls);
             return root;
         }
     }
