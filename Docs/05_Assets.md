@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.2 — 23/10/2026 (đã kiểm tra nội dung thật của hai bộ asset)
+> Phiên bản: v0.3 — 06/11/2026 (sprite vật giải đố tự vẽ ở 2.16; vai trò kẻ địch và xe bay)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -67,13 +67,16 @@ Thân Wren cao khoảng 46–51 px (≈3 ô), nên collider là 0.75 × 2.875 ô
 ### Kẻ địch và hiệu ứng (`SPRITES/misc/`)
 | Thư mục | Frame | Kích thước | Dùng cho |
 |---|---|---|---|
-| drone | 4 | 55 × 52 | Drone tuần tra (Khu 2–3) |
-| turret | 6 | 25 × 23 | Tháp canh (Khu 3) |
+| drone | 4 | 55 × 52 | Drone tuần tra (Khu 2–3, ra mắt 2-4) |
+| turret | 6 | 25 × 23 | Tháp canh (Khu 2–3, ra mắt 2-2) |
 | shot, shot-hit | 3 + 3 | — | Đạn tháp canh |
-| enemy-explosion | 6 | — | Dự phòng |
+| enemy-explosion | 6 | — | Kẻ địch bị phá |
 
 ### Phương tiện (`SPRITES/vehicles/`)
-v-police, v-red, v-truck, v-yellow — trang trí nền (xe bay).
+- `v-red`, `v-truck`, `v-yellow`: xe bay chạy ngang lớp nền xa, chỉ trang trí (task 2.17 Thế giới sống).
+- `v-police`: kẻ địch **Patrol Cruiser** (bay theo làn, thả đạn xuống theo nhịp; ra mắt 3-3), cũng có thể bay ở nền như xe khác.
+
+Sprite chó robot, cua máy đỏ, robot bay trắng thấy trong video demo của Ansimuz **không có** trong hai bộ đang dùng. Muốn dùng thì mua gói đầy đủ, kiểm tra giấy phép rồi ghi vào mục 8.
 
 ### Nhạc
 Bộ này **không có nhạc**.
@@ -87,14 +90,14 @@ Bộ này **không có nhạc**.
 | `background/back.png` | 96 × 160 | Lớp xa |
 | `background/middle.png` | 144 × 160 | Lớp giữa |
 | `background/front.png` | 272 × 160 | Lớp gần |
-| `props/trafic-light.png` | 48 × 208 | Tĩnh |
+| `props/trafic-light.png` | 48 × 208 | Tĩnh; đổi màu bằng Light 2D ở 2.17 |
 | `props/` động | — | banner-a … banner-e (mỗi cái 4 frame), lights (4) |
 
 ### Kẻ địch (`Sprites/`)
 | Thư mục | Frame | Dùng cho |
 |---|---|---|
-| cop/idle, cop/run | 3 + 10 | Kẻ địch tuần tra mặt đất (Khu 2) |
-| egg turret/Idle, Shoot | 2 + 4 | Tháp canh thay thế |
+| cop/idle, cop/run | 3 + 10 | Cop tuần tra mặt đất, dừng lại bắn (ra mắt 2-5) |
+| egg turret/Idle, Shoot | 2 + 4 | Egg turret ngắm mục tiêu gần nhất (ra mắt 3-2) |
 | enemy-shoot | 3 | Đạn |
 
 Nhân vật chính riêng của bộ này **không dùng** (game chỉ có Wren).
@@ -112,16 +115,17 @@ Nhân vật chính riêng của bộ này **không dùng** (game chỉ có Wren)
 
 | Thành phần | Nguồn | Trạng thái |
 |---|---|---|
-| Bệ áp lực | 🛠️ vẽ 16×8, hoặc ghép từ tile | 🛠️ |
-| Cửa | Tile từ tileset, hoặc 🛠️ | 🛠️ |
-| Cần gạt | 🛠️ vẽ 16×16 | 🛠️ |
-| Nút hẹn giờ | Bệ áp lực đổi màu + vòng đếm ngược bằng code | 🛠️ |
+| Bệ áp lực | `Art/Sprites/Puzzle/spr_plate` (16 × 4) tự vẽ (2.16) | ✅ |
+| Cửa | `spr_door` (16 × 16, 9-slice viền 4 px, Tiled theo chiều cao cửa) tự vẽ (2.16) | ✅ |
+| Cần gạt | `spr_lever_base` (12 × 4) + `spr_lever_stick` (2 × 12) tự vẽ (2.16) | ✅ |
+| Nút hẹn giờ | `spr_button` (16 × 4) tự vẽ (2.16), đổi màu khi đếm giờ bằng code | ✅ |
 | Nền di động | Ghép tile | ✅ |
 | Rào laser | LineRenderer + 2D Light | 🛠️ |
-| Cổng thoát | 🛠️ cửa phát sáng, hoặc dùng `hotel-sign` / banner neon làm điểm nhận biết | 🛠️ |
+| Cổng thoát | `spr_exit` (16 × 32, cửa phát sáng) tự vẽ (2.16) + `Gate Light` | ✅ |
 | Terminal ARC | `control-box-1` (thân) + `monitorface` (4 frame, màn hình nổi phía trên, vật liệu Unlit; cũng là chân dung ARC trong hộp thoại). Phím E `Art/Sprites/Narrative/spr_prompt_e` (9 × 10) tự vẽ | ✅ |
 | Memory Fragment | `Art/Sprites/Narrative/spr_fragment_0…3` (tinh thể tím 16 × 16, frame 1–3 có vệt sáng chạy chéo) + `spr_fragment_spark` (2 × 2 trắng, hạt) + Light 2D + Particle System, tự vẽ bằng script (task 2.12), CC0 của dự án | ✅ |
-| Gai | [CẦN BỔ SUNG] kiểm tra trong tileset khi cắt | ❓ |
+| Gai | `spr_spike` (16 × 8) tự vẽ (2.16); tileset không có gai | ✅ |
+| Mặt đất Khu 1 | `Art/Sprites/Environment/spr_ground_top` (viền xanh lơ `6FE6FF` / `2F9CC0`) + `spr_ground_body` (gạch `1C1B36`), dùng trong Rule Tile `tile_undercity_ground` (2.16, thay `tileset_13` / `tileset_2` vì lẫn với nền) | ✅ |
 
 Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng bảng màu. Công cụ: Aseprite hoặc LibreSprite.
 
@@ -150,6 +154,7 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | SFX hội thoại (`sfx_dialogue_open_01`, `sfx_voice_blip_01`; cue `Cue_DialogueOpen`, `Cue_VoiceArc`, `Cue_VoiceWren` = cùng blip, cao độ 0.72) | Tự tổng hợp (task 2.11), CC0 của dự án | ✅ |
 | SFX Memory Fragment, nhật ký (`sfx_fragment_collect_01` chuông 4 nốt, `sfx_journal_page_01` tiếng lật trang; cue `Cue_FragmentCollect`, `Cue_JournalOpen`, `Cue_JournalClose` = cùng file cao độ 0.85, `Cue_JournalSelect` = `sfx_voice_blip_01` cao độ 1.5) | Tự tổng hợp (task 2.12), CC0 của dự án | ✅ |
 | SFX UI menu (`sfx_ui_move_01` tick 1320 Hz, `sfx_ui_confirm_01` 2 nốt lên, `sfx_ui_back_01` 2 nốt xuống, `sfx_ui_locked_01` tiếng ù trầm; cue `Cue_UiMove`, `Cue_UiConfirm`, `Cue_UiBack`, `Cue_UiLocked`) | Tự tổng hợp (task 2.13, script `synth_ui.py` lưu ở thư mục task-2.13), CC0 của dự án | ✅ |
+| Sprite vật giải đố (`Art/Sprites/Puzzle/spr_*`) và mặt đất Khu 1 (`Art/Sprites/Environment/spr_ground_*`) | Tự vẽ bằng script (task 2.16), CC0 của dự án | ✅ |
 | SFX echo | Dùng lại SFX nhân vật, qua nhóm `Echo` của mixer (lọc + vang) | ✅ |
 | Âm thanh môi trường | Freesound / Pixabay | ❌ |
 

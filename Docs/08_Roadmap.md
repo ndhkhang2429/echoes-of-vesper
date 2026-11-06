@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.1 — 22/10/2026
+> Phiên bản: v0.1.1 — 06/11/2026 (2.16 xong, thêm 2.17, kẻ địch M3)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -93,16 +93,19 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
  *Xong khi:* chạm cổng thì Wren đứng lại, echo chạy thêm khoảng 1 giây, rồi hiện thoại cuối màn (nếu có); đóng thoại thì hiện bảng LEVEL CLEAR: tên màn + khu, `ECHOES USED x / PAR y` với nhãn UNDER PAR! / ON PAR / OVER PAR, BEST (+ NEW BEST khi phá kỷ lục cũ), FRAGMENT (tên trang hoặc NOT FOUND); echo vẫn phát lại phía sau; Next Level (ẩn ở màn cuối), Replay (lượt 1, không echo, phím vừa bấm không tới Wren), Main Menu; chuột / bàn phím dùng được, có tiếng; R / Esc / J không có tác dụng sau khi chạm cổng; echo lệch 0 px sau Replay; GC Alloc 0 B khi chơi; EditMode test xanh.
 - [x] **2.15 Thiết kế màn 1-1 đến 1-5** — theo quy trình trong 06_Levels: giấy → graybox → chơi thử → trang trí.
  *Xong khi:* từ Main Menu chơi liền 1-1 → 1-2 → 1-3 → 1-4 → 1-5 (Next Level nối đúng, sau 1-5 nút Next ẩn); mỗi màn giải được với đúng par và các cách lách ghi trong 06 không qua được với ít echo hơn; mỗi màn có thoại đầu, thoại cuối, một terminal và một Memory Fragment ở chỗ phải khám phá; 1-1 không dùng echo (F và Q không có tác dụng, HUD không hiện ô echo, không hết giờ lượt); cả 5 màn dùng tileset thật và nền parallax (trang trí Decor / đèn neon / chữ trên tường của 1-1, 1-3, 1-4, 1-5 dời sang cuối 2.16, quyết định 02/11/2026); echo lệch 0 px ở 1-4 và 1-5; GC Alloc 0 B khi chơi; 06_Levels điền đủ thiết kế cho 5 màn.
-- [ ] **2.16 Chơi thử Khu 1** — ít nhất 2 người chơi không được gợi ý; ghi lại chỗ kẹt và sửa.
- *Xong khi:* có bản build Windows chơi từ Main Menu qua hết 1-5; ít nhất 2 người chưa từng chơi đã chơi Khu 1 mà không được gợi ý, mỗi người có phiếu quan sát và file log chơi thử (thời gian, số lượt, số lần chết, R, Q mỗi màn); mọi chỗ kẹt (một người kẹt quá 3 phút ở một chỗ, hoặc từ 2 người kẹt cùng chỗ) được ghi vào 06 kèm cách sửa và đã sửa; chỗ đã sửa được chơi lại không kẹt nữa; bố cục chốt xong thì trang trí 1-1, 1-3, 1-4, 1-5 (Decor, đèn neon, chữ 19:47 ở 1-4); par và các cách lách trong 06 vẫn đúng; echo lệch 0 px; GC Alloc 0 B khi chơi; EditMode test xanh.
+- [x] **2.16 Chơi thử Khu 1** — người chơi không được gợi ý; ghi lại chỗ kẹt và sửa.
+ *Xong khi:* có bản build Windows chơi từ Main Menu qua hết 1-5; ít nhất 1 người (đổi từ 2 người ngày 06/11/2026, lý do ở 07) đã chơi Khu 1 mà không được gợi ý, có phiếu quan sát và file log chơi thử (thời gian, số lượt, số lần chết, R, Q mỗi màn); mọi chỗ kẹt (kẹt quá 3 phút ở một chỗ) được ghi vào 06 kèm cách sửa và đã sửa; chỗ đã sửa được chơi lại không kẹt nữa; bố cục chốt xong thì trang trí 1-1, 1-3, 1-4, 1-5 (Decor, đèn neon, chữ 19:47 ở 1-4); par và các cách lách trong 06 vẫn đúng; echo lệch 0 px (đo lại với luật mới: 07 tồn đọng #12); GC Alloc 0 B khi chơi; EditMode test xanh.
+- [ ] **2.17 Thế giới sống Khu 1** — xe bay (`v-red`, `v-truck`, `v-yellow`) thỉnh thoảng chạy ngang lớp nền xa theo hai chiều, tốc độ và độ cao ngẫu nhiên, nhỏ và tối dần theo độ xa; biển neon nhấp nháy; đèn giao thông đổi màu. Chỉ để nhìn (01_GDD mục 11).
+ *Xong khi:* mọi màn Khu 1 và màn hình chính có xe bay ngang nền khoảng mỗi 6–15 giây, xe không bay trước lớp mặt đất và không che vật giải đố; có ít nhất 2 biển neon nhấp nháy mỗi màn; dùng pool tạo sẵn, không `Instantiate` khi chơi, GC Alloc 0 B; không ảnh hưởng echo (lệch 0 px) và chạy đúng cả khi tạm dừng (dừng theo) và khi đặt lại lượt (không reset, chạy tiếp); thông số trong ScriptableObject.
 
 **Kiểm tra Mốc 2:** một bản build Windows chơi được Khu 1 từ menu đến hết màn 1-5, có hình ảnh, âm thanh, lưu game. Đây là bản có thể đem đi demo nếu cần.
 
 ## M3 — Nội dung: Khu 2 và Khu 3
 
 - [ ] **3.1 MovingPlatform và LaserBarrier**
-- [ ] **3.2 Drone tuần tra** — state machine Patrol / Chase, `TargetSelector` chọn người chơi hoặc echo gần nhất.
-- [ ] **3.3 Tháp canh** ⭐
+- [ ] **3.2 Kẻ địch tuần tra** — `EnemyBrain` (state machine theo tick, `IResettable`), `TargetSelector` chọn Wren hoặc echo gần nhất. Drone (Patrol / Chase, lao vào) và Cop (đi tuần, thấy mục tiêu cùng tầng thì dừng bắn `enemy-shoot`). Đạn dùng pool, layer `Hazard`; echo trúng đạn thì tan biến.
+- [ ] **3.3 Tháp canh và Egg turret** — tháp canh bắn theo chu kỳ (`turret`, `shot`); egg turret xoay theo mục tiêu gần nhất, bắn loạt (WC2). Tháp canh không còn ⭐ vì xuất hiện từ 2-2 (06 mục 2); egg turret ⭐.
+- [ ] **3.3b Patrol Cruiser** ⭐ — `v-police` bay theo làn cố định, thả đạn xuống theo nhịp khi có mục tiêu bên dưới (ra mắt 3-3).
 - [ ] **3.4 Tilemap Khu 2** — Warped City 2.
 - [ ] **3.5 Thiết kế màn 2-1 đến 2-7** (2-6 Drift là ⭐; 2-2 và 2-5 là màn thêm 31/10/2026). Dựng bằng `LevelGrayboxBuilder` (thêm `SkylineBlueprints`).
 - [ ] **3.6 Phong cách Khu 3** — cùng tileset, đổi ánh sáng và màu bằng Volume.

@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.2 — 22/10/2026
+> Phiên bản: v0.3 — 06/11/2026 (sau chơi thử Khu 1, task 2.16)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -68,6 +68,7 @@ Quan sát màn chơi
 ### 4.5 Tương tác vật lý
 - Tiếng vọng kích hoạt bệ áp lực, nút, cần gạt giống như Wren.
 - Tiếng vọng **rắn từ phía trên** (chốt ở task 1.13): Wren đứng được lên đầu tiếng vọng và được chở theo khi nó di chuyển, nhưng đi xuyên qua nó từ hai bên và từ dưới lên. Wren không đẩy được tiếng vọng, nên đứng lên đầu không làm nó lệch đường.
+- Đầu tiếng vọng chỉ rắn khi tiếng vọng **đang đứng trên mặt đất** (chốt 06/11/2026 sau chơi thử 2.16). Khi nó nhảy hoặc rơi, Wren và tiếng vọng khác rơi xuyên qua. Nhờ vậy không thể nhảy tiếp từ đầu một tiếng vọng đang nhảy để lên cao gấp đôi (cách lách 1-4 bằng 1 tiếng vọng).
 - Chồng tiếng vọng (một tiếng vọng đứng trên đầu tiếng vọng cũ hơn, Wren leo lên cả hai) được dạy ở màn 1-4.
 - Tiếng vọng chỉ đứng được lên đầu tiếng vọng **cũ hơn** nó (những tiếng vọng đã có khi Wren chơi lượt đó), nên luôn lặp lại đúng việc Wren đã làm, kể cả khi Wren từng đứng lên tiếng vọng khác.
 - Các tiếng vọng không va chạm với nhau, để giảm rủi ro lệch đồng bộ.
@@ -121,14 +122,23 @@ Một vật nhận tín hiệu có thể nghe nhiều nguồn với logic **AND 
 
 ## 7. Kẻ địch và nguy hiểm
 
-Không có tấn công. Người chơi chỉ né tránh hoặc lợi dụng.
+Wren **không tấn công**, chỉ né, dụ hoặc lợi dụng. Kẻ địch thì **có tấn công** tuỳ loại (lao vào, bắn đạn), chạm vào hoặc trúng đạn là chết (Wren) hoặc tan biến (tiếng vọng). Quyết định 06/11/2026: chỉ giải đố thì nhàm, kẻ địch làm màn sống động hơn.
 
-| Loại | Hành vi | Ghi chú |
-|---|---|---|
-| Drone tuần tra | Bay theo đường định sẵn; phát hiện mục tiêu thì lao tới | Sprite `drone` (Warped City) |
-| Cop tuần tra | Đi qua lại trên mặt đất, chạm là chết | Sprite `cop` (Warped City 2) |
-| Tháp canh | Bắn theo chu kỳ hoặc khi thấy mục tiêu | Sprite `turret` (WC) hoặc `egg turret` (WC2) |
-| Gai / vực | Chết ngay khi chạm | Từ tileset |
+Để giữ trụ cột 2 (tư duy, không phản xạ) và để tiếng vọng không lệch:
+- Mọi kẻ địch chạy theo **tick** như phần còn lại của màn, có nhịp cố định đọc được (bắn mỗi N giây, đi một đoạn rồi quay lại), và **đặt lại về trạng thái đầu** mỗi lượt.
+- Kẻ địch nhắm vào **mục tiêu gần nhất**, dù là Wren hay tiếng vọng, nên tiếng vọng là mồi nhử (mục 4.5).
+- Mỗi màn Khu 2–3 giới thiệu **tối đa một** thứ mới (kẻ địch hoặc cơ chế), để không màn nào lặp lại màn trước; màn cuối khu mới ghép lại. Phân bổ ở 06_Levels.
+
+| Loại | Hành vi | Tấn công | Sprite |
+|---|---|---|---|
+| Tháp canh | Đứng yên, bắn theo chu kỳ cố định | Đạn bay thẳng | `turret` (WC), đạn `shot` / `shot-hit` |
+| Drone tuần tra | Bay theo đường định sẵn; thấy mục tiêu trong tầm thì lao tới | Lao vào | `drone` (WC) |
+| Cop tuần tra | Đi qua lại trên mặt đất; thấy mục tiêu cùng tầng thì dừng lại bắn | Chạm + đạn | `cop` (WC2), đạn `enemy-shoot` |
+| Egg turret | Xoay theo mục tiêu gần nhất, bắn loạt ngắn | Đạn ngắm | `egg turret` (WC2) |
+| Patrol Cruiser | Xe cảnh sát bay theo một làn cố định, thả đạn xuống theo nhịp khi có mục tiêu bên dưới | Đạn rơi | `v-police` (WC) |
+| Gai / vực | Chết ngay khi chạm | — | Sprite tự vẽ / tileset |
+
+Kẻ địch bị phá (ví dụ đi vào laser) dùng hiệu ứng `enemy-explosion` / `Explosion`. Các sprite chó robot, cua máy, robot bay trắng trong video demo của Ansimuz **không có** trong Warped City 1 và 2 đang dùng; muốn dùng thì phải mua gói đầy đủ và kiểm tra giấy phép trước (05_Assets).
 
 ## 8. Cấu trúc game
 
@@ -151,12 +161,13 @@ Chi tiết từng màn ở 06_Levels.md.
 
 ## 10. Giao diện
 
-- **HUD:** biểu tượng số tiếng vọng hiện có / tối đa (góc trên trái, mỗi ô một viên kim cương; khi đã đầy, ô của tiếng vọng cũ nhất nhấp nháy vì lượt này kết thúc sẽ thay nó); thanh thời gian lượt (giữa phía trên, chuyển đỏ và nhấp nháy ở 10 giây cuối); tên màn (hiện khi vào màn rồi mờ dần, không hiện lại khi đặt lại lượt). Màn không có tiếng vọng (1-1) không hiện ô tiếng vọng và thanh thời gian.
+- **HUD:** biểu tượng số tiếng vọng hiện có / tối đa (góc trên trái, mỗi ô một viên kim cương; khi đã đầy, ô của tiếng vọng cũ nhất nhấp nháy vì lượt này kết thúc sẽ thay nó); thanh thời gian lượt (giữa phía trên, chuyển đỏ và nhấp nháy ở 10 giây cuối); tên màn (hiện khi vào màn rồi mờ dần, không hiện lại khi đặt lại lượt). Màn không có tiếng vọng (1-1) không hiện ô tiếng vọng và thanh thời gian. Góc dưới phải có dòng nhắc phím `F END RUN   Q UNDO ECHO   R RESTART` (ẩn ở màn không có tiếng vọng), thêm sau chơi thử 2.16.
 - **Hộp thoại:** khung ở đáy màn hình, tên người nói (màu riêng), chân dung nhỏ nếu có (ARC: mặt trên màn hình), tối đa 3 dòng chữ chạy từng chữ kèm tiếng "blip"; bấm một lần hiện hết dòng, bấm nữa sang dòng sau. Khi hộp mở, cả màn tạm dừng (Wren, tiếng vọng, thời gian lượt). Gần terminal hiện phím **E**; terminal chưa đọc thì màn hình nhấp nháy.
 - **Nhật ký (Memory Fragments):** phím J mở; cả màn tạm dừng như hộp thoại. Danh sách mọi trang (đã nhặt hiện tên, chưa nhặt hiện `? ? ?`), số trang đã nhặt / tổng, trang đang chọn hiện tiêu đề, màn tìm thấy và nội dung. Nhặt một mảnh thì góc trên phải hiện thông báo "MEMORY FRAGMENT" + tên trang vài giây. Menu chính và menu tạm dừng (2.13) cũng mở được nhật ký.
-- **Màn hình chính:** nền Undercity 3 lớp trôi chậm, tên game, câu tagline; New Game / Continue, Levels, Journal, Settings, Quit. Nhạc Khu 1 bắt đầu từ đây và chạy liền vào màn.
+- **Màn hình chính:** nền Undercity 3 lớp trôi chậm, tên game, câu tagline; New Game / Continue, Levels, Journal, Settings, Controls, Quit. Nhạc Khu 1 bắt đầu từ đây và chạy liền vào màn.
 - **Chọn màn:** danh sách màn (đã qua: `CLEAR`; chưa mở: `? ? ?` `LOCKED`), bên phải: khu, tên màn, kỷ lục tiếng vọng / par, Memory Fragment của màn đã nhặt chưa.
-- **Menu tạm dừng** (Esc): Resume, Journal, Settings, Main Menu; cả màn đứng yên như khi mở hộp thoại. Không có nút chơi lại (phím R).
+- **Controls** (2.16): bảng liệt kê mọi phím và tác dụng (di chuyển, nhảy, E, F, Q, R, J / Tab, Esc), mở từ màn hình chính và menu tạm dừng; Esc hoặc BACK để đóng.
+- **Menu tạm dừng** (Esc): Resume, Journal, Settings, Controls, Main Menu; cả màn đứng yên như khi mở hộp thoại. Không có nút chơi lại (phím R).
 - **Cài đặt:** Music và Sound (10 nấc, 100% = mix gốc), Fullscreen bật / tắt (tắt = cửa sổ bội số nguyên của 384 × 216). Dùng chung cho màn hình chính và menu tạm dừng.
 - Menu dùng được bằng chuột, bàn phím, tay cầm; rê chuột lên dòng nào là chọn dòng đó; có tiếng tick khi chọn, tiếng xác nhận, tiếng quay lại, tiếng báo khi chọn màn bị khoá.
 - **Credits:** làm ở M4.
@@ -170,6 +181,7 @@ Chi tiết từng màn ở 06_Levels.md.
 - Cinemachine: camera mượt, screen shake nhẹ khi chết.
 - Âm nhạc: nhạc nền theo khu vực. **Đề xuất:** nhạc thêm một lớp nhạc cụ cho mỗi tiếng vọng đang tồn tại.
 - Âm thanh: bước chân, nhảy, tiếp đất, kích hoạt nút, cửa, tạo/tan tiếng vọng, terminal.
+- **Thế giới sống** (task 2.17): thỉnh thoảng một xe bay (`v-red`, `v-truck`, `v-yellow`) chạy ngang lớp nền xa, biển neon nhấp nháy, đèn giao thông đổi màu, để thành phố trông vẫn đang hoạt động. Chỉ để nhìn, không ảnh hưởng gameplay và không cần lặp lại giống nhau giữa các lượt.
 
 ## 12. Phạm vi
 
@@ -177,7 +189,7 @@ Chi tiết từng màn ở 06_Levels.md.
 
 **Ngoài phạm vi (không làm):**
 - Tua ngược thời gian tự do
-- Chiến đấu, vũ khí, máu
+- Wren chiến đấu, vũ khí, máu (kẻ địch thì có tấn công, mục 7)
 - Nhiều kết thúc
 - Trình tạo màn cho người chơi
 - Multiplayer, mobile

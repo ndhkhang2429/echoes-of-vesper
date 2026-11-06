@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 31/10/2026
+> Lần cập nhật gần nhất: 06/11/2026
 
 ---
 
@@ -43,12 +43,13 @@
 - Task 2.13 Save và menu (30/10/2026)
 - Task 2.14 Màn hình kết quả (31/10/2026)
 - Task 2.15 Thiết kế màn 1-1 đến 1-5 (31/10/2026)
+- Task 2.16 Chơi thử Khu 1 (06/11/2026)
 
 **Đang làm**
-M2 task 2.16 Chơi thử Khu 1.
+M2 task 2.17 Thế giới sống Khu 1.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.16 Chơi thử Khu 1 (ít nhất 2 người, không gợi ý; sửa bố cục bằng builder, chốt xong mới trang trí 1-1, 1-3, 1-4, 1-5).
+1. M2 task 2.17 Thế giới sống Khu 1 (xe bay ngang nền, neon nhấp nháy, đèn giao thông).
 2. Kiểm tra Mốc 2: bản build Windows chơi Khu 1 từ menu tới hết 1-5.
 
 ## 3. Các mốc
@@ -60,11 +61,11 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 | M0 — Chuẩn bị | Tài liệu, project, asset, Git | 5% | Xong |
 | M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Xong |
 | M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Đang làm |
-| M3 — Nội dung | Khu 2 và Khu 3, kẻ địch, toàn bộ cốt truyện | 30% | Chưa |
+| M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | Chưa |
 | M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Chưa |
 | M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
 
-**Quy tắc cắt giảm:** nếu chậm hơn kế hoạch sau M2, cắt theo thứ tự: màn 2-4 → màn 3-2 → nhạc phân lớp → tháp canh. Không cắt màn kết.
+**Quy tắc cắt giảm:** nếu chậm hơn kế hoạch sau M2, cắt theo thứ tự: màn 2-4 → màn 3-2 → nhạc phân lớp → Patrol Cruiser → egg turret. Không cắt màn kết.
 
 ## 4. Definition of Done
 
@@ -219,10 +220,31 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 31/10/2026 | 1-4 "Two Hands" thành màn **chồng 2 echo** (gờ 8 ô, cần gạt trước cửa A, bệ ở chân gờ giữ cửa B); 1-5 cửa D dời xa cửa C (còn khoảng 0.6 s dư trong cửa sổ 3 s) | Chơi thử thấy Khu 1 dễ; chồng echo có trong GDD 4.5 nhưng chưa màn nào dạy. 1-1 đến 1-3 giữ dễ vì là màn dạy luật |
 | 31/10/2026 | Memory Fragment Khu 1 đặt ở chỗ phải dùng cơ chế khác đường chính (1-3: echo trên thùng; 1-5: echo trên nút) hoặc phải quay lại (1-1, 1-2, 1-4) | Thử thách phụ cho người chơi giỏi, không chặn người mới |
 | 02/11/2026 | Trang trí 1-1, 1-3, 1-4, 1-5 (Decor, đèn neon, chữ 19:47) làm ở cuối 2.16, sau khi chốt bố cục theo chơi thử; trong lúc chơi thử vẫn sửa bố cục bằng `LevelGrayboxBuilder` | Trang trí chưa được làm ở 2.15; nếu trang trí trước thì mỗi lần sửa bố cục phải sửa tay hoặc mất trang trí. Trang trí một lần trên bố cục đã chốt |
+| 03/11/2026 | Log chơi thử `PlaytestLog` ghi CSV mỗi màn, chỉ ở Editor / Development build | Biết chính xác chỗ chết, số lượt, F / Q / R thay vì chỉ nhớ; bản phát hành không ghi gì |
+| 03/11/2026 | Dạy phím Q, R, di chuyển, Esc bằng dòng thoại ARC + dòng nhắc phím `F END RUN   Q UNDO ECHO   R RESTART` trên HUD (ẩn ở 1-1) | Người làm chọn (thẻ quyết định); thoại hợp cốt truyện, HUD nhắc lúc cần. Là tính năng nhỏ ngoài GDD, đã thêm vào GDD mục 10 |
+| 06/11/2026 | **Đầu echo chỉ rắn khi echo đang đứng trên mặt đất** (`EchoPlatformRules._solidOnlyWhenGrounded`, áp cho cả Wren và echo) | Chơi thử: 1-4 qua với 1 echo (par 2) bằng cách nhảy tiếp từ đầu echo đang nhảy (với tới 9.9 ô > 2 echo chồng 9.25). Nâng gờ không sửa được; chồng echo đứng yên vẫn chạy. GDD 4.5 đã sửa |
+| 06/11/2026 | 1-2 bỏ gai | Chơi thử: kẹt 6 phút, chết 20 lần ở gai, phần lớn ở lượt có echo. Màn dạy echo chỉ dạy một ý; gai đã dạy ở 1-1 |
+| 06/11/2026 | Màn **Controls** (bảng 8 dòng phím) ở menu chính và menu tạm dừng, thêm bằng menu vá `Add Controls Screen` thay vì dựng lại prefab | Người chơi muốn bảng phím; vá prefab giữ override trong LevelRig (`_journal`) |
+| 06/11/2026 | Dừng chơi thử ở **1 buổi** (1 người); "Xong khi" của 2.16 đổi thành 1 người | Người làm chọn (thẻ quyết định): buổi 1 đã chỉ ra đủ chỗ kẹt và nhận xét hình ảnh; chưa tìm được người chơi mới. Chơi thử với người ngoài dời sang 4.5 |
+| 06/11/2026 | Vật giải đố và mặt đất có sprite pixel tự vẽ (con `Visual` + `PixelSpriteFit`, gắn bằng `Apply Puzzle Sprites`); Rule Tile mặt đất dùng `spr_ground_top` viền xanh lơ + `spr_ground_body` gạch; Global Light 0.55 → 0.7 | Chơi thử: tối, mặt đất lẫn nền, vật giải đố là khối vuông đơn điệu. Giữ collider và logic ở gốc nên câu đố và desync không đổi |
+| 06/11/2026 | Kẻ địch **có tấn công** tuỳ loại (lao vào, bắn đạn); Wren vẫn không tấn công. Mọi kẻ địch chạy theo tick, nhịp cố định, reset mỗi lượt, nhắm mục tiêu gần nhất (Wren hoặc echo) | Người làm thấy chỉ giải đố thì nhàm. Giữ tất định để echo không lệch và giữ trụ cột "tư duy, không phản xạ". GDD mục 7 và 12 đã sửa |
+| 06/11/2026 | Mỗi màn Khu 2–3 giới thiệu tối đa một thứ mới; bảng phân bổ kẻ địch ở 06 mục 2 (tháp canh 2-2, drone 2-4, cop 2-5, egg turret 3-2, Patrol Cruiser 3-3) | Người làm muốn mỗi màn khác nhau, không lặp như M1 |
+| 06/11/2026 | Xe bay: `v-red`, `v-truck`, `v-yellow` chỉ bay ngang nền (task 2.17); `v-police` là kẻ địch Patrol Cruiser (bay theo làn, thả đạn theo nhịp) | Người làm để Claude quyết; một xe làm kẻ địch cho thế giới liền mạch, ba xe còn lại làm thành phố "còn sống" |
+| 06/11/2026 | Thêm task **2.17 Thế giới sống Khu 1** trước Kiểm tra Mốc 2 | Bản demo Khu 1 bớt tĩnh; code nền (xe bay, neon nhấp nháy) dùng lại cho Khu 2–3 |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 06/11/2026
+- Làm được: phân tích buổi chơi thử 1 (log CSV + nhận xét, 06 mục 3). Sửa: 1-2 bỏ gai; luật đầu echo chỉ rắn khi echo đứng đất (chặn cách lách 1-4, chơi lại ok); màn Controls ở menu chính và tạm dừng. Hình ảnh: sprite pixel cho gai, cửa, bệ, cần gạt, nút, cổng; mặt đất viền xanh lơ; Global Light 0.7; đèn neon và chữ 19:47 bằng `Add Undercity Lights And Wall Text`; người làm tự vẽ Decor 1-1, 1-3, 1-4, 1-5. Xong task 2.16.
+- Vấn đề gặp phải: một số ô mặt tiền bị vẽ lên Ground (rắn): 1-1 khối 3 × 4 ở chỗ xuất phát, 1-4 hai ô đè lên ô bệ, 1-5 khối 2 × 2. Sửa bằng `DecorTileMover` (chuyển sang Decor).
+- Quyết định mới: xem mục 5 (luật echo đứng đất, bỏ gai 1-2, Controls, 1 buổi chơi thử, sprite tự vẽ, kẻ địch có tấn công, phân bổ kẻ địch, xe bay, task 2.17).
+- Buổi sau: task 2.17 Thế giới sống Khu 1.
+
+### 03/11/2026
+- Làm được: `PlaytestLog` (CSV mỗi màn), bảng kết quả ẩn dòng echo ở màn 0 echo (đóng #10), thoại dạy phím + dòng nhắc phím trên HUD, bản build Windows Development `Builds/Playtest_1`. Buổi chơi thử 1: khoảng 21 phút, 5/5 fragment.
+- Buổi sau: phân tích log và sửa.
+
 ### 02/11/2026
 - Làm được: kiểm tra task 2.15 trên GitHub. Code, 4 scene mới, Scene List, `LevelCatalog` (5 màn), 12 `DLG_1-0N` đủ. Thiếu: Docs 01, 02, 03, 04, 08 của 2.15 chưa được chép vào repo (commit Docs chỉ có 06, 07) → bổ sung cùng Docs đầu 2.16. Tilemap Decor của 1-1, 1-3, 1-4, 1-5 trống, chưa có đèn neon, chưa có chữ 19:47 → dời trang trí sang cuối 2.16. Bắt đầu task 2.16 Chơi thử Khu 1.
 - Quyết định mới: xem mục 5 (trang trí sau chơi thử).
@@ -426,6 +448,8 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 7 | Chưa có prefab `LevelRig` (LevelManager + camera + cổng thoát) theo 04 mục 6; `ExitGate` trong scene phải tự gán `LevelManager`. Làm khi dựng màn 1-2 thật | Thấp | Đã sửa 25/10/2026 (prefab `LevelRig`, chứa cả Wren và ExitGate) |
 | 8 | Bệ `EchoPlatform` đi theo vị trí dự đoán của echo; tick echo va vào tường / đáp đất, bệ lệch 1 tick rồi bắt kịp (Wren đang đứng trên có thể rung nhẹ). Chưa thử Wren bị kẹp giữa echo đang nhảy lên và trần. Xem lại khi có level thật | Thấp | Mở |
 | 9 | Màn 1-2 chỉ rộng 1 màn hình, camera đứng yên nên parallax mới thử bằng cách kéo camera tay. Kiểm tra lại khi Cinemachine theo Wren (task 2.3) | Thấp | Mở | Đã sửa 27/10/2026 (task 2.3: Level_1-2 rộng 33 ô, camera theo Wren, parallax trôi đúng)
-| 10 | Bảng kết quả màn 1-1 (0 echo) vẫn hiện `ECHOES USED 0 / PAR 0 ON PAR` và `BEST 0`; có thể ẩn hai dòng này khi màn không có echo | Thấp | Mở |
+| 10 | Bảng kết quả màn 1-1 (0 echo) vẫn hiện `ECHOES USED 0 / PAR 0 ON PAR` và `BEST 0`; có thể ẩn hai dòng này khi màn không có echo | Thấp | Đã sửa 03/11/2026 (task 2.16: `ResultsView.ShowEchoLines`) |
 | 11 | Menu chọn màn dựng sẵn 14 dòng (`MainMenuSceneBuilder.LevelRowCount`); game giờ có 18 màn. Đổi thành 18 và dựng lại MainMenu khi catalog vượt 14 màn (M3) | Trung bình | Mở |
+| 12 | Luật đầu echo chỉ rắn khi đứng đất (2.16) mới được chơi lại bằng tay; chưa chạy `DesyncTestRunner` đo 0 px và Profiler GC với luật mới | Thấp | Mở |
+| 13 | Chó robot, cua máy, robot bay trắng (video demo Ansimuz) không có trong Warped City 1 và 2. Nếu muốn dùng: mua gói đầy đủ, kiểm tra giấy phép, thêm vào 05 | Thấp | Mở |
 
