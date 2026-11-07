@@ -88,6 +88,7 @@ namespace EchoGame.Gameplay.Puzzle
 
             _startsActive = _logic.EvaluateStart(CountActiveSources(), _sources.Length);
             IsActive = _startsActive;
+            OnRunStart();
             ApplyState(IsActive);
         }
 
@@ -95,7 +96,16 @@ namespace EchoGame.Gameplay.Puzzle
         public void RestoreState()
         {
             IsActive = _startsActive;
+            OnRunStart();
             ApplyState(IsActive);
+        }
+
+        /// <summary>
+        /// Called at level load and at the start of every run, right before ApplyState.
+        /// Override to put back state of your own (e.g. a moving platform returns to its first stop).
+        /// </summary>
+        protected virtual void OnRunStart()
+        {
         }
 
         /// <summary>Makes the object match the new state (open the door, start the platform...).</summary>
