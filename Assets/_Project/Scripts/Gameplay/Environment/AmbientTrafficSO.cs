@@ -43,8 +43,8 @@ namespace EchoGame.Gameplay.Environment
             [SerializeField, Range(0.1f, 1f)] private float _scale = 0.5f;
             [Tooltip("Colour multiplier. Far lanes darker, closer to the sky colour.")]
             [SerializeField] private Color _tint = Color.white;
-            [Tooltip("Parallax: how much of the camera movement the lane copies. Keep it close to BG_Mid (0.7): a much higher value makes cars look faster or frozen against the buildings while the camera moves.")]
-            [SerializeField, Range(0f, 1f)] private float _follow = 0.7f;
+            [Tooltip("How much of the camera movement the lane copies. 1 = glued to the camera: the car keeps the same speed on screen whether the camera moves or not (chosen 07/11/2026). Lower values give parallax but make cars look faster or frozen while the camera moves.")]
+            [SerializeField, Range(0f, 1f)] private float _follow = 1f;
             [Tooltip("Order in Layer. Must stay between BG_Far (-30) and BG_Mid / Decor (-20), so cars are always behind the level.")]
             [SerializeField] private int _sortingOrder = -25;
             [Tooltip("Speed in game pixels per second (x = min, y = max).")]
