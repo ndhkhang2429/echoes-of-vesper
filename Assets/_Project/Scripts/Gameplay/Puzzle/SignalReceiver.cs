@@ -19,6 +19,9 @@ namespace EchoGame.Gameplay.Puzzle
         [SerializeField] private ActivationLogicSO _logic;
 
         private bool _startsActive;
+        // False while the GameObject has never been active (switched off in the scene): Awake has not run,
+        // so the subclass is not set up and resetting it would throw. The level's reset skips it (task 3.2).
+        private bool _isAwake;
 
         /// <summary>True while the receiver is switched on (e.g. a door is open).</summary>
         public bool IsActive { get; private set; }
@@ -54,6 +57,8 @@ namespace EchoGame.Gameplay.Puzzle
                     Debug.LogError($"{name}: source {i} is empty. Remove the slot or assign a source.", this);
                 }
             }
+
+            _isAwake = true;
         }
 
         protected virtual void OnEnable()
@@ -81,7 +86,7 @@ namespace EchoGame.Gameplay.Puzzle
         /// <inheritdoc />
         public void CaptureState()
         {
-            if (_logic == null)
+            if (_logic == null || !_isAwake)
             {
                 return;
             }
@@ -95,6 +100,11 @@ namespace EchoGame.Gameplay.Puzzle
         /// <summary>Back to the starting state, without waiting for any source.</summary>
         public void RestoreState()
         {
+            if (!_isAwake)
+            {
+                return;
+            }
+
             IsActive = _startsActive;
             OnRunStart();
             ApplyState(IsActive);

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71e1590146c9fcb4ba6350e77ca4c718, type: 3}
+  m_Name: Enemy_Cop
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Enemies.CopSettingsSO
+  _targetLayers:
+    serializedVersion: 2
+    m_Bits: 384
+  _sightBlockers:
+    serializedVersion: 2
+    m_Bits: 64
+  _patrolSpeed: 2
+  _turnPauseSeconds: 0.6
+  _sightRange: 8
+  _rearSightRange: 1.5
+  _floorTolerance: 1
+  _aimSeconds: 0.5
+  _cooldownSeconds: 0.8
+  _bulletSpeed: 10
+  _bulletRange: 14
+  _poolSize: 4

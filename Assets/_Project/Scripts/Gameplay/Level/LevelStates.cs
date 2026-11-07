@@ -31,6 +31,9 @@ namespace EchoGame.Gameplay.Level
 
         public override void Exit()
         {
+            // Anything that moved while waiting (an Always On platform, an enemy on patrol, Wren falling onto the
+            // floor) goes back to its starting state, so run 1 starts exactly like every later run (task 3.2).
+            Manager.ResetLevel();
             Manager.SetGameplayInput(true);
         }
     }

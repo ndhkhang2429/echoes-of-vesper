@@ -82,6 +82,9 @@ namespace EchoGame.Gameplay.Level
         public LevelDataSO LevelData => _levelData;
         public EchoManager Echoes => _echoManager;
 
+        /// <summary>Wren. Enemies read it to pick their target (task 3.2).</summary>
+        public PlayerController Player => _player;
+
         /// <summary>Wren's position right now. The playtest log records it at every run end.</summary>
         public Vector2 PlayerPosition => _player.transform.position;
 

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39b72e3bfd0544045c39749b5d667788, type: 3}
+  m_Name: Cue_EnemyAlert
+  m_EditorClassIdentifier: EchoGame.Core::EchoGame.Core.Audio.AudioCueSO
+  _clips:
+  - {fileID: 8300000, guid: 57681a8be12a4115a1e92679dc6a3295, type: 3}
+  _channel: 0
+  _volume: 0.7
+  _volumeVariation: 0
+  _pitch: 1
+  _pitchVariation: 0
+  _minInterval: 0.08
+  _maxVoices: 3
