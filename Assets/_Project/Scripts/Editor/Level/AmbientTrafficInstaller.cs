@@ -85,10 +85,10 @@ namespace EchoGame.Editor.Level
                 },
                 new[]
                 {
-                    // Between BG_Far (-30) and BG_Mid (-20): passes behind the mid buildings. Follow 1: cars keep
-                    // their speed on screen whatever the camera does (the user's choice, 07/11/2026).
-                    new AmbientTrafficSO.Lane("Far", 1f, 0.375f, new Color(0.42f, 0.42f, 0.58f, 1f), 1f, -27, new Vector2(24f, 36f)),
-                    new AmbientTrafficSO.Lane("Near", 1f, 0.5f, new Color(0.68f, 0.68f, 0.82f, 1f), 1f, -23, new Vector2(40f, 64f)),
+                    // Between BG_Far (-30) and BG_Mid (-20): passes behind the mid buildings. Follow 0: cars fly in
+                    // the world at a fixed speed against the Decor facades, whatever the camera does (07/11/2026).
+                    new AmbientTrafficSO.Lane("Far", 1f, 0.375f, new Color(0.42f, 0.42f, 0.58f, 1f), 0f, -27, new Vector2(24f, 36f)),
+                    new AmbientTrafficSO.Lane("Near", 1f, 0.5f, new Color(0.68f, 0.68f, 0.82f, 1f), 0f, -23, new Vector2(40f, 64f)),
                 });
             AssetDatabase.CreateAsset(config, ConfigPath);
             AssetDatabase.SaveAssets();
