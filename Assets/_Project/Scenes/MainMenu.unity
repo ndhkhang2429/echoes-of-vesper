@@ -14601,7 +14601,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea5fea4116cc43a2a3fb66717c2ea99e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: EchoGame.UI::EchoGame.UI.Menu.MenuTraffic
-  _config: {fileID: 0}
+  _config: {fileID: 11400000, guid: 9ba3d9aed7561514c83a27438d6e1b77, type: 2}
   _area: {fileID: 1631058648}
 --- !u!1 &1639250120
 GameObject:

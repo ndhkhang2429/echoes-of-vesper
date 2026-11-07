@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f17af4413674710bb30f6536c8ceba1, type: 3}
+  m_Name: NeonFlicker_Undercity
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Environment.NeonFlickerSO
+  _calmRange: {x: 2, y: 9}
+  _blinksRange: {x: 1, y: 4}
+  _blinkRange: {x: 0.04, y: 0.12}
+  _offBrightness: 0.3
+  _framesPerSecond: 6
