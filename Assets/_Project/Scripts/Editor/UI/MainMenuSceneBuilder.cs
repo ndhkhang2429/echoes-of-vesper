@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using EchoGame.Core.Audio;
 using EchoGame.Core.Events;
+using EchoGame.Gameplay.Environment;
 using EchoGame.Gameplay.Input;
 using EchoGame.Gameplay.Level;
 using EchoGame.Gameplay.Narrative;
@@ -151,7 +152,7 @@ namespace EchoGame.Editor.UI
             ControlsScreenBuilder.Wire(presenter, controlsRow, controls);
         }
 
-        // Sky colour, then the three Undercity layers tiled sideways and drifting at different speeds.
+        // Sky colour, then the three Undercity layers tiled sideways and drifting at different speeds, with flying cars.
         private static void BuildBackdrop(GameObject root, RectTransform frame)
         {
             RectTransform backdrop = CreateStretch("Backdrop", frame, 0f, 0f, 0f, 0f);
@@ -161,6 +162,13 @@ namespace EchoGame.Editor.UI
             AddLayer(backdrop, "Far", "skyline-a.png", new Color32(150, 150, 190, 255), 0f, 2f, layers);
             AddLayer(backdrop, "Mid", "buildings-bg.png", new Color32(110, 110, 160, 255), 0f, 5f, layers);
             AddLayer(backdrop, "Near", "near-buildings-bg.png", new Color32(70, 70, 105, 255), 0f, 10f, layers);
+            AmbientTrafficSO traffic = EchoGame.Editor.Level.AmbientTrafficInstaller.LoadOrCreateConfig(null);
+            if (traffic != null)
+            {
+                // Flying cars between the Far and Mid layers (task 2.17).
+                EchoGame.Editor.Level.AmbientTrafficInstaller.AddMenuTraffic(backdrop, traffic);
+            }
+
             CreateImage(CreateStretch("Shade", backdrop, 0f, 0f, 0f, 0f), ShadeColor);
 
             var drift = root.AddComponent<MenuBackdrop>();
