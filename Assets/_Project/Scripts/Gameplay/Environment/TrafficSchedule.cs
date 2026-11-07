@@ -20,9 +20,15 @@ namespace EchoGame.Gameplay.Environment
     /// </summary>
     public sealed class TrafficSchedule
     {
+        // Two cars in a row are at least this far apart in height (fraction of the view), so the sky
+        // does not look like one fixed lane. Re-rolled a few times, never looped forever.
+        public const float MinHeightGap = 0.15f;
+        private const int HeightRolls = 6;
+
         private readonly AmbientTrafficSO _config;
         private readonly System.Random _random;
         private float _timer;
+        private float _lastHeight = -1f;
 
         public TrafficSchedule(AmbientTrafficSO config, int seed)
         {
@@ -59,8 +65,20 @@ namespace EchoGame.Gameplay.Environment
             spawn.LaneIndex = PickLane();
             spawn.MovingRight = _random.NextDouble() < 0.5;
             spawn.SpeedPixels = Range(_config.GetLane(spawn.LaneIndex).SpeedRange);
-            spawn.Height = Range(_config.HeightRange);
+            spawn.Height = RollHeight();
             return true;
+        }
+
+        private float RollHeight()
+        {
+            float height = Range(_config.HeightRange);
+            for (int i = 1; i < HeightRolls && _lastHeight >= 0f && System.Math.Abs(height - _lastHeight) < MinHeightGap; i++)
+            {
+                height = Range(_config.HeightRange);
+            }
+
+            _lastHeight = height;
+            return height;
         }
 
         private int PickVehicle()

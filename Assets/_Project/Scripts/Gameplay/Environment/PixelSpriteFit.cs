@@ -26,9 +26,21 @@ namespace EchoGame.Gameplay.Environment
         }
 
 #if UNITY_EDITOR
+        // Unity forbids changing SpriteRenderer.size inside OnValidate (it prints "SendMessage cannot be
+        // called during ... OnValidate"), so the fit runs right after, once the Editor is idle.
         private void OnValidate()
         {
-            Fit();
+            UnityEditor.EditorApplication.delayCall -= DelayedFit;
+            UnityEditor.EditorApplication.delayCall += DelayedFit;
+        }
+
+        private void DelayedFit()
+        {
+            // The object may have been deleted or the prefab closed in the meantime.
+            if (this != null)
+            {
+                Fit();
+            }
         }
 
         // Edit mode only: follow scale changes made in the Scene view or Inspector.

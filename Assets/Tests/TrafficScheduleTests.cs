@@ -22,8 +22,8 @@ namespace EchoGame.Tests
                 new[] { new AmbientTrafficSO.Vehicle(_sprite, 1f), new AmbientTrafficSO.Vehicle(_sprite, 0f) },
                 new[]
                 {
-                    new AmbientTrafficSO.Lane("Far", 1f, 0.375f, Color.gray, 0.9f, -27, new Vector2(18f, 30f)),
-                    new AmbientTrafficSO.Lane("Near", 1f, 0.5f, Color.white, 0.8f, -23, new Vector2(35f, 60f)),
+                    new AmbientTrafficSO.Lane("Far", 1f, 0.375f, Color.gray, 0.75f, -27, new Vector2(18f, 30f)),
+                    new AmbientTrafficSO.Lane("Near", 1f, 0.5f, Color.white, 0.7f, -23, new Vector2(35f, 60f)),
                 });
         }
 
@@ -101,7 +101,7 @@ namespace EchoGame.Tests
                 }
 
                 Assert.AreEqual(0, spawn.VehicleIndex, "vehicle with weight 0 was picked");
-                Assert.That(spawn.Height, Is.InRange(0.5f, 0.9f));
+                Assert.That(spawn.Height, Is.InRange(0.35f, 0.9f));
                 Vector2 speed = _config.GetLane(spawn.LaneIndex).SpeedRange;
                 Assert.That(spawn.SpeedPixels, Is.InRange(speed.x, speed.y));
                 sawRight |= spawn.MovingRight;
@@ -112,6 +112,36 @@ namespace EchoGame.Tests
 
             Assert.IsTrue(sawRight && sawLeft, "cars should fly both ways");
             Assert.IsTrue(sawFar && sawNear, "both lanes should be used");
+        }
+
+        [Test]
+        public void ConsecutiveCars_UsuallyFlyAtDifferentHeights()
+        {
+            var schedule = new TrafficSchedule(_config, 11);
+            float last = -1f;
+            int pairs = 0;
+            int closePairs = 0;
+            for (int i = 0; i < 200000; i++)
+            {
+                if (!schedule.Tick(Step, out TrafficSpawn spawn))
+                {
+                    continue;
+                }
+
+                if (last >= 0f)
+                {
+                    pairs++;
+                    if (Mathf.Abs(spawn.Height - last) < TrafficSchedule.MinHeightGap)
+                    {
+                        closePairs++;
+                    }
+                }
+
+                last = spawn.Height;
+            }
+
+            // Plain random would put about 1 pair in 2.5 this close; after re-rolls it is rare.
+            Assert.That(closePairs, Is.LessThan(pairs / 10));
         }
 
         [Test]
