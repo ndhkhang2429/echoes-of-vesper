@@ -47,13 +47,14 @@
 - Task 2.17 Thế giới sống Khu 1 (07/11/2026)
 - Kiểm tra Mốc 2: bản build Windows Release Khu 1 chơi trọn vẹn từ menu đến 1-5 (07/11/2026)
 - Task 3.1 MovingPlatform và LaserBarrier (07/11/2026)
+- Task 3.2 Kẻ địch tuần tra: Drone, Cop (07/11/2026)
 
 **Đang làm**
-M3 task 3.2 Kẻ địch tuần tra.
+M3 task 3.3 Tháp canh và Egg turret.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.2 Kẻ địch tuần tra.
-2. 3.3 Tháp canh và Egg turret.
+1. 3.3 Tháp canh và Egg turret.
+2. 3.3b Patrol Cruiser.
 
 ## 3. Các mốc
 
@@ -250,11 +251,27 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 07/11/2026 | Rào laser: gốc prefab là vùng `Hazard` (trigger 4 px + component `Hazard`), tắt laser = tắt collider; tuỳ chọn `Invert`; prefab dọc và ngang riêng (không xoay) | `HazardSensor` có sẵn xử lý chết / tan biến theo tick, không cần code mới cho Wren / echo; `PixelSpriteFit` không hỗ trợ xoay |
 | 07/11/2026 | Laser vẽ bằng sprite tự vẽ (tia Unlit nhấp nháy + đầu phát 9-slice) + Light 2D đỏ (bản sao `NeonLight`), thay cho LineRenderer ghi ở 05 | Cùng cách với các vật giải đố khác (`Visual` + `PixelSpriteFit`), pixel vuông đúng lưới; không cần thêm Freeform light |
 | 07/11/2026 | Nền di động và laser tạm dùng tiếng bật / tắt của cửa (`SignalAudio`) | Có phản hồi âm thanh ngay (Definition of Done); tiếng riêng có thể làm ở 4.1 Juice |
+| 07/11/2026 | Kẻ địch: lớp cha `EnemyBrain` (máy trạng thái theo tick, order −65, `IResettable`) với hitbox trigger trên layer `Hazard`; lớp con chỉ điền hook (Template Method) | `HazardSensor` có sẵn xử lý chết / tan biến nên không sửa Wren hay echo; −65 = sau reset, trước cảm biến, nên kẻ địch và cảm biến nhìn cùng trạng thái; 3.3 / 3.3b chỉ viết phần riêng |
+| 07/11/2026 | `TargetSelector`: ứng viên theo thứ tự cố định (Wren, rồi echo cũ trước), chỉ ứng viên gần hơn hẳn mới thay; tầm nhìn bằng một linecast trên layer Ground | Bằng khoảng cách luôn ra cùng kết quả nên phát lại tất định; cửa đóng và nền di động chắn tầm nhìn, dùng được trong câu đố |
+| 07/11/2026 | **Drone nổ khi chạm** Wren, echo hoặc tường (tuỳ chọn `Explodes On Contact` trong `Enemy_Drone`, mặc định bật); báo trước bằng nháy đỏ 0.5 s rồi lao thẳng tới chỗ mục tiêu lúc đó | Claude quyết (người làm để "tuỳ bạn"): echo đi trước "tiêu" drone là mồi nhử rõ ràng nhất cho 2-4; lao thẳng có báo trước giữ trụ cột "tư duy, không phản xạ" |
+| 07/11/2026 | Drone dùng 1 frame (`drone-1`) lật theo hướng bay + nhấp nhô hình 2 px (chỉ hình, hitbox đứng yên), thay 4 frame xoay gốc | Người làm thấy drone tự xoay khó hiểu, muốn nhấp nhô như tàu lượn và quay mặt theo hướng bay |
+| 07/11/2026 | **Cop**: đi tuần giữa hai đầu, thấy mục tiêu cùng tầng (lệch ≤ 1 ô) phía trước 8 ô / sau lưng 1.5 ô thì ngắm 0.5 s, bắn 1 viên, nghỉ 0.8 s; chạm cop chết; cop không chết, không trọng lực | Nhịp cố định đọc được; "cùng tầng" cho cách né bằng độ cao; sau lưng 1.5 ô để echo "dụ cop quay đầu" (06) |
+| 07/11/2026 | Đạn cop: pool 4 viên tạo lúc load, không có `FixedUpdate` riêng (cop bước đạn theo thứ tự pool); trúng nhân vật thì giữ 1 tick rồi mất, nên echo chắn được đạn | Không `Instantiate` khi chơi (GC 0 B); thứ tự cố định không phụ thuộc thứ tự Unity gọi script; giữ 1 tick để `HazardSensor` của mục tiêu kịp thấy |
+| 07/11/2026 | Thông số kẻ địch nằm trong SO dùng chung (`Enemy_Drone`, `Enemy_Cop`); tuyến bay / hai đầu tuần tra / hướng đầu là field trên từng con trong scene | Mọi drone (cop) cùng luật nên gom vào SO; tuyến là dữ liệu bố cục từng màn (như điểm dừng của nền) |
+| 07/11/2026 | Rời Ready thì `ResetLevel()` (đặt lại mọi `IResettable` ngay trước tick 0 của lượt 1) | Sửa lỗi tiềm ẩn 3.1: trong lúc màn hiện dần, nền Always On (nay thêm kẻ địch) chạy trước nên lượt 1 khác các lượt sau, echo lượt 1 có thể lệch |
+| 07/11/2026 | `SignalReceiver` bỏ qua Capture / Restore khi object bị tắt sẵn trong scene (chưa `Awake`) | Lỗi gặp ở 3.2: tắt `MovingPlatform` trong Sandbox làm `LevelManager.Start` ném lỗi và dừng lưu trạng thái mọi thứ sau nó (Cop báo NullReferenceException mỗi tick). `ResetRegistry` gom cả object tắt nên mỗi `IResettable` phải tự chịu được |
+| 07/11/2026 | 3 SFX kẻ địch tự tổng hợp (`sfx_enemy_alert_01`, `_shoot_01`, `_explode_01`) | Có phản hồi âm thanh ngay (Definition of Done); có thể thay ở 4.1 / 3.10 |
 | 07/11/2026 | Dòng `Curl error 7 … cloud.unity3d.com` trong `Player.log` được bỏ qua | Đó là dịch vụ Unity Cloud (Analytics / Diagnostics) không kết nối được, không ảnh hưởng game; xem lại ở 5.1 (tắt trong Project Settings → Services nếu muốn log sạch) |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 07/11/2026
+- Làm được: task 3.2 Kẻ địch tuần tra. Nền chung `EnemyBrain` / `EnemyState` / `TargetSelector` / `SightLine` / `EnemyAnimator` / `EnemyAudio` / `OneShotFlipbook`; Drone (Patrol → Windup → Dive → Recover → Return, nổ khi chạm, nhấp nhô) và Cop (Patrol → Aim → Cooldown, đạn pool `EnemyProjectile`); menu `Build Drone Prefab`, `Build Cop Prefab` (prefab `Drone`, `Cop`, `EnemyBullet`, SO `Enemy_Drone`, `Enemy_Cop`, 3 cue); 3 SFX tự tổng hợp. Thử trong Sandbox: drone lao giết Wren, né drone (drone cắm xuống sàn), echo làm mồi drone; cop đi tuần, bắn, không thấy khác tầng, echo chắn đạn, chạm cop chết, quay lại khi bị áp sau lưng. Bước 3 (DesyncTestRunner 4 tình huống, Profiler GC, EditMode test với `TargetSelectorTests` 7) người làm báo xong, không gửi dòng log. Xong task 3.2.
+- Vấn đề gặp phải: drone nổ tại chỗ khi lao (tuyến bay đè lên nền di động Always On của Sandbox; tắt nền khi thử); NullReferenceException mỗi tick ở `EnemyBrain` khi tắt `MovingPlatform` (sửa `SignalReceiver`, xem mục 5); Sandbox quá chật để cảm nhận độ khó, người làm thấy cop khá dễ né (chỉnh ở 3.5).
+- Quyết định mới: xem mục 5 (EnemyBrain + hitbox Hazard, TargetSelector, drone nổ khi chạm, drone nhấp nhô, luật cop, pool đạn, thông số trong SO, reset khi rời Ready, SignalReceiver bỏ qua object tắt, SFX kẻ địch).
+- Buổi sau: M3 task 3.3 Tháp canh và Egg turret.
+
 ### 07/11/2026
 - Làm được: task 3.1 MovingPlatform và LaserBarrier. `PlatformPath` + `MovingPlatform` (2 kiểu chạy, Always On, gizmo đường đi), `LaserBarrier` (Invert, tia Unlit nhấp nháy, đèn Glow đỏ), hook `SignalReceiver.OnRunStart`, menu `Build Moving Platform Prefab` và `Build Laser Barrier Prefabs` (prefab `MovingPlatform`, `LaserBarrier`, `LaserBarrier_Horizontal`), 5 sprite tự vẽ. Thử trong Sandbox: echo giữ bệ cho Wren đi thang máy, cần gạt tắt laser, Wren chết / echo tan biến ở laser. `DesyncTestRunner` PASS 0.000 px ở 3 tình huống (echo trên nền chạy vòng; echo 1 giữ bệ + echo 2 đi thang máy; echo qua laser đã tắt và echo chết ở laser, tan biến đúng tick). GC Alloc 0 B. EditMode test xanh, thêm `PlatformPathTests` (7). Xong task 3.1.
 - Vấn đề gặp phải: không.
@@ -492,4 +509,7 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 13 | Chó robot, cua máy, robot bay trắng (video demo Ansimuz) không có trong Warped City 1 và 2. Nếu muốn dùng: mua gói đầy đủ, kiểm tra giấy phép, thêm vào 05 | Thấp | Mở |
 | 14 | Sprite "tiếng vọng lạ" chạy ở nền màn 1-3 (đề xuất ở 06, cần vẽ sprite riêng); không làm trong 2.17 | Thấp | Mở |
 | 15 | Nền di động không chống ép: nền đẩy Wren / echo vào tường hoặc trần sẽ đẩy xuyên qua. Hiện chặn bằng luật thiết kế ở 06 mục 1; nếu màn nào cần thì thêm "bị ép = chết" | Thấp | Mở |
+| 16 | Kẻ địch đi / lao qua laser không bị phá (GDD 7 có nhắc "đi vào laser"). Thêm khi một màn cần: kẻ địch kiểm tra overlap với laser đang bật | Thấp | Mở |
+| 17 | Độ khó drone / cop (tầm nhìn, thời gian báo trước, tốc độ đạn) mới thử trong Sandbox chật; người làm thấy cop khá dễ né. Chỉnh `Enemy_Drone` / `Enemy_Cop` khi dựng 2-4, 2-5 (3.5) | Thấp | Mở |
+| 18 | Cop không có trọng lực và không tự dừng ở mép sàn; đi ra khỏi sàn thì lơ lửng. Chặn bằng luật đặt ở 04 / 06 | Thấp | Mở |
 

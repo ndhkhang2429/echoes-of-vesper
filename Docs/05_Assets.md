@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.4 — 07/11/2026 (2.17: biển neon động, đèn giao thông cắt ngắn, xe bay nền)
+> Phiên bản: v0.5 — 07/11/2026 (3.2: sprite và SFX kẻ địch Drone, Cop)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -67,10 +67,10 @@ Thân Wren cao khoảng 46–51 px (≈3 ô), nên collider là 0.75 × 2.875 ô
 ### Kẻ địch và hiệu ứng (`SPRITES/misc/`)
 | Thư mục | Frame | Kích thước | Dùng cho |
 |---|---|---|---|
-| drone | 4 | 55 × 52 | Drone tuần tra (Khu 2–3, ra mắt 2-4) |
+| drone | 4 | 55 × 52 | Drone tuần tra (ra mắt 2-4). ✅ 3.2: chỉ dùng **drone-1** (nhìn trái, lật theo hướng bay) và cho hình nhấp nhô 2 px; 4 frame gốc là cảnh drone tự xoay, người làm thấy rối |
 | turret | 6 | 25 × 23 | Tháp canh (Khu 2–3, ra mắt 2-2) |
-| shot, shot-hit | 3 + 3 | — | Đạn tháp canh |
-| enemy-explosion | 6 | — | Kẻ địch bị phá |
+| shot, shot-hit | 3 + 3 | — | Đạn tháp canh (3.3). ✅ `shot-hit` dùng từ 3.2 cho đạn cop trúng tường / nhân vật |
+| enemy-explosion | 6 | 55 × 52 | Kẻ địch bị phá. ✅ 3.2: drone nổ (con `Explosion`, Unlit, 14 hình/s) |
 
 ### Phương tiện (`SPRITES/vehicles/`)
 - `v-red` (96 × 61), `v-truck` (257 × 104), `v-yellow` (93 × 60): xe bay chạy ngang phía sau màn, chỉ trang trí (✅ task 2.17, `AmbientTraffic_Undercity`; xe tải tỉ lệ 0.5 vì rất dài). Một ảnh tĩnh, mặt xe quay sang **trái**; bay sang phải thì lật.
@@ -96,9 +96,9 @@ Bộ này **không có nhạc**.
 ### Kẻ địch (`Sprites/`)
 | Thư mục | Frame | Dùng cho |
 |---|---|---|
-| cop/idle, cop/run | 3 + 10 | Cop tuần tra mặt đất, dừng lại bắn (ra mắt 2-5) |
+| cop/idle, cop/run | 3 + 10 | Cop tuần tra (ra mắt 2-5). ✅ 3.2: 61 × 64, nhìn trái, chân ở hàng dưới cùng. idle 1–2 = đứng (nhìn thẳng), **idle 3 = giơ súng** (ngắm, nghỉ giữa hai phát), run 1–10 = đi; nòng súng cách chân (−1, 2.125) ô |
 | egg turret/Idle, Shoot | 2 + 4 | Egg turret ngắm mục tiêu gần nhất (ra mắt 3-2) |
-| enemy-shoot | 3 | Đạn |
+| enemy-shoot | 3 | Đạn cop (12 × 12, chấm xanh). ✅ 3.2: `EnemyBullet`, Unlit, 12 hình/s |
 
 Nhân vật chính riêng của bộ này **không dùng** (game chỉ có Wren).
 
@@ -155,6 +155,7 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | SFX hội thoại (`sfx_dialogue_open_01`, `sfx_voice_blip_01`; cue `Cue_DialogueOpen`, `Cue_VoiceArc`, `Cue_VoiceWren` = cùng blip, cao độ 0.72) | Tự tổng hợp (task 2.11), CC0 của dự án | ✅ |
 | SFX Memory Fragment, nhật ký (`sfx_fragment_collect_01` chuông 4 nốt, `sfx_journal_page_01` tiếng lật trang; cue `Cue_FragmentCollect`, `Cue_JournalOpen`, `Cue_JournalClose` = cùng file cao độ 0.85, `Cue_JournalSelect` = `sfx_voice_blip_01` cao độ 1.5) | Tự tổng hợp (task 2.12), CC0 của dự án | ✅ |
 | SFX UI menu (`sfx_ui_move_01` tick 1320 Hz, `sfx_ui_confirm_01` 2 nốt lên, `sfx_ui_back_01` 2 nốt xuống, `sfx_ui_locked_01` tiếng ù trầm; cue `Cue_UiMove`, `Cue_UiConfirm`, `Cue_UiBack`, `Cue_UiLocked`) | Tự tổng hợp (task 2.13, script `synth_ui.py` lưu ở thư mục task-2.13), CC0 của dự án | ✅ |
+| SFX kẻ địch (`sfx_enemy_alert_01` 2 tiếng bíp lên, `sfx_enemy_shoot_01` tiếng laser ngắn, `sfx_enemy_explode_01` tiếng nổ; cue `Cue_EnemyAlert`, `Cue_EnemyShoot`, `Cue_EnemyExplode`) | Tự tổng hợp (task 3.2, script `synth_enemy.py` lưu ở thư mục task-3.2), CC0 của dự án | ✅ |
 | Sprite vật giải đố (`Art/Sprites/Puzzle/spr_*`), mặt đất Khu 1 (`Art/Sprites/Environment/spr_ground_*`) và đèn giao thông (`spr_traffic_*`, cắt từ WC2 CC0 ở 2.17) | Tự vẽ bằng script (task 2.16), CC0 của dự án | ✅ |
 | SFX echo | Dùng lại SFX nhân vật, qua nhóm `Echo` của mixer (lọc + vang) | ✅ |
 | Âm thanh môi trường | Freesound / Pixabay | ❌ |

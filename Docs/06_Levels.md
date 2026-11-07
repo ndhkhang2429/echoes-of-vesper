@@ -1,6 +1,6 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.3 — 06/11/2026 (Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 18 màn; thêm phân bổ kẻ địch Khu 2–3)
+> Phiên bản: v0.3.1 — 07/11/2026 (Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 18 màn; phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop, task 3.2)
 > Tên màn hiển thị trong game bằng tiếng Anh.
 > Bố cục chi tiết màn Khu 2–3 **[CẦN BỔ SUNG]** khi thiết kế trên graybox (task 3.5, 3.7).
 
@@ -83,6 +83,14 @@ Mỗi màn có **tối đa một** thứ mới (cơ chế hoặc kẻ địch, x
 | 3-4 Server Room | Logic TOGGLE | Cop | — |
 | 3-5 Control Room | Ghép logic phức tạp | Drone, egg turret | Mồi nhử + lá chắn |
 | 3-F Chronos Core | Dùng tất cả | Ít kẻ địch, tập trung câu đố | — |
+
+**Quy tắc thiết kế với Drone và Cop (task 3.2, hành vi ở 01_GDD mục 7):**
+- **Drone nổ khi chạm** Wren, tiếng vọng hoặc tường, nên mỗi drone chỉ tấn công được một lần mỗi lượt. Câu đố mồi nhử (2-4): cho tiếng vọng đi vào tầm 6 ô trước Wren, drone lao vào tiếng vọng và nổ, Wren đi qua. Lao vào mục tiêu đứng trên sàn mà trượt thì drone thường cắm xuống sàn và nổ, nên Wren né được bằng cách chạy khi drone nháy đỏ (0.5 s). Muốn drone đánh nhiều lần thì đặt nhiều drone, không đổi luật.
+- Tuyến bay của drone không chạm tường hay nền di động, cách sàn ít nhất 1 ô (thân drone bán kính 0.75 ô). Tầm nhìn bị tường, cửa đóng, nền di động chắn: dùng cửa để "giấu" Wren khỏi drone.
+- **Cop chỉ thấy cùng tầng** (tâm mục tiêu lệch nòng súng ≤ 1 ô, tức đứng trên sàn cùng độ cao hoặc cao hơn 1 ô), phía trước 8 ô, sau lưng 1.5 ô. Đứng cao hơn 2 ô là an toàn. Đạn bay ngang ở độ cao 2.1 ô trên chân cop, trúng tiếng vọng thì mất: một tiếng vọng đứng giữa cop và Wren chắn được một phát, cop nghỉ 0.8 s rồi bắn tiếp. Cop không chết, chỉ né, chắn hoặc đi vòng.
+- Cop đi trên sàn liền, không ra khỏi mép (không có trọng lực). Đặt đầu tuần tra cách tường ít nhất 1 ô.
+- Kẻ địch nhắm cả Wren của lượt đang chơi: lượt mới đi khác có thể khiến kẻ địch đánh Wren thay vì tiếng vọng. Đây là một phần câu đố (Wren phải ở ngoài tầm cho tới khi tiếng vọng làm xong việc).
+- Mọi kẻ địch đặt dưới object gốc `Enemies` của scene và phải gán `Level Manager` (04_Conventions).
 
 ## 3. Thiết kế chi tiết Khu 1
 

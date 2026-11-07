@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.1 — 06/11/2026 (thêm quy ước `Visual` cho vật giải đố và Decor, task 2.16)
+> Phiên bản: v0.1.2 — 07/11/2026 (task 3.2: kẻ địch, thứ tự −65, quy tắc đặt kẻ địch trong scene)
 
 ---
 
@@ -34,7 +34,7 @@ Assets/
 │   │   ├── Echo/
 │   │   ├── Puzzle/
 │   │   ├── Hazards/          ← Spike, Pit
-│   │   ├── Enemies/
+│   │   ├── Enemies/          ← Drone, Cop, EnemyBullet (dựng bằng EchoGame → Enemies)
 │   │   ├── Level/            ← camera rig, level manager, exit
 │   │   └── UI/
 │   ├── Scenes/
@@ -166,6 +166,7 @@ namespace EchoGame.Gameplay.Echo
 - Để test một màn: mở scene rồi bấm Play. `PlayFromBoot` (Editor) tự chạy Boot trước rồi load đúng scene đang mở (kể cả Sandbox). Tắt ở EchoGame → Play From Boot khi cần chạy thẳng scene.
 - Scene trong `Sandbox/` không đưa vào build.
 
+- Kẻ địch (3.2): kéo prefab `Prefabs/Enemies/Drone` hoặc `Cop` vào object gốc `Enemies` của scene (ngoài LevelRig), **gán ô `Level Manager`** (LevelManager trong LevelRig). Drone: `Points` tương đối, điểm đầu (0, 0); tuyến bay không chạm tường hay nền di động (drone đang lao mà chạm Ground là nổ). Cop: gốc ở chân, Y = mặt sàn; `Patrol Left` / `Patrol Right` nằm trên sàn liền (cop không có trọng lực). Thông số chung trong `Data/Settings/Enemy_Drone`, `Enemy_Cop`; không chỉnh từng con. Object bị tắt sẵn trong scene vẫn được `ResetRegistry` gom, nên `IResettable` mới phải bỏ qua khi chưa `Awake`.
 - Memory Fragment của màn: kéo prefab `MemoryFragment` (`Prefabs/Narrative`) vào gốc scene, đặt tâm ở toạ độ `.5` (mép sprite 16 × 16 nằm đúng lưới), gán `FRG_` của màn. Mỗi màn tối đa một mảnh (02_Story 9).
 
 **Physics layer** (Project Settings → Tags and Layers):
@@ -175,7 +176,7 @@ namespace EchoGame.Gameplay.Echo
 | `Ground` | 6 | Sàn, tường, bục mà nhân vật đứng được (`PlayerMovementSO.GroundLayers`) |
 | `Player` | 7 | Wren |
 | `Echo` | 8 | Mọi tiếng vọng |
-| `Hazard` | 9 | Vùng nguy hiểm (gai, vực, laser): collider trigger + component `Hazard`. `HazardSensor` của nhân vật lọc theo layer này |
+| `Hazard` | 9 | Vùng nguy hiểm (gai, vực, laser) và thân kẻ địch, đạn của kẻ địch: collider trigger (+ component `Hazard`, trừ đạn). `HazardSensor` của nhân vật lọc theo layer này |
 | `EchoPlatform` | 10 | Bệ trên đầu echo (`EchoPlatform`, tạo bằng code). Có trong `PlayerMovementSO.GroundLayers` |
 | `CameraBounds` | 11 | Biên camera của màn (`BoxCollider2D` trigger cho `CinemachineConfiner2D`). Tắt mọi va chạm trong Physics 2D → Layer Collision Matrix |
 | `Interactable` | 12 | Vùng trigger của vật bấm E được (`Lever`, `Terminal`). `CharacterInteractor` lọc theo layer này |
@@ -185,7 +186,7 @@ namespace EchoGame.Gameplay.Echo
 
 Thành phần giải đố: cửa (`Door`) và nền di động (`MovingPlatform`, Rigidbody2D Kinematic) đặt layer `Ground` để mọi nhân vật va chạm và đứng được; rào laser (`LaserBarrier`) đặt layer `Hazard`; vùng trigger (`PressurePlate`, `TimedButton`, `ExitGate`) giữ layer như prefab gốc; `Lever` đặt layer `Interactable`.
 
-**Thứ tự chạy `FixedUpdate`** (`[DefaultExecutionOrder]`): `LevelManager` −100 → `EchoPlatformRules` −95 → `HazardSensor` −60 → nguồn tín hiệu (`PressurePlate`, `TimedButton`) −50 → `MovingPlatform` −40 → `PlayerController` 0 → `EchoController` 50 → `CharacterMotor` 100 → `EchoPlatform` 110 → `CommandRecorder` 1000. (Sandbox: `DesyncTestRunner` −90.) Script mới ảnh hưởng tới vật lý phải chọn chỗ trong chuỗi này. `Lever` không có `FixedUpdate`: nó đổi trong lệnh Interact của controller (0) hoặc echo (50).
+**Thứ tự chạy `FixedUpdate`** (`[DefaultExecutionOrder]`): `LevelManager` −100 → `EchoPlatformRules` −95 → kẻ địch (`EnemyBrain`, bước luôn đạn của mình) −65 → `HazardSensor` −60 → nguồn tín hiệu (`PressurePlate`, `TimedButton`) −50 → `MovingPlatform` −40 → `PlayerController` 0 → `EchoController` 50 → `CharacterMotor` 100 → `EchoPlatform` 110 → `CommandRecorder` 1000. (Sandbox: `DesyncTestRunner` −90.) Script mới ảnh hưởng tới vật lý phải chọn chỗ trong chuỗi này. `Lever` không có `FixedUpdate`: nó đổi trong lệnh Interact của controller (0) hoặc echo (50).
 
 Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix): tắt `Echo`×`Echo` (GDD 4.5) và `Echo`×`Player` (thân echo không bao giờ va Wren; echo rắn là nhờ `EchoPlatform`). `EchoPlatform` chỉ bật với `Player` và `Echo`. `Pickup` chỉ bật với `Player`. Các cặp còn lại để bật.
 
@@ -195,7 +196,7 @@ Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix)
 - Tiếng do echo tạo ra đi kênh `Echo` (-6 dB, Lowpass 2500 Hz, Echo 120 ms / decay 0.35 / wet 0.45).
 - SFX: WAV mono 44.1 kHz, Load Type *Decompress On Load*, PCM. Nhạc: Load Type *Streaming*, Vorbis.
 - Tiếng menu: `Cue_UiMove` (chọn dòng), `Cue_UiConfirm` (bấm / mở menu tạm dừng), `Cue_UiBack` (quay lại / đóng), `Cue_UiLocked` (màn bị khoá), kênh `Ui`. Thanh Sound chỉnh cả bus `Sfx` và `Ui`.
-- Thành phần giải đố mới: gắn `SignalAudio` vào prefab. Nhân vật mới: `CharacterAudio`. Âm thanh cấp màn thêm vào `LevelAudio`.
+- Thành phần giải đố mới: gắn `SignalAudio` vào prefab. Nhân vật mới: `CharacterAudio`. Kẻ địch: `EnemyAudio` (cue `Cue_Enemy*`). Âm thanh cấp màn thêm vào `LevelAudio`.
 
 ## 7. Thiết lập import sprite
 
