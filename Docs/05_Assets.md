@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.3 — 06/11/2026 (sprite vật giải đố tự vẽ ở 2.16; vai trò kẻ địch và xe bay)
+> Phiên bản: v0.4 — 07/11/2026 (2.17: biển neon động, đèn giao thông cắt ngắn, xe bay nền)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -26,7 +26,7 @@ Không dùng: bản trả phí trên Unity Asset Store, các bộ sưu tập tr�
 | `background/buildings-bg.png` | 144 × 124 | Lớp giữa |
 | `background/near-buildings-bg.png` | 493 × 209 | Lớp gần |
 | `props/` tĩnh | — | antenna, banner-arrow, banner-floor, banner-open, banner-small, banners, control-box-1/2/3, hotel-sign |
-| `props/` động | — | banner-big (4), banner-coke (3), banner-neon (4), banner-scroll (4), banner-side (4), banner-sushi (3), monitorface (4) |
+| `props/` động | — | banner-big (4), banner-coke (3), banner-neon (4), banner-scroll (4), banner-side (4), banner-sushi (3), monitorface (4). Từ 2.17, mỗi banner là một prefab `NeonSign_Big / Coke / Kanji / Scroll / Side / Sushi` (monitorface dùng cho terminal) |
 
 Nền parallax Khu 1 (prefab `Background_Undercity`, Mesh Type của 3 ảnh = Full Rect để dùng Draw Mode Tiled):
 
@@ -73,7 +73,7 @@ Thân Wren cao khoảng 46–51 px (≈3 ô), nên collider là 0.75 × 2.875 ô
 | enemy-explosion | 6 | — | Kẻ địch bị phá |
 
 ### Phương tiện (`SPRITES/vehicles/`)
-- `v-red`, `v-truck`, `v-yellow`: xe bay chạy ngang lớp nền xa, chỉ trang trí (task 2.17 Thế giới sống).
+- `v-red` (96 × 61), `v-truck` (257 × 104), `v-yellow` (93 × 60): xe bay chạy ngang phía sau màn, chỉ trang trí (✅ task 2.17, `AmbientTraffic_Undercity`; xe tải tỉ lệ 0.5 vì rất dài). Một ảnh tĩnh, mặt xe quay sang **trái**; bay sang phải thì lật.
 - `v-police`: kẻ địch **Patrol Cruiser** (bay theo làn, thả đạn xuống theo nhịp; ra mắt 3-3), cũng có thể bay ở nền như xe khác.
 
 Sprite chó robot, cua máy đỏ, robot bay trắng thấy trong video demo của Ansimuz **không có** trong hai bộ đang dùng. Muốn dùng thì mua gói đầy đủ, kiểm tra giấy phép rồi ghi vào mục 8.
@@ -90,8 +90,8 @@ Bộ này **không có nhạc**.
 | `background/back.png` | 96 × 160 | Lớp xa |
 | `background/middle.png` | 144 × 160 | Lớp giữa |
 | `background/front.png` | 272 × 160 | Lớp gần |
-| `props/trafic-light.png` | 48 × 208 | Tĩnh; đổi màu bằng Light 2D ở 2.17 |
-| `props/` động | — | banner-a … banner-e (mỗi cái 4 frame), lights (4) |
+| `props/trafic-light.png` | 48 × 208 | Tĩnh, chỉ có một bảng đèn đỏ. Cột cao 13 ô (hơn cả màn) nên 2.17 dùng bản cắt ngắn tự làm `spr_traffic_light` (xem mục 4) |
+| `props/` động | — | banner-a … banner-e (mỗi cái 4 frame), lights (4). Từ 2.17: banner-a = `NeonSign_Screen`, b = `Life`, c = `Box`, d = `Bars`, e = `Mini`; lights chưa dùng |
 
 ### Kẻ địch (`Sprites/`)
 | Thư mục | Frame | Dùng cho |
@@ -126,6 +126,7 @@ Nhân vật chính riêng của bộ này **không dùng** (game chỉ có Wren)
 | Memory Fragment | `Art/Sprites/Narrative/spr_fragment_0…3` (tinh thể tím 16 × 16, frame 1–3 có vệt sáng chạy chéo) + `spr_fragment_spark` (2 × 2 trắng, hạt) + Light 2D + Particle System, tự vẽ bằng script (task 2.12), CC0 của dự án | ✅ |
 | Gai | `spr_spike` (16 × 8) tự vẽ (2.16); tileset không có gai | ✅ |
 | Mặt đất Khu 1 | `Art/Sprites/Environment/spr_ground_top` (viền xanh lơ `6FE6FF` / `2F9CC0`) + `spr_ground_body` (gạch `1C1B36`), dùng trong Rule Tile `tile_undercity_ground` (2.16, thay `tileset_13` / `tileset_2` vì lẫn với nền) | ✅ |
+| Đèn giao thông | `Art/Sprites/Environment/spr_traffic_light` (48 × 64, cắt 64 px trên cùng của `trafic-light.png` WC2, gốc ở chân cột) + `spr_traffic_panel` (bảng đèn đỏ đổi thành trắng giữ độ sáng, tô xanh / vàng / đỏ bằng code) (2.17) | ✅ |
 
 Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng bảng màu. Công cụ: Aseprite hoặc LibreSprite.
 
@@ -137,7 +138,7 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Chết / tan biến | Echo: ✅ dissolve theo pixel trong `sg_EchoGlitch` (không cần noise texture). Wren: frame `hurt` (chưa dissolve) |
 | Tương tác | Idle + tia sáng / particle nhỏ |
 | Tiếp đất | Squash nhẹ bằng code + bụi particle |
-| Ánh sáng | ✅ URP 2D Light (task 2.5): Global Light ×2, Spot Light 2D cho Wren / echo / cổng / neon (prefab `NeonLight`); Freeform để sau cho laser |
+| Ánh sáng | ✅ URP 2D Light (task 2.5): Global Light ×2, Spot Light 2D cho Wren / echo / cổng / neon (prefab `NeonLight`); Freeform để sau cho laser. 2.17: mỗi biển neon và đèn giao thông có đèn `Glow` (copy `NeonLight`) bật / tắt theo nhấp nháy hoặc pha đèn |
 | Hậu kỳ | ✅ Volume: Bloom + Vignette (`vol_Undercity`), Chromatic Aberration khi hết lượt (`vol_RunEnd`) |
 | Chuyển cảnh | Fullscreen shader hoặc UI fade |
 
@@ -154,7 +155,7 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | SFX hội thoại (`sfx_dialogue_open_01`, `sfx_voice_blip_01`; cue `Cue_DialogueOpen`, `Cue_VoiceArc`, `Cue_VoiceWren` = cùng blip, cao độ 0.72) | Tự tổng hợp (task 2.11), CC0 của dự án | ✅ |
 | SFX Memory Fragment, nhật ký (`sfx_fragment_collect_01` chuông 4 nốt, `sfx_journal_page_01` tiếng lật trang; cue `Cue_FragmentCollect`, `Cue_JournalOpen`, `Cue_JournalClose` = cùng file cao độ 0.85, `Cue_JournalSelect` = `sfx_voice_blip_01` cao độ 1.5) | Tự tổng hợp (task 2.12), CC0 của dự án | ✅ |
 | SFX UI menu (`sfx_ui_move_01` tick 1320 Hz, `sfx_ui_confirm_01` 2 nốt lên, `sfx_ui_back_01` 2 nốt xuống, `sfx_ui_locked_01` tiếng ù trầm; cue `Cue_UiMove`, `Cue_UiConfirm`, `Cue_UiBack`, `Cue_UiLocked`) | Tự tổng hợp (task 2.13, script `synth_ui.py` lưu ở thư mục task-2.13), CC0 của dự án | ✅ |
-| Sprite vật giải đố (`Art/Sprites/Puzzle/spr_*`) và mặt đất Khu 1 (`Art/Sprites/Environment/spr_ground_*`) | Tự vẽ bằng script (task 2.16), CC0 của dự án | ✅ |
+| Sprite vật giải đố (`Art/Sprites/Puzzle/spr_*`), mặt đất Khu 1 (`Art/Sprites/Environment/spr_ground_*`) và đèn giao thông (`spr_traffic_*`, cắt từ WC2 CC0 ở 2.17) | Tự vẽ bằng script (task 2.16), CC0 của dự án | ✅ |
 | SFX echo | Dùng lại SFX nhân vật, qua nhóm `Echo` của mixer (lọc + vang) | ✅ |
 | Âm thanh môi trường | Freesound / Pixabay | ❌ |
 

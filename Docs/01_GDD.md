@@ -181,7 +181,7 @@ Chi tiết từng màn ở 06_Levels.md.
 - Cinemachine: camera mượt, screen shake nhẹ khi chết.
 - Âm nhạc: nhạc nền theo khu vực. **Đề xuất:** nhạc thêm một lớp nhạc cụ cho mỗi tiếng vọng đang tồn tại.
 - Âm thanh: bước chân, nhảy, tiếp đất, kích hoạt nút, cửa, tạo/tan tiếng vọng, terminal.
-- **Thế giới sống** (task 2.17): thỉnh thoảng một xe bay (`v-red`, `v-truck`, `v-yellow`) chạy ngang lớp nền xa, biển neon nhấp nháy, đèn giao thông đổi màu, để thành phố trông vẫn đang hoạt động. Chỉ để nhìn, không ảnh hưởng gameplay và không cần lặp lại giống nhau giữa các lượt.
+- **Thế giới sống** (task 2.17, xong 07/11/2026): khoảng 6–15 giây một xe bay (`v-red`, `v-truck`, `v-yellow`) chạy ngang phía sau màn, hai chiều, hai lớp độ sâu (xa thì nhỏ, tối, chậm); mỗi màn 2–3 biển neon có hình động, thỉnh thoảng chập chờn như bóng sắp hỏng; đèn giao thông đổi xanh → vàng → đỏ. Có ở mọi màn Khu 1 (xe bay có cả ở màn hình chính). Chỉ để nhìn: không ảnh hưởng gameplay hay echo, không reset khi đặt lại lượt, dừng khi tạm dừng, không cần lặp lại giống nhau giữa các lần chơi.
 
 ## 12. Phạm vi
 

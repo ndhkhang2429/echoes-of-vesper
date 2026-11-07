@@ -45,7 +45,7 @@ namespace EchoGame.Gameplay.Environment
             [SerializeField] private Color _tint = Color.white;
             [Tooltip("How much of the camera movement the lane copies. 0 = flies in the world like the Decor facades, 1 = glued to the screen. In between, a moving camera drags cars along (faster one way, slower the other). Undercity uses 0.5 (playtest, 07/11/2026).")]
             [SerializeField, Range(0f, 1f)] private float _follow = 0.5f;
-            [Tooltip("Order in Layer. Must stay between BG_Far (-30) and BG_Mid / Decor (-20), so cars are always behind the level.")]
+            [Tooltip("Order in Layer on the Default sorting layer. Keep it below Decor (-20) and Ground (-10) so cars pass in front of the Background-layer skyline but always behind the level.")]
             [SerializeField] private int _sortingOrder = -25;
             [Tooltip("Speed in game pixels per second (x = min, y = max).")]
             [SerializeField] private Vector2 _speedRange = new Vector2(40f, 70f);
