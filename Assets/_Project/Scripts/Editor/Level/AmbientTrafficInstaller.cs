@@ -85,7 +85,7 @@ namespace EchoGame.Editor.Level
                 },
                 new[]
                 {
-                    // Between BG_Far (-30) and BG_Mid (-20): passes behind the mid buildings. Follow 0.5 and the
+                    // Default layer, below Decor (-20): in front of the Background-layer skyline, behind the level. Follow 0.5 and the
                     // 0.7 near scale are the user's tuning after playtesting (07/11/2026).
                     new AmbientTrafficSO.Lane("Far", 1f, 0.375f, new Color(0.42f, 0.42f, 0.58f, 1f), 0.5f, -27, new Vector2(24f, 36f)),
                     new AmbientTrafficSO.Lane("Near", 1f, 0.7f, new Color(0.68f, 0.68f, 0.82f, 1f), 0.5f, -23, new Vector2(40f, 64f)),

@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.1.1 — 06/11/2026 (2.16 xong, thêm 2.17, kẻ địch M3)
+> Phiên bản: v0.1.2 — 07/11/2026 (2.17 xong)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -95,7 +95,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
  *Xong khi:* từ Main Menu chơi liền 1-1 → 1-2 → 1-3 → 1-4 → 1-5 (Next Level nối đúng, sau 1-5 nút Next ẩn); mỗi màn giải được với đúng par và các cách lách ghi trong 06 không qua được với ít echo hơn; mỗi màn có thoại đầu, thoại cuối, một terminal và một Memory Fragment ở chỗ phải khám phá; 1-1 không dùng echo (F và Q không có tác dụng, HUD không hiện ô echo, không hết giờ lượt); cả 5 màn dùng tileset thật và nền parallax (trang trí Decor / đèn neon / chữ trên tường của 1-1, 1-3, 1-4, 1-5 dời sang cuối 2.16, quyết định 02/11/2026); echo lệch 0 px ở 1-4 và 1-5; GC Alloc 0 B khi chơi; 06_Levels điền đủ thiết kế cho 5 màn.
 - [x] **2.16 Chơi thử Khu 1** — người chơi không được gợi ý; ghi lại chỗ kẹt và sửa.
  *Xong khi:* có bản build Windows chơi từ Main Menu qua hết 1-5; ít nhất 1 người (đổi từ 2 người ngày 06/11/2026, lý do ở 07) đã chơi Khu 1 mà không được gợi ý, có phiếu quan sát và file log chơi thử (thời gian, số lượt, số lần chết, R, Q mỗi màn); mọi chỗ kẹt (kẹt quá 3 phút ở một chỗ) được ghi vào 06 kèm cách sửa và đã sửa; chỗ đã sửa được chơi lại không kẹt nữa; bố cục chốt xong thì trang trí 1-1, 1-3, 1-4, 1-5 (Decor, đèn neon, chữ 19:47 ở 1-4); par và các cách lách trong 06 vẫn đúng; echo lệch 0 px (đo lại với luật mới: 07 tồn đọng #12); GC Alloc 0 B khi chơi; EditMode test xanh.
-- [ ] **2.17 Thế giới sống Khu 1** — xe bay (`v-red`, `v-truck`, `v-yellow`) thỉnh thoảng chạy ngang lớp nền xa theo hai chiều, tốc độ và độ cao ngẫu nhiên, nhỏ và tối dần theo độ xa; biển neon nhấp nháy; đèn giao thông đổi màu. Chỉ để nhìn (01_GDD mục 11).
+- [x] **2.17 Thế giới sống Khu 1** — xe bay (`v-red`, `v-truck`, `v-yellow`) thỉnh thoảng chạy ngang lớp nền xa theo hai chiều, tốc độ và độ cao ngẫu nhiên, nhỏ và tối dần theo độ xa; biển neon nhấp nháy; đèn giao thông đổi màu. Chỉ để nhìn (01_GDD mục 11).
  *Xong khi:* mọi màn Khu 1 và màn hình chính có xe bay ngang nền khoảng mỗi 6–15 giây, xe không bay trước lớp mặt đất và không che vật giải đố; có ít nhất 2 biển neon nhấp nháy mỗi màn; dùng pool tạo sẵn, không `Instantiate` khi chơi, GC Alloc 0 B; không ảnh hưởng echo (lệch 0 px) và chạy đúng cả khi tạm dừng (dừng theo) và khi đặt lại lượt (không reset, chạy tiếp); thông số trong ScriptableObject.
 
 **Kiểm tra Mốc 2:** một bản build Windows chơi được Khu 1 từ menu đến hết màn 1-5, có hình ảnh, âm thanh, lưu game. Đây là bản có thể đem đi demo nếu cần.

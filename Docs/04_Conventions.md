@@ -22,7 +22,7 @@ Assets/
 │   │   └── Mixers/
 │   ├── Data/                 ← toàn bộ asset ScriptableObject
 │   │   ├── Levels/           ← camera rig, level manager, exit
-│   │   ├── Environment/      ← NeonLight, đồ trang trí dùng lại
+│   │   ├── Environment/      ← NeonLight, đồ trang trí dùng lại; Signs/ ← NeonSign_*, TrafficLight (2.17)
 │   │   ├── Events/
 │   │   ├── Dialogue/         ← DialogueSO (DLG_); Speakers/ ← SpeakerSO (SPK_)
 │   │   ├── Fragments/        ← MemoryFragmentSO (FRG_), FragmentCatalog
@@ -181,7 +181,7 @@ namespace EchoGame.Gameplay.Echo
 | `Interactable` | 12 | Vùng trigger của vật bấm E được (`Lever`, `Terminal`). `CharacterInteractor` lọc theo layer này |
 | `Pickup` | 13 | Vật nhặt bằng cách chạm (`MemoryFragment`). Chỉ va chạm với `Player` trong Layer Collision Matrix, nên echo không bao giờ chạm |
 
-**Sorting Layer** (thứ tự vẽ, từ sau ra trước): `Background` (nền parallax: Far −30, Mid −20, Near −10) → `Default` (Decor −20, Ground −10, nhân vật và giải đố) → `Foreground` (tiền cảnh, chưa dùng). Khi thêm Sorting Layer mới phải tick nó trong **Target Sorting Layers** của đúng một Global Light trong prefab LevelRig (`Global Light 2D` cho lớp gameplay, `Background Light 2D` cho lớp nền), nếu không sprite Lit ở layer đó sẽ đen.
+**Sorting Layer** (thứ tự vẽ, từ sau ra trước): `Background` (nền parallax: Far −30, Mid −20, Near −10) → `Default` (xe bay nền −27 / −23, Decor −20, Ground −10, biển neon và đèn giao thông −9, nhân vật và giải đố) → `Foreground` (tiền cảnh, chưa dùng). Khi thêm Sorting Layer mới phải tick nó trong **Target Sorting Layers** của đúng một Global Light trong prefab LevelRig (`Global Light 2D` cho lớp gameplay, `Background Light 2D` cho lớp nền), nếu không sprite Lit ở layer đó sẽ đen.
 
 Thành phần giải đố: cửa (`Door`) đặt layer `Ground` để mọi nhân vật va chạm và đứng được; vùng trigger (`PressurePlate`, `TimedButton`, `ExitGate`) giữ layer như prefab gốc; `Lever` đặt layer `Interactable`.
 
@@ -222,6 +222,8 @@ Nhân vật có mỗi frame là một file (Wren, 71 × 67): Sprite Mode = Singl
 **Prefab nhân vật** (Wren, Echo): gốc chứa Rigidbody2D, BoxCollider2D (tâm collider = gốc; Wren 0.75 × 2.875), motor và các script; hình nằm ở object con `Visual` (SpriteRenderer + Animator, Position Y = −nửa chiều cao collider). `CharacterAnimator` ở gốc trỏ tới Animator và SpriteRenderer của `Visual`. Đổi collider thì chỉ dời `Visual`, không import lại sprite.
 
 **Vật giải đố có sprite pixel** (Door, PressurePlate, TimedButton, Lever, ExitGate, Spike; từ 2.16): collider và logic ở object gốc, scale gốc dùng để đổi kích thước vùng va chạm như graybox; hình nằm ở con `Visual` (SpriteRenderer + `PixelSpriteFit`, bù scale cha để pixel không méo; vật dài như cửa dùng Draw Mode Tiled hoặc 9-slice). Renderer graybox cũ ở gốc để tắt, không xoá (script còn trỏ tới để đổi màu khi cần). Sprite tự vẽ tên `spr_<tên>` trong `Art/Sprites/Puzzle` hoặc `Art/Sprites/Environment`, import Full Rect, PPU 16, Point, không nén.
+
+**Đồ trang trí sống (2.17):** biển neon (`NeonSign_*`) và đèn giao thông (`TrafficLight`) đặt dưới object `Props` ở gốc scene màn, Order −9 (sau vật giải đố, echo, Wren). Biển treo sát trần hoặc gắn sát mặt tường, không lơ lửng giữa trời; cách cửa, bệ, nút, cần gạt, terminal, fragment, cổng ít nhất 1 ô; biển ngang không đặt trên đường nhảy (dễ tưởng là bệ). Toạ độ là bội số 1/16; biển rộng lẻ pixel gắn mép phải vào tường ở x = W thì gốc ở `W − (w + 1)/32`, gắn mép trái thì `W + (w − 1)/32` (w tính bằng pixel). `TrafficLight` có gốc ở chân cột: Y = mặt sàn. Thông số chạy (nhấp nháy, pha đèn, xe bay) nằm trong SO ở `Data/Settings` (`AmbientTraffic_`, `NeonFlicker_`, `TrafficLight_` + tên khu).
 
 **Tilemap Decor:** mặt tiền, biển, ống chỉ vẽ lên tilemap `Decor` (Order −20, không collider). Ground chỉ chứa `tile_undercity_ground`; vẽ nhầm lên Ground thì chạy EchoGame → Level → Move Facade Tiles From Ground To Decor.
 

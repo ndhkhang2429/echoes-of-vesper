@@ -59,7 +59,7 @@ Tổng: 18 màn (5 + 7 + 6).
 
 ### Phân bổ kẻ địch và điểm nhấn Khu 2–3 (đề xuất 06/11/2026, chốt ở 3.5 / 3.7)
 
-Mỗi màn có **tối đa một** thứ mới (cơ chế hoặc kẻ địch, xem 01_GDD mục 7) để không màn nào giống màn trước; màn cuối khu ghép lại. Xe bay chạy ngang nền (task 2.17) có ở mọi màn ngoài trời.
+Mỗi màn có **tối đa một** thứ mới (cơ chế hoặc kẻ địch, xem 01_GDD mục 7) để không màn nào giống màn trước; màn cuối khu ghép lại. Xe bay chạy ngang nền (task 2.17) có ở mọi màn Khu 1 và menu chính. Mỗi màn Khu 1 có 2–3 biển neon nhấp nháy và 1 đèn giao thông trong object `Props` (toạ độ ở từng màn bên dưới, quy tắc đặt ở 04_Conventions).
 
 | Màn | Thứ mới | Kẻ địch có mặt | Vai trò của tiếng vọng với kẻ địch |
 |---|---|---|---|
@@ -89,21 +89,24 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/UndercityBlueprints.c
 - Lời giải sai thường gặp và cách màn chơi phản hồi: nhấp Space không lên được gờ 3 ô → học giữ phím; rơi xuống gai → chết, về đầu màn ngay, không mất gì.
 - Chi tiết cốt truyện: `DLG_1-01_Intro` (02_Story mục 8; thêm dòng dạy A / D và Esc ở 2.16), `DLG_1-01_Terminal` (cách nhảy, rơi thì được đặt lại), `DLG_1-01_Outro` (ARC glitch "Only ever yo— only you").
 - Vị trí Memory Fragment: FRG_01 "Day One" trên bệ lơ lửng (cột 26–28, mặt hàng 10); từ đỉnh gờ 3 ô nhảy ngược sang trái.
-- Trạng thái: Đã chơi thử (2.16) và trang trí (Decor, đèn neon) 06/11/2026.
+- Biển neon (2.17): Coke (7, 11.5625), Kanji (29.375, 5.5), Big (48.875, 11.125); đèn giao thông (42, 2).
+- Trạng thái: Đã chơi thử (2.16) và trang trí (Decor, đèn neon) 06/11/2026; xe bay, biển neon, đèn giao thông 07/11/2026 (2.17).
 
 ### Màn 1-2: First Echo
 - Bố cục M1. Memory Fragment FRG_02 dời ra sau lưng điểm xuất phát: gờ 1 ô sát tường trái (ô (-21, -2)), fragment ở (-20.5, 0.5).
 - **Chơi thử 2.16:** người chơi kẹt hơn 6 phút, chết 20 lần ở gai (x = -7) giữa điểm xuất phát và bệ, phần lớn ở lượt có tiếng vọng. Sửa: **bỏ gai**, màn chỉ dạy một ý (bệ + cửa + F); gai đã dạy ở 1-1. Thoại `DLG_1-02_Recorder` thêm dòng dạy Q và R.
-- Trạng thái: Hoàn thành, đã sửa sau chơi thử.
+- Biển neon (2.17): Kanji (-14, 2.5), Mini (3.375, 2.8125); đèn giao thông (-10, -4).
+- Trạng thái: Hoàn thành, đã sửa sau chơi thử; xe bay, biển neon, đèn giao thông 07/11/2026 (2.17).
 
 ### Màn 1-3: Stepping Stone
 - Mục tiêu: lên tường cao 5 ô tới cổng.
 - maxEchoes / par / maxRunDuration: 1 / 1 / 60 s (40 × 16 ô).
 - Lời giải: lượt 1 chạy tới chân tường, F. Lượt 2 nhảy lên đầu tiếng vọng (4.9) rồi lên tường (7).
 - Lách thử (không qua): nhảy thẳng lên tường; nhảy từ thùng (cách tường 7 ô).
-- Chi tiết cốt truyện: `DLG_1-03_Intro`, `_Terminal` ("Higher ground makes a higher step."), `_Outro` (tiếng vọng lạ). **Đề xuất (chưa làm):** sprite tiếng vọng lạ chạy ở nền (gộp vào 2.17 Thế giới sống).
+- Chi tiết cốt truyện: `DLG_1-03_Intro`, `_Terminal` ("Higher ground makes a higher step."), `_Outro` (tiếng vọng lạ). **Đề xuất (chưa làm, tồn đọng 07 #14):** sprite tiếng vọng lạ chạy ở nền; không làm trong 2.17 vì cần vẽ sprite riêng.
 - Memory Fragment FRG_03 "Warning": kệ cao (cột 2–9, mặt hàng 9). Phải cho tiếng vọng đứng **trên thùng** (cao 2) rồi leo lên đầu nó (với tới 10.4); tiếng vọng đứng dưới sàn thì chỉ tới 8.4.
-- Trạng thái: Đã chơi thử (2.16) và trang trí (Decor, đèn neon) 06/11/2026.
+- Biển neon (2.17): Sushi (5, 7.5625), Kanji (16, 12.5), Screen (28, 12.125); đèn giao thông trên nóc khối đá (31, 7).
+- Trạng thái: Đã chơi thử (2.16) và trang trí (Decor, đèn neon) 06/11/2026; xe bay, biển neon, đèn giao thông 07/11/2026 (2.17).
 
 ### Màn 1-4: Two Hands
 - Mục tiêu: qua cửa A, lên gờ cao 8 ô, qua cửa B.
@@ -116,7 +119,8 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/UndercityBlueprints.c
 - Chi tiết cốt truyện: chữ "19:47" trên tường (3 chỗ, `WallText_1947`); `DLG_1-04_Intro` (chồng tiếng vọng, thứ tự lượt, thêm dòng dạy Q / R ở 2.16), `_Terminal`, `_Outro` (19:47, "Seven years? It felt like one night.").
 - Memory Fragment FRG_04 "Override": bệ lơ lửng (cột 28–29, mặt hàng 11); từ trên gờ nhảy xa 4 ô sang trái.
 - Lịch sử: bản 1 (giếng + cần gạt, bệ giữ cửa), bản 2 (thêm gờ 5 ô) bị đánh giá dễ; bản 3 chồng tiếng vọng (31/10/2026).
-- Trạng thái: Đã chơi thử (2.16) và trang trí (Decor, đèn neon) 06/11/2026.
+- Biển neon (2.17): Coke (7, 13.5625), Kanji (20.5625, 14.5), Mini (43, 14.8125); đèn giao thông (4, 2). Không đặt biển sau bệ P (chỗ chồng tiếng vọng).
+- Trạng thái: Đã chơi thử (2.16) và trang trí (Decor, đèn neon) 06/11/2026; xe bay, biển neon, đèn giao thông 07/11/2026 (2.17).
 
 ### Màn 1-5: Countdown
 - Mục tiêu: qua cửa D và cửa C tới cổng.
@@ -128,7 +132,8 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/UndercityBlueprints.c
 - Lách thử (không qua với 1 tiếng vọng): tiếng vọng giữ bệ, Wren tự bấm nút rồi chạy (hơn 40 ô, khoảng 6 s); tiếng vọng bấm nút, Wren tự đứng bệ (kẹt dưới hố).
 - Chi tiết cốt truyện: kết hồi 1. `DLG_1-05_Intro`, `_Terminal`, `_Outro` (tiếng vọng mang túi thư).
 - Memory Fragment FRG_05 "19:46": kệ nhỏ (cột 2–3, mặt hàng 11) bên trái nút; đứng lên đầu tiếng vọng đang ở trên nút mới tới.
-- Trạng thái: Đã chơi thử (2.16) và trang trí (Decor, đèn neon) 06/11/2026.
+- Biển neon (2.17): Box (10, 12.9375), Screen (38, 13.125), Life (48.5625, 13.125); đèn giao thông (26, 5).
+- Trạng thái: Đã chơi thử (2.16) và trang trí (Decor, đèn neon) 06/11/2026; xe bay, biển neon, đèn giao thông 07/11/2026 (2.17).
 
 ### Chơi thử Khu 1 (task 2.16)
 

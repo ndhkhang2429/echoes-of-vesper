@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 06/11/2026
+> Lần cập nhật gần nhất: 07/11/2026
 
 ---
 
@@ -44,13 +44,13 @@
 - Task 2.14 Màn hình kết quả (31/10/2026)
 - Task 2.15 Thiết kế màn 1-1 đến 1-5 (31/10/2026)
 - Task 2.16 Chơi thử Khu 1 (06/11/2026)
+- Task 2.17 Thế giới sống Khu 1 (07/11/2026)
 
 **Đang làm**
-M2 task 2.17 Thế giới sống Khu 1.
+Kiểm tra Mốc 2.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M2 task 2.17 Thế giới sống Khu 1 (xe bay ngang nền, neon nhấp nháy, đèn giao thông).
-2. Kiểm tra Mốc 2: bản build Windows chơi Khu 1 từ menu tới hết 1-5.
+1. Kiểm tra Mốc 2: bản build Windows chơi Khu 1 từ menu tới hết 1-5.
 
 ## 3. Các mốc
 
@@ -231,10 +231,23 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 06/11/2026 | Mỗi màn Khu 2–3 giới thiệu tối đa một thứ mới; bảng phân bổ kẻ địch ở 06 mục 2 (tháp canh 2-2, drone 2-4, cop 2-5, egg turret 3-2, Patrol Cruiser 3-3) | Người làm muốn mỗi màn khác nhau, không lặp như M1 |
 | 06/11/2026 | Xe bay: `v-red`, `v-truck`, `v-yellow` chỉ bay ngang nền (task 2.17); `v-police` là kẻ địch Patrol Cruiser (bay theo làn, thả đạn theo nhịp) | Người làm để Claude quyết; một xe làm kẻ địch cho thế giới liền mạch, ba xe còn lại làm thành phố "còn sống" |
 | 06/11/2026 | Thêm task **2.17 Thế giới sống Khu 1** trước Kiểm tra Mốc 2 | Bản demo Khu 1 bớt tĩnh; code nền (xe bay, neon nhấp nháy) dùng lại cho Khu 2–3 |
+| 07/11/2026 | Xe bay dùng **Object Pool** 3 xe tạo sẵn trong `Awake`, lịch xuất hiện là lớp C# thuần `TrafficSchedule` với `System.Random` riêng | Không `Instantiate` lúc chơi, GC 0 B; không đụng `UnityEngine.Random` nên tiếng vọng không lệch; test được ở EditMode |
+| 07/11/2026 | Xe bay trên sorting layer **Default**, order −27 (làn xa) và −23 (làn gần): trước toàn bộ lớp nền (layer Background), sau Decor (−20) và mặt đất (−10) | Xe không bao giờ che màn chơi nhưng vẫn bay trước dãy nhà nền |
+| 07/11/2026 | **Follow 0.5** cho cả hai làn, **Near Scale 0.7** (người làm tự chỉnh trong `AmbientTraffic_Undercity`) | Follow 0.9 / 0.8 làm xe như tăng tốc hoặc đứng im so với mặt tiền Decor khi camera chạy; thử 1 rồi 0, người làm chọn 0.5 sau khi chơi thử. Độ cao xe 0.35–0.9 màn hình, hai xe liền nhau cách ít nhất 0.15 |
+| 07/11/2026 | Biển neon: prefab `NeonSign_*` (11 loại) dùng sprite động có sẵn của Warped City, vật liệu **Unlit**, order −9, đèn `Glow` cùng màu; nhấp nháy bằng `FlickerPattern` (sáng 2–9 s, chớp 1–4 cái 0.04–0.12 s, tối còn 30 %) | Biển luôn sáng rực giữa màn tối, chớp như bóng neon sắp hỏng, mỗi biển một nhịp; order −9 nằm sau mọi vật giải đố, Wren và tiếng vọng |
+| 07/11/2026 | Đèn giao thông: cắt cột `trafic-light.png` (13 ô) còn 4 ô, tách bảng đèn thành mặt nạ trắng `spr_traffic_panel` để tô xanh 5 s → vàng 1.2 s → đỏ 5 s | Sprite gốc chỉ có một bảng đỏ và cao hơn màn chơi |
+| 07/11/2026 | Code bật / tắt `Light2D` qua kiểu `Behaviour` | Assembly Gameplay không tham chiếu URP 2D Runtime; tránh thêm phụ thuộc |
+| 07/11/2026 | Biển và đèn giao thông **đặt tay** trong object `Props` của từng màn, toạ độ bội số 1/16 do Claude tính từ bản đồ thật (06 mục 3) | Chỗ đặt phụ thuộc mặt tiền Decor người làm tự vẽ; toạ độ 1/16 cho mép biển chạm đúng trần hoặc tường |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 07/11/2026
+- Làm được: task 2.17 Thế giới sống Khu 1. Bước 1: xe bay `v-red`, `v-yellow`, `v-truck` ở 5 màn Khu 1 và menu chính (`AmbientTrafficSO`, `TrafficSchedule`, `AmbientTraffic`, `MenuTraffic`, menu `Install Flying Traffic`). Bước 2: 11 biển neon nhấp nháy và đèn giao thông đổi màu (`NeonFlickerSO`, `FlickerPattern`, `NeonFlicker`, `SpriteFrameAnimator`, `TrafficLightSO`, `TrafficLightCycle`, menu `Build Neon Sign And Traffic Light Prefabs`); đặt 2–3 biển + 1 đèn mỗi màn. Test EditMode: `TrafficScheduleTests` (7), `NeonPropsTests` (5). Xong task 2.17.
+- Vấn đề gặp phải: xe như tăng tốc hoặc đứng im khi camera chạy (chỉnh Follow, xem mục 5); xe ra cùng độ cao (thêm khoảng cách tối thiểu); cảnh báo `SendMessage cannot be called during OnValidate` từ `PixelSpriteFit` (dời sang `EditorApplication.delayCall`); `Traffic` ở MainMenu trống Config sau lần cài đầu (OpenScene dỡ asset vừa tạo; installer nạp lại và tự sửa); biển rộng số lẻ pixel lệch nửa pixel (công thức ở 04).
+- Quyết định mới: xem mục 5 (pool xe, sorting xe, Follow 0.5, biển neon, đèn giao thông, Light2D qua Behaviour, đặt tay trong Props).
+- Buổi sau: Kiểm tra Mốc 2.
+
 ### 06/11/2026
 - Làm được: phân tích buổi chơi thử 1 (log CSV + nhận xét, 06 mục 3). Sửa: 1-2 bỏ gai; luật đầu echo chỉ rắn khi echo đứng đất (chặn cách lách 1-4, chơi lại ok); màn Controls ở menu chính và tạm dừng. Hình ảnh: sprite pixel cho gai, cửa, bệ, cần gạt, nút, cổng; mặt đất viền xanh lơ; Global Light 0.7; đèn neon và chữ 19:47 bằng `Add Undercity Lights And Wall Text`; người làm tự vẽ Decor 1-1, 1-3, 1-4, 1-5. Xong task 2.16.
 - Vấn đề gặp phải: một số ô mặt tiền bị vẽ lên Ground (rắn): 1-1 khối 3 × 4 ở chỗ xuất phát, 1-4 hai ô đè lên ô bệ, 1-5 khối 2 × 2. Sửa bằng `DecorTileMover` (chuyển sang Decor).
@@ -452,4 +465,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 11 | Menu chọn màn dựng sẵn 14 dòng (`MainMenuSceneBuilder.LevelRowCount`); game giờ có 18 màn. Đổi thành 18 và dựng lại MainMenu khi catalog vượt 14 màn (M3) | Trung bình | Mở |
 | 12 | Luật đầu echo chỉ rắn khi đứng đất (2.16) mới được chơi lại bằng tay; chưa chạy `DesyncTestRunner` đo 0 px và Profiler GC với luật mới | Thấp | Mở |
 | 13 | Chó robot, cua máy, robot bay trắng (video demo Ansimuz) không có trong Warped City 1 và 2. Nếu muốn dùng: mua gói đầy đủ, kiểm tra giấy phép, thêm vào 05 | Thấp | Mở |
+| 14 | Sprite "tiếng vọng lạ" chạy ở nền màn 1-3 (đề xuất ở 06, cần vẽ sprite riêng); không làm trong 2.17 | Thấp | Mở |
 
