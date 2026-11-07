@@ -16,7 +16,7 @@
 
 ## 2. Trạng thái hiện tại
 
-**Giai đoạn:** Vertical slice (M2)
+**Giai đoạn:** Nội dung (M3)
 
 **Đã xong**
 - Chốt ý tưởng: Echoes of Vesper, 2D puzzle platformer
@@ -46,13 +46,14 @@
 - Task 2.16 Chơi thử Khu 1 (06/11/2026)
 - Task 2.17 Thế giới sống Khu 1 (07/11/2026)
 - Kiểm tra Mốc 2: bản build Windows Release Khu 1 chơi trọn vẹn từ menu đến 1-5 (07/11/2026)
+- Task 3.1 MovingPlatform và LaserBarrier (07/11/2026)
 
 **Đang làm**
-M3 task 3.1 MovingPlatform và LaserBarrier.
+M3 task 3.2 Kẻ địch tuần tra.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.1 MovingPlatform và LaserBarrier.
-2. 3.2 Kẻ địch tuần tra.
+1. 3.2 Kẻ địch tuần tra.
+2. 3.3 Tháp canh và Egg turret.
 
 ## 3. Các mốc
 
@@ -242,11 +243,24 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 07/11/2026 | Biển và đèn giao thông **đặt tay** trong object `Props` của từng màn, toạ độ bội số 1/16 do Claude tính từ bản đồ thật (06 mục 3) | Chỗ đặt phụ thuộc mặt tiền Decor người làm tự vẽ; toạ độ 1/16 cho mép biển chạm đúng trần hoặc tường |
 | 07/11/2026 | Player Settings: Company Name `Hoang Khang`, Product Name `Echoes of Vesper`, Version `0.2.0`, Fullscreen Window 1920×1080, bật Resizable Window | Tên thật cho file .exe và thư mục save; viết không dấu để đường dẫn `AppData/LocalLow/Hoang Khang/Echoes of Vesper` an toàn. Đổi Company Name làm save cũ (cả Editor) bị bỏ, chấp nhận vì chưa phát hành |
 | 07/11/2026 | Bản demo Mốc 2 là bản **Release** (không Development) ở `Builds/M2_Demo`, scripting backend Mono | Giống bản người chơi nhận: debug overlay, phím F3 / F5 và `PlaytestLog` tự tắt; Mono build nhanh, không cần cài C++ |
+| 07/11/2026 | Nền di động: `MovingPlatform` kế thừa `SignalReceiver` và cài `IMovingGround`, Rigidbody2D Kinematic trên layer `Ground`; vị trí do lớp C# thuần `PlatformPath` tính theo bước cố định mỗi tick; execution order −40 | Dùng lại hệ tín hiệu (AND / OR / TOGGLE, gizmo, âm thanh) và cơ chế chở người của đầu echo (1.13), không phải sửa motor; bước cố định và không đọc thời gian nên echo đứng trên nền lệch 0 px (đã đo); −40 = sau nguồn tín hiệu, trước motor |
+| 07/11/2026 | Hai kiểu nền: `LoopWhileOn` (chạy qua lại khi có tín hiệu, mất tín hiệu thì đứng yên) và `GoToEndWhileOn` (có tín hiệu thì tới cuối, mất thì về đầu, đổi giữa đường thì quay đầu tại chỗ) + tuỳ chọn `Always On` | Đủ cho các câu đố đã lên ở 06 (2-1 giữ bệ đi thang máy, 3-3 nền nối tiếp, 2-7 nền chạy theo nhịp) mà không thêm kiểu khác |
+| 07/11/2026 | Thêm hook `SignalReceiver.OnRunStart()` (gọi trước `ApplyState` khi Capture / Restore) | Nền cần về điểm đầu mỗi lượt; hook giữ `IResettable` của lớp cha, cửa và laser không đổi gì |
+| 07/11/2026 | Tốc độ, điểm dừng, thời gian chờ của nền và Invert của laser là field serialize trên từng object trong scene, không phải ScriptableObject | Đây là dữ liệu bố cục của từng màn (như vị trí cửa, thời gian nút hẹn giờ), mỗi nền một giá trị; không có giá trị dùng chung để gom vào SO |
+| 07/11/2026 | Rào laser: gốc prefab là vùng `Hazard` (trigger 4 px + component `Hazard`), tắt laser = tắt collider; tuỳ chọn `Invert`; prefab dọc và ngang riêng (không xoay) | `HazardSensor` có sẵn xử lý chết / tan biến theo tick, không cần code mới cho Wren / echo; `PixelSpriteFit` không hỗ trợ xoay |
+| 07/11/2026 | Laser vẽ bằng sprite tự vẽ (tia Unlit nhấp nháy + đầu phát 9-slice) + Light 2D đỏ (bản sao `NeonLight`), thay cho LineRenderer ghi ở 05 | Cùng cách với các vật giải đố khác (`Visual` + `PixelSpriteFit`), pixel vuông đúng lưới; không cần thêm Freeform light |
+| 07/11/2026 | Nền di động và laser tạm dùng tiếng bật / tắt của cửa (`SignalAudio`) | Có phản hồi âm thanh ngay (Definition of Done); tiếng riêng có thể làm ở 4.1 Juice |
 | 07/11/2026 | Dòng `Curl error 7 … cloud.unity3d.com` trong `Player.log` được bỏ qua | Đó là dịch vụ Unity Cloud (Analytics / Diagnostics) không kết nối được, không ảnh hưởng game; xem lại ở 5.1 (tắt trong Project Settings → Services nếu muốn log sạch) |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 07/11/2026
+- Làm được: task 3.1 MovingPlatform và LaserBarrier. `PlatformPath` + `MovingPlatform` (2 kiểu chạy, Always On, gizmo đường đi), `LaserBarrier` (Invert, tia Unlit nhấp nháy, đèn Glow đỏ), hook `SignalReceiver.OnRunStart`, menu `Build Moving Platform Prefab` và `Build Laser Barrier Prefabs` (prefab `MovingPlatform`, `LaserBarrier`, `LaserBarrier_Horizontal`), 5 sprite tự vẽ. Thử trong Sandbox: echo giữ bệ cho Wren đi thang máy, cần gạt tắt laser, Wren chết / echo tan biến ở laser. `DesyncTestRunner` PASS 0.000 px ở 3 tình huống (echo trên nền chạy vòng; echo 1 giữ bệ + echo 2 đi thang máy; echo qua laser đã tắt và echo chết ở laser, tan biến đúng tick). GC Alloc 0 B. EditMode test xanh, thêm `PlatformPathTests` (7). Xong task 3.1.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5 (nền kinematic + `PlatformPath`, 2 kiểu nền, hook `OnRunStart`, thông số trên object, laser là vùng Hazard, sprite thay LineRenderer, tạm dùng tiếng cửa).
+- Buổi sau: M3 task 3.2 Kẻ địch tuần tra.
+
 ### 07/11/2026
 - Làm được: Kiểm tra Mốc 2. Player Settings (Company Name, Product Name, Version 0.2.0, Resizable Window); build Windows Release `Builds/M2_Demo`. Chơi thử bản build: menu chính, New Game, 1-1 đến 1-5 qua Next Level, âm thanh, echo F / Q / R, fragment + nhật ký, tạm dừng, cài đặt âm lượng, thoát rồi Continue giữ đúng tiến độ, Alt+Enter và đổi kích thước cửa sổ đều đúng; F3 / F5 không chạy (đúng với Release). `Player.log` không có Exception / Error (chỉ có `Curl error 7` của Unity Cloud). Xong Mốc 2.
 - Vấn đề gặp phải: không.
@@ -477,4 +491,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 12 | Luật đầu echo chỉ rắn khi đứng đất (2.16) mới được chơi lại bằng tay; chưa chạy `DesyncTestRunner` đo 0 px và Profiler GC với luật mới | Thấp | Mở |
 | 13 | Chó robot, cua máy, robot bay trắng (video demo Ansimuz) không có trong Warped City 1 và 2. Nếu muốn dùng: mua gói đầy đủ, kiểm tra giấy phép, thêm vào 05 | Thấp | Mở |
 | 14 | Sprite "tiếng vọng lạ" chạy ở nền màn 1-3 (đề xuất ở 06, cần vẽ sprite riêng); không làm trong 2.17 | Thấp | Mở |
+| 15 | Nền di động không chống ép: nền đẩy Wren / echo vào tường hoặc trần sẽ đẩy xuyên qua. Hiện chặn bằng luật thiết kế ở 06 mục 1; nếu màn nào cần thì thêm "bị ép = chết" | Thấp | Mở |
 

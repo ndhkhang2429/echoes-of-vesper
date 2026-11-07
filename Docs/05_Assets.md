@@ -119,8 +119,8 @@ Nhân vật chính riêng của bộ này **không dùng** (game chỉ có Wren)
 | Cửa | `spr_door` (16 × 16, 9-slice viền 4 px, Tiled theo chiều cao cửa) tự vẽ (2.16) | ✅ |
 | Cần gạt | `spr_lever_base` (12 × 4) + `spr_lever_stick` (2 × 12) tự vẽ (2.16) | ✅ |
 | Nút hẹn giờ | `spr_button` (16 × 4) tự vẽ (2.16), đổi màu khi đếm giờ bằng code | ✅ |
-| Nền di động | Ghép tile | ✅ |
-| Rào laser | LineRenderer + 2D Light | 🛠️ |
+| Nền di động | `Art/Sprites/Puzzle/spr_moving_platform` (16 × 8, tấm thép có vạch đèn cyan, 9-slice 3 px hai đầu, Tiled theo scale) tự vẽ (3.1) | ✅ |
+| Rào laser | `spr_laser_housing_v` / `_h` (đầu phát, 16 × 16, 9-slice 4 px) + `spr_laser_beam_v` / `_h` (tia đỏ 4 px, lõi hồng trắng, vật liệu Unlit) tự vẽ (3.1) + Light 2D đỏ (bản sao `NeonLight`) | ✅ |
 | Cổng thoát | `spr_exit` (16 × 32, cửa phát sáng) tự vẽ (2.16) + `Gate Light` | ✅ |
 | Terminal ARC | `control-box-1` (thân) + `monitorface` (4 frame, màn hình nổi phía trên, vật liệu Unlit; cũng là chân dung ARC trong hộp thoại). Phím E `Art/Sprites/Narrative/spr_prompt_e` (9 × 10) tự vẽ | ✅ |
 | Memory Fragment | `Art/Sprites/Narrative/spr_fragment_0…3` (tinh thể tím 16 × 16, frame 1–3 có vệt sáng chạy chéo) + `spr_fragment_spark` (2 × 2 trắng, hạt) + Light 2D + Particle System, tự vẽ bằng script (task 2.12), CC0 của dự án | ✅ |

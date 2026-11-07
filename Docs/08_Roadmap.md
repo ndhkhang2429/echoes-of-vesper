@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.1.3 — 07/11/2026 (Mốc 2 xong)
+> Phiên bản: v0.1.4 — 07/11/2026 (task 3.1 xong)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -103,7 +103,8 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 
 ## M3 — Nội dung: Khu 2 và Khu 3
 
-- [ ] **3.1 MovingPlatform và LaserBarrier**
+- [x] **3.1 MovingPlatform và LaserBarrier**
+ *Xong khi:* nền di động nghe tín hiệu (AND / OR / TOGGLE) với 2 kiểu `LoopWhileOn` và `GoToEndWhileOn` + tuỳ chọn Always On; Wren và echo đứng trên được chở theo, không trượt, nhảy được khi nền chạy; rào laser bật thì giết Wren / echo tan biến, tín hiệu tắt nó (tuỳ chọn Invert), có Light 2D; đầu mỗi lượt cả hai về trạng thái đầu; prefab `MovingPlatform`, `LaserBarrier`, `LaserBarrier_Horizontal` trong `Prefabs/Puzzle`, gizmo đường đi; echo trên nền và qua laser lệch 0 px (`DesyncTestRunner`); GC Alloc 0 B; EditMode test xanh.
 - [ ] **3.2 Kẻ địch tuần tra** — `EnemyBrain` (state machine theo tick, `IResettable`), `TargetSelector` chọn Wren hoặc echo gần nhất. Drone (Patrol / Chase, lao vào) và Cop (đi tuần, thấy mục tiêu cùng tầng thì dừng bắn `enemy-shoot`). Đạn dùng pool, layer `Hazard`; echo trúng đạn thì tan biến.
 - [ ] **3.3 Tháp canh và Egg turret** — tháp canh bắn theo chu kỳ (`turret`, `shot`); egg turret xoay theo mục tiêu gần nhất, bắn loạt (WC2). Tháp canh không còn ⭐ vì xuất hiện từ 2-2 (06 mục 2); egg turret ⭐.
 - [ ] **3.3b Patrol Cruiser** ⭐ — `v-police` bay theo làn cố định, thả đạn xuống theo nhịp khi có mục tiêu bên dưới (ra mắt 3-3).

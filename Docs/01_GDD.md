@@ -109,8 +109,8 @@ Cảm giác điều khiển: có coyote time và jump buffer (thông số trong 
 | Cửa | Mở khi nhận tín hiệu, đóng khi mất tín hiệu | Khu 1 |
 | Cần gạt | Bật/tắt khi Wren hoặc tiếng vọng bấm E trong vùng của nó (mỗi lần E chỉ dùng vật gần nhất) | Khu 1 |
 | Nút hẹn giờ | Bật đúng N giây kể từ lúc được chạm (chạm thêm không cộng giờ); hết giờ thì tắt, phải rời ra rồi chạm lại mới bật lại | Khu 1 |
-| Nền di động | Chạy giữa các điểm khi nhận tín hiệu | Khu 2 |
-| Rào laser | Giết khi chạm, tắt khi nhận tín hiệu | Khu 2 |
+| Nền di động | Chạy giữa các điểm dừng khi nhận tín hiệu, chở Wren và tiếng vọng đứng trên. Hai kiểu: **chạy vòng** (có tín hiệu thì đi qua lại, dừng chốc lát ở mỗi điểm; mất tín hiệu thì đứng yên tại chỗ) và **đi tới cuối** (có tín hiệu thì đi tới điểm cuối; mất tín hiệu thì quay về điểm đầu). Có thể chạy luôn không cần tín hiệu. Đầu mỗi lượt về điểm đầu | Khu 2 |
+| Rào laser | Đang bật thì giết Wren khi chạm (tiếng vọng tan biến); tắt khi nhận tín hiệu. Có thể đảo: nhận tín hiệu thì bật (bẫy). Dọc hoặc ngang, cao từ 4 ô trở lên để không nhảy qua được | Khu 2 |
 | Cổng thoát | Hoàn thành màn khi Wren chạm vào | Khu 1 |
 | Terminal ARC | Wren bấm E thì hiện đoạn hội thoại của ARC; cả màn tạm dừng khi đọc. Tiếng vọng lặp lại E ở terminal không có tác dụng | Khu 1 |
 | Memory Fragment | Vật phẩm tuỳ chọn (mỗi màn một mảnh), Wren chạm vào thì nhặt một trang nhật ký của Dr. Iris Vale; tiếng vọng đi qua không nhặt. Nhặt rồi thì không hiện lại khi đặt lại lượt; lần sau vào màn hiện mờ, không nhặt lại | Khu 1 |

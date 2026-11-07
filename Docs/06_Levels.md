@@ -18,6 +18,13 @@
 
 **Số liệu dùng khi thiết kế** (`PlayerMovement`, prefab Wren): Wren rộng 0.75, cao 2.875 ô (lối đi cao ≥ 3 ô); nhảy cao nhất 3.5 ô (bậc 3 ô leo được, 4 ô thì không); nhảy xa khoảng 5 ô khi chạy hết tốc (hố 4 ô dễ, cách ≥ 7 ô là không qua); đứng trên đầu tiếng vọng +2.875 ô (với tới khoảng 6.4 ô so với chân tiếng vọng, hai tiếng vọng chồng nhau khoảng 9.25 ô); chạy 7 ô/giây; nút hẹn giờ mặc định 3 giây.
 
+**Nền di động và laser (Khu 2, task 3.1):**
+- Nền mặc định 3 × 0.5 ô, chạy 3 ô/giây (đi lên 4 ô mất khoảng 1.3 giây), chờ 0.5 giây ở mỗi điểm (kiểu chạy vòng). Điểm dừng tính tương đối so với chỗ đặt nền.
+- **Không cho nền ép Wren hoặc tiếng vọng vào trần, tường hay nền khác.** Nền kinematic đẩy nhân vật xuyên tường; chặn bằng thiết kế đường đi (chừa ít nhất 3 ô trên mặt nền suốt đường đi), không bằng code.
+- Tiếng vọng đứng trên nền đi theo nền ở lượt sau; nếu tín hiệu của nền đổi khác lượt gốc thì tiếng vọng đi lệch (đúng luật GDD 4.4), có thể dùng làm câu đố.
+- Laser dọc cao từ **4 ô** trở lên mới chặn được Wren (nhảy cao 3.5 ô). Đầu phát chiếm 4 px ở mỗi đầu, đặt sát sàn và trần.
+- Laser bật lại khi có người đứng trong tia thì người đó chết hoặc tan biến ngay (dùng được cho bẫy với Invert).
+
 ## 2. Danh sách màn
 
 ### Khu 1 — The Undercity (Warped City) — đã chốt (task 2.15), chơi thử ở 2.16
