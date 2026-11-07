@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.1.2 — 07/11/2026 (2.17 xong)
+> Phiên bản: v0.1.3 — 07/11/2026 (Mốc 2 xong)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -99,6 +99,7 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
  *Xong khi:* mọi màn Khu 1 và màn hình chính có xe bay ngang nền khoảng mỗi 6–15 giây, xe không bay trước lớp mặt đất và không che vật giải đố; có ít nhất 2 biển neon nhấp nháy mỗi màn; dùng pool tạo sẵn, không `Instantiate` khi chơi, GC Alloc 0 B; không ảnh hưởng echo (lệch 0 px) và chạy đúng cả khi tạm dừng (dừng theo) và khi đặt lại lượt (không reset, chạy tiếp); thông số trong ScriptableObject.
 
 **Kiểm tra Mốc 2:** một bản build Windows chơi được Khu 1 từ menu đến hết màn 1-5, có hình ảnh, âm thanh, lưu game. Đây là bản có thể đem đi demo nếu cần.
+  ✅ *Đạt 07/11/2026:* bản Release `Builds/M2_Demo` (v0.2.0), chơi từ menu đến hết 1-5, `Player.log` không có lỗi.
 
 ## M3 — Nội dung: Khu 2 và Khu 3
 

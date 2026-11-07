@@ -45,12 +45,14 @@
 - Task 2.15 Thiết kế màn 1-1 đến 1-5 (31/10/2026)
 - Task 2.16 Chơi thử Khu 1 (06/11/2026)
 - Task 2.17 Thế giới sống Khu 1 (07/11/2026)
+- Kiểm tra Mốc 2: bản build Windows Release Khu 1 chơi trọn vẹn từ menu đến 1-5 (07/11/2026)
 
 **Đang làm**
-Kiểm tra Mốc 2.
+M3 task 3.1 MovingPlatform và LaserBarrier.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Kiểm tra Mốc 2: bản build Windows chơi Khu 1 từ menu tới hết 1-5.
+1. 3.1 MovingPlatform và LaserBarrier.
+2. 3.2 Kẻ địch tuần tra.
 
 ## 3. Các mốc
 
@@ -60,8 +62,8 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 |---|---|---|---|
 | M0 — Chuẩn bị | Tài liệu, project, asset, Git | 5% | Xong |
 | M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Xong |
-| M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Đang làm |
-| M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | Chưa |
+| M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Xong (07/11/2026) |
+| M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | Đang làm |
 | M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Chưa |
 | M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
 
@@ -238,10 +240,19 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 07/11/2026 | Đèn giao thông: cắt cột `trafic-light.png` (13 ô) còn 4 ô, tách bảng đèn thành mặt nạ trắng `spr_traffic_panel` để tô xanh 5 s → vàng 1.2 s → đỏ 5 s | Sprite gốc chỉ có một bảng đỏ và cao hơn màn chơi |
 | 07/11/2026 | Code bật / tắt `Light2D` qua kiểu `Behaviour` | Assembly Gameplay không tham chiếu URP 2D Runtime; tránh thêm phụ thuộc |
 | 07/11/2026 | Biển và đèn giao thông **đặt tay** trong object `Props` của từng màn, toạ độ bội số 1/16 do Claude tính từ bản đồ thật (06 mục 3) | Chỗ đặt phụ thuộc mặt tiền Decor người làm tự vẽ; toạ độ 1/16 cho mép biển chạm đúng trần hoặc tường |
+| 07/11/2026 | Player Settings: Company Name `Hoang Khang`, Product Name `Echoes of Vesper`, Version `0.2.0`, Fullscreen Window 1920×1080, bật Resizable Window | Tên thật cho file .exe và thư mục save; viết không dấu để đường dẫn `AppData/LocalLow/Hoang Khang/Echoes of Vesper` an toàn. Đổi Company Name làm save cũ (cả Editor) bị bỏ, chấp nhận vì chưa phát hành |
+| 07/11/2026 | Bản demo Mốc 2 là bản **Release** (không Development) ở `Builds/M2_Demo`, scripting backend Mono | Giống bản người chơi nhận: debug overlay, phím F3 / F5 và `PlaytestLog` tự tắt; Mono build nhanh, không cần cài C++ |
+| 07/11/2026 | Dòng `Curl error 7 … cloud.unity3d.com` trong `Player.log` được bỏ qua | Đó là dịch vụ Unity Cloud (Analytics / Diagnostics) không kết nối được, không ảnh hưởng game; xem lại ở 5.1 (tắt trong Project Settings → Services nếu muốn log sạch) |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 07/11/2026
+- Làm được: Kiểm tra Mốc 2. Player Settings (Company Name, Product Name, Version 0.2.0, Resizable Window); build Windows Release `Builds/M2_Demo`. Chơi thử bản build: menu chính, New Game, 1-1 đến 1-5 qua Next Level, âm thanh, echo F / Q / R, fragment + nhật ký, tạm dừng, cài đặt âm lượng, thoát rồi Continue giữ đúng tiến độ, Alt+Enter và đổi kích thước cửa sổ đều đúng; F3 / F5 không chạy (đúng với Release). `Player.log` không có Exception / Error (chỉ có `Curl error 7` của Unity Cloud). Xong Mốc 2.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5 (Player Settings, bản Release, bỏ qua Curl error).
+- Buổi sau: M3 task 3.1 MovingPlatform và LaserBarrier.
+
 ### 07/11/2026
 - Làm được: task 2.17 Thế giới sống Khu 1. Bước 1: xe bay `v-red`, `v-yellow`, `v-truck` ở 5 màn Khu 1 và menu chính (`AmbientTrafficSO`, `TrafficSchedule`, `AmbientTraffic`, `MenuTraffic`, menu `Install Flying Traffic`). Bước 2: 11 biển neon nhấp nháy và đèn giao thông đổi màu (`NeonFlickerSO`, `FlickerPattern`, `NeonFlicker`, `SpriteFrameAnimator`, `TrafficLightSO`, `TrafficLightCycle`, menu `Build Neon Sign And Traffic Light Prefabs`); đặt 2–3 biển + 1 đèn mỗi màn. Test EditMode: `TrafficScheduleTests` (7), `NeonPropsTests` (5). Xong task 2.17.
 - Vấn đề gặp phải: xe như tăng tốc hoặc đứng im khi camera chạy (chỉnh Follow, xem mục 5); xe ra cùng độ cao (thêm khoảng cách tối thiểu); cảnh báo `SendMessage cannot be called during OnValidate` từ `PixelSpriteFit` (dời sang `EditorApplication.delayCall`); `Traffic` ở MainMenu trống Config sau lần cài đầu (OpenScene dỡ asset vừa tạo; installer nạp lại và tự sửa); biển rộng số lẻ pixel lệch nửa pixel (công thức ở 04).
