@@ -85,10 +85,10 @@ namespace EchoGame.Editor.Level
                 },
                 new[]
                 {
-                    // Between BG_Far (-30) and BG_Mid (-20): passes behind the mid buildings. Follow 0: cars fly in
-                    // the world at a fixed speed against the Decor facades, whatever the camera does (07/11/2026).
-                    new AmbientTrafficSO.Lane("Far", 1f, 0.375f, new Color(0.42f, 0.42f, 0.58f, 1f), 0f, -27, new Vector2(24f, 36f)),
-                    new AmbientTrafficSO.Lane("Near", 1f, 0.5f, new Color(0.68f, 0.68f, 0.82f, 1f), 0f, -23, new Vector2(40f, 64f)),
+                    // Between BG_Far (-30) and BG_Mid (-20): passes behind the mid buildings. Follow 0.5 and the
+                    // 0.7 near scale are the user's tuning after playtesting (07/11/2026).
+                    new AmbientTrafficSO.Lane("Far", 1f, 0.375f, new Color(0.42f, 0.42f, 0.58f, 1f), 0.5f, -27, new Vector2(24f, 36f)),
+                    new AmbientTrafficSO.Lane("Near", 1f, 0.7f, new Color(0.68f, 0.68f, 0.82f, 1f), 0.5f, -23, new Vector2(40f, 64f)),
                 });
             AssetDatabase.CreateAsset(config, ConfigPath);
             AssetDatabase.SaveAssets();
@@ -162,6 +162,9 @@ namespace EchoGame.Editor.Level
             }
 
             Scene scene = EditorSceneManager.OpenScene(MainMenuScenePath, OpenSceneMode.Single);
+            // Opening a scene unloads unused assets, which can leave a just-created settings asset as a dead
+            // reference (this left MainMenu's Config empty the first time). Load it again from disk.
+            config = AssetDatabase.LoadAssetAtPath<AmbientTrafficSO>(ConfigPath);
             Transform backdrop = null;
             foreach (GameObject root in scene.GetRootGameObjects())
             {
@@ -177,9 +180,21 @@ namespace EchoGame.Editor.Level
                 return "Main menu: no MainMenu/Frame/Backdrop object found.";
             }
 
-            if (backdrop.GetComponentInChildren<MenuTraffic>(true) != null)
+            MenuTraffic existing = backdrop.GetComponentInChildren<MenuTraffic>(true);
+            if (existing != null)
             {
-                return "Main menu: already has Traffic, skipped.";
+                var existingObject = new SerializedObject(existing);
+                SerializedProperty configProperty = existingObject.FindProperty("_config");
+                if (configProperty.objectReferenceValue != null)
+                {
+                    return "Main menu: already has Traffic, skipped.";
+                }
+
+                configProperty.objectReferenceValue = config;
+                existingObject.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+                return "Main menu: Traffic had no Config, fixed.";
             }
 
             AddMenuTraffic(backdrop, config);

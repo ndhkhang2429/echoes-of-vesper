@@ -43,8 +43,8 @@ namespace EchoGame.Gameplay.Environment
             [SerializeField, Range(0.1f, 1f)] private float _scale = 0.5f;
             [Tooltip("Colour multiplier. Far lanes darker, closer to the sky colour.")]
             [SerializeField] private Color _tint = Color.white;
-            [Tooltip("How much of the camera movement the lane copies. 0 = cars fly in the world at a fixed speed against the level and its Decor facades, whatever the camera does (chosen 07/11/2026). Higher values drag cars along with the camera, so they look faster or even go backwards while it moves.")]
-            [SerializeField, Range(0f, 1f)] private float _follow = 0f;
+            [Tooltip("How much of the camera movement the lane copies. 0 = flies in the world like the Decor facades, 1 = glued to the screen. In between, a moving camera drags cars along (faster one way, slower the other). Undercity uses 0.5 (playtest, 07/11/2026).")]
+            [SerializeField, Range(0f, 1f)] private float _follow = 0.5f;
             [Tooltip("Order in Layer. Must stay between BG_Far (-30) and BG_Mid / Decor (-20), so cars are always behind the level.")]
             [SerializeField] private int _sortingOrder = -25;
             [Tooltip("Speed in game pixels per second (x = min, y = max).")]
