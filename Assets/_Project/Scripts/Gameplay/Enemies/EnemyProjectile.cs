@@ -20,6 +20,8 @@ namespace EchoGame.Gameplay.Enemies
 
         [Header("Visuals")]
         [SerializeField] private SpriteRenderer _visual;
+        [Tooltip("Tick if the bullet art points to the left (Warped City 2 enemy-shoot); untick if it points right (Warped City shot).")]
+        [SerializeField] private bool _spriteFacesLeft = true;
         [Tooltip("Optional. Played where the bullet hits something.")]
         [SerializeField] private OneShotFlipbook _hitEffect;
 
@@ -74,7 +76,7 @@ namespace EchoGame.Gameplay.Enemies
             if (_visual != null)
             {
                 _visual.enabled = true;
-                _visual.flipX = stepPerTick.x > 0f;
+                _visual.flipX = _spriteFacesLeft ? stepPerTick.x > 0f : stepPerTick.x < 0f;
             }
 
             if (_hitEffect != null)

@@ -8,7 +8,7 @@ using UnityEngine;
 namespace EchoGame.Editor.Enemies
 {
     /// <summary>
-    /// Builds the enemy prefabs in Prefabs/Enemies (task 3.2), plus the settings and audio cues they use
+    /// Builds the enemy prefabs in Prefabs/Enemies (tasks 3.2, 3.3), plus the settings and audio cues they use
     /// when those are missing (existing assets are never overwritten, so tuning done in the Inspector stays).
     /// Menu EchoGame → Enemies → Build Drone Prefab: Drone
     /// - root on the Hazard layer: kinematic Rigidbody2D (interpolated), trigger CircleCollider2D (the hitbox),
@@ -22,6 +22,16 @@ namespace EchoGame.Editor.Enemies
     /// - Cop: root at the feet, Hazard layer, kinematic Rigidbody2D, trigger BoxCollider2D 0.875 × 3.125 above the feet,
     ///   Hazard, CopBrain (Enemy_Cop settings, EnemyBullet), EnemyAnimator (idle: cop/idle 1–2, run: cop/run 1–10,
     ///   aim: cop/idle 3), EnemyAudio; "Visual" 2 units up (the 64 px sprite's centre).
+    /// Menu EchoGame → Enemies → Build Turret Prefab (task 3.3): TurretShot, then Turret
+    /// - TurretShot: like EnemyBullet, with the Warped City shot frames (they point right) and shot-hit;
+    /// - Turret: root at the feet, Hazard layer, kinematic Rigidbody2D, trigger BoxCollider2D 0.875 × 1.375 above the feet,
+    ///   Hazard, TurretBrain (Enemy_Turret settings, TurretShot), EnemyAnimator (turret-5: head facing left), EnemyAudio
+    ///   (Cue_TurretCharge, Cue_TurretShoot); "Visual" 0.71875 up (the 23 px sprite's centre).
+    /// Menu EchoGame → Enemies → Build Egg Turret Prefab (task 3.3): EggTurret (uses EnemyBullet: run Build Cop Prefab first)
+    /// - root at the feet, Hazard layer, kinematic Rigidbody2D, trigger BoxCollider2D 1.75 × 3.25 above the feet, Hazard,
+    ///   EggTurretBrain (Enemy_EggTurret settings, EnemyBullet), EnemyAnimator (idle: egg turret/Idle 1–2 at 3 fps,
+    ///   alert: Shoot 1–4 played once at 10 fps = the shell opens), EnemyAudio (Cue_EnemyAlert, Cue_EnemyShoot);
+    ///   "Visual" 1.9375 up (the 62 px sprite's centre).
     /// Running a menu again rebuilds the prefab in place (same GUID): copies in scenes keep their position,
     /// route and Level Manager (scene overrides).
     /// </summary>
@@ -45,6 +55,12 @@ namespace EchoGame.Editor.Enemies
         private const float BulletHitRadius = 0.1875f;
         private static readonly Vector2 CopHitboxSize = new Vector2(0.875f, 3.125f);
         private const float CopVisualHeight = 2f;
+        private const string TurretMenuName = "Build Turret Prefab";
+        private static readonly Vector2 TurretHitboxSize = new Vector2(0.875f, 1.375f);
+        private const float TurretVisualHeight = 0.71875f;
+        private const string EggTurretMenuName = "Build Egg Turret Prefab";
+        private static readonly Vector2 EggTurretHitboxSize = new Vector2(1.75f, 3.25f);
+        private const float EggTurretVisualHeight = 1.9375f;
 
         [MenuItem("EchoGame/Enemies/" + DroneMenuName)]
         private static void BuildDrone()
@@ -127,7 +143,7 @@ namespace EchoGame.Editor.Enemies
             AudioCueSO alertCue = LoadOrCreateCue("Cue_EnemyAlert", "sfx_enemy_alert_01", 0.7f, 0f);
             AudioCueSO shootCue = LoadOrCreateCue("Cue_EnemyShoot", "sfx_enemy_shoot_01", 0.6f, 0.05f);
 
-            EnemyProjectile bullet = BuildBullet(bulletFrames, hitFrames, unlit, wrenVisual, hazardLayer);
+            EnemyProjectile bullet = BuildBullet("EnemyBullet", bulletFrames, true, hitFrames, unlit, wrenVisual, hazardLayer);
             if (bullet == null)
             {
                 return;
@@ -174,9 +190,144 @@ namespace EchoGame.Editor.Enemies
             }
         }
 
-        private static EnemyProjectile BuildBullet(Sprite[] frames, Sprite[] hitFrames, Material unlit, SpriteRenderer sortingFrom, int hazardLayer)
+        [MenuItem("EchoGame/Enemies/" + TurretMenuName)]
+        private static void BuildTurret()
         {
-            var root = new GameObject("EnemyBullet");
+            Sprite[] turretFrames = LoadFrames(WarpedCityMisc + "turret/turret-", 6);
+            Sprite[] shotFrames = LoadFrames(WarpedCityMisc + "shot/shot-", 3);
+            Sprite[] hitFrames = LoadFrames(WarpedCityMisc + "shot-hit/shot-hit-", 3);
+            SpriteRenderer wrenVisual = FindWrenVisual();
+            var unlit = AssetDatabase.LoadAssetAtPath<Material>(UnlitMaterialPath);
+            int hazardLayer = LayerMask.NameToLayer(HazardLayerName);
+            if (turretFrames == null || shotFrames == null || hitFrames == null || wrenVisual == null || unlit == null || hazardLayer < 0)
+            {
+                EditorUtility.DisplayDialog(TurretMenuName, "Needs:\n- " + WarpedCityMisc + "turret/turret-1..6, shot/shot-1..3, shot-hit/shot-hit-1..3 (Sprite)\n- "
+                    + WrenPrefabPath + " with a Visual child\n- " + UnlitMaterialPath + "\n- layer " + HazardLayerName, "OK");
+                return;
+            }
+
+            TurretSettingsSO settings = LoadOrCreateSettings<TurretSettingsSO>("Enemy_Turret");
+            AudioCueSO chargeCue = LoadOrCreateCue("Cue_TurretCharge", "sfx_turret_charge_01", 0.4f, 0f);
+            AudioCueSO shootCue = LoadOrCreateCue("Cue_TurretShoot", "sfx_turret_shoot_01", 0.6f, 0.04f);
+
+            // The Warped City shot streak points right.
+            EnemyProjectile shot = BuildBullet("TurretShot", shotFrames, false, hitFrames, unlit, wrenVisual, hazardLayer);
+            if (shot == null)
+            {
+                return;
+            }
+
+            var root = new GameObject("Turret");
+            try
+            {
+                root.layer = hazardLayer;
+                var body = root.AddComponent<Rigidbody2D>();
+                body.bodyType = RigidbodyType2D.Kinematic;
+                body.interpolation = RigidbodyInterpolation2D.Interpolate;
+                var hitbox = root.AddComponent<BoxCollider2D>();
+                hitbox.isTrigger = true;
+                hitbox.size = TurretHitboxSize;
+                hitbox.offset = new Vector2(0f, TurretHitboxSize.y * 0.5f);
+                root.AddComponent<Hazard>();
+
+                // turret-5: the head looks left (turret-1 is the same head looking right; 2–4 turn it round).
+                Sprite facingLeft = turretFrames[4];
+                SpriteRenderer visual = AddSprite(root.transform, "Visual", facingLeft, wrenVisual.sharedMaterial, wrenVisual, EnemySortingOrder);
+                visual.transform.localPosition = new Vector3(0f, TurretVisualHeight, 0f);
+
+                var brain = root.AddComponent<TurretBrain>();
+                var serializedBrain = new SerializedObject(brain);
+                serializedBrain.FindProperty("_settings").objectReferenceValue = settings;
+                serializedBrain.FindProperty("_hitbox").objectReferenceValue = hitbox;
+                serializedBrain.FindProperty("_projectilePrefab").objectReferenceValue = shot;
+                serializedBrain.ApplyModifiedPropertiesWithoutUndo();
+
+                AddAnimator(root, brain, visual, null, new[] { facingLeft }, null, null, 10f, 0f);
+                AddAudio(root, brain, null, null, shootCue, chargeCue);
+
+                string path = PrefabFolder + "Turret.prefab";
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+                AssetDatabase.SaveAssets();
+
+                string report = "Built " + PrefabFolder + "TurretShot.prefab and " + path + ".";
+                Debug.Log($"{TurretMenuName}: {report}");
+                EditorUtility.DisplayDialog(TurretMenuName, report, "OK");
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        [MenuItem("EchoGame/Enemies/" + EggTurretMenuName)]
+        private static void BuildEggTurret()
+        {
+            Sprite[] idleFrames = LoadFrames(WarpedCity2Sprites + "egg turret/Idle/idle", 2);
+            Sprite[] shootFrames = LoadFrames(WarpedCity2Sprites + "egg turret/Shoot/shoot", 4);
+            var bulletPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabFolder + "EnemyBullet.prefab");
+            EnemyProjectile bullet = bulletPrefab != null ? bulletPrefab.GetComponent<EnemyProjectile>() : null;
+            SpriteRenderer wrenVisual = FindWrenVisual();
+            int hazardLayer = LayerMask.NameToLayer(HazardLayerName);
+            if (idleFrames == null || shootFrames == null || bullet == null || wrenVisual == null || hazardLayer < 0)
+            {
+                EditorUtility.DisplayDialog(EggTurretMenuName, "Needs:\n- " + WarpedCity2Sprites + "egg turret/Idle/idle1..2, egg turret/Shoot/shoot1..4 (Sprite)\n- "
+                    + PrefabFolder + "EnemyBullet.prefab (menu Build Cop Prefab)\n- " + WrenPrefabPath + " with a Visual child\n- layer " + HazardLayerName, "OK");
+                return;
+            }
+
+            EggTurretSettingsSO settings = LoadOrCreateSettings<EggTurretSettingsSO>("Enemy_EggTurret");
+            AudioCueSO alertCue = LoadOrCreateCue("Cue_EnemyAlert", "sfx_enemy_alert_01", 0.7f, 0f);
+            AudioCueSO shootCue = LoadOrCreateCue("Cue_EnemyShoot", "sfx_enemy_shoot_01", 0.6f, 0.05f);
+
+            var root = new GameObject("EggTurret");
+            try
+            {
+                root.layer = hazardLayer;
+                var body = root.AddComponent<Rigidbody2D>();
+                body.bodyType = RigidbodyType2D.Kinematic;
+                body.interpolation = RigidbodyInterpolation2D.Interpolate;
+                var hitbox = root.AddComponent<BoxCollider2D>();
+                hitbox.isTrigger = true;
+                hitbox.size = EggTurretHitboxSize;
+                hitbox.offset = new Vector2(0f, EggTurretHitboxSize.y * 0.5f);
+                root.AddComponent<Hazard>();
+
+                SpriteRenderer visual = AddSprite(root.transform, "Visual", idleFrames[0], wrenVisual.sharedMaterial, wrenVisual, EnemySortingOrder);
+                visual.transform.localPosition = new Vector3(0f, EggTurretVisualHeight, 0f);
+
+                var brain = root.AddComponent<EggTurretBrain>();
+                var serializedBrain = new SerializedObject(brain);
+                serializedBrain.FindProperty("_settings").objectReferenceValue = settings;
+                serializedBrain.FindProperty("_hitbox").objectReferenceValue = hitbox;
+                serializedBrain.FindProperty("_projectilePrefab").objectReferenceValue = bullet;
+                serializedBrain.ApplyModifiedPropertiesWithoutUndo();
+
+                // Slow idle (the eye drifts); the shell opens once while aiming and stays open for the burst.
+                EnemyAnimator animator = AddAnimator(root, brain, visual, null, idleFrames, null, shootFrames, 3f, 0f);
+                var serializedAnimator = new SerializedObject(animator);
+                serializedAnimator.FindProperty("_alertFramesPlayOnce").boolValue = true;
+                serializedAnimator.FindProperty("_alertFramesPerSecond").floatValue = 10f;
+                serializedAnimator.ApplyModifiedPropertiesWithoutUndo();
+                AddAudio(root, brain, alertCue, null, shootCue);
+
+                string path = PrefabFolder + "EggTurret.prefab";
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+                AssetDatabase.SaveAssets();
+
+                string report = "Built " + path + ".";
+                Debug.Log($"{EggTurretMenuName}: {report}");
+                EditorUtility.DisplayDialog(EggTurretMenuName, report, "OK");
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        private static EnemyProjectile BuildBullet(string prefabName, Sprite[] frames, bool spriteFacesLeft, Sprite[] hitFrames,
+            Material unlit, SpriteRenderer sortingFrom, int hazardLayer)
+        {
+            var root = new GameObject(prefabName);
             try
             {
                 root.layer = hazardLayer;
@@ -203,9 +354,10 @@ namespace EchoGame.Editor.Enemies
                 var serialized = new SerializedObject(projectile);
                 serialized.FindProperty("_visual").objectReferenceValue = visual;
                 serialized.FindProperty("_hitEffect").objectReferenceValue = hitEffect;
+                serialized.FindProperty("_spriteFacesLeft").boolValue = spriteFacesLeft;
                 serialized.ApplyModifiedPropertiesWithoutUndo();
 
-                GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, PrefabFolder + "EnemyBullet.prefab");
+                GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, PrefabFolder + prefabName + ".prefab");
                 return saved != null ? saved.GetComponent<EnemyProjectile>() : null;
             }
             finally
@@ -214,7 +366,7 @@ namespace EchoGame.Editor.Enemies
             }
         }
 
-        private static void AddAnimator(GameObject root, EnemyBrain brain, SpriteRenderer visual, OneShotFlipbook explosion,
+        private static EnemyAnimator AddAnimator(GameObject root, EnemyBrain brain, SpriteRenderer visual, OneShotFlipbook explosion,
             Sprite[] idle, Sprite[] move, Sprite[] alert, float framesPerSecond, float bobAmplitude)
         {
             var animator = root.AddComponent<EnemyAnimator>();
@@ -230,9 +382,11 @@ namespace EchoGame.Editor.Enemies
             serialized.FindProperty("_bobAmplitude").floatValue = bobAmplitude;
             serialized.FindProperty("_bobPerSecond").floatValue = DroneBobPerSecond;
             serialized.ApplyModifiedPropertiesWithoutUndo();
+            return animator;
         }
 
-        private static void AddAudio(GameObject root, EnemyBrain brain, AudioCueSO alertCue, AudioCueSO explodeCue, AudioCueSO shootCue)
+        private static void AddAudio(GameObject root, EnemyBrain brain, AudioCueSO alertCue, AudioCueSO explodeCue, AudioCueSO shootCue,
+            AudioCueSO chargeCue = null)
         {
             var audio = root.AddComponent<EnemyAudio>();
             var serialized = new SerializedObject(audio);
@@ -240,6 +394,7 @@ namespace EchoGame.Editor.Enemies
             serialized.FindProperty("_alertCue").objectReferenceValue = alertCue;
             serialized.FindProperty("_explodeCue").objectReferenceValue = explodeCue;
             serialized.FindProperty("_shootCue").objectReferenceValue = shootCue;
+            serialized.FindProperty("_chargeCue").objectReferenceValue = chargeCue;
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 

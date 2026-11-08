@@ -5,7 +5,7 @@ namespace EchoGame.Gameplay.Enemies
 {
     /// <summary>
     /// Draws an enemy from its brain's public state (visual only, Update, never changes gameplay):
-    /// aim frames while it holds its weapon up, run frames while moving, idle frames otherwise; blinks red while
+    /// aim frames while it holds its weapon up (looped, or played once and held), run frames while moving, idle frames otherwise; blinks red while
     /// warning; flips to the facing; can bob the sprite up and down (the drone hovers); hides the body and plays
     /// the explosion when it blows up. The bob moves only the sprite, never the hitbox.
     /// Frame-by-frame like SpriteFrameAnimator, so no Animator Controller per enemy.
@@ -26,7 +26,11 @@ namespace EchoGame.Gameplay.Enemies
         [SerializeField] private Sprite[] _moveFrames = new Sprite[0];
         [Tooltip("Optional. Shown while aiming (cop). Empty = idle frames.")]
         [SerializeField] private Sprite[] _alertFrames = new Sprite[0];
+        [Tooltip("Tick to play the alert frames once and hold the last one (the egg turret opens its shell).")]
+        [SerializeField] private bool _alertFramesPlayOnce;
         [SerializeField, Min(0f)] private float _framesPerSecond = 10f;
+        [Tooltip("Speed of the alert frames. 0 = same as Frames Per Second.")]
+        [SerializeField, Min(0f)] private float _alertFramesPerSecond;
         [Tooltip("Tick if the source art looks to the left (Warped City drone and cop do).")]
         [SerializeField] private bool _spriteFacesLeft = true;
 
@@ -42,6 +46,7 @@ namespace EchoGame.Gameplay.Enemies
         [SerializeField, Min(0f)] private float _bobPerSecond = 1.2f;
 
         private float _time;
+        private float _aimTime;
         private Sprite _shownSprite;
         private Transform _visual;
         private Vector3 _visualHome;
@@ -90,10 +95,11 @@ namespace EchoGame.Gameplay.Enemies
             _renderer.enabled = true;
             _time += Time.deltaTime;
 
+            _aimTime = _brain.IsAiming ? _aimTime + Time.deltaTime : 0f;
             Sprite[] frames = PickFrames();
             if (frames.Length > 0)
             {
-                int frame = (int)(_time * _framesPerSecond) % frames.Length;
+                int frame = PickFrameIndex(frames);
                 if (frames[frame] != _shownSprite)
                 {
                     _shownSprite = frames[frame];
@@ -125,6 +131,18 @@ namespace EchoGame.Gameplay.Enemies
             }
 
             _visual.localPosition = _visualHome + new Vector3(0f, offset, 0f);
+        }
+
+        private int PickFrameIndex(Sprite[] frames)
+        {
+            if (frames != _alertFrames)
+            {
+                return (int)(_time * _framesPerSecond) % frames.Length;
+            }
+
+            float fps = _alertFramesPerSecond > 0f ? _alertFramesPerSecond : _framesPerSecond;
+            int frame = (int)(_aimTime * fps);
+            return _alertFramesPlayOnce ? Mathf.Min(frame, frames.Length - 1) : frame % frames.Length;
         }
 
         private Sprite[] PickFrames()

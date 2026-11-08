@@ -10,6 +10,11 @@ namespace EchoGame.Gameplay.Enemies
         Return,
         Aim,
         Cooldown,
-        Destroyed
+        Destroyed,
+
+        // Added in task 3.3 (kept after Destroyed so earlier values do not move).
+        Idle,
+        Charge,
+        Burst
     }
 }

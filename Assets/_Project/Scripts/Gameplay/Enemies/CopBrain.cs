@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace EchoGame.Gameplay.Enemies
 {
@@ -10,7 +9,7 @@ namespace EchoGame.Gameplay.Enemies
     /// and aims again while the target is still in sight; otherwise it goes back to its patrol.
     /// Touching the cop kills too. It never dies. The root sits at its feet (Y = floor top) and it never falls:
     /// place the patrol limits on solid floor.
-    /// Its bullets come from a pool made in Awake and are stepped here, first thing in every tick.
+    /// Its bullets come from a ProjectilePool made in Awake and are stepped here, first thing in every tick.
     /// States: Patrol → Aim → Cooldown → Aim … or → Patrol.
     /// </summary>
     public class CopBrain : EnemyBrain
@@ -25,7 +24,7 @@ namespace EchoGame.Gameplay.Enemies
         [Tooltip("Gun muzzle relative to the feet while facing left; mirrored when facing right.")]
         [SerializeField] private Vector2 _muzzleOffset = new Vector2(-1f, 2.125f);
 
-        private EnemyProjectile[] _pool = new EnemyProjectile[0];
+        private ProjectilePool _pool;
         private float _leftX;
         private float _rightX;
 
@@ -74,7 +73,7 @@ namespace EchoGame.Gameplay.Enemies
                 return;
             }
 
-            CreatePool();
+            _pool = new ProjectilePool(_projectilePrefab, _settings.PoolSize, transform, _settings.TargetLayers, _settings.SightBlockers);
         }
 
         /// <summary>Same floor, in front (or close behind), and no wall in between.</summary>
@@ -107,55 +106,23 @@ namespace EchoGame.Gameplay.Enemies
         {
             Heading = Facing;
             LastSeenTarget = Position;
-            for (int i = 0; i < _pool.Length; i++)
-            {
-                _pool[i].Clear();
-            }
+            _pool?.ClearAll();
         }
 
         // Bullets first, in pool order, so they are where the sensors will look this tick.
         protected override void OnTick()
         {
-            for (int i = 0; i < _pool.Length; i++)
-            {
-                _pool[i].Step();
-            }
+            _pool?.StepAll();
         }
 
         /// <summary>Fires one bullet straight ahead from the muzzle. Skipped if every pooled bullet is still flying.</summary>
         internal void Fire()
         {
-            for (int i = 0; i < _pool.Length; i++)
+            Vector2 muzzle = Position + new Vector2(_muzzleOffset.x * -Facing, _muzzleOffset.y);
+            Vector2 step = new Vector2(Facing * PerTick(_settings.BulletSpeed), 0f);
+            if (_pool.TryLaunch(muzzle, step, _settings.BulletRange))
             {
-                if (_pool[i].IsFlying)
-                {
-                    continue;
-                }
-
-                Vector2 muzzle = Position + new Vector2(_muzzleOffset.x * -Facing, _muzzleOffset.y);
-                Vector2 step = new Vector2(Facing * PerTick(_settings.BulletSpeed), 0f);
-                _pool[i].Launch(muzzle, step, _settings.BulletRange);
                 NotifyFired();
-                return;
-            }
-        }
-
-        // Made once when the level loads. Kept beside the cop (not under it), so they do not walk with it.
-        private void CreatePool()
-        {
-            _pool = new EnemyProjectile[_settings.PoolSize];
-            Transform parent = transform.parent;
-            for (int i = 0; i < _pool.Length; i++)
-            {
-                EnemyProjectile projectile = Instantiate(_projectilePrefab, transform.position, Quaternion.identity, parent);
-                projectile.name = $"{name}_Bullet{i}";
-                if (parent == null)
-                {
-                    SceneManager.MoveGameObjectToScene(projectile.gameObject, gameObject.scene);
-                }
-
-                projectile.Initialize(_settings.TargetLayers, _settings.SightBlockers);
-                _pool[i] = projectile;
             }
         }
 
