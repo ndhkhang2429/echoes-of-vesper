@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.1 — 07/11/2026 (task 3.2: hành vi Drone và Cop đã chốt)
+> Phiên bản: v0.3.2 — 08/11/2026 (task 3.3: hành vi Tháp canh và Egg turret đã chốt)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -131,10 +131,10 @@ Wren **không tấn công**, chỉ né, dụ hoặc lợi dụng. Kẻ địch t
 
 | Loại | Hành vi | Tấn công | Sprite |
 |---|---|---|---|
-| Tháp canh | Đứng yên, bắn theo chu kỳ cố định | Đạn bay thẳng | `turret` (WC), đạn `shot` / `shot-hit` |
+| Tháp canh | Đứng yên, bắn một viên thẳng theo hướng mặt (trái hoặc phải) theo **nhịp cố định**, không cần thấy ai: mặc định 2 s một phát, mỗi tháp chỉnh được chu kỳ và thời điểm phát đầu để các tháp bắn so le. **Nháy đỏ và kêu ù 0.4 s** trước mỗi phát. Đạn trúng tiếng vọng thì mất, nên tiếng vọng đứng chắn đỡ được một phát cho Wren. Không chết | Chạm + đạn bay thẳng | `turret` (WC), đạn `shot` / `shot-hit` |
 | Drone tuần tra | Bay lơ lửng theo đường định sẵn; thấy mục tiêu trong tầm 6 ô (không bị tường chắn) thì dừng, **nháy đỏ 0.5 s**, rồi lao thẳng tới chỗ mục tiêu đứng lúc đó. **Nổ khi chạm** Wren, tiếng vọng hoặc tường, nên tiếng vọng đi trước làm drone nổ và Wren đi qua an toàn. Trượt mà không đâm gì thì bay về tuyến | Lao vào | `drone` (WC), nổ `enemy-explosion` |
 | Cop tuần tra | Đi qua lại trên mặt đất, dừng ở hai đầu; thấy mục tiêu cùng tầng phía trước (8 ô) hoặc sát sau lưng (1.5 ô) thì đứng lại, **giơ súng nháy đỏ 0.5 s**, bắn một viên, nghỉ 0.8 s rồi bắn tiếp nếu còn thấy. Viên đạn trúng tiếng vọng thì mất, nên tiếng vọng đứng trước che được Wren. Không chết | Chạm + đạn | `cop` (WC2), đạn `enemy-shoot`, trúng `shot-hit` |
-| Egg turret | Xoay theo mục tiêu gần nhất, bắn loạt ngắn | Đạn ngắm | `egg turret` (WC2) |
+| Egg turret | Đứng yên, nhìn mọi hướng trong 8 ô (tường chắn thì không thấy). Thấy mục tiêu gần nhất thì quay mặt về phía đó, **mở vỏ, nháy đỏ 0.6 s** và bám theo; hết lúc đó **khoá hướng** vào chỗ mục tiêu đang đứng rồi bắn **loạt 3 viên** theo đường thẳng ấy, nghỉ 1.2 s. Tiếng vọng đứng gần hơn kéo hướng ngắm khỏi Wren; một tiếng vọng chỉ chắn được một viên, các viên sau bay tiếp. Không chết | Chạm + đạn ngắm | `egg turret` (WC2), đạn `enemy-shoot` |
 | Patrol Cruiser | Xe cảnh sát bay theo một làn cố định, thả đạn xuống theo nhịp khi có mục tiêu bên dưới | Đạn rơi | `v-police` (WC) |
 | Gai / vực | Chết ngay khi chạm | — | Sprite tự vẽ / tileset |
 

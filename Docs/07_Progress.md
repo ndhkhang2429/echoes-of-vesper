@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 07/11/2026
+> Lần cập nhật gần nhất: 08/11/2026
 
 ---
 
@@ -48,13 +48,14 @@
 - Kiểm tra Mốc 2: bản build Windows Release Khu 1 chơi trọn vẹn từ menu đến 1-5 (07/11/2026)
 - Task 3.1 MovingPlatform và LaserBarrier (07/11/2026)
 - Task 3.2 Kẻ địch tuần tra: Drone, Cop (07/11/2026)
+- Task 3.3 Tháp canh và Egg turret (08/11/2026)
 
 **Đang làm**
-M3 task 3.3 Tháp canh và Egg turret.
+M3 task 3.3b Patrol Cruiser.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.3 Tháp canh và Egg turret.
-2. 3.3b Patrol Cruiser.
+1. 3.3b Patrol Cruiser.
+2. 3.4 Tilemap Khu 2.
 
 ## 3. Các mốc
 
@@ -262,10 +263,22 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 07/11/2026 | `SignalReceiver` bỏ qua Capture / Restore khi object bị tắt sẵn trong scene (chưa `Awake`) | Lỗi gặp ở 3.2: tắt `MovingPlatform` trong Sandbox làm `LevelManager.Start` ném lỗi và dừng lưu trạng thái mọi thứ sau nó (Cop báo NullReferenceException mỗi tick). `ResetRegistry` gom cả object tắt nên mỗi `IResettable` phải tự chịu được |
 | 07/11/2026 | 3 SFX kẻ địch tự tổng hợp (`sfx_enemy_alert_01`, `_shoot_01`, `_explode_01`) | Có phản hồi âm thanh ngay (Definition of Done); có thể thay ở 4.1 / 3.10 |
 | 07/11/2026 | Dòng `Curl error 7 … cloud.unity3d.com` trong `Player.log` được bỏ qua | Đó là dịch vụ Unity Cloud (Analytics / Diagnostics) không kết nối được, không ảnh hưởng game; xem lại ở 5.1 (tắt trong Project Settings → Services nếu muốn log sạch) |
+| 08/11/2026 | Tháp canh bắn theo **nhịp cố định đếm bằng tick** (`TurretRhythm`), không nhìn mục tiêu; chu kỳ và thời điểm phát đầu là field trên từng tháp, báo trước 0.4 s bằng nháy đỏ + tiếng ù (state Charge, không bíp như drone / cop) | Đúng GDD 7 "chu kỳ cố định": người chơi đếm nhịp được; không phụ thuộc Wren / echo nên mọi lượt gặp đúng các viên giống nhau; so le tháp là dữ liệu bố cục từng màn |
+| 08/11/2026 | Tách pool đạn của Cop thành `ProjectilePool` (C# thuần) dùng chung cho cop, tháp canh, egg turret | Ba loại kẻ địch bắn, viết một lần; vẫn tạo lúc load và bước theo thứ tự pool (GC 0 B, không lệch). Hành vi cop không đổi (đã thử lại) |
+| 08/11/2026 | Egg turret: Aim 0.6 s bám mục tiêu gần nhất, rồi **khoá hướng** và bắn loạt 3 viên theo đường đó (không ngắm lại từng viên); tầm nhìn 8 ô mọi hướng, đo từ lỗ nòng | Claude quyết: có cảnh báo và chạy là né được, giữ trụ cột "tư duy, không phản xạ"; tiếng vọng gần hơn kéo hướng ngắm (mồi nhử 3-2) |
+| 08/11/2026 | Đạn egg turret dùng lại `EnemyBullet` (viên `enemy-shoot` tròn); đạn tháp canh là prefab mới `TurretShot` (vệt `shot`), `EnemyProjectile` thêm `Sprite Faces Left` | Viên tròn bay chéo không cần xoay hình; vệt `shot` nhìn sang phải nên cần lật ngược lại |
+| 08/11/2026 | Tháp canh dùng 1 frame `turret-5` (đầu nhìn trái) lật theo hướng; egg turret mở vỏ một lần khi ngắm (`EnemyAnimator` thêm `Alert Frames Play Once`) | 6 frame turret là cảnh đầu quay một vòng, giống drone thì dễ rối; vỏ mở rồi giữ nguyên cho thấy rõ lúc nó sắp bắn |
+| 08/11/2026 | 2 SFX tháp canh tự tổng hợp (`sfx_turret_charge_01`, `sfx_turret_shoot_01`); egg turret dùng lại tiếng bíp và tiếng súng của cop | Nghe là phân biệt được tháp canh với cop; có thể thay ở 4.1 / 3.10 |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 08/11/2026
+- Làm được: task 3.3 Tháp canh và Egg turret. `ProjectilePool` (tách từ Cop), `TurretRhythm` + `TurretBrain` (Idle ↔ Charge), `EggTurretBrain` (Watch → Aim → Burst → Cooldown), `EnemyAnimator` thêm frame ngắm chạy một lần, `EnemyAudio` thêm Charge Cue; menu `Build Turret Prefab`, `Build Egg Turret Prefab` (prefab `Turret`, `TurretShot`, `EggTurret`, SO `Enemy_Turret`, `Enemy_EggTurret`, 2 cue); 2 SFX tự tổng hợp. Thử trong Sandbox: tháp bắn đều 2 s, nhảy né, echo chắn một phát, hai tháp so le hai tầng đạn; egg turret mở vỏ bắn loạt, chạy khỏi chỗ là né, echo gần hơn kéo hướng ngắm, nấp sau bậc thềm thì không bị thấy; cop vẫn chạy như cũ. Bước 3 (DesyncTestRunner 5 tình huống với tầm đạn tạm rút ngắn, Profiler GC, EditMode test với `TurretRhythmTests` 6) người làm báo xong, không gửi dòng log. Xong task 3.3.
+- Vấn đề gặp phải: không. Lưu ý khi test lệch: Wren thật đứng ở chỗ xuất phát có thể bị đạn bay tới (đạn tháp bay xa, đạn egg turret bay tiếp sau khi trúng echo) làm test dừng; tạm rút tầm đạn trong SO.
+- Quyết định mới: xem mục 5 (nhịp tháp canh, `ProjectilePool`, egg turret khoá hướng, đạn dùng lại / `TurretShot`, 1 frame tháp + vỏ trứng mở, SFX tháp).
+- Buổi sau: M3 task 3.3b Patrol Cruiser.
+
 ### 07/11/2026
 - Làm được: task 3.2 Kẻ địch tuần tra. Nền chung `EnemyBrain` / `EnemyState` / `TargetSelector` / `SightLine` / `EnemyAnimator` / `EnemyAudio` / `OneShotFlipbook`; Drone (Patrol → Windup → Dive → Recover → Return, nổ khi chạm, nhấp nhô) và Cop (Patrol → Aim → Cooldown, đạn pool `EnemyProjectile`); menu `Build Drone Prefab`, `Build Cop Prefab` (prefab `Drone`, `Cop`, `EnemyBullet`, SO `Enemy_Drone`, `Enemy_Cop`, 3 cue); 3 SFX tự tổng hợp. Thử trong Sandbox: drone lao giết Wren, né drone (drone cắm xuống sàn), echo làm mồi drone; cop đi tuần, bắn, không thấy khác tầng, echo chắn đạn, chạm cop chết, quay lại khi bị áp sau lưng. Bước 3 (DesyncTestRunner 4 tình huống, Profiler GC, EditMode test với `TargetSelectorTests` 7) người làm báo xong, không gửi dòng log. Xong task 3.2.
 - Vấn đề gặp phải: drone nổ tại chỗ khi lao (tuyến bay đè lên nền di động Always On của Sandbox; tắt nền khi thử); NullReferenceException mỗi tick ở `EnemyBrain` khi tắt `MovingPlatform` (sửa `SignalReceiver`, xem mục 5); Sandbox quá chật để cảm nhận độ khó, người làm thấy cop khá dễ né (chỉnh ở 3.5).
@@ -512,4 +525,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 16 | Kẻ địch đi / lao qua laser không bị phá (GDD 7 có nhắc "đi vào laser"). Thêm khi một màn cần: kẻ địch kiểm tra overlap với laser đang bật | Thấp | Mở |
 | 17 | Độ khó drone / cop (tầm nhìn, thời gian báo trước, tốc độ đạn) mới thử trong Sandbox chật; người làm thấy cop khá dễ né. Chỉnh `Enemy_Drone` / `Enemy_Cop` khi dựng 2-4, 2-5 (3.5) | Thấp | Mở |
 | 18 | Cop không có trọng lực và không tự dừng ở mép sàn; đi ra khỏi sàn thì lơ lửng. Chặn bằng luật đặt ở 04 / 06 | Thấp | Mở |
+| 19 | Độ khó tháp canh / egg turret (nhịp 2 s, báo trước 0.4 / 0.6 s, tốc độ đạn 8 / 7) mới thử trong Sandbox; chỉnh `Enemy_Turret` / `Enemy_EggTurret` khi dựng 2-2, 3-1, 3-2 (3.5, 3.7) | Thấp | Mở |
 

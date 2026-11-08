@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.1.5 — 07/11/2026 (task 3.2 xong)
+> Phiên bản: v0.1.6 — 08/11/2026 (task 3.3 xong)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -108,7 +108,9 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **3.2 Kẻ địch tuần tra** — `EnemyBrain` (state machine theo tick, `IResettable`), `TargetSelector` chọn Wren hoặc echo gần nhất. Drone (Patrol / Chase, lao vào) và Cop (đi tuần, thấy mục tiêu cùng tầng thì dừng bắn `enemy-shoot`). Đạn dùng pool, layer `Hazard`; echo trúng đạn thì tan biến.
  *Xong khi:* `EnemyBrain` (state theo tick, `IResettable`, order −65) với `TargetSelector` chọn Wren hoặc echo gần nhất có tầm nhìn; Drone tuần tra theo điểm, thấy mục tiêu thì **Windup → Dive** (lao thẳng, thay cho Chase), chạm thì nổ, đầu lượt sau hiện lại, nhấp nhô và quay mặt theo hướng bay; Cop đi tuần (hoặc đứng gác), thấy mục tiêu cùng tầng thì dừng ngắm rồi bắn `enemy-shoot`, đạn pool 4 viên, layer `Hazard`, chạm tường thì vỡ; Wren trúng thì chết, echo trúng thì tan biến; prefab `Drone`, `Cop`, `EnemyBullet` trong `Prefabs/Enemies` (dựng bằng menu `EchoGame/Enemies`); echo lệch 0 px qua 4 kịch bản; GC Alloc 0 B; EditMode test xanh (`TargetSelectorTests`).
  ✅ *Kết quả:* Drone dùng Windup/Dive thay cho Chase vì dễ đọc và né được hơn; laser chưa phá kẻ địch (07 backlog #16).
-- [ ] **3.3 Tháp canh và Egg turret** — tháp canh bắn theo chu kỳ (`turret`, `shot`); egg turret xoay theo mục tiêu gần nhất, bắn loạt (WC2). Tháp canh không còn ⭐ vì xuất hiện từ 2-2 (06 mục 2); egg turret ⭐.
+- [x] **3.3 Tháp canh và Egg turret** — tháp canh bắn theo chu kỳ (`turret`, `shot`); egg turret xoay theo mục tiêu gần nhất, bắn loạt (WC2). Tháp canh không còn ⭐ vì xuất hiện từ 2-2 (06 mục 2); egg turret ⭐.
+ *Xong khi:* tháp canh đứng yên, bắn `shot` thẳng theo hướng mặt theo nhịp cố định (mặc định 2 s, chỉnh chu kỳ và phát đầu trên từng tháp để so le), nháy đỏ + kêu ù 0.4 s trước mỗi phát; egg turret thấy mục tiêu gần nhất trong tầm (không bị tường chắn) thì quay mặt, mở vỏ, nháy đỏ 0.6 s, khoá hướng rồi bắn loạt 3 viên; đạn dùng pool chung (tách từ Cop), layer `Hazard`, echo chắn được đạn, echo gần hơn kéo hướng ngắm egg turret; chạm tháp chết; đầu lượt mọi tháp và đạn về trạng thái đầu; `DesyncTestRunner` PASS 0.000 px ở 5 tình huống, GC 0 B, EditMode test xanh (`TurretRhythmTests` 6); prefab `Turret`, `TurretShot`, `EggTurret`; Docs 01, 03, 04, 05, 06, 07, 08.
+ ✅ *Kết quả:* egg turret khoá hướng trước loạt bắn (không ngắm lại từng viên) để né được; đạn egg turret dùng lại `EnemyBullet`; tháp canh dùng 1 frame đầu nhìn trái.
 - [ ] **3.3b Patrol Cruiser** ⭐ — `v-police` bay theo làn cố định, thả đạn xuống theo nhịp khi có mục tiêu bên dưới (ra mắt 3-3).
 - [ ] **3.4 Tilemap Khu 2** — Warped City 2.
 - [ ] **3.5 Thiết kế màn 2-1 đến 2-7** (2-6 Drift là ⭐; 2-2 và 2-5 là màn thêm 31/10/2026). Dựng bằng `LevelGrayboxBuilder` (thêm `SkylineBlueprints`).

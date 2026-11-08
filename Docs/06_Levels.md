@@ -92,6 +92,14 @@ Mỗi màn có **tối đa một** thứ mới (cơ chế hoặc kẻ địch, x
 - Kẻ địch nhắm cả Wren của lượt đang chơi: lượt mới đi khác có thể khiến kẻ địch đánh Wren thay vì tiếng vọng. Đây là một phần câu đố (Wren phải ở ngoài tầm cho tới khi tiếng vọng làm xong việc).
 - Mọi kẻ địch đặt dưới object gốc `Enemies` của scene và phải gán `Level Manager` (04_Conventions).
 
+**Quy tắc thiết kế với Tháp canh và Egg turret (task 3.3):**
+- **Tháp canh bắn theo nhịp, không nhìn ai**: người chơi đếm nhịp rồi đi / nhảy giữa hai phát. Đạn bay ngang ở độ cao 1.25 ô trên chân tháp (ngang ngực Wren đứng cùng sàn): nhảy qua được. Tháp đặt cao hơn sàn Wren 2 ô thì đạn bay sát trên đầu Wren đứng yên (cách 3 px), nhảy thì trúng: hai tầng đạn so le là một kiểu câu đố nhịp cho 2-2.
+- Nhiều tháp: cùng `Period Seconds`, khác `First Shot Seconds` để bắn xen kẽ. Tầm đạn 12 ô; tường chặn đạn.
+- **Lá chắn (3-1):** một tiếng vọng đứng giữa tháp và Wren nuốt **một** phát rồi tan biến, cho Wren đúng một chu kỳ để đi qua. Muốn qua đoạn dài cần nhiều tiếng vọng hoặc chồng ở nhiều độ cao (3-2 đề xuất).
+- **Egg turret** ngắm mục tiêu gần nhất trong 8 ô mọi hướng, báo trước 0.6 s, rồi bắn loạt 3 viên theo hướng **đã khoá**: chạy khỏi chỗ đứng sau khi thấy nháy đỏ là né được. Tường, cửa đóng chắn tầm nhìn: nấp sau khối là an toàn.
+- **Mồi nhử (3-2):** tiếng vọng đi vào gần trứng hơn Wren thì trứng ngắm tiếng vọng. Viên đầu trúng tiếng vọng, hai viên sau **bay tiếp** theo đường đó, nên Wren không được đứng sau tiếng vọng trên cùng đường đạn; đứng lệch độ cao hoặc ngoài tầm 12 ô.
+- Egg turret cao 3.25 ô: Wren nhảy qua được (nhảy 3.5 ô) nhưng sát; chạm thân là chết.
+
 ## 3. Thiết kế chi tiết Khu 1
 
 Bố cục chính thức nằm trong `Scripts/Editor/Level/UndercityBlueprints.cs` (sơ đồ chữ, toạ độ ô = cột / hàng tính từ góc dưới trái). Ảnh sơ đồ: `/mnt/project-files/task-2.15/map_1-X.png` (ngoài repo).

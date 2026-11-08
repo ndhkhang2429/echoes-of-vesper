@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.2 — 07/11/2026 (task 3.2: kẻ địch, thứ tự −65, quy tắc đặt kẻ địch trong scene)
+> Phiên bản: v0.1.3 — 08/11/2026 (task 3.3: đặt Tháp canh và Egg turret trong scene)
 
 ---
 
@@ -34,7 +34,7 @@ Assets/
 │   │   ├── Echo/
 │   │   ├── Puzzle/
 │   │   ├── Hazards/          ← Spike, Pit
-│   │   ├── Enemies/          ← Drone, Cop, EnemyBullet (dựng bằng EchoGame → Enemies)
+│   │   ├── Enemies/          ← Drone, Cop, EnemyBullet, Turret, TurretShot, EggTurret (dựng bằng EchoGame → Enemies)
 │   │   ├── Level/            ← camera rig, level manager, exit
 │   │   └── UI/
 │   ├── Scenes/
@@ -166,7 +166,7 @@ namespace EchoGame.Gameplay.Echo
 - Để test một màn: mở scene rồi bấm Play. `PlayFromBoot` (Editor) tự chạy Boot trước rồi load đúng scene đang mở (kể cả Sandbox). Tắt ở EchoGame → Play From Boot khi cần chạy thẳng scene.
 - Scene trong `Sandbox/` không đưa vào build.
 
-- Kẻ địch (3.2): kéo prefab `Prefabs/Enemies/Drone` hoặc `Cop` vào object gốc `Enemies` của scene (ngoài LevelRig), **gán ô `Level Manager`** (LevelManager trong LevelRig). Drone: `Points` tương đối, điểm đầu (0, 0); tuyến bay không chạm tường hay nền di động (drone đang lao mà chạm Ground là nổ). Cop: gốc ở chân, Y = mặt sàn; `Patrol Left` / `Patrol Right` nằm trên sàn liền (cop không có trọng lực). Thông số chung trong `Data/Settings/Enemy_Drone`, `Enemy_Cop`; không chỉnh từng con. Object bị tắt sẵn trong scene vẫn được `ResetRegistry` gom, nên `IResettable` mới phải bỏ qua khi chưa `Awake`.
+- Kẻ địch (3.2): kéo prefab `Prefabs/Enemies/Drone` hoặc `Cop` vào object gốc `Enemies` của scene (ngoài LevelRig), **gán ô `Level Manager`** (LevelManager trong LevelRig). Drone: `Points` tương đối, điểm đầu (0, 0); tuyến bay không chạm tường hay nền di động (drone đang lao mà chạm Ground là nổ). Cop: gốc ở chân, Y = mặt sàn; `Patrol Left` / `Patrol Right` nằm trên sàn liền (cop không có trọng lực). Tháp canh / Egg turret (3.3): gốc ở chân, Y = mặt sàn; hướng bằng `Starts Facing Right`; nhịp tháp canh (`Period Seconds`, `First Shot Seconds`) chỉnh trên từng tháp vì là dữ liệu bố cục màn. Thông số chung trong `Data/Settings/Enemy_Drone`, `Enemy_Cop`, `Enemy_Turret`, `Enemy_EggTurret`; không chỉnh từng con. Object bị tắt sẵn trong scene vẫn được `ResetRegistry` gom, nên `IResettable` mới phải bỏ qua khi chưa `Awake`.
 - Memory Fragment của màn: kéo prefab `MemoryFragment` (`Prefabs/Narrative`) vào gốc scene, đặt tâm ở toạ độ `.5` (mép sprite 16 × 16 nằm đúng lưới), gán `FRG_` của màn. Mỗi màn tối đa một mảnh (02_Story 9).
 
 **Physics layer** (Project Settings → Tags and Layers):
@@ -196,7 +196,7 @@ Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix)
 - Tiếng do echo tạo ra đi kênh `Echo` (-6 dB, Lowpass 2500 Hz, Echo 120 ms / decay 0.35 / wet 0.45).
 - SFX: WAV mono 44.1 kHz, Load Type *Decompress On Load*, PCM. Nhạc: Load Type *Streaming*, Vorbis.
 - Tiếng menu: `Cue_UiMove` (chọn dòng), `Cue_UiConfirm` (bấm / mở menu tạm dừng), `Cue_UiBack` (quay lại / đóng), `Cue_UiLocked` (màn bị khoá), kênh `Ui`. Thanh Sound chỉnh cả bus `Sfx` và `Ui`.
-- Thành phần giải đố mới: gắn `SignalAudio` vào prefab. Nhân vật mới: `CharacterAudio`. Kẻ địch: `EnemyAudio` (cue `Cue_Enemy*`). Âm thanh cấp màn thêm vào `LevelAudio`.
+- Thành phần giải đố mới: gắn `SignalAudio` vào prefab. Nhân vật mới: `CharacterAudio`. Kẻ địch: `EnemyAudio` (cue `Cue_Enemy*`, `Cue_Turret*`). Âm thanh cấp màn thêm vào `LevelAudio`.
 
 ## 7. Thiết lập import sprite
 
