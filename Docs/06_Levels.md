@@ -1,6 +1,6 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.3.1 — 07/11/2026 (Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 18 màn; phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop, task 3.2)
+> Phiên bản: v0.3.2 — 10/11/2026 (Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 18 màn; phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b))
 > Tên màn hiển thị trong game bằng tiếng Anh.
 > Bố cục chi tiết màn Khu 2–3 **[CẦN BỔ SUNG]** khi thiết kế trên graybox (task 3.5, 3.7).
 
@@ -99,6 +99,13 @@ Mỗi màn có **tối đa một** thứ mới (cơ chế hoặc kẻ địch, x
 - **Egg turret** ngắm mục tiêu gần nhất trong 8 ô mọi hướng, báo trước 0.6 s, rồi bắn loạt 3 viên theo hướng **đã khoá**: chạy khỏi chỗ đứng sau khi thấy nháy đỏ là né được. Tường, cửa đóng chắn tầm nhìn: nấp sau khối là an toàn.
 - **Mồi nhử (3-2):** tiếng vọng đi vào gần trứng hơn Wren thì trứng ngắm tiếng vọng. Viên đầu trúng tiếng vọng, hai viên sau **bay tiếp** theo đường đó, nên Wren không được đứng sau tiếng vọng trên cùng đường đạn; đứng lệch độ cao hoặc ngoài tầm 12 ô.
 - Egg turret cao 3.25 ô: Wren nhảy qua được (nhảy 3.5 ô) nhưng sát; chạm thân là chết.
+
+**Quy tắc thiết kế với Patrol Cruiser (task 3.3b):**
+- Xe bay theo làn và nhịp **không phụ thuộc ai**, nên mỗi lượt xe ở đúng chỗ đó vào đúng giây đó: người chơi học được "giây thứ mấy xe ở trên đầu chỗ nào". Ghi vị trí xe ở từng nhịp vào thiết kế màn (làn 12 ô, 3 ô/s, dừng 0.5 s mỗi đầu: vòng lặp 9 s).
+- Xe chỉ thả khi có người trong cột rộng 2 ô dưới cửa thả, nên đứng ngoài cột lúc nhịp tới là an toàn. Bom rơi thẳng từ giữa xe: lệch 1 ô vẫn bị thả nhưng bom rơi cạnh. Báo trước 0.4 s (nháy đỏ) chỉ khi có người bên dưới.
+- Tường, sàn, cửa đóng, nền di động nằm giữa xe và mục tiêu chắn cả tầm nhìn lẫn bom: đứng dưới mái che là an toàn.
+- **Hứng bom (3-3):** tiếng vọng đứng **cao hơn** Wren trong cùng cột (trên nền di động, bậc thang của giếng) nuốt quả bom rồi tan biến, cho Wren bên dưới một nhịp an toàn. Tiếng vọng và Wren đứng cùng độ cao, cùng chỗ thì bom trúng cả hai. Chưa thử được trong Sandbox phẳng, thử khi dựng 3-3 (07 tồn đọng #20).
+- Xe rộng 5 ô, thân 3.75 × 1 ô chạm là chết: làn bay đặt cao hơn đỉnh nhảy của Wren ít nhất 1 ô ở mọi chỗ Wren đứng được.
 
 ## 3. Thiết kế chi tiết Khu 1
 

@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.1.6 — 08/11/2026 (task 3.3 xong)
+> Phiên bản: v0.1.7 — 10/11/2026 (task 3.3b xong)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -111,7 +111,9 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **3.3 Tháp canh và Egg turret** — tháp canh bắn theo chu kỳ (`turret`, `shot`); egg turret xoay theo mục tiêu gần nhất, bắn loạt (WC2). Tháp canh không còn ⭐ vì xuất hiện từ 2-2 (06 mục 2); egg turret ⭐.
  *Xong khi:* tháp canh đứng yên, bắn `shot` thẳng theo hướng mặt theo nhịp cố định (mặc định 2 s, chỉnh chu kỳ và phát đầu trên từng tháp để so le), nháy đỏ + kêu ù 0.4 s trước mỗi phát; egg turret thấy mục tiêu gần nhất trong tầm (không bị tường chắn) thì quay mặt, mở vỏ, nháy đỏ 0.6 s, khoá hướng rồi bắn loạt 3 viên; đạn dùng pool chung (tách từ Cop), layer `Hazard`, echo chắn được đạn, echo gần hơn kéo hướng ngắm egg turret; chạm tháp chết; đầu lượt mọi tháp và đạn về trạng thái đầu; `DesyncTestRunner` PASS 0.000 px ở 5 tình huống, GC 0 B, EditMode test xanh (`TurretRhythmTests` 6); prefab `Turret`, `TurretShot`, `EggTurret`; Docs 01, 03, 04, 05, 06, 07, 08.
  ✅ *Kết quả:* egg turret khoá hướng trước loạt bắn (không ngắm lại từng viên) để né được; đạn egg turret dùng lại `EnemyBullet`; tháp canh dùng 1 frame đầu nhìn trái.
-- [ ] **3.3b Patrol Cruiser** ⭐ — `v-police` bay theo làn cố định, thả đạn xuống theo nhịp khi có mục tiêu bên dưới (ra mắt 3-3).
+- [x] **3.3b Patrol Cruiser** ⭐ — `v-police` bay theo làn cố định, thả đạn xuống theo nhịp khi có mục tiêu bên dưới (ra mắt 3-3).
+ *Xong khi:* xe bay qua lại theo làn cố định (`Lane Left` / `Lane Right` trên từng xe), dừng 0.5 s mỗi đầu rồi quay đầu, đường bay không phụ thuộc mục tiêu; nhịp cố định (mặc định 1 s, chỉnh từng xe), đến nhịp chỉ thả bom khi có Wren / echo ngay bên dưới (lệch ≤ 1 ô, trong 12 ô, không bị tường chắn), nháy đỏ + kêu ù 0.4 s trước nhịp khi có người bên dưới; bom rơi thẳng, dùng pool chung, layer `Hazard`, trúng echo thì mất; chạm xe chết; đầu lượt xe và bom về trạng thái đầu; `DesyncTestRunner` PASS 0.000 px ở 3 tình huống, GC 0 B, EditMode test xanh (`PatrolLaneTests` 7); prefab `PatrolCruiser`, `CruiserBomb`; Docs 01, 03, 04, 05, 06, 07, 08.
+ ✅ *Kết quả:* xe `v-police` vẽ lại nửa cỡ (~5 ô) và bom tự vẽ sau khi người làm thấy xe quá to, bom quá nhỏ; đèn còi đỏ / xanh; echo hứng bom ở độ cao khác chưa thử được trong Sandbox phẳng, thử ở 3-3 (07 tồn đọng #20).
 - [ ] **3.4 Tilemap Khu 2** — Warped City 2.
 - [ ] **3.5 Thiết kế màn 2-1 đến 2-7** (2-6 Drift là ⭐; 2-2 và 2-5 là màn thêm 31/10/2026). Dựng bằng `LevelGrayboxBuilder` (thêm `SkylineBlueprints`).
 - [ ] **3.6 Phong cách Khu 3** — cùng tileset, đổi ánh sáng và màu bằng Volume.

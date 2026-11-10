@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.6 — 08/11/2026 (3.3: sprite và SFX Tháp canh, Egg turret)
+> Phiên bản: v0.7 — 10/11/2026 (3.3b: sprite Patrol Cruiser vẽ lại, bom tự vẽ)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -70,11 +70,11 @@ Thân Wren cao khoảng 46–51 px (≈3 ô), nên collider là 0.75 × 2.875 ô
 | drone | 4 | 55 × 52 | Drone tuần tra (ra mắt 2-4). ✅ 3.2: chỉ dùng **drone-1** (nhìn trái, lật theo hướng bay) và cho hình nhấp nhô 2 px; 4 frame gốc là cảnh drone tự xoay, người làm thấy rối |
 | turret | 6 | 25 × 23 | Tháp canh (ra mắt 2-2). ✅ 3.3: 6 frame là cái đầu quay một vòng (1 nhìn phải, 2–4 đang quay, 5 nhìn trái, 6 như 1 nhưng tắt mắt); chỉ dùng **turret-5**, lật khi bắn sang phải; chân ở hàng dưới cùng, nòng cách chân (−0.5, 1.25) ô |
 | shot, shot-hit | 3 + 3 | 15 × 11 | Đạn tháp canh. ✅ 3.3: `TurretShot`, Unlit, 12 hình/s, vệt `shot` nhìn sang **phải**. `shot-hit` dùng từ 3.2 cho đạn trúng tường / nhân vật |
-| enemy-explosion | 6 | 55 × 52 | Kẻ địch bị phá. ✅ 3.2: drone nổ (con `Explosion`, Unlit, 14 hình/s) |
+| enemy-explosion | 6 | 55 × 52 | Kẻ địch bị phá. ✅ 3.2: drone nổ (con `Explosion`, Unlit, 14 hình/s). 3.3b: bản nửa cỡ 28 × 26 `Art/Sprites/Enemies/spr_bomb_blast_1..6` cho bom Patrol Cruiser nổ (16 hình/s) |
 
 ### Phương tiện (`SPRITES/vehicles/`)
 - `v-red` (96 × 61), `v-truck` (257 × 104), `v-yellow` (93 × 60): xe bay chạy ngang phía sau màn, chỉ trang trí (✅ task 2.17, `AmbientTraffic_Undercity`; xe tải tỉ lệ 0.5 vì rất dài). Một ảnh tĩnh, mặt xe quay sang **trái**; bay sang phải thì lật.
-- `v-police`: kẻ địch **Patrol Cruiser** (bay theo làn, thả đạn xuống theo nhịp; ra mắt 3-3), cũng có thể bay ở nền như xe khác.
+- `v-police` (163 × 60): kẻ địch **Patrol Cruiser** (bay theo làn, thả bom theo nhịp; ra mắt 3-3), cũng có thể bay ở nền như xe khác. ✅ 3.3b: bản gốc rộng ~10 ô, người làm thấy quá to, nên vẽ lại **nửa cỡ** `Art/Sprites/Enemies/spr_cruiser` (82 × 30, gộp 2 × 2 pixel giữ màu gốc, chữ POLICE thay bằng một đường viền); mũi xe quay trái, lật khi bay phải; đèn còi ở (0.9375, 0.875) ô từ tâm.
 
 Sprite chó robot, cua máy đỏ, robot bay trắng thấy trong video demo của Ansimuz **không có** trong hai bộ đang dùng. Muốn dùng thì mua gói đầy đủ, kiểm tra giấy phép rồi ghi vào mục 8.
 
@@ -158,6 +158,7 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | SFX kẻ địch (`sfx_enemy_alert_01` 2 tiếng bíp lên, `sfx_enemy_shoot_01` tiếng laser ngắn, `sfx_enemy_explode_01` tiếng nổ; cue `Cue_EnemyAlert`, `Cue_EnemyShoot`, `Cue_EnemyExplode`) | Tự tổng hợp (task 3.2, script `synth_enemy.py` lưu ở thư mục task-3.2), CC0 của dự án | ✅ |
 | SFX tháp canh (`sfx_turret_charge_01` tiếng ù tăng dần 0.36 s, `sfx_turret_shoot_01` tiếng bắn trầm; cue `Cue_TurretCharge`, `Cue_TurretShoot`) | Tự tổng hợp (task 3.3, script `synth_turret.py` lưu ở thư mục task-3.3), CC0 của dự án | ✅ |
 | Sprite vật giải đố (`Art/Sprites/Puzzle/spr_*`), mặt đất Khu 1 (`Art/Sprites/Environment/spr_ground_*`) và đèn giao thông (`spr_traffic_*`, cắt từ WC2 CC0 ở 2.17) | Tự vẽ bằng script (task 2.16), CC0 của dự án | ✅ |
+| Sprite kẻ địch tự làm (`Art/Sprites/Enemies`): `spr_cruiser` (vẽ lại từ `v-police`), `spr_cruiser_bomb_1..2` (bom 12 × 16 px, bảng màu tím của xe, dải đèn đỏ nhấp nháy 6 hình/s), `spr_bomb_blast_1..6` (thu nhỏ từ `enemy-explosion`) | Tự làm bằng script (task 3.3b), dựa trên WC CC0 | ✅ |
 | SFX echo | Dùng lại SFX nhân vật, qua nhóm `Echo` của mixer (lọc + vang) | ✅ |
 | Âm thanh môi trường | Freesound / Pixabay | ❌ |
 

@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.3 — 08/11/2026 (task 3.3: đặt Tháp canh và Egg turret trong scene)
+> Phiên bản: v0.1.4 — 10/11/2026 (task 3.3b: đặt Patrol Cruiser trong scene, sprite kẻ địch tự làm)
 
 ---
 
@@ -10,7 +10,7 @@
 Assets/
 ├── _Project/
 │   ├── Art/
-│   │   ├── Sprites/          ← sprite đã cắt, đã chỉnh import (UI/ = sprite HUD, menu; Puzzle/ = vật giải đố; Environment/ = mặt đất; Narrative/)
+│   │   ├── Sprites/          ← sprite đã cắt, đã chỉnh import (UI/ = sprite HUD, menu; Puzzle/ = vật giải đố; Environment/ = mặt đất; Narrative/; Enemies/ = kẻ địch vẽ lại / tự vẽ)
 │   │   ├── Tiles/            ← Tile, Rule Tile, Tile Palette
 │   │   ├── Animations/       ← .anim và Animator Controller
 │   │   ├── Materials/
@@ -34,7 +34,7 @@ Assets/
 │   │   ├── Echo/
 │   │   ├── Puzzle/
 │   │   ├── Hazards/          ← Spike, Pit
-│   │   ├── Enemies/          ← Drone, Cop, EnemyBullet, Turret, TurretShot, EggTurret (dựng bằng EchoGame → Enemies)
+│   │   ├── Enemies/          ← Drone, Cop, EnemyBullet, Turret, TurretShot, EggTurret, PatrolCruiser, CruiserBomb (dựng bằng EchoGame → Enemies)
 │   │   ├── Level/            ← camera rig, level manager, exit
 │   │   └── UI/
 │   ├── Scenes/
@@ -166,7 +166,7 @@ namespace EchoGame.Gameplay.Echo
 - Để test một màn: mở scene rồi bấm Play. `PlayFromBoot` (Editor) tự chạy Boot trước rồi load đúng scene đang mở (kể cả Sandbox). Tắt ở EchoGame → Play From Boot khi cần chạy thẳng scene.
 - Scene trong `Sandbox/` không đưa vào build.
 
-- Kẻ địch (3.2): kéo prefab `Prefabs/Enemies/Drone` hoặc `Cop` vào object gốc `Enemies` của scene (ngoài LevelRig), **gán ô `Level Manager`** (LevelManager trong LevelRig). Drone: `Points` tương đối, điểm đầu (0, 0); tuyến bay không chạm tường hay nền di động (drone đang lao mà chạm Ground là nổ). Cop: gốc ở chân, Y = mặt sàn; `Patrol Left` / `Patrol Right` nằm trên sàn liền (cop không có trọng lực). Tháp canh / Egg turret (3.3): gốc ở chân, Y = mặt sàn; hướng bằng `Starts Facing Right`; nhịp tháp canh (`Period Seconds`, `First Shot Seconds`) chỉnh trên từng tháp vì là dữ liệu bố cục màn. Thông số chung trong `Data/Settings/Enemy_Drone`, `Enemy_Cop`, `Enemy_Turret`, `Enemy_EggTurret`; không chỉnh từng con. Object bị tắt sẵn trong scene vẫn được `ResetRegistry` gom, nên `IResettable` mới phải bỏ qua khi chưa `Awake`.
+- Kẻ địch (3.2): kéo prefab `Prefabs/Enemies/Drone` hoặc `Cop` vào object gốc `Enemies` của scene (ngoài LevelRig), **gán ô `Level Manager`** (LevelManager trong LevelRig). Drone: `Points` tương đối, điểm đầu (0, 0); tuyến bay không chạm tường hay nền di động (drone đang lao mà chạm Ground là nổ). Cop: gốc ở chân, Y = mặt sàn; `Patrol Left` / `Patrol Right` nằm trên sàn liền (cop không có trọng lực). Tháp canh / Egg turret (3.3): gốc ở chân, Y = mặt sàn; hướng bằng `Starts Facing Right`; nhịp tháp canh (`Period Seconds`, `First Shot Seconds`) chỉnh trên từng tháp vì là dữ liệu bố cục màn. Patrol Cruiser (3.3b): gốc ở **giữa xe**; `Lane Left` / `Lane Right` tương đối chỗ đặt, chỗ đặt là điểm xuất phát mỗi lượt; hướng bay đầu bằng `Starts Facing Right`; nhịp (`Period Seconds`, `First Shot Seconds`) trên từng xe; làn bay và thân xe (3.75 × 1 ô) không chạm tường. Thông số chung trong `Data/Settings/Enemy_Drone`, `Enemy_Cop`, `Enemy_Turret`, `Enemy_EggTurret`, `Enemy_Cruiser`; không chỉnh từng con. Object bị tắt sẵn trong scene vẫn được `ResetRegistry` gom, nên `IResettable` mới phải bỏ qua khi chưa `Awake`.
 - Memory Fragment của màn: kéo prefab `MemoryFragment` (`Prefabs/Narrative`) vào gốc scene, đặt tâm ở toạ độ `.5` (mép sprite 16 × 16 nằm đúng lưới), gán `FRG_` của màn. Mỗi màn tối đa một mảnh (02_Story 9).
 
 **Physics layer** (Project Settings → Tags and Layers):
@@ -223,6 +223,8 @@ Nhân vật có mỗi frame là một file (Wren, 71 × 67): Sprite Mode = Singl
 **Prefab nhân vật** (Wren, Echo): gốc chứa Rigidbody2D, BoxCollider2D (tâm collider = gốc; Wren 0.75 × 2.875), motor và các script; hình nằm ở object con `Visual` (SpriteRenderer + Animator, Position Y = −nửa chiều cao collider). `CharacterAnimator` ở gốc trỏ tới Animator và SpriteRenderer của `Visual`. Đổi collider thì chỉ dời `Visual`, không import lại sprite.
 
 **Vật giải đố có sprite pixel** (Door, PressurePlate, TimedButton, Lever, ExitGate, Spike; từ 2.16): collider và logic ở object gốc, scale gốc dùng để đổi kích thước vùng va chạm như graybox; hình nằm ở con `Visual` (SpriteRenderer + `PixelSpriteFit`, bù scale cha để pixel không méo; vật dài như cửa dùng Draw Mode Tiled hoặc 9-slice). Renderer graybox cũ ở gốc để tắt, không xoá (script còn trỏ tới để đổi màu khi cần). Sprite tự vẽ tên `spr_<tên>` trong `Art/Sprites/Puzzle` hoặc `Art/Sprites/Environment`, import Full Rect, PPU 16, Point, không nén.
+
+**Sprite gameplay quá to (từ 3.3b):** không thu nhỏ bằng Scale trong Unity (pixel to nhỏ lẫn lộn, lệch tông với Wren). Vẽ lại ở cỡ nhỏ hơn (vd. gộp mỗi ô 2 × 2 pixel giữ màu chiếm đa số, sửa tay chi tiết bị vỡ như chữ) và lưu thành `spr_<tên>` trong `Art/Sprites/Enemies` (vd. `spr_cruiser` từ `v-police`). Xe bay nền (2.17) chỉ trang trí nên vẫn được dùng scale.
 
 **Đồ trang trí sống (2.17):** biển neon (`NeonSign_*`) và đèn giao thông (`TrafficLight`) đặt dưới object `Props` ở gốc scene màn, Order −9 (sau vật giải đố, echo, Wren). Biển treo sát trần hoặc gắn sát mặt tường, không lơ lửng giữa trời; cách cửa, bệ, nút, cần gạt, terminal, fragment, cổng ít nhất 1 ô; biển ngang không đặt trên đường nhảy (dễ tưởng là bệ). Toạ độ là bội số 1/16; biển rộng lẻ pixel gắn mép phải vào tường ở x = W thì gốc ở `W − (w + 1)/32`, gắn mép trái thì `W + (w − 1)/32` (w tính bằng pixel). `TrafficLight` có gốc ở chân cột: Y = mặt sàn. Thông số chạy (nhấp nháy, pha đèn, xe bay) nằm trong SO ở `Data/Settings` (`AmbientTraffic_`, `NeonFlicker_`, `TrafficLight_` + tên khu).
 

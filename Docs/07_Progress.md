@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 08/11/2026
+> Lần cập nhật gần nhất: 10/11/2026
 
 ---
 
@@ -49,13 +49,14 @@
 - Task 3.1 MovingPlatform và LaserBarrier (07/11/2026)
 - Task 3.2 Kẻ địch tuần tra: Drone, Cop (07/11/2026)
 - Task 3.3 Tháp canh và Egg turret (08/11/2026)
+- Task 3.3b Patrol Cruiser (10/11/2026)
 
 **Đang làm**
-M3 task 3.3b Patrol Cruiser.
+M3 task 3.4 Tilemap Khu 2.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.3b Patrol Cruiser.
-2. 3.4 Tilemap Khu 2.
+1. 3.4 Tilemap Khu 2.
+2. 3.5 Thiết kế màn 2-1 đến 2-7.
 
 ## 3. Các mốc
 
@@ -269,10 +270,20 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 08/11/2026 | Đạn egg turret dùng lại `EnemyBullet` (viên `enemy-shoot` tròn); đạn tháp canh là prefab mới `TurretShot` (vệt `shot`), `EnemyProjectile` thêm `Sprite Faces Left` | Viên tròn bay chéo không cần xoay hình; vệt `shot` nhìn sang phải nên cần lật ngược lại |
 | 08/11/2026 | Tháp canh dùng 1 frame `turret-5` (đầu nhìn trái) lật theo hướng; egg turret mở vỏ một lần khi ngắm (`EnemyAnimator` thêm `Alert Frames Play Once`) | 6 frame turret là cảnh đầu quay một vòng, giống drone thì dễ rối; vỏ mở rồi giữ nguyên cho thấy rõ lúc nó sắp bắn |
 | 08/11/2026 | 2 SFX tháp canh tự tổng hợp (`sfx_turret_charge_01`, `sfx_turret_shoot_01`); egg turret dùng lại tiếng bíp và tiếng súng của cop | Nghe là phân biệt được tháp canh với cop; có thể thay ở 4.1 / 3.10 |
+| 10/11/2026 | Patrol Cruiser bay theo **làn cố định đếm bằng tick** (`PatrolLane`, C# thuần) và dùng lại `TurretRhythm`; đến nhịp **chỉ thả khi có người ngay bên dưới** (lệch ≤ 1 ô), báo trước 0.4 s cũng chỉ khi có người bên dưới | Claude quyết: đường bay và nhịp không phụ thuộc mục tiêu nên mọi lượt gặp đúng chiếc xe y hệt (echo không lệch, người chơi học được); không rải bom vô nghĩa, luật đọc được: "đừng đứng dưới xe lúc nhịp tới" |
+| 10/11/2026 | Xe `v-police` **vẽ lại nửa cỡ** (82 × 30, ~5 ô) thay vì dùng bản gốc 163 × 60 (~10 ô); không thu nhỏ bằng Scale trong Unity | Người làm thấy xe quá to so với bom và màn. Scale làm pixel to nhỏ lẫn lộn; vẽ lại giữ đúng cỡ pixel của Wren (quy tắc mới ở 04) |
+| 10/11/2026 | Bom Patrol Cruiser tự vẽ (`spr_cruiser_bomb`, 12 × 16 px, hitbox bán kính 5 px) thay cho viên `enemy-shoot`; nổ bằng `enemy-explosion` nửa cỡ; prefab riêng `CruiserBomb` | Người làm thấy bom quá nhỏ; viên tròn nhỏ không giống "thả bom", bom có cánh, đầu chĩa xuống đọc rõ hướng rơi |
+| 10/11/2026 | Đèn còi xe là 2 đèn 2D đỏ / xanh bật luân phiên (`SirenLights`, chỉ hình); xe dùng lại `Cue_TurretCharge` và `Cue_EnemyShoot`, không SFX mới | Nhận ra xe cảnh sát từ xa trong màn tối; tiếng ù báo trước giống tháp canh nên người chơi đã quen nghĩa của nó |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 10/11/2026
+- Làm được: task 3.3b Patrol Cruiser. `PatrolLane` (làn bay theo tick), `CruiserBrain` + `CruiserStates` (Patrol ↔ Charge, dùng lại `TurretRhythm`, `ProjectilePool`, `TargetSelector`), `CruiserSettingsSO` (`Enemy_Cruiser`), `SirenLights`; menu `Build Patrol Cruiser Prefab` (prefab `PatrolCruiser`, `CruiserBomb`); sprite tự làm trong `Art/Sprites/Enemies` (xe nửa cỡ, bom, nổ nửa cỡ); `PatrolLaneTests` 7. Thử trong Sandbox: xe bay qua lại, quay đầu, đèn còi; đứng yên thì bom rơi đúng cùng giây mỗi lượt; chạy khỏi cột là né; bom giết echo. Bước 2 (DesyncTestRunner 3 tình huống với làn bay tạm dời sang trái, Profiler GC, EditMode test) người làm báo xong, không gửi dòng log. Sandbox: xe đặt lại (0, 3), làn 6 / 6 và tắt; MovingPlatform, Drone, Cop bật lại; ba tháp tắt. Xong task 3.3b.
+- Vấn đề gặp phải: bản đầu dùng `v-police` gốc (~10 ô) và viên đạn tròn của cop: xe quá to, bom quá nhỏ. Sửa bằng sprite vẽ lại nửa cỡ và bom tự vẽ. Chưa thử được echo đứng cao hơn hứng bom cho Wren (Sandbox phẳng), xem tồn đọng #20.
+- Quyết định mới: xem mục 5 (làn + nhịp, chỉ thả khi có người bên dưới, xe vẽ lại nửa cỡ, bom tự vẽ, đèn còi).
+- Buổi sau: M3 task 3.4 Tilemap Khu 2.
+
 ### 08/11/2026
 - Làm được: task 3.3 Tháp canh và Egg turret. `ProjectilePool` (tách từ Cop), `TurretRhythm` + `TurretBrain` (Idle ↔ Charge), `EggTurretBrain` (Watch → Aim → Burst → Cooldown), `EnemyAnimator` thêm frame ngắm chạy một lần, `EnemyAudio` thêm Charge Cue; menu `Build Turret Prefab`, `Build Egg Turret Prefab` (prefab `Turret`, `TurretShot`, `EggTurret`, SO `Enemy_Turret`, `Enemy_EggTurret`, 2 cue); 2 SFX tự tổng hợp. Thử trong Sandbox: tháp bắn đều 2 s, nhảy né, echo chắn một phát, hai tháp so le hai tầng đạn; egg turret mở vỏ bắn loạt, chạy khỏi chỗ là né, echo gần hơn kéo hướng ngắm, nấp sau bậc thềm thì không bị thấy; cop vẫn chạy như cũ. Bước 3 (DesyncTestRunner 5 tình huống với tầm đạn tạm rút ngắn, Profiler GC, EditMode test với `TurretRhythmTests` 6) người làm báo xong, không gửi dòng log. Xong task 3.3.
 - Vấn đề gặp phải: không. Lưu ý khi test lệch: Wren thật đứng ở chỗ xuất phát có thể bị đạn bay tới (đạn tháp bay xa, đạn egg turret bay tiếp sau khi trúng echo) làm test dừng; tạm rút tầm đạn trong SO.
@@ -526,4 +537,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 17 | Độ khó drone / cop (tầm nhìn, thời gian báo trước, tốc độ đạn) mới thử trong Sandbox chật; người làm thấy cop khá dễ né. Chỉnh `Enemy_Drone` / `Enemy_Cop` khi dựng 2-4, 2-5 (3.5) | Thấp | Mở |
 | 18 | Cop không có trọng lực và không tự dừng ở mép sàn; đi ra khỏi sàn thì lơ lửng. Chặn bằng luật đặt ở 04 / 06 | Thấp | Mở |
 | 19 | Độ khó tháp canh / egg turret (nhịp 2 s, báo trước 0.4 / 0.6 s, tốc độ đạn 8 / 7) mới thử trong Sandbox; chỉnh `Enemy_Turret` / `Enemy_EggTurret` khi dựng 2-2, 3-1, 3-2 (3.5, 3.7) | Thấp | Mở |
+| 20 | Patrol Cruiser: chưa thử echo đứng cao hơn Wren trong cùng cột hứng bom (Sandbox chỉ có sàn phẳng; code chắn giống tháp canh, đã thử ở 3.3). Thử và chỉnh độ khó (`Enemy_Cruiser`: bay 3 ô/s, nhịp 1 s, báo trước 0.4 s, bom 8 ô/s) khi dựng 3-3 (3.7) | Thấp | Mở |
 

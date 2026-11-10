@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.2 — 08/11/2026 (task 3.3: hành vi Tháp canh và Egg turret đã chốt)
+> Phiên bản: v0.3.3 — 10/11/2026 (task 3.3b: hành vi Patrol Cruiser đã chốt)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -135,7 +135,7 @@ Wren **không tấn công**, chỉ né, dụ hoặc lợi dụng. Kẻ địch t
 | Drone tuần tra | Bay lơ lửng theo đường định sẵn; thấy mục tiêu trong tầm 6 ô (không bị tường chắn) thì dừng, **nháy đỏ 0.5 s**, rồi lao thẳng tới chỗ mục tiêu đứng lúc đó. **Nổ khi chạm** Wren, tiếng vọng hoặc tường, nên tiếng vọng đi trước làm drone nổ và Wren đi qua an toàn. Trượt mà không đâm gì thì bay về tuyến | Lao vào | `drone` (WC), nổ `enemy-explosion` |
 | Cop tuần tra | Đi qua lại trên mặt đất, dừng ở hai đầu; thấy mục tiêu cùng tầng phía trước (8 ô) hoặc sát sau lưng (1.5 ô) thì đứng lại, **giơ súng nháy đỏ 0.5 s**, bắn một viên, nghỉ 0.8 s rồi bắn tiếp nếu còn thấy. Viên đạn trúng tiếng vọng thì mất, nên tiếng vọng đứng trước che được Wren. Không chết | Chạm + đạn | `cop` (WC2), đạn `enemy-shoot`, trúng `shot-hit` |
 | Egg turret | Đứng yên, nhìn mọi hướng trong 8 ô (tường chắn thì không thấy). Thấy mục tiêu gần nhất thì quay mặt về phía đó, **mở vỏ, nháy đỏ 0.6 s** và bám theo; hết lúc đó **khoá hướng** vào chỗ mục tiêu đang đứng rồi bắn **loạt 3 viên** theo đường thẳng ấy, nghỉ 1.2 s. Tiếng vọng đứng gần hơn kéo hướng ngắm khỏi Wren; một tiếng vọng chỉ chắn được một viên, các viên sau bay tiếp. Không chết | Chạm + đạn ngắm | `egg turret` (WC2), đạn `enemy-shoot` |
-| Patrol Cruiser | Xe cảnh sát bay theo một làn cố định, thả đạn xuống theo nhịp khi có mục tiêu bên dưới | Đạn rơi | `v-police` (WC) |
+| Patrol Cruiser | Xe cảnh sát bay qua lại theo **một làn cố định** trên cao (mặc định 3 ô/s, dừng 0.5 s ở mỗi đầu rồi quay đầu); đường bay không phụ thuộc ai. Giữ **nhịp cố định** (mặc định 1 s, chỉnh từng xe); đến nhịp, **chỉ thả bom khi có Wren hoặc tiếng vọng ngay bên dưới** (lệch ≤ 1 ô, trong 12 ô, không bị tường chắn). **Nháy đỏ và kêu ù 0.4 s** trước nhịp, chỉ khi có người bên dưới. Bom rơi thẳng 8 ô/s, nổ khi chạm sàn; trúng tiếng vọng thì mất, nên tiếng vọng đứng cao hơn hứng bom cho Wren bên dưới. Đèn còi đỏ / xanh trên nóc. Không chết | Chạm + bom rơi | `v-police` (WC) vẽ lại nửa cỡ, bom tự vẽ, nổ `enemy-explosion` nửa cỡ |
 | Gai / vực | Chết ngay khi chạm | — | Sprite tự vẽ / tileset |
 
 Kẻ địch bị phá dùng hiệu ứng `enemy-explosion` / `Explosion` (3.2: drone nổ khi chạm; kẻ địch đi vào laser chưa bị phá, 07 tồn đọng). Các sprite chó robot, cua máy, robot bay trắng trong video demo của Ansimuz **không có** trong Warped City 1 và 2 đang dùng; muốn dùng thì phải mua gói đầy đủ và kiểm tra giấy phép trước (05_Assets).
