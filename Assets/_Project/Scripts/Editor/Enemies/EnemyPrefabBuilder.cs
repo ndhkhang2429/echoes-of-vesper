@@ -32,6 +32,14 @@ namespace EchoGame.Editor.Enemies
     ///   EggTurretBrain (Enemy_EggTurret settings, EnemyBullet), EnemyAnimator (idle: egg turret/Idle 1–2 at 3 fps,
     ///   alert: Shoot 1–4 played once at 10 fps = the shell opens), EnemyAudio (Cue_EnemyAlert, Cue_EnemyShoot);
     ///   "Visual" 1.9375 up (the 62 px sprite's centre).
+    /// Menu EchoGame → Enemies → Build Patrol Cruiser Prefab (task 3.3b): CruiserBomb, then PatrolCruiser
+    /// - art in Art/Sprites/Enemies: spr_cruiser (v-police redrawn at half size, 82 × 30 px, so the car fits a level),
+    ///   spr_cruiser_bomb_1–2 (hand-made bomb, its red band blinks), spr_bomb_blast_1–6 (enemy-explosion at half size);
+    /// - CruiserBomb: like EnemyBullet, hitbox radius 5 px, the blast drawn half a unit up so it sits on the floor;
+    /// - PatrolCruiser: root at the car's centre, Hazard layer, kinematic Rigidbody2D, trigger BoxCollider2D 3.75 × 1
+    ///   (the body, not the sloped nose or the exhaust glow), Hazard, CruiserBrain (Enemy_Cruiser settings, CruiserBomb),
+    ///   EnemyAnimator (hovering 1 px), EnemyAudio (Cue_TurretCharge, Cue_EnemyShoot); "Visual" with a "Siren" child on
+    ///   the roof: SirenLights and two glow lights (copies of NeonLight, red and blue) switched in turn.
     /// Running a menu again rebuilds the prefab in place (same GUID): copies in scenes keep their position,
     /// route and Level Manager (scene overrides).
     /// </summary>
@@ -61,6 +69,17 @@ namespace EchoGame.Editor.Enemies
         private const string EggTurretMenuName = "Build Egg Turret Prefab";
         private static readonly Vector2 EggTurretHitboxSize = new Vector2(1.75f, 3.25f);
         private const float EggTurretVisualHeight = 1.9375f;
+        private const string CruiserMenuName = "Build Patrol Cruiser Prefab";
+        private const string EnemyArt = "Assets/_Project/Art/Sprites/Enemies/";
+        private const string NeonLightPath = "Assets/_Project/Prefabs/Environment/NeonLight.prefab";
+        private static readonly Vector2 CruiserHitboxSize = new Vector2(3.75f, 1f);
+        private static readonly Vector2 CruiserHitboxOffset = new Vector2(0f, -0.25f);
+        private static readonly Vector2 CruiserSirenPosition = new Vector2(0.9375f, 0.875f);
+        private const float BombHitRadius = 0.3125f;
+        private const float BombBlastHeight = 0.5f;
+        private const float CruiserBobAmplitude = 0.0625f;
+        private static readonly Color SirenRed = new Color(1f, 0.15f, 0.2f, 1f);
+        private static readonly Color SirenBlue = new Color(0.2f, 0.45f, 1f, 1f);
 
         [MenuItem("EchoGame/Enemies/" + DroneMenuName)]
         private static void BuildDrone()
@@ -324,8 +343,141 @@ namespace EchoGame.Editor.Enemies
             }
         }
 
+        [MenuItem("EchoGame/Enemies/" + CruiserMenuName)]
+        private static void BuildCruiser()
+        {
+            var carSprite = AssetDatabase.LoadAssetAtPath<Sprite>(EnemyArt + "spr_cruiser.png");
+            Sprite[] bombFrames = LoadFrames(EnemyArt + "spr_cruiser_bomb_", 2);
+            Sprite[] blastFrames = LoadFrames(EnemyArt + "spr_bomb_blast_", 6);
+            var neonLight = AssetDatabase.LoadAssetAtPath<GameObject>(NeonLightPath);
+            SpriteRenderer wrenVisual = FindWrenVisual();
+            var unlit = AssetDatabase.LoadAssetAtPath<Material>(UnlitMaterialPath);
+            int hazardLayer = LayerMask.NameToLayer(HazardLayerName);
+            if (carSprite == null || bombFrames == null || blastFrames == null || neonLight == null || wrenVisual == null
+                || unlit == null || hazardLayer < 0)
+            {
+                EditorUtility.DisplayDialog(CruiserMenuName, "Needs:\n- " + EnemyArt + "spr_cruiser, spr_cruiser_bomb_1..2, spr_bomb_blast_1..6 (Sprite)\n- "
+                    + NeonLightPath + "\n- " + WrenPrefabPath + " with a Visual child\n- " + UnlitMaterialPath + "\n- layer " + HazardLayerName, "OK");
+                return;
+            }
+
+            CruiserSettingsSO settings = LoadOrCreateSettings<CruiserSettingsSO>("Enemy_Cruiser");
+            AudioCueSO chargeCue = LoadOrCreateCue("Cue_TurretCharge", "sfx_turret_charge_01", 0.4f, 0f);
+            AudioCueSO shootCue = LoadOrCreateCue("Cue_EnemyShoot", "sfx_enemy_shoot_01", 0.6f, 0.05f);
+
+            // Falls straight down, so the facing flip never applies; the red band blinks slowly.
+            EnemyProjectile bomb = BuildBullet("CruiserBomb", bombFrames, true, blastFrames, unlit, wrenVisual, hazardLayer,
+                BombHitRadius, BombBlastHeight, 6f);
+            if (bomb == null)
+            {
+                return;
+            }
+
+            var root = new GameObject("PatrolCruiser");
+            try
+            {
+                root.layer = hazardLayer;
+                var body = root.AddComponent<Rigidbody2D>();
+                body.bodyType = RigidbodyType2D.Kinematic;
+                body.interpolation = RigidbodyInterpolation2D.Interpolate;
+                var hitbox = root.AddComponent<BoxCollider2D>();
+                hitbox.isTrigger = true;
+                hitbox.size = CruiserHitboxSize;
+                hitbox.offset = CruiserHitboxOffset;
+                root.AddComponent<Hazard>();
+
+                SpriteRenderer visual = AddSprite(root.transform, "Visual", carSprite, wrenVisual.sharedMaterial, wrenVisual, EnemySortingOrder);
+
+                var brain = root.AddComponent<CruiserBrain>();
+                var serializedBrain = new SerializedObject(brain);
+                serializedBrain.FindProperty("_settings").objectReferenceValue = settings;
+                serializedBrain.FindProperty("_hitbox").objectReferenceValue = hitbox;
+                serializedBrain.FindProperty("_projectilePrefab").objectReferenceValue = bomb;
+                serializedBrain.ApplyModifiedPropertiesWithoutUndo();
+
+                AddAnimator(root, brain, visual, null, new[] { carSprite }, null, null, 10f, CruiserBobAmplitude);
+                AddAudio(root, brain, null, null, shootCue, chargeCue);
+
+                // Roof siren: under Visual so it hovers with the car.
+                var siren = new GameObject("Siren");
+                siren.transform.SetParent(visual.transform, false);
+                siren.transform.localPosition = new Vector3(CruiserSirenPosition.x, CruiserSirenPosition.y, 0f);
+                Behaviour red = AddGlow(siren.transform, "Glow_Red", neonLight, SirenRed, 2.5f, 1.2f);
+                Behaviour blue = AddGlow(siren.transform, "Glow_Blue", neonLight, SirenBlue, 2.5f, 1.2f);
+                var lights = siren.AddComponent<SirenLights>();
+                var serializedLights = new SerializedObject(lights);
+                serializedLights.FindProperty("_brain").objectReferenceValue = brain;
+                SerializedProperty lightArray = serializedLights.FindProperty("_lights");
+                lightArray.arraySize = 2;
+                lightArray.GetArrayElementAtIndex(0).objectReferenceValue = red;
+                lightArray.GetArrayElementAtIndex(1).objectReferenceValue = blue;
+                serializedLights.ApplyModifiedPropertiesWithoutUndo();
+
+                string path = PrefabFolder + "PatrolCruiser.prefab";
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+                AssetDatabase.SaveAssets();
+
+                string report = "Built " + PrefabFolder + "CruiserBomb.prefab and " + path + "." + (red == null || blue == null ? " Warning: NeonLight has no Light 2D, the siren has no glow." : "");
+                Debug.Log($"{CruiserMenuName}: {report}");
+                EditorUtility.DisplayDialog(CruiserMenuName, report, "OK");
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        // A plain copy of the NeonLight prefab (a point Light 2D), recoloured, like NeonPropsBuilder. Light2D lives in URP,
+        // which this assembly does not reference, so its fields are set by name.
+        private static Behaviour AddGlow(Transform parent, string name, GameObject neonLight, Color color, float radius, float intensity)
+        {
+            var glow = (GameObject)PrefabUtility.InstantiatePrefab(neonLight);
+            PrefabUtility.UnpackPrefabInstance(glow, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            glow.name = name;
+            glow.transform.SetParent(parent, false);
+            glow.transform.localPosition = Vector3.zero;
+
+            Behaviour light = null;
+            foreach (Behaviour behaviour in glow.GetComponents<Behaviour>())
+            {
+                if (behaviour != null && behaviour.GetType().Name == "Light2D")
+                {
+                    light = behaviour;
+                }
+            }
+
+            if (light == null)
+            {
+                return null;
+            }
+
+            var serialized = new SerializedObject(light);
+            SetFloat(serialized, "m_Intensity", intensity);
+            SetFloat(serialized, "m_PointLightOuterRadius", radius);
+            SetFloat(serialized, "m_PointLightInnerRadius", Mathf.Min(0.5f, radius * 0.25f));
+            SerializedProperty colorProperty = serialized.FindProperty("m_Color");
+            if (colorProperty != null)
+            {
+                colorProperty.colorValue = color;
+            }
+
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            light.enabled = false;
+            return light;
+        }
+
+        private static void SetFloat(SerializedObject serialized, string property, float value)
+        {
+            SerializedProperty found = serialized.FindProperty(property);
+            if (found != null)
+            {
+                found.floatValue = value;
+            }
+        }
+
         private static EnemyProjectile BuildBullet(string prefabName, Sprite[] frames, bool spriteFacesLeft, Sprite[] hitFrames,
-            Material unlit, SpriteRenderer sortingFrom, int hazardLayer)
+            Material unlit, SpriteRenderer sortingFrom, int hazardLayer, float hitRadius = BulletHitRadius, float hitEffectHeight = 0f,
+            float framesPerSecond = 12f)
         {
             var root = new GameObject(prefabName);
             try
@@ -336,14 +488,15 @@ namespace EchoGame.Editor.Enemies
                 body.interpolation = RigidbodyInterpolation2D.Interpolate;
                 var hitbox = root.AddComponent<CircleCollider2D>();
                 hitbox.isTrigger = true;
-                hitbox.radius = BulletHitRadius;
+                hitbox.radius = hitRadius;
 
                 SpriteRenderer visual = AddSprite(root.transform, "Visual", frames[0], unlit, sortingFrom, EnemySortingOrder + 1);
                 var spin = visual.gameObject.AddComponent<SpriteFrameAnimator>();
-                spin.SetFrames(frames, 12f);
+                spin.SetFrames(frames, framesPerSecond);
 
                 SpriteRenderer hit = AddSprite(root.transform, "Hit", hitFrames[0], unlit, sortingFrom, EnemySortingOrder + 1);
                 hit.enabled = false;
+                hit.transform.localPosition = new Vector3(0f, hitEffectHeight, 0f);
                 var hitEffect = hit.gameObject.AddComponent<OneShotFlipbook>();
                 var serializedHit = new SerializedObject(hitEffect);
                 SetSprites(serializedHit.FindProperty("_frames"), hitFrames);
