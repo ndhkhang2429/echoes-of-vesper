@@ -30,6 +30,9 @@ namespace EchoGame.Gameplay.Actors
         private int _jumpBufferTicksLeft;
 
         private readonly Collider2D[] _groundHits = new Collider2D[GroundHitCapacity];
+        // How far below a one-way platform's top the feet may be and still stand on it (physics contact slack).
+        private const float OneWayTolerance = 0.05f;
+
         private ContactFilter2D _groundFilter;
         private Collider2D _groundCollider;
         private IMovingGround _groundMover;
@@ -203,6 +206,7 @@ namespace EchoGame.Gameplay.Actors
         /// </summary>
         private Collider2D PickGround(int hitCount)
         {
+            float feet = _collider.bounds.min.y;
             Collider2D best = null;
             bool isBestMoving = false;
             float bestTop = float.NegativeInfinity;
@@ -212,6 +216,13 @@ namespace EchoGame.Gameplay.Actors
                 Collider2D hit = _groundHits[i];
                 // E.g. the platform of an echo this character must not stand on.
                 if (Physics2D.GetIgnoreCollision(_collider, hit))
+                {
+                    continue;
+                }
+
+                // One-way ground (PlatformEffector2D, e.g. a Skyline landmark tower roof, task 3.4) is ground only
+                // once the feet are on or above its top: passing up or down through it never lands.
+                if (hit.usedByEffector && hit.bounds.max.y > feet + OneWayTolerance)
                 {
                     continue;
                 }

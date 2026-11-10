@@ -1,8 +1,13 @@
 using System.Collections.Generic;
+using EchoGame.Editor.Tiles;
+using EchoGame.Gameplay.Commands;
+using EchoGame.Gameplay.Echo;
+using EchoGame.Gameplay.Environment;
 using EchoGame.Gameplay.Level;
 using EchoGame.Gameplay.Narrative;
 using EchoGame.Gameplay.Player;
 using EchoGame.Gameplay.Puzzle;
+using EchoGame.Gameplay.Sandbox;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -12,12 +17,14 @@ using UnityEngine.Tilemaps;
 namespace EchoGame.Editor.Level
 {
     /// <summary>
-    /// Builds graybox level scenes from text layouts (menu EchoGame → Level → Build Graybox Levels).
-    /// Each scene starts as a copy of Level_1-2 (LevelRig, Grid, background, camera bounds, lighting), is
-    /// emptied of that level's tiles and objects, then gets the layout's ground tiles, Wren's start, the exit
-    /// gate, doors (wired to their sources), plates, buttons, levers, spikes, a terminal and a Memory Fragment.
-    /// The scenes are added to the Scene List in LevelCatalog order. Running it again rebuilds them from scratch,
-    /// so decorate a level only once its layout is final.
+    /// Builds graybox level scenes from text layouts (menu EchoGame → Level → Build Graybox Levels for Khu 1,
+    /// Build Skyline Levels for Khu 2, task 3.4). Each scene starts as a copy of Level_1-2 (LevelRig, Grid,
+    /// background, camera bounds, lighting), is emptied of that level's tiles and objects, then gets the layout's
+    /// ground tiles, Wren's start, the exit gate, doors (wired to their sources), plates, buttons, levers, spikes,
+    /// a terminal and a Memory Fragment. The blueprint's zone picks the ground tile and the background prefab
+    /// (a Skyline level swaps the Undercity background for Background_Skyline and drops the Undercity props).
+    /// Catalog levels are added to the Scene List in LevelCatalog order. Running it again rebuilds them from
+    /// scratch, so decorate a level only once its layout is final.
     /// </summary>
     public static class LevelGrayboxBuilder
     {
@@ -25,6 +32,8 @@ namespace EchoGame.Editor.Level
         private const string TemplateScenePath = "Assets/_Project/Scenes/Levels/Level_1-2.unity";
         private const string SceneFolder = "Assets/_Project/Scenes/Levels/";
         private const string GroundTilePath = "Assets/_Project/Art/Tiles/tile_undercity_ground.asset";
+        private const string SkylineGroundTilePath = "Assets/_Project/Art/Tiles/tile_skyline_ground.asset";
+        private const string SkylineTowerTilePath = "Assets/_Project/Art/Tiles/tile_skyline_tower.asset";
         private const string LevelCatalogPath = "Assets/_Project/Data/Levels/LevelCatalog.asset";
         private const string DoorPrefabPath = "Assets/_Project/Prefabs/Puzzle/Door.prefab";
         private const string PlatePrefabPath = "Assets/_Project/Prefabs/Puzzle/PressurePlate.prefab";
@@ -36,6 +45,17 @@ namespace EchoGame.Editor.Level
         private const string PitPrefabPath = "Assets/_Project/Prefabs/Hazards/Pit.prefab";
         private const string NeonPrefabPath = "Assets/_Project/Prefabs/Environment/NeonLight.prefab";
         private const string BackgroundPrefabPath = "Assets/_Project/Prefabs/Level/Background_Undercity.prefab";
+        private const string SkylineBackgroundPrefabPath = "Assets/_Project/Prefabs/Level/Background_Skyline.prefab";
+        private const string LandmarkSheetPath = "Assets/_Project/Art/Sprites/Environment/spr_skyline_landmark.png";
+        private const string LandmarkKinds = "OU";
+        private const float PixelsPerUnit = 16f;
+        // Landmark towers sit just behind the Ground tilemap (-10), in front of Decor (-20): roofs in front of
+        // them hide the foot of a tower that stands on one.
+        private const int LandmarkSortingOrder = -15;
+        // Thickness of a tower's one-way roof collider: more than Wren falls in one tick (18 u/s × 0.02 s).
+        private const float LandmarkRoofThickness = 0.5f;
+        // Only the roof is solid, and only from above (≤ 80° from straight up, so the sides never block).
+        private const float LandmarkRoofArc = 160f;
 
         // Wren stands with her collider centre half her height (2.875 / 2) above the floor.
         private const float WrenHalfHeight = 1.4375f;
@@ -49,6 +69,50 @@ namespace EchoGame.Editor.Level
         private const float ViewHalfHeight = 6.75f;
         // Where the background sat relative to the camera's start in Level_1-2, so the parallax lines up the same.
         private static readonly Vector2 BackgroundFromCamera = new Vector2(19.2264f, 0.1458f);
+
+        /// <summary>Ground tile and background of one zone.</summary>
+        private struct ZoneArt
+        {
+            public string GroundTile;
+            /// <summary>Second ground ('=' in a blueprint), or null when the zone has none.</summary>
+            public string TowerTile;
+            /// <summary>True: support pillars are hung under floating slabs on the Decor tilemap.</summary>
+            public bool AutoPillars;
+            /// <summary>True: 'O' and 'U' in a blueprint are landmark towers (whole round brick towers).</summary>
+            public bool Landmarks;
+            public string Background;
+            /// <summary>Background root position relative to the camera's start.</summary>
+            public Vector2 BackgroundFromCamera;
+            /// <summary>False: the Undercity neon signs under the template's Props object are removed.</summary>
+            public bool KeepProps;
+            /// <summary>True: the LevelRig's Global Light 2D gets <see cref="LightColor"/> and <see cref="LightIntensity"/>.</summary>
+            public bool SetGlobalLight;
+            public Color LightColor;
+            public float LightIntensity;
+        }
+
+        // Skyline is lit by a warm dusk sky: brighter and pinker than the Undercity's blue 8C88B8 at 0.7.
+        private static readonly Color SkylineLightColor = new Color32(235, 215, 235, 255);
+        private const float SkylineLightIntensity = 0.85f;
+        private const string GlobalLightName = "Global Light 2D";
+
+        private static ZoneArt ArtOf(LevelZone zone)
+        {
+            switch (zone)
+            {
+                case LevelZone.Skyline:
+                    // Background_Skyline's layers are placed around its root, so the root sits on the camera.
+                    return new ZoneArt
+                    {
+                        GroundTile = SkylineGroundTilePath, TowerTile = SkylineTowerTilePath, AutoPillars = true, Landmarks = true,
+                        Background = SkylineBackgroundPrefabPath,
+                        BackgroundFromCamera = Vector2.zero, KeepProps = false,
+                        SetGlobalLight = true, LightColor = SkylineLightColor, LightIntensity = SkylineLightIntensity,
+                    };
+                default:
+                    return new ZoneArt { GroundTile = GroundTilePath, Background = BackgroundPrefabPath, BackgroundFromCamera = BackgroundFromCamera, KeepProps = true };
+            }
+        }
 
         // Objects of the template level that a new layout replaces.
         private static readonly string[] RemovedPrefabPaths =
@@ -69,9 +133,19 @@ namespace EchoGame.Editor.Level
         }
 
         [MenuItem("EchoGame/Level/Build Graybox Levels")]
-        private static void BuildAll()
+        private static void BuildUndercity()
         {
-            var tile = AssetDatabase.LoadAssetAtPath<TileBase>(GroundTilePath);
+            BuildSet(UndercityBlueprints.All);
+        }
+
+        [MenuItem("EchoGame/Level/Build Skyline Levels")]
+        private static void BuildSkyline()
+        {
+            BuildSet(SkylineBlueprints.All);
+        }
+
+        private static void BuildSet(LevelBlueprint[] blueprints)
+        {
             var prefabs = new Prefabs
             {
                 Door = AssetDatabase.LoadAssetAtPath<GameObject>(DoorPrefabPath),
@@ -83,15 +157,14 @@ namespace EchoGame.Editor.Level
                 Spike = AssetDatabase.LoadAssetAtPath<GameObject>(SpikePrefabPath),
             };
             bool hasTemplate = AssetDatabase.LoadAssetAtPath<SceneAsset>(TemplateScenePath) != null;
-            if (!hasTemplate || tile == null || prefabs.Door == null || prefabs.Plate == null || prefabs.Button == null
+            if (!hasTemplate || prefabs.Door == null || prefabs.Plate == null || prefabs.Button == null
                 || prefabs.Lever == null || prefabs.Terminal == null || prefabs.Fragment == null || prefabs.Spike == null)
             {
-                EditorUtility.DisplayDialog(BuilderName, "Missing files. Needed:\n- " + TemplateScenePath + "\n- " + GroundTilePath
+                EditorUtility.DisplayDialog(BuilderName, "Missing files. Needed:\n- " + TemplateScenePath
                     + "\n- the Door, PressurePlate, TimedButton, Lever, Terminal, MemoryFragment and Spike prefabs.", "OK");
                 return;
             }
 
-            LevelBlueprint[] blueprints = UndercityBlueprints.All;
             var problems = new List<string>();
             foreach (LevelBlueprint blueprint in blueprints)
             {
@@ -129,7 +202,7 @@ namespace EchoGame.Editor.Level
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             foreach (LevelBlueprint blueprint in blueprints)
             {
-                if (!Build(blueprint, tile, prefabs))
+                if (!Build(blueprint, prefabs))
                 {
                     return;
                 }
@@ -142,7 +215,8 @@ namespace EchoGame.Editor.Level
 
         private static string ScenePathOf(LevelBlueprint blueprint)
         {
-            return SceneFolder + blueprint.SceneName + ".unity";
+            string folder = string.IsNullOrEmpty(blueprint.SceneFolder) ? SceneFolder : blueprint.SceneFolder;
+            return folder + blueprint.SceneName + ".unity";
         }
 
         private static void Validate(LevelBlueprint blueprint, List<string> problems)
@@ -181,10 +255,47 @@ namespace EchoGame.Editor.Level
             {
                 problems.Add(name + ": missing " + blueprint.LevelDataPath);
             }
+
+            ZoneArt art = ArtOf(blueprint.Zone);
+            string hint = blueprint.Zone == LevelZone.Skyline ? " (run EchoGame → Art → Build Skyline Tiles first)" : string.Empty;
+            if (AssetDatabase.LoadAssetAtPath<TileBase>(art.GroundTile) == null)
+            {
+                problems.Add(name + ": missing ground tile " + art.GroundTile + hint);
+            }
+
+            bool usesTower = false;
+            foreach (string row in blueprint.Rows)
+            {
+                usesTower |= row.IndexOf('=') >= 0;
+            }
+
+            if (usesTower && art.TowerTile == null)
+            {
+                problems.Add(name + ": '=' (tower ground) only exists in the Skyline zone.");
+            }
+            else if (usesTower && AssetDatabase.LoadAssetAtPath<TileBase>(art.TowerTile) == null)
+            {
+                problems.Add(name + ": missing tower tile " + art.TowerTile + hint);
+            }
+
+            var towerProblems = new List<string>();
+            List<LandmarkTowerPlanner.Tower> landmarks = LandmarkTowerPlanner.Find(blueprint.Rows, LandmarkKinds, towerProblems);
+            foreach (string problem in towerProblems)
+            {
+                problems.Add(name + ": " + problem);
+            }
+
+            if (landmarks.Count > 0 && !art.Landmarks)
+            {
+                problems.Add(name + ": 'O' and 'U' (landmark towers) only exist in the Skyline zone.");
+            }
         }
 
-        private static bool Build(LevelBlueprint blueprint, TileBase tile, Prefabs prefabs)
+        private static bool Build(LevelBlueprint blueprint, Prefabs prefabs)
         {
+            ZoneArt art = ArtOf(blueprint.Zone);
+            var tile = AssetDatabase.LoadAssetAtPath<TileBase>(art.GroundTile);
+            TileBase towerTile = art.TowerTile != null ? AssetDatabase.LoadAssetAtPath<TileBase>(art.TowerTile) : null;
             string scenePath = ScenePathOf(blueprint);
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath) != null)
             {
@@ -199,6 +310,7 @@ namespace EchoGame.Editor.Level
 
             Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             Tilemap ground = null;
+            Tilemap decor = null;
             BoxCollider2D cameraBounds = null;
             LevelManager levelManager = null;
             GameObject background = null;
@@ -229,6 +341,10 @@ namespace EchoGame.Editor.Level
                             {
                                 ground = tilemap;
                             }
+                            else if (tilemap.gameObject.name == "Decor")
+                            {
+                                decor = tilemap;
+                            }
                         }
 
                         break;
@@ -236,9 +352,12 @@ namespace EchoGame.Editor.Level
                         cameraBounds = root.GetComponent<BoxCollider2D>();
                         break;
                     case "Lights":
-                        for (int i = root.transform.childCount - 1; i >= 0; i--)
+                        DestroyChildren(root.transform);
+                        break;
+                    case "Props":
+                        if (!art.KeepProps)
                         {
-                            Object.DestroyImmediate(root.transform.GetChild(i).gameObject);
+                            DestroyChildren(root.transform);
                         }
 
                         break;
@@ -256,7 +375,12 @@ namespace EchoGame.Editor.Level
                 return false;
             }
 
+            background = SwapBackground(scene, background, art);
             Transform rig = levelManager.transform.root;
+            if (art.SetGlobalLight)
+            {
+                SetGlobalLight(rig, art.LightColor, art.LightIntensity);
+            }
             int width = blueprint.Rows[0].Length;
             int height = blueprint.Rows.Length;
             var puzzle = new GameObject("Puzzle").transform;
@@ -266,6 +390,7 @@ namespace EchoGame.Editor.Level
             var sources = new Dictionary<char, List<SignalSource>>();
             var doors = new Dictionary<char, List<Door>>();
             var groundCells = new List<Vector3Int>();
+            var towerCells = new List<Vector3Int>();
             Vector2 start = Vector2.zero;
             Vector2 exit = Vector2.zero;
 
@@ -280,6 +405,9 @@ namespace EchoGame.Editor.Level
                     {
                         case '#':
                             groundCells.Add(new Vector3Int(x, y, 0));
+                            break;
+                        case '=':
+                            towerCells.Add(new Vector3Int(x, y, 0));
                             break;
                         case 'S':
                             start = new Vector2(x + 0.5f, y + WrenHalfHeight);
@@ -340,7 +468,34 @@ namespace EchoGame.Editor.Level
             }
 
             ground.SetTiles(groundCells.ToArray(), tiles);
+            if (towerCells.Count > 0)
+            {
+                var towers = new TileBase[towerCells.Count];
+                for (int i = 0; i < towers.Length; i++)
+                {
+                    towers[i] = towerTile;
+                }
+
+                ground.SetTiles(towerCells.ToArray(), towers);
+            }
+
+            if (art.Landmarks)
+            {
+                PlaceLandmarks(scene, blueprint, ground);
+            }
+
             ground.CompressBounds();
+            if (art.AutoPillars)
+            {
+                if (decor != null)
+                {
+                    PlacePillars(blueprint, decor);
+                }
+                else
+                {
+                    Debug.LogWarning($"[Level] {TemplateScenePath} has no Grid/Decor tilemap; {blueprint.SceneName} gets no pillars.");
+                }
+            }
             // The colliders keep the template level's shape until rebuilt, and a scene saved in the same
             // frame would keep it too: Wren would fall through the new floor. Rebuild them now.
             if (ground.TryGetComponent(out TilemapCollider2D tilemapCollider))
@@ -382,7 +537,12 @@ namespace EchoGame.Editor.Level
 
             if (background != null)
             {
-                MoveInstance(background.transform, cameraStart + BackgroundFromCamera);
+                MoveInstance(background.transform, cameraStart + art.BackgroundFromCamera);
+            }
+
+            if (blueprint.AddDesyncTest)
+            {
+                AddDesyncTest(scene, rig, levelManager, player);
             }
 
             EditorSceneManager.MarkSceneDirty(scene);
@@ -393,6 +553,236 @@ namespace EchoGame.Editor.Level
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// Adds the 1.13 desync tool (DesyncTestRunner, ⋮ → Start Desync Test) to a test scene, wired to the rig,
+        /// so a rebuilt test scene can be measured straight away.
+        /// </summary>
+        private static void AddDesyncTest(Scene scene, Transform rig, LevelManager levelManager, PlayerController player)
+        {
+            var go = new GameObject("DesyncTest");
+            SceneManager.MoveGameObjectToScene(go, scene);
+            var runner = go.AddComponent<DesyncTestRunner>();
+            SetObject(runner, "_levelManager", levelManager);
+            SetObject(runner, "_player", player);
+            SetObject(runner, "_recorder", rig.GetComponentInChildren<CommandRecorder>(true));
+            SetObject(runner, "_echoManager", rig.GetComponentInChildren<EchoManager>(true));
+        }
+
+        /// <summary>Hangs support pillars under the floating rooftop slabs ('#') of a Skyline level (Decor, no collider).</summary>
+        private static void PlacePillars(LevelBlueprint blueprint, Tilemap decor)
+        {
+            string[] rows = blueprint.Rows;
+            int width = rows[0].Length;
+            int height = rows.Length;
+            List<SupportPillarPlanner.Placement> plan = SupportPillarPlanner.Plan(width, height, (x, y) =>
+            {
+                if (x < 0 || x >= width || y < 0 || y >= height)
+                {
+                    return SupportPillarPlanner.Cell.Empty;
+                }
+
+                int row = height - 1 - y;
+                char c = rows[row][x];
+                switch (c)
+                {
+                    case '.': return SupportPillarPlanner.Cell.Empty;
+                    case '#': return SupportPillarPlanner.Cell.Slab;
+                    case '=': return SupportPillarPlanner.Cell.Solid;
+                    case 'O':
+                    case 'U':
+                        // A landmark tower's roof can carry a pillar; its body is see-through, so none crosses it.
+                        return row == 0 || rows[row - 1][x] != c ? SupportPillarPlanner.Cell.Solid : SupportPillarPlanner.Cell.Blocked;
+                    default: return SupportPillarPlanner.Cell.Blocked;
+                }
+            });
+
+            var tiles = new Dictionary<SupportPillarPlanner.Piece, TileBase>();
+            foreach (SupportPillarPlanner.Placement placement in plan)
+            {
+                if (!tiles.TryGetValue(placement.Piece, out TileBase pieceTile))
+                {
+                    pieceTile = AssetDatabase.LoadAssetAtPath<TileBase>(SkylineTileBuilder.DecorTilePath(placement.Piece));
+                    tiles.Add(placement.Piece, pieceTile);
+                }
+
+                if (pieceTile == null)
+                {
+                    Debug.LogWarning($"[Level] {SkylineTileBuilder.DecorTilePath(placement.Piece)} not found; run EchoGame → Art → Build Skyline Tiles.");
+                    return;
+                }
+
+                decor.SetTile(new Vector3Int(placement.X, placement.Y, 0), pieceTile);
+            }
+
+            EditorUtility.SetDirty(decor);
+        }
+
+        /// <summary>Sprites of one landmark tower kind in spr_skyline_landmark and where the floor line is.</summary>
+        private struct LandmarkArt
+        {
+            public string Cap;
+            public string Body;
+            /// <summary>Pixels of roof (the back of the rim) drawn above the line Wren stands on.</summary>
+            public int RoofAbovePx;
+
+            public LandmarkArt(string cap, string body, int roofAbovePx)
+            {
+                Cap = cap;
+                Body = body;
+                RoofAbovePx = roofAbovePx;
+            }
+        }
+
+        private static LandmarkArt LandmarkArtOf(char kind)
+        {
+            return kind == 'U'
+                ? new LandmarkArt("spr_skyline_landmark_dome_cap", "spr_skyline_landmark_dome_body", 4)
+                : new LandmarkArt("spr_skyline_landmark_cylinder_cap", "spr_skyline_landmark_cylinder_body", 6);
+        }
+
+        /// <summary>
+        /// Builds the landmark towers ('O' cylinder, 'U' domed roof) of a Skyline level under a 'Landmarks' root.
+        /// A tower stands behind the play space: Wren walks through its body, and only its roof is ground, one-way
+        /// (a BoxCollider2D with a PlatformEffector2D on the Ground layer), so she can jump up onto it from below.
+        /// Art: the roof cap on the top row and brick courses repeated down to the tower's foot, with the Ground
+        /// tilemap's material so the zone light applies.
+        /// </summary>
+        private static void PlaceLandmarks(Scene scene, LevelBlueprint blueprint, Tilemap ground)
+        {
+            var sprites = new Dictionary<string, Sprite>();
+            foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(LandmarkSheetPath))
+            {
+                if (asset is Sprite sprite)
+                {
+                    sprites[sprite.name] = sprite;
+                }
+            }
+
+            var groundRenderer = ground.GetComponent<TilemapRenderer>();
+            PhysicsMaterial2D groundMaterial = ground.TryGetComponent(out CompositeCollider2D groundComposite)
+                ? groundComposite.sharedMaterial
+                : ground.TryGetComponent(out TilemapCollider2D groundCollider) ? groundCollider.sharedMaterial : null;
+            var root = new GameObject("Landmarks").transform;
+            SceneManager.MoveGameObjectToScene(root.gameObject, scene);
+            foreach (LandmarkTowerPlanner.Tower tower in LandmarkTowerPlanner.Find(blueprint.Rows, LandmarkKinds, null))
+            {
+                LandmarkArt art = LandmarkArtOf(tower.Kind);
+                if (!sprites.TryGetValue(art.Cap, out Sprite cap) || !sprites.TryGetValue(art.Body, out Sprite body))
+                {
+                    Debug.LogWarning($"[Level] {LandmarkSheetPath} is missing {art.Cap} or {art.Body}; {blueprint.SceneName} gets colliders but no tower art.");
+                    return;
+                }
+
+                var towerRoot = new GameObject($"Landmark_{tower.Kind}_{tower.X}").transform;
+                towerRoot.SetParent(root, false);
+                float centreX = tower.X + LandmarkTowerPlanner.Width * 0.5f;
+                AddLandmarkRoof(towerRoot, centreX, tower.TopY + 1f, ground.gameObject.layer, groundMaterial);
+                float top = tower.TopY + 1f + art.RoofAbovePx / PixelsPerUnit;
+                top = AddLandmarkPart(towerRoot, "Roof", cap, centreX, top, groundRenderer);
+                // Down to the foot cell; a tower standing on the level's bottom row runs one course further down.
+                float foot = tower.BottomY == 0 ? -body.rect.height / PixelsPerUnit : tower.BottomY;
+                int course = 0;
+                while (top > foot)
+                {
+                    top = AddLandmarkPart(towerRoot, "Course_" + course++, body, centreX, top, groundRenderer);
+                }
+            }
+        }
+
+        // One-way roof: static collider on the Ground layer, solid only when landed on from above.
+        // CharacterMotor ignores it as ground until Wren's feet are above it (see its PickGround).
+        private static void AddLandmarkRoof(Transform tower, float centreX, float top, int layer, PhysicsMaterial2D material)
+        {
+            var go = new GameObject("Roof_OneWay");
+            go.layer = layer;
+            go.transform.SetParent(tower, false);
+            go.transform.position = new Vector3(centreX, top - LandmarkRoofThickness * 0.5f, 0f);
+            var box = go.AddComponent<BoxCollider2D>();
+            box.size = new Vector2(LandmarkTowerPlanner.Width, LandmarkRoofThickness);
+            box.sharedMaterial = material;
+            box.usedByEffector = true;
+            var effector = go.AddComponent<PlatformEffector2D>();
+            effector.useOneWay = true;
+            effector.surfaceArc = LandmarkRoofArc;
+            effector.useColliderMask = false;
+        }
+
+        // Places one sprite (centre pivot) with its top edge at top; returns its bottom edge.
+        private static float AddLandmarkPart(Transform parent, string name, Sprite sprite, float centreX, float top, TilemapRenderer groundRenderer)
+        {
+            float height = sprite.rect.height / PixelsPerUnit;
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = new Vector3(centreX, top - height * 0.5f, 0f);
+            var renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            if (groundRenderer != null)
+            {
+                renderer.sharedMaterial = groundRenderer.sharedMaterial;
+                renderer.sortingLayerID = groundRenderer.sortingLayerID;
+            }
+
+            renderer.sortingOrder = LandmarkSortingOrder;
+            return top - height;
+        }
+
+        // Light2D lives in URP, which this assembly does not reference: find it and set it by property name.
+        private static void SetGlobalLight(Transform rig, Color color, float intensity)
+        {
+            foreach (Behaviour behaviour in rig.GetComponentsInChildren<Behaviour>(true))
+            {
+                if (behaviour == null || behaviour.GetType().Name != "Light2D" || behaviour.gameObject.name != GlobalLightName)
+                {
+                    continue;
+                }
+
+                var serialized = new SerializedObject(behaviour);
+                serialized.FindProperty("m_Color").colorValue = color;
+                serialized.FindProperty("m_Intensity").floatValue = intensity;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.RecordPrefabInstancePropertyModifications(behaviour);
+                return;
+            }
+
+            Debug.LogWarning($"[Level] No '{GlobalLightName}' found in the LevelRig; the light was not changed.");
+        }
+
+        private static void DestroyChildren(Transform parent)
+        {
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                Object.DestroyImmediate(parent.GetChild(i).gameObject);
+            }
+        }
+
+        /// <summary>
+        /// Replaces the template's background with the zone's one. Until the zone's prefab exists the template's
+        /// background stays, with a warning, so a level can be built before its background is made.
+        /// </summary>
+        private static GameObject SwapBackground(Scene scene, GameObject current, ZoneArt art)
+        {
+            if (art.Background == BackgroundPrefabPath)
+            {
+                return current;
+            }
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(art.Background);
+            if (prefab == null)
+            {
+                Debug.LogWarning($"[Level] {art.Background} not found yet; {scene.name} keeps the Undercity background.");
+                return current;
+            }
+
+            if (current != null)
+            {
+                Object.DestroyImmediate(current);
+            }
+
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+            instance.name = prefab.name;
+            return instance;
         }
 
         // Only the top cell of a vertical run of door letters places the door.
