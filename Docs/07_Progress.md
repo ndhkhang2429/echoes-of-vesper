@@ -50,13 +50,14 @@
 - Task 3.2 Kẻ địch tuần tra: Drone, Cop (07/11/2026)
 - Task 3.3 Tháp canh và Egg turret (08/11/2026)
 - Task 3.3b Patrol Cruiser (10/11/2026)
+- Task 3.4 Tilemap Khu 2 (10/11/2026)
 
 **Đang làm**
-M3 task 3.4 Tilemap Khu 2.
+M3 task 3.5 Thiết kế màn 2-1 đến 2-7.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.4 Tilemap Khu 2.
-2. 3.5 Thiết kế màn 2-1 đến 2-7.
+1. 3.5 Thiết kế màn 2-1 đến 2-7.
+2. 3.6 Phong cách Khu 3.
 
 ## 3. Các mốc
 
@@ -273,11 +274,22 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 10/11/2026 | Patrol Cruiser bay theo **làn cố định đếm bằng tick** (`PatrolLane`, C# thuần) và dùng lại `TurretRhythm`; đến nhịp **chỉ thả khi có người ngay bên dưới** (lệch ≤ 1 ô), báo trước 0.4 s cũng chỉ khi có người bên dưới | Claude quyết: đường bay và nhịp không phụ thuộc mục tiêu nên mọi lượt gặp đúng chiếc xe y hệt (echo không lệch, người chơi học được); không rải bom vô nghĩa, luật đọc được: "đừng đứng dưới xe lúc nhịp tới" |
 | 10/11/2026 | Xe `v-police` **vẽ lại nửa cỡ** (82 × 30, ~5 ô) thay vì dùng bản gốc 163 × 60 (~10 ô); không thu nhỏ bằng Scale trong Unity | Người làm thấy xe quá to so với bom và màn. Scale làm pixel to nhỏ lẫn lộn; vẽ lại giữ đúng cỡ pixel của Wren (quy tắc mới ở 04) |
 | 10/11/2026 | Bom Patrol Cruiser tự vẽ (`spr_cruiser_bomb`, 12 × 16 px, hitbox bán kính 5 px) thay cho viên `enemy-shoot`; nổ bằng `enemy-explosion` nửa cỡ; prefab riêng `CruiserBomb` | Người làm thấy bom quá nhỏ; viên tròn nhỏ không giống "thả bom", bom có cánh, đầu chĩa xuống đọc rõ hướng rơi |
+| 10/11/2026 | Đất Khu 2 là **sprite tự cắt nửa ô** từ phiến mái, giàn thép và đá của tileset WC2 (`spr_skyline_ground`), vẽ bằng **tile tự viết** `LayeredGroundTile` thay cho Rule Tile | Claude quyết: tileset WC2 không có đất có viền; phiến mái 3 hàng cắt nửa ô thì mặt mái nằm đúng chỗ Wren đứng. Rule Tile không chọn được hoa văn theo `x mod 4` nên mái dài sẽ lặp một ô |
+| 10/11/2026 | **Tòa gạch đỏ của `front.png` thành đất** (`=`, `tile_skyline_tower`), bỏ lớp nền gần, hạ lớp nền xa xuống y 0.25 | Người làm thấy video demo của tác giả dùng tòa đỏ làm đất, lớp nền gần bị chìm dưới mặt đất, nền xa để lộ nhiều khoảng đỏ; giữ tòa đỏ ở nền nữa sẽ trông như đất mà không với tới |
+| 10/11/2026 | Khu 2 sáng **hồng chiều `EBD7EB`, 0.85** (override `Global Light 2D` từng scene, prefab LevelRig không đổi) | Sân thượng lúc hoàng hôn sáng và ấm hơn Khu 1 dưới lòng đất (`8C88B8`, 0.7); Khu 1 không bị ảnh hưởng |
+| 10/11/2026 | **Cột đỡ và giàn chéo do builder tự đặt** lên Decor dưới mỗi phiến mái tím lơ lửng (`SupportPillarPlanner`) | Người làm để Claude trang trí; tự đặt thì dựng lại màn không mất, và phiến nào cũng có chỗ "đứng" hợp lý |
+| 10/11/2026 | **Tháp tròn giữ nguyên hình** (`O` tháp trụ, `U` mái vòm, từ `front.png`) đứng **sau đường đi**: Wren đi xuyên thân, mái là **bệ một chiều** (`PlatformEffector2D`); motor chỉ coi đất một chiều là đất khi chân ở trên mặt nó; 1–2 tháp mỗi màn Khu 2 | Người làm muốn màn bớt phẳng như video demo ("AIR STEP"), và thấy tháp nằm sau mà lại chặn đường là vô lý. Mái một chiều cho phép đứng dưới nhảy lên; va chạm vẫn là hình hộp tĩnh nên echo không lệch |
 | 10/11/2026 | Đèn còi xe là 2 đèn 2D đỏ / xanh bật luân phiên (`SirenLights`, chỉ hình); xe dùng lại `Cue_TurretCharge` và `Cue_EnemyShoot`, không SFX mới | Nhận ra xe cảnh sát từ xa trong màn tối; tiếng ù báo trước giống tháp canh nên người chơi đã quen nghĩa của nó |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 10/11/2026
+- Làm được: task 3.4 Tilemap Khu 2. Sprite tự cắt `spr_skyline_ground` (mái tím), `spr_skyline_tower` (mái gạch đỏ), `spr_skyline_decor` (cột, giàn), `spr_skyline_landmark` (2 tháp tròn); `LayeredGroundTile` + `LayeredGroundRules`, `SupportPillarPlanner`, `LandmarkTowerPlanner`; menu `Build Skyline Tiles`, `Build Skyline Background Prefab` (`Background_Skyline`: trời, thành phố đỏ, tháp tím), `Build Skyline Levels`; builder theo khu (`LevelZone`, ký tự `=` `O` `U`, cột tự động, ánh sáng chiều, `DesyncTest` cho scene thử); scene thử `Sandbox_Skyline`; palette `pal_Skyline` làm tay. Người làm chạy thử: đứng đúng trên cả hai loại đất, nền không lộ mép, echo lệch 0 px (chạy qua hai loại đất, echo làm bậc lên phiến 3 ô, tháp), GC 0 B, test xanh (+15: `LayeredGroundRulesTests` 6, `SupportPillarPlannerTests` 5, `LandmarkTowerPlannerTests` 4); người làm báo xong, không gửi dòng log. Dọn `Sandbox_Movement`: PatrolCruiser tắt, MovingPlatform / Drone / Cop bật. Khu 1 không đổi. Xong task 3.4.
+- Vấn đề gặp phải: lớp nền gần chìm và nền xa lộ nhiều đỏ (sửa: tòa đỏ thành đất, hạ nền xa). Bước 1 Claude viết sai "chui qua gầm phiến 3 ô được" (gầm chỉ 2 ô), sửa bằng cách hạ sàn phải 1 ô. Tháp tròn bản đầu chặn đường dù vẽ phía sau; đổi sang mái một chiều.
+- Quyết định mới: xem mục 5 (sprite tự cắt + tile tự viết, tòa đỏ thành đất, ánh sáng chiều, cột tự động, tháp tròn mái một chiều).
+- Buổi sau: M3 task 3.5 Thiết kế màn 2-1 đến 2-7.
+
 ### 10/11/2026
 - Làm được: task 3.3b Patrol Cruiser. `PatrolLane` (làn bay theo tick), `CruiserBrain` + `CruiserStates` (Patrol ↔ Charge, dùng lại `TurretRhythm`, `ProjectilePool`, `TargetSelector`), `CruiserSettingsSO` (`Enemy_Cruiser`), `SirenLights`; menu `Build Patrol Cruiser Prefab` (prefab `PatrolCruiser`, `CruiserBomb`); sprite tự làm trong `Art/Sprites/Enemies` (xe nửa cỡ, bom, nổ nửa cỡ); `PatrolLaneTests` 7. Thử trong Sandbox: xe bay qua lại, quay đầu, đèn còi; đứng yên thì bom rơi đúng cùng giây mỗi lượt; chạy khỏi cột là né; bom giết echo. Bước 2 (DesyncTestRunner 3 tình huống với làn bay tạm dời sang trái, Profiler GC, EditMode test) người làm báo xong, không gửi dòng log. Sandbox: xe đặt lại (0, 3), làn 6 / 6 và tắt; MovingPlatform, Drone, Cop bật lại; ba tháp tắt. Xong task 3.3b.
 - Vấn đề gặp phải: bản đầu dùng `v-police` gốc (~10 ô) và viên đạn tròn của cop: xe quá to, bom quá nhỏ. Sửa bằng sprite vẽ lại nửa cỡ và bom tự vẽ. Chưa thử được echo đứng cao hơn hứng bom cho Wren (Sandbox phẳng), xem tồn đọng #20.
@@ -538,4 +550,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 18 | Cop không có trọng lực và không tự dừng ở mép sàn; đi ra khỏi sàn thì lơ lửng. Chặn bằng luật đặt ở 04 / 06 | Thấp | Mở |
 | 19 | Độ khó tháp canh / egg turret (nhịp 2 s, báo trước 0.4 / 0.6 s, tốc độ đạn 8 / 7) mới thử trong Sandbox; chỉnh `Enemy_Turret` / `Enemy_EggTurret` khi dựng 2-2, 3-1, 3-2 (3.5, 3.7) | Thấp | Mở |
 | 20 | Patrol Cruiser: chưa thử echo đứng cao hơn Wren trong cùng cột hứng bom (Sandbox chỉ có sàn phẳng; code chắn giống tháp canh, đã thử ở 3.3). Thử và chỉnh độ khó (`Enemy_Cruiser`: bay 3 ô/s, nhịp 1 s, báo trước 0.4 s, bom 8 ô/s) khi dựng 3-3 (3.7) | Thấp | Mở |
+| 21 | Tháp tròn Khu 2: Wren chưa xuống xuyên qua mái một chiều được (không có phím xuống); trang trí riêng từng màn Khu 2 (biển neon WC2, đèn giao thông, xe bay nền Khu 2) làm ở 3.5 khi chốt bố cục | Thấp | Mở |
 

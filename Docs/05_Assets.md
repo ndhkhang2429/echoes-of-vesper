@@ -86,10 +86,10 @@ Bộ này **không có nhạc**.
 ### Môi trường (`Environmet/` — tên gốc của tác giả, giữ nguyên)
 | File | Kích thước | Ghi chú |
 |---|---|---|
-| `tileset.png` | 720 × 128 | 45 × 8 ô 16×16; cắt Multiple, Grid 16×16 |
-| `background/back.png` | 96 × 160 | Lớp xa |
-| `background/middle.png` | 144 × 160 | Lớp giữa |
-| `background/front.png` | 272 × 160 | Lớp gần |
+| `tileset.png` | 720 × 128 | 45 × 8 ô 16×16; cắt Multiple, Grid 16×16 (chỉ số ô = hàng × 45 + cột; tên sprite `tileset_N` đánh số liên tiếp, **không** trùng chỉ số ô). **Không có đất có viền.** Phiến mái 3 hàng: mặt mái 45–48, mặt tiền 90–93 (92 lỗ thông gió, 93 cửa), giàn thép 135–138 (đáy ~7 px trong suốt); đá 249 / 250 / 294 / 295; cột thép x 32–47. Đất Khu 2 dùng sprite tự cắt (mục 4) |
+| `background/back.png` | 96 × 160 | Lớp xa: thành phố đỏ. `BG_Far` của `Background_Skyline` |
+| `background/middle.png` | 144 × 160 | Lớp giữa: tháp tím. `BG_Mid` (tô `EBE1F0`) |
+| `background/front.png` | 272 × 160 | Ba tòa gạch đỏ. **Không dùng làm nền** (3.4): tòa giữa thành đất `=`, hai tòa tròn hai bên thành tháp `O` / `U` |
 | `props/trafic-light.png` | 48 × 208 | Tĩnh, chỉ có một bảng đèn đỏ. Cột cao 13 ô (hơn cả màn) nên 2.17 dùng bản cắt ngắn tự làm `spr_traffic_light` (xem mục 4) |
 | `props/` động | — | banner-a … banner-e (mỗi cái 4 frame), lights (4). Từ 2.17: banner-a = `NeonSign_Screen`, b = `Life`, c = `Box`, d = `Bars`, e = `Mini`; lights chưa dùng |
 
@@ -126,6 +126,10 @@ Nhân vật chính riêng của bộ này **không dùng** (game chỉ có Wren)
 | Memory Fragment | `Art/Sprites/Narrative/spr_fragment_0…3` (tinh thể tím 16 × 16, frame 1–3 có vệt sáng chạy chéo) + `spr_fragment_spark` (2 × 2 trắng, hạt) + Light 2D + Particle System, tự vẽ bằng script (task 2.12), CC0 của dự án | ✅ |
 | Gai | `spr_spike` (16 × 8) tự vẽ (2.16); tileset không có gai | ✅ |
 | Mặt đất Khu 1 | `Art/Sprites/Environment/spr_ground_top` (viền xanh lơ `6FE6FF` / `2F9CC0`) + `spr_ground_body` (gạch `1C1B36`), dùng trong Rule Tile `tile_undercity_ground` (2.16, thay `tileset_13` / `tileset_2` vì lẫn với nền) | ✅ |
+| Mặt đất Khu 2 | `Art/Sprites/Environment/spr_skyline_ground` (mái tím, cắt nửa ô từ phiến mái + giàn + đá WC2) và `spr_skyline_tower` (mái gạch đỏ, cắt từ tòa giữa `front.png`), mỗi sheet 256 × 192 = 192 sprite cho `LayeredGroundTile` (3.4) | ✅ |
+| Trang trí Khu 2 | `Art/Sprites/Environment/spr_skyline_decor`: 11 mảnh cột thép (đầu / thân / chân) và giàn chéo, cắt từ tileset WC2 và làm sạch cho nối được (3.4) | ✅ |
+| Tháp tròn Khu 2 | `Art/Sprites/Environment/spr_skyline_landmark`: hai tòa tròn của `front.png` giữ nguyên hình, mỗi tháp = mái + một đoạn thân lặp (trụ: 14 px × 2, mái vòm: 18 px), rộng 80 px (4 ô + nửa ô mỗi bên) (3.4) | ✅ |
+| Nền trơn | `Art/Sprites/Environment/spr_bg_fill` (16 × 16 trắng, Full Rect): mảng trời / mảng nối dài của `Background_Skyline` (3.4) | ✅ |
 | Đèn giao thông | `Art/Sprites/Environment/spr_traffic_light` (48 × 64, cắt 64 px trên cùng của `trafic-light.png` WC2, gốc ở chân cột) + `spr_traffic_panel` (bảng đèn đỏ đổi thành trắng giữ độ sáng, tô xanh / vàng / đỏ bằng code) (2.17) | ✅ |
 
 Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng bảng màu. Công cụ: Aseprite hoặc LibreSprite.
@@ -157,7 +161,7 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | SFX UI menu (`sfx_ui_move_01` tick 1320 Hz, `sfx_ui_confirm_01` 2 nốt lên, `sfx_ui_back_01` 2 nốt xuống, `sfx_ui_locked_01` tiếng ù trầm; cue `Cue_UiMove`, `Cue_UiConfirm`, `Cue_UiBack`, `Cue_UiLocked`) | Tự tổng hợp (task 2.13, script `synth_ui.py` lưu ở thư mục task-2.13), CC0 của dự án | ✅ |
 | SFX kẻ địch (`sfx_enemy_alert_01` 2 tiếng bíp lên, `sfx_enemy_shoot_01` tiếng laser ngắn, `sfx_enemy_explode_01` tiếng nổ; cue `Cue_EnemyAlert`, `Cue_EnemyShoot`, `Cue_EnemyExplode`) | Tự tổng hợp (task 3.2, script `synth_enemy.py` lưu ở thư mục task-3.2), CC0 của dự án | ✅ |
 | SFX tháp canh (`sfx_turret_charge_01` tiếng ù tăng dần 0.36 s, `sfx_turret_shoot_01` tiếng bắn trầm; cue `Cue_TurretCharge`, `Cue_TurretShoot`) | Tự tổng hợp (task 3.3, script `synth_turret.py` lưu ở thư mục task-3.3), CC0 của dự án | ✅ |
-| Sprite vật giải đố (`Art/Sprites/Puzzle/spr_*`), mặt đất Khu 1 (`Art/Sprites/Environment/spr_ground_*`) và đèn giao thông (`spr_traffic_*`, cắt từ WC2 CC0 ở 2.17) | Tự vẽ bằng script (task 2.16), CC0 của dự án | ✅ |
+| Sprite vật giải đố (`Art/Sprites/Puzzle/spr_*`), mặt đất Khu 1 (`Art/Sprites/Environment/spr_ground_*`) và đèn giao thông (`spr_traffic_*`, cắt từ WC2 CC0 ở 2.17), đất / trang trí / tháp Khu 2 (`spr_skyline_*`, cắt từ WC2 CC0 ở 3.4) | Tự vẽ bằng script (task 2.16), CC0 của dự án | ✅ |
 | Sprite kẻ địch tự làm (`Art/Sprites/Enemies`): `spr_cruiser` (vẽ lại từ `v-police`), `spr_cruiser_bomb_1..2` (bom 12 × 16 px, bảng màu tím của xe, dải đèn đỏ nhấp nháy 6 hình/s), `spr_bomb_blast_1..6` (thu nhỏ từ `enemy-explosion`) | Tự làm bằng script (task 3.3b), dựa trên WC CC0 | ✅ |
 | SFX echo | Dùng lại SFX nhân vật, qua nhóm `Echo` của mixer (lọc + vang) | ✅ |
 | Âm thanh môi trường | Freesound / Pixabay | ❌ |

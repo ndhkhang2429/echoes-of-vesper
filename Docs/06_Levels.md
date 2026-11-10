@@ -39,6 +39,8 @@
 
 ### Khu 2 — The Skyline (Warped City 2) — 7 màn
 
+**Khối dựng Khu 2 (3.4)** trong sơ đồ chữ: `#` mái tím (phiến lơ lửng tự có cột đỡ), `=` mái gạch đỏ (tường, khối, đáy hố), `O` / `U` tháp tròn rộng 4 ô (tháp trụ / mái vòm), vẽ từ hàng mái xuống chân. Tháp đứng sau đường đi: Wren đi xuyên thân, đứng dưới nhảy lên được mái (mái là bệ một chiều, cao ≤ 3 ô so với chỗ đứng thì nhảy tới). Mỗi màn 1–2 tháp, đặt ở chỗ cần thêm độ cao hoặc cho đẹp; phần còn lại dùng `#` / `=`. Thử khối mới trong `Sandbox_Skyline`.
+
 Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ khó trải dài; dùng lại cơ chế của khu, không thêm cơ chế mới. Tên, số tiếng vọng và ý tưởng của màn mới là **[CẦN BỔ SUNG]** (đề xuất, chốt ở task 3.5).
 
 | Màn | Tên (in-game) | Cơ chế mới | Max echo | Par | Ý tưởng câu đố | Cốt truyện |
@@ -200,7 +202,7 @@ Nhận xét chung và cách xử lý: hình ảnh tối, mặt đất lẫn vớ
 ## 5. Quy trình làm một màn
 
 1. Phác sơ đồ trên giấy (hoặc sơ đồ chữ), ghi lời giải và các cách lách; tính độ cao / khoảng cách bằng số liệu ở mục 1.
-2. Graybox: thêm `LevelDataSO`, `DLG_` và sơ đồ vào `<Khu>Blueprints.cs`, chạy EchoGame → Level → Build Graybox Levels (scene + Scene List); thêm level data vào `LevelCatalog`.
+2. Graybox: thêm `LevelDataSO`, `DLG_` và sơ đồ vào `<Khu>Blueprints.cs`, chạy EchoGame → Level → Build Graybox Levels (Khu 1) hoặc Build Skyline Levels (Khu 2) (scene + Scene List); thêm level data vào `LevelCatalog`.
 3. Tự chơi và nhờ ít nhất một người khác chơi thử, không gợi ý.
 4. Điều chỉnh sơ đồ, dựng lại; khi đã chốt mới trang trí bằng Decor, đèn, chữ trên tường, âm thanh (sau đó không chạy lại builder).
 5. Cập nhật trạng thái trong file này và trong 07_Progress.

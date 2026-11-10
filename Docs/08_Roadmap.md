@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.1.7 — 10/11/2026 (task 3.3b xong)
+> Phiên bản: v0.1.8 — 10/11/2026 (task 3.4 xong)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -114,8 +114,10 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **3.3b Patrol Cruiser** ⭐ — `v-police` bay theo làn cố định, thả đạn xuống theo nhịp khi có mục tiêu bên dưới (ra mắt 3-3).
  *Xong khi:* xe bay qua lại theo làn cố định (`Lane Left` / `Lane Right` trên từng xe), dừng 0.5 s mỗi đầu rồi quay đầu, đường bay không phụ thuộc mục tiêu; nhịp cố định (mặc định 1 s, chỉnh từng xe), đến nhịp chỉ thả bom khi có Wren / echo ngay bên dưới (lệch ≤ 1 ô, trong 12 ô, không bị tường chắn), nháy đỏ + kêu ù 0.4 s trước nhịp khi có người bên dưới; bom rơi thẳng, dùng pool chung, layer `Hazard`, trúng echo thì mất; chạm xe chết; đầu lượt xe và bom về trạng thái đầu; `DesyncTestRunner` PASS 0.000 px ở 3 tình huống, GC 0 B, EditMode test xanh (`PatrolLaneTests` 7); prefab `PatrolCruiser`, `CruiserBomb`; Docs 01, 03, 04, 05, 06, 07, 08.
  ✅ *Kết quả:* xe `v-police` vẽ lại nửa cỡ (~5 ô) và bom tự vẽ sau khi người làm thấy xe quá to, bom quá nhỏ; đèn còi đỏ / xanh; echo hứng bom ở độ cao khác chưa thử được trong Sandbox phẳng, thử ở 3-3 (07 tồn đọng #20).
-- [ ] **3.4 Tilemap Khu 2** — Warped City 2.
-- [ ] **3.5 Thiết kế màn 2-1 đến 2-7** (2-6 Drift là ⭐; 2-2 và 2-5 là màn thêm 31/10/2026). Dựng bằng `LevelGrayboxBuilder` (thêm `SkylineBlueprints`).
+- [x] **3.4 Tilemap Khu 2** — Warped City 2.
+ *Xong khi:* đất Khu 2 `tile_skyline_ground` (mái tím) và `tile_skyline_tower` (mái gạch đỏ) là `LayeredGroundTile` (sprite tự cắt nửa ô, viền tối ở mép hở, hoa văn theo `x mod 4`, collider cả ô); palette `pal_Skyline`; cột đỡ và giàn chéo tự đặt trên Decor; tháp tròn `O` / `U` (2 tháp của `front.png` giữ nguyên hình) đứng sau đường đi, mái một chiều; `Background_Skyline` 3 lớp (trời, thành phố đỏ, tháp tím) không lộ mép; ánh sáng chiều `EBD7EB` 0.85 chỉ ở scene Khu 2; builder theo khu (Build Graybox Levels / Build Skyline Levels, Khu 1 không đổi) + scene thử `Sandbox_Skyline`; echo lệch 0 px trên đất mới, GC 0 B, EditMode test xanh (+15); Docs 03, 04, 05, 06, 07, 08.
+ ✅ *Kết quả:* theo góp ý người làm, tòa đỏ của `front.png` thành đất `=` thay cho lớp nền gần, nền xa hạ xuống; tháp tròn thêm sau bước 3, ban đầu chặn đường nên đổi sang mái một chiều; trang trí riêng từng màn để 3.5 (07 tồn đọng #21).
+- [ ] **3.5 Thiết kế màn 2-1 đến 2-7** (2-6 Drift là ⭐; 2-2 và 2-5 là màn thêm 31/10/2026). Dựng bằng menu Build Skyline Levels (thêm vào `SkylineBlueprints`), mỗi màn 1–2 tháp tròn.
 - [ ] **3.6 Phong cách Khu 3** — cùng tileset, đổi ánh sáng và màu bằng Volume.
 - [ ] **3.7 Thiết kế màn 3-1 đến 3-5** (3-3 Elevator Shaft là ⭐; 3-2 và 3-4 là màn thêm 31/10/2026). Trước đó đổi menu chọn màn sang 18 dòng (07 tồn đọng #11).
 - [ ] **3.8 Màn kết 3-F và đoạn kết** — camera, text, bình minh 19:48.
