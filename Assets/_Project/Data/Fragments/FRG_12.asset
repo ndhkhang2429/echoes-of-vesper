@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef5ae94a8e311bc31e36451381dc0995, type: 3}
+  m_Name: FRG_12
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Narrative.MemoryFragmentSO
+  _id: frag_12
+  _number: 12
+  _title: "Loop 112"
+  _levelId: 2-07
+  _body: "Loop 112. She is faster every time. She takes the roofs like she has always known them. Maybe she has. She asks ARC the same question every loop: why is it still 19:47?"

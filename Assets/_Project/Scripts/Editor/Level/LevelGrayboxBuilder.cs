@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using EchoGame.Editor.Tiles;
 using EchoGame.Gameplay.Commands;
 using EchoGame.Gameplay.Echo;
+using EchoGame.Gameplay.Enemies;
 using EchoGame.Gameplay.Environment;
 using EchoGame.Gameplay.Level;
 using EchoGame.Gameplay.Narrative;
@@ -21,7 +22,8 @@ namespace EchoGame.Editor.Level
     /// Build Skyline Levels for Khu 2, task 3.4). Each scene starts as a copy of Level_1-2 (LevelRig, Grid,
     /// background, camera bounds, lighting), is emptied of that level's tiles and objects, then gets the layout's
     /// ground tiles, Wren's start, the exit gate, doors (wired to their sources), plates, buttons, levers, spikes,
-    /// a terminal and a Memory Fragment. The blueprint's zone picks the ground tile and the background prefab
+    /// a terminal and a Memory Fragment; since task 3.5 also moving platforms, laser fences, enemies (Enemies root,
+    /// wired to the LevelManager) and a kill zone under any gap that reaches the bottom row. The blueprint's zone picks the ground tile and the background prefab
     /// (a Skyline level swaps the Undercity background for Background_Skyline and drops the Undercity props).
     /// Catalog levels are added to the Scene List in LevelCatalog order. Running it again rebuilds them from
     /// scratch, so decorate a level only once its layout is final.
@@ -44,6 +46,19 @@ namespace EchoGame.Editor.Level
         private const string SpikePrefabPath = "Assets/_Project/Prefabs/Hazards/Spike.prefab";
         private const string PitPrefabPath = "Assets/_Project/Prefabs/Hazards/Pit.prefab";
         private const string NeonPrefabPath = "Assets/_Project/Prefabs/Environment/NeonLight.prefab";
+        private const string PlatformPrefabPath = "Assets/_Project/Prefabs/Puzzle/MovingPlatform.prefab";
+        private const string LaserPrefabPath = "Assets/_Project/Prefabs/Puzzle/LaserBarrier.prefab";
+        private const string TurretPrefabPath = "Assets/_Project/Prefabs/Enemies/Turret.prefab";
+        private const string DronePrefabPath = "Assets/_Project/Prefabs/Enemies/Drone.prefab";
+        private const string CopPrefabPath = "Assets/_Project/Prefabs/Enemies/Cop.prefab";
+        // Receivers that run without a link (an always-on platform) still need a logic asset.
+        private const string DefaultLogicPath = "Assets/_Project/Data/Settings/Logic_Or.asset";
+        // Pit.prefab's trigger is 40 × 2 tiles; it is stretched to the level width and hung just below it.
+        private const float PitPrefabWidth = 40f;
+        private const float PitCentreY = -1f;
+        // A moving platform is 3 × 0.5 tiles, drawn as 3 letters with its top on the top of the cells.
+        private const int PlatformWidth = 3;
+        private const float PlatformHalfThickness = 0.25f;
         private const string BackgroundPrefabPath = "Assets/_Project/Prefabs/Level/Background_Undercity.prefab";
         private const string SkylineBackgroundPrefabPath = "Assets/_Project/Prefabs/Level/Background_Skyline.prefab";
         private const string LandmarkSheetPath = "Assets/_Project/Art/Sprites/Environment/spr_skyline_landmark.png";
@@ -119,6 +134,7 @@ namespace EchoGame.Editor.Level
         {
             DoorPrefabPath, PlatePrefabPath, ButtonPrefabPath, LeverPrefabPath, TerminalPrefabPath,
             FragmentPrefabPath, SpikePrefabPath, PitPrefabPath, NeonPrefabPath,
+            PlatformPrefabPath, LaserPrefabPath, TurretPrefabPath, DronePrefabPath, CopPrefabPath,
         };
 
         private sealed class Prefabs
@@ -130,6 +146,12 @@ namespace EchoGame.Editor.Level
             public GameObject Terminal;
             public GameObject Fragment;
             public GameObject Spike;
+            public GameObject Pit;
+            public GameObject Platform;
+            public GameObject Laser;
+            public GameObject Turret;
+            public GameObject Drone;
+            public GameObject Cop;
         }
 
         [MenuItem("EchoGame/Level/Build Graybox Levels")]
@@ -155,6 +177,12 @@ namespace EchoGame.Editor.Level
                 Terminal = AssetDatabase.LoadAssetAtPath<GameObject>(TerminalPrefabPath),
                 Fragment = AssetDatabase.LoadAssetAtPath<GameObject>(FragmentPrefabPath),
                 Spike = AssetDatabase.LoadAssetAtPath<GameObject>(SpikePrefabPath),
+                Pit = AssetDatabase.LoadAssetAtPath<GameObject>(PitPrefabPath),
+                Platform = AssetDatabase.LoadAssetAtPath<GameObject>(PlatformPrefabPath),
+                Laser = AssetDatabase.LoadAssetAtPath<GameObject>(LaserPrefabPath),
+                Turret = AssetDatabase.LoadAssetAtPath<GameObject>(TurretPrefabPath),
+                Drone = AssetDatabase.LoadAssetAtPath<GameObject>(DronePrefabPath),
+                Cop = AssetDatabase.LoadAssetAtPath<GameObject>(CopPrefabPath),
             };
             bool hasTemplate = AssetDatabase.LoadAssetAtPath<SceneAsset>(TemplateScenePath) != null;
             if (!hasTemplate || prefabs.Door == null || prefabs.Plate == null || prefabs.Button == null
@@ -169,6 +197,7 @@ namespace EchoGame.Editor.Level
             foreach (LevelBlueprint blueprint in blueprints)
             {
                 Validate(blueprint, problems);
+                ValidateObjects(blueprint, prefabs, problems);
             }
 
             if (problems.Count > 0)
@@ -291,6 +320,146 @@ namespace EchoGame.Editor.Level
             }
         }
 
+        /// <summary>
+        /// Task 3.5 objects: every lowercase letter must be described once in Platforms, Lasers or Enemies,
+        /// platforms are drawn exactly 3 wide, and the prefabs they need exist.
+        /// </summary>
+        private static void ValidateObjects(LevelBlueprint blueprint, Prefabs prefabs, List<string> problems)
+        {
+            string name = blueprint.SceneName;
+            var used = new HashSet<char>();
+            foreach (string row in blueprint.Rows)
+            {
+                foreach (char c in row)
+                {
+                    if (c >= 'a' && c <= 'z')
+                    {
+                        used.Add(c);
+                    }
+                }
+            }
+
+            foreach (char c in used)
+            {
+                int described = (FindPlatform(blueprint, c, out _) ? 1 : 0) + (FindLaser(blueprint, c, out _) ? 1 : 0)
+                    + (FindEnemy(blueprint, c, out _) ? 1 : 0);
+                if (described != 1)
+                {
+                    problems.Add($"{name}: '{c}' must be described exactly once in Platforms, Lasers or Enemies.");
+                }
+            }
+
+            foreach (PlatformSpec platform in blueprint.Platforms)
+            {
+                if (prefabs.Platform == null)
+                {
+                    problems.Add(name + ": missing " + PlatformPrefabPath);
+                }
+
+                if (platform.Points == null || platform.Points.Length < 2)
+                {
+                    problems.Add($"{name}: platform '{platform.Key}' needs at least two stops.");
+                }
+
+                for (int row = 0; row < blueprint.Rows.Length; row++)
+                {
+                    string line = blueprint.Rows[row];
+                    for (int x = 0; x < line.Length; x++)
+                    {
+                        if (line[x] == platform.Key && (x == 0 || line[x - 1] != platform.Key) && RunLength(line, x) != PlatformWidth)
+                        {
+                            problems.Add($"{name}: platform '{platform.Key}' must be drawn {PlatformWidth} letters wide.");
+                        }
+                    }
+                }
+            }
+
+            if (blueprint.Lasers.Length > 0 && prefabs.Laser == null)
+            {
+                problems.Add(name + ": missing " + LaserPrefabPath);
+            }
+
+            foreach (EnemySpec enemy in blueprint.Enemies)
+            {
+                if (EnemyPrefab(prefabs, enemy.Kind) == null)
+                {
+                    problems.Add($"{name}: missing the {enemy.Kind} prefab (Prefabs/Enemies).");
+                }
+            }
+
+            int bottom = blueprint.Rows.Length - 1;
+            if (prefabs.Pit == null && blueprint.Rows[bottom].IndexOf('.') >= 0)
+            {
+                problems.Add(name + ": a gap reaches the bottom row but " + PitPrefabPath + " is missing.");
+            }
+        }
+
+        private static int RunLength(string line, int x)
+        {
+            int length = 0;
+            while (x + length < line.Length && line[x + length] == line[x])
+            {
+                length++;
+            }
+
+            return length;
+        }
+
+        private static bool FindPlatform(LevelBlueprint blueprint, char key, out PlatformSpec found)
+        {
+            foreach (PlatformSpec spec in blueprint.Platforms)
+            {
+                if (spec.Key == key)
+                {
+                    found = spec;
+                    return true;
+                }
+            }
+
+            found = default;
+            return false;
+        }
+
+        private static bool FindLaser(LevelBlueprint blueprint, char key, out LaserSpec found)
+        {
+            foreach (LaserSpec spec in blueprint.Lasers)
+            {
+                if (spec.Key == key)
+                {
+                    found = spec;
+                    return true;
+                }
+            }
+
+            found = default;
+            return false;
+        }
+
+        private static bool FindEnemy(LevelBlueprint blueprint, char key, out EnemySpec found)
+        {
+            foreach (EnemySpec spec in blueprint.Enemies)
+            {
+                if (spec.Key == key)
+                {
+                    found = spec;
+                    return true;
+                }
+            }
+
+            found = default;
+            return false;
+        }
+
+        private static GameObject EnemyPrefab(Prefabs prefabs, EnemyKind kind)
+        {
+            switch (kind)
+            {
+                case EnemyKind.Turret: return prefabs.Turret;
+                case EnemyKind.Drone: return prefabs.Drone;
+                default: return prefabs.Cop;
+            }
+        }
+
         private static bool Build(LevelBlueprint blueprint, Prefabs prefabs)
         {
             ZoneArt art = ArtOf(blueprint.Zone);
@@ -386,9 +555,10 @@ namespace EchoGame.Editor.Level
             var puzzle = new GameObject("Puzzle").transform;
             var narrative = new GameObject("Narrative").transform;
             var hazards = new GameObject("Hazards").transform;
-            // Sources and doors by their layout character, to wire the links afterwards.
+            Transform enemies = blueprint.Enemies.Length > 0 ? new GameObject("Enemies").transform : null;
+            // Sources and receivers (doors, platforms, lasers) by their layout character, to wire the links afterwards.
             var sources = new Dictionary<char, List<SignalSource>>();
-            var doors = new Dictionary<char, List<Door>>();
+            var doors = new Dictionary<char, List<SignalReceiver>>();
             var groundCells = new List<Vector3Int>();
             var towerCells = new List<Vector3Int>();
             Vector2 start = Vector2.zero;
@@ -417,6 +587,8 @@ namespace EchoGame.Editor.Level
                             exit = new Vector2(x + 0.5f, y + 1f);
                             break;
                         case 'P':
+                        case 'Q':
+                        case 'R':
                             AddSource(sources, c, Place(prefabs.Plate, puzzle, "PressurePlate_" + c, x + 0.5f, y + PlateHalfThickness));
                             break;
                         case 'T':
@@ -447,13 +619,11 @@ namespace EchoGame.Editor.Level
                                 GameObject door = Place(prefabs.Door, puzzle, "Door_" + c, x + 0.5f, y + 1f - length * 0.5f);
                                 door.transform.localScale = new Vector3(1f, length, 1f);
                                 PrefabUtility.RecordPrefabInstancePropertyModifications(door.transform);
-                                if (!doors.TryGetValue(c, out List<Door> list))
-                                {
-                                    list = new List<Door>();
-                                    doors.Add(c, list);
-                                }
-
-                                list.Add(door.GetComponent<Door>());
+                                AddReceiver(doors, c, door.GetComponent<Door>());
+                            }
+                            else if (c >= 'a' && c <= 'z')
+                            {
+                                PlaceObject(blueprint, prefabs, row, x, y, puzzle, enemies, levelManager, doors);
                             }
 
                             break;
@@ -511,6 +681,7 @@ namespace EchoGame.Editor.Level
             EditorUtility.SetDirty(ground);
 
             WireDoors(blueprint, doors, sources);
+            PlaceKillZone(blueprint, prefabs, hazards);
 
             // LevelRig: level data, Wren's start, exit gate, camera start.
             SetObject(levelManager, "_levelData", AssetDatabase.LoadAssetAtPath<LevelDataSO>(blueprint.LevelDataPath));
@@ -803,14 +974,14 @@ namespace EchoGame.Editor.Level
             return length;
         }
 
-        private static void WireDoors(LevelBlueprint blueprint, Dictionary<char, List<Door>> doors,
+        private static void WireDoors(LevelBlueprint blueprint, Dictionary<char, List<SignalReceiver>> doors,
             Dictionary<char, List<SignalSource>> sources)
         {
             foreach (DoorLink link in blueprint.Links)
             {
-                if (!doors.TryGetValue(link.Door, out List<Door> linkedDoors))
+                if (!doors.TryGetValue(link.Door, out List<SignalReceiver> linkedDoors))
                 {
-                    Debug.LogWarning($"[Level] {blueprint.SceneName}: no door '{link.Door}' in the layout.");
+                    Debug.LogWarning($"[Level] {blueprint.SceneName}: no door, platform or laser '{link.Door}' in the layout.");
                     continue;
                 }
 
@@ -823,12 +994,12 @@ namespace EchoGame.Editor.Level
                     }
                     else
                     {
-                        Debug.LogWarning($"[Level] {blueprint.SceneName}: door '{link.Door}' listens to '{c}', which is not in the layout.");
+                        Debug.LogWarning($"[Level] {blueprint.SceneName}: '{link.Door}' listens to '{c}', which is not in the layout.");
                     }
                 }
 
                 var logic = AssetDatabase.LoadAssetAtPath<ActivationLogicSO>(link.Logic);
-                foreach (Door door in linkedDoors)
+                foreach (SignalReceiver door in linkedDoors)
                 {
                     var serialized = new SerializedObject(door);
                     SerializedProperty array = serialized.FindProperty("_sources");
@@ -843,7 +1014,8 @@ namespace EchoGame.Editor.Level
                 }
             }
 
-            foreach (KeyValuePair<char, List<Door>> pair in doors)
+            var defaultLogic = AssetDatabase.LoadAssetAtPath<ActivationLogicSO>(DefaultLogicPath);
+            foreach (KeyValuePair<char, List<SignalReceiver>> pair in doors)
             {
                 bool isLinked = false;
                 foreach (DoorLink link in blueprint.Links)
@@ -851,11 +1023,142 @@ namespace EchoGame.Editor.Level
                     isLinked |= link.Door == pair.Key;
                 }
 
-                if (!isLinked)
+                if (isLinked)
                 {
-                    Debug.LogWarning($"[Level] {blueprint.SceneName}: door '{pair.Key}' has no link and will never open.");
+                    continue;
+                }
+
+                // Unlinked: give it the OR logic with no sources, so it starts off (or always on) without errors.
+                foreach (SignalReceiver receiver in pair.Value)
+                {
+                    SetObject(receiver, "_logic", defaultLogic);
+                }
+
+                bool alwaysOn = FindPlatform(blueprint, pair.Key, out PlatformSpec platform) && platform.AlwaysOn;
+                if (!alwaysOn)
+                {
+                    Debug.LogWarning($"[Level] {blueprint.SceneName}: '{pair.Key}' has no link and will never switch on.");
                 }
             }
+        }
+
+        private static void AddReceiver(Dictionary<char, List<SignalReceiver>> receivers, char c, SignalReceiver receiver)
+        {
+            if (!receivers.TryGetValue(c, out List<SignalReceiver> list))
+            {
+                list = new List<SignalReceiver>();
+                receivers.Add(c, list);
+            }
+
+            list.Add(receiver);
+        }
+
+        /// <summary>
+        /// Places the task 3.5 object a lowercase letter stands for: a moving platform (on the leftmost of its
+        /// 3 letters), a vertical laser (on the top of its run) or an enemy.
+        /// </summary>
+        private static void PlaceObject(LevelBlueprint blueprint, Prefabs prefabs, int row, int x, int y,
+            Transform puzzle, Transform enemies, LevelManager levelManager, Dictionary<char, List<SignalReceiver>> receivers)
+        {
+            char c = blueprint.Rows[row][x];
+            string line = blueprint.Rows[row];
+            if (FindPlatform(blueprint, c, out PlatformSpec platform))
+            {
+                if (x > 0 && line[x - 1] == c)
+                {
+                    return;
+                }
+
+                GameObject go = Place(prefabs.Platform, puzzle, "MovingPlatform_" + c, x + PlatformWidth * 0.5f, y + 1f - PlatformHalfThickness);
+                var serialized = new SerializedObject(go.GetComponent<MovingPlatform>());
+                SerializedProperty points = serialized.FindProperty("_points");
+                points.arraySize = platform.Points.Length;
+                for (int i = 0; i < platform.Points.Length; i++)
+                {
+                    points.GetArrayElementAtIndex(i).vector2Value = platform.Points[i];
+                }
+
+                serialized.FindProperty("_mode").intValue = (int)platform.Mode;
+                serialized.FindProperty("_alwaysOn").boolValue = platform.AlwaysOn;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                AddReceiver(receivers, c, go.GetComponent<MovingPlatform>());
+                return;
+            }
+
+            if (FindLaser(blueprint, c, out LaserSpec laser))
+            {
+                if (!IsDoorTop(blueprint, row, x))
+                {
+                    return;
+                }
+
+                int length = DoorLength(blueprint, row, x);
+                GameObject go = Place(prefabs.Laser, puzzle, "LaserBarrier_" + c, x + 0.5f, y + 1f - length * 0.5f);
+                go.transform.localScale = new Vector3(1f, length, 1f);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(go.transform);
+                var serialized = new SerializedObject(go.GetComponent<LaserBarrier>());
+                serialized.FindProperty("_invert").boolValue = laser.Invert;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                AddReceiver(receivers, c, go.GetComponent<LaserBarrier>());
+                return;
+            }
+
+            if (!FindEnemy(blueprint, c, out EnemySpec enemy))
+            {
+                return;
+            }
+
+            // Turrets and cops stand with their root on the floor; a drone's root is its centre.
+            float enemyY = enemy.Kind == EnemyKind.Drone ? y + 0.5f : y;
+            GameObject instance = Place(EnemyPrefab(prefabs, enemy.Kind), enemies, enemy.Kind + "_" + c, x + 0.5f, enemyY);
+            EnemyBrain brain = instance.GetComponent<EnemyBrain>();
+            var brainSerialized = new SerializedObject(brain);
+            brainSerialized.FindProperty("_levelManager").objectReferenceValue = levelManager;
+            brainSerialized.FindProperty("_startsFacingRight").boolValue = enemy.FacesRight;
+            switch (enemy.Kind)
+            {
+                case EnemyKind.Turret:
+                    brainSerialized.FindProperty("_periodSeconds").floatValue = enemy.PeriodSeconds;
+                    brainSerialized.FindProperty("_firstShotSeconds").floatValue = enemy.FirstShotSeconds;
+                    break;
+                case EnemyKind.Drone:
+                    Vector2[] stops = enemy.Points != null && enemy.Points.Length > 0 ? enemy.Points : new[] { Vector2.zero };
+                    SerializedProperty points = brainSerialized.FindProperty("_points");
+                    points.arraySize = stops.Length;
+                    for (int i = 0; i < stops.Length; i++)
+                    {
+                        points.GetArrayElementAtIndex(i).vector2Value = stops[i];
+                    }
+
+                    break;
+                case EnemyKind.Cop:
+                    brainSerialized.FindProperty("_patrolLeft").floatValue = enemy.PatrolLeft;
+                    brainSerialized.FindProperty("_patrolRight").floatValue = enemy.PatrolRight;
+                    break;
+            }
+
+            brainSerialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>A gap in the bottom row is a fall: stretch one Pit kill zone under the whole level.</summary>
+        private static void PlaceKillZone(LevelBlueprint blueprint, Prefabs prefabs, Transform hazards)
+        {
+            string bottom = blueprint.Rows[blueprint.Rows.Length - 1];
+            bool open = false;
+            foreach (char c in bottom)
+            {
+                open |= c != '#' && c != '=';
+            }
+
+            if (!open || prefabs.Pit == null)
+            {
+                return;
+            }
+
+            float width = bottom.Length;
+            GameObject pit = Place(prefabs.Pit, hazards, "Pit_Bottom", width * 0.5f, PitCentreY);
+            pit.transform.localScale = new Vector3((width + 4f) / PitPrefabWidth, 1f, 1f);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(pit.transform);
         }
 
         private static GameObject Place(GameObject prefab, Transform parent, string name, float x, float y)
