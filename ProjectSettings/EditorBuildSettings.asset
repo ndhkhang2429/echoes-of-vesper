@@ -13,18 +13,39 @@ EditorBuildSettings:
     guid: ce0455598b04f1c41bed408b6ff75e51
   - enabled: 1
     path: Assets/_Project/Scenes/Levels/Level_1-1.unity
-    guid: 210ef93340d1a644bbf80700d2cc2d2e
+    guid: 063fae9e80c776d4e9af07f158d60282
   - enabled: 1
     path: Assets/_Project/Scenes/Levels/Level_1-2.unity
     guid: d3130d575d4238c44916af7e49f82a7f
   - enabled: 1
     path: Assets/_Project/Scenes/Levels/Level_1-3.unity
-    guid: 146f8d085b6d68d4cbc12075ae955bf5
+    guid: 5b879b2fdf94e90449c3f0a56995f56b
   - enabled: 1
     path: Assets/_Project/Scenes/Levels/Level_1-4.unity
-    guid: 8f27b32056764b14dadc4924a54f7453
+    guid: 5a5451cefa3591d41b3b6a08bc6945fc
   - enabled: 1
     path: Assets/_Project/Scenes/Levels/Level_1-5.unity
-    guid: 18108bace807369458f2bd83ede7ab3d
+    guid: 4e6c9bcaa4d2748469b53d719ea876e3
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_2-1.unity
+    guid: 6175cb5448a8ec34a89081088f6989d7
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_2-2.unity
+    guid: 6c4bff60e55a6e2499733bec209e7484
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_2-3.unity
+    guid: 67defb4fec9b2874fb39560fb61d72ae
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_2-4.unity
+    guid: c969d43aae263c04a80c42ae705af1f7
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_2-5.unity
+    guid: e51117a087e44644a850e473b0801b8c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_2-6.unity
+    guid: 16294942b380f67429aea742dbccbc3f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_2-7.unity
+    guid: 5798964d8e5c4794f8703d80225dbc73
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

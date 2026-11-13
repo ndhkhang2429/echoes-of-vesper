@@ -18,6 +18,8 @@ namespace EchoGame.Editor.Level
     /// like ground the player cannot reach.
     /// The fills keep the layers from showing an edge when the camera moves up or down in a tall level.
     /// All renderers are on the Background sorting layer and use the same material as Background_Undercity.
+    /// A "Traffic" child (task 3.5) flies the Khu 1 cars (AmbientTraffic_Undercity settings, created if missing)
+    /// behind the level, like Background_Undercity.
     /// Running it again replaces the prefab (same GUID, so scenes keep their instance).
     /// </summary>
     internal static class SkylineBackgroundBuilder
@@ -61,6 +63,7 @@ namespace EchoGame.Editor.Level
                 Transform mid = Layer(root.transform, "BG_Mid", middle, new Vector2(63f, 10f), -0.75f, MidTint, -20,
                     new Vector2(0.7f, 0.7f), true, material);
                 Fill(mid, "Abyss", fill, new Vector2(63f, 20f), -15f, AbyssColor * MidTint, -20, material);
+                AddTraffic(root.transform, material);
 
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out bool saved);
                 string message = saved ? "Built " + PrefabPath + "." : "Could not save " + PrefabPath + ".";
@@ -72,6 +75,25 @@ namespace EchoGame.Editor.Level
             {
                 Object.DestroyImmediate(root);
             }
+        }
+
+        // Same settings as Khu 1 (the user's tuning); the cars use the background material so the level light treats them alike.
+        private static void AddTraffic(Transform root, Material material)
+        {
+            AmbientTrafficSO config = AmbientTrafficInstaller.LoadOrCreateConfig(null);
+            if (config == null)
+            {
+                Debug.LogWarning("[Level] Background_Skyline built without Traffic: the car sprites are missing (see Install Flying Traffic).");
+                return;
+            }
+
+            var traffic = new GameObject("Traffic");
+            traffic.transform.SetParent(root, false);
+            var component = traffic.AddComponent<AmbientTraffic>();
+            var serialized = new SerializedObject(component);
+            serialized.FindProperty("_config").objectReferenceValue = config;
+            serialized.FindProperty("_material").objectReferenceValue = material;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // Draw Mode Tiled needs Mesh Type Full Rect (2.2 set the Undercity backgrounds the same way by hand).
