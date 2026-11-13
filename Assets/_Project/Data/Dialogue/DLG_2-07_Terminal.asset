@@ -15,4 +15,4 @@ MonoBehaviour:
   _id: 2-07_Terminal
   _lines:
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "Ferry, fence, guard. Each one needs one of you."
+    _text: "Ferry, fence, door. Each one needs one of you."

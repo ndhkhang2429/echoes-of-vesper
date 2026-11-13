@@ -15,8 +15,6 @@ MonoBehaviour:
   _id: 2-05_Intro
   _lines:
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "A guard at the end of the hall. It only watches its own floor."
+    _text: "Street patrol below. Old police units, still on duty."
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
-    _text: "And the hall has only one floor."
-  - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "Correct."
+    _text: "On duty for who? There's no one left."

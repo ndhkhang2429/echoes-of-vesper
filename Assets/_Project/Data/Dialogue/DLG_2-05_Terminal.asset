@@ -17,4 +17,4 @@ MonoBehaviour:
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
     _text: "The button below opens the fence for four seconds. Whoever presses it stays down there."
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "The guard fires once, then rests. Something in front of you can take the shot."
+    _text: "The far door listens to the plate on the crate."

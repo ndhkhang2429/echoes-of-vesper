@@ -15,6 +15,6 @@ MonoBehaviour:
   _id: 2-04_Intro
   _lines:
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "A guard drone sits over the lift. It dives at the closest thing that moves."
+    _text: "One lift up. Something is waiting at the top."
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
-    _text: "The closest. Not only me?"
+    _text: "Of course it is."

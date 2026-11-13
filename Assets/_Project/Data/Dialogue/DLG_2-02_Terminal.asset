@@ -17,4 +17,4 @@ MonoBehaviour:
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
     _text: "An echo can ride the lift too. Stand on it, and climb."
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "The gun up top fires on a beat. Count, then move."
+    _text: "Something up top is still awake. Watch it before you move."

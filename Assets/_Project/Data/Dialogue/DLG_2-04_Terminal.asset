@@ -15,6 +15,6 @@ MonoBehaviour:
   _id: 2-04_Terminal
   _lines:
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "A drone dives once, then it is gone until the next run."
+    _text: "The lift runs on its own. Where you go after that is your choice."
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
-    _text: "So someone has to go first."
+    _text: "Helpful."
