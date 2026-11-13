@@ -1,6 +1,6 @@
 # 02 — Cốt truyện và thế giới
 
-> Phiên bản: v0.2 — 22/10/2026
+> Phiên bản: v0.2.1 — 13/11/2026 (task 3.5: tên Memory Fragment 7 và 10)
 > Toàn bộ text trong game (tên, thoại, UI) bằng **tiếng Anh**. Tài liệu viết bằng tiếng Việt, phần trích thoại giữ nguyên tiếng Anh.
 > File chứa spoiler: mục 4 là sự thật chỉ dùng để thiết kế.
 
@@ -99,10 +99,10 @@ Mỗi màn có một mảnh (trừ màn kết 3-F): 17 mảnh cho 18 màn. Từ 
 | 4 | 1-4 | Override | Iris quyết định chạy thử dù có rủi ro |
 | 5 | 1-5 | 19:46 | Một phút trước Sự kiện, Wren đang trên đường giao hàng đến tháp |
 | 6 | 2-1 | Silence | Ghi chép đầu tiên sau Sự kiện |
-| 7 | 2-2 | **[CẦN BỔ SUNG]** | Mảnh mới (màn thêm 31/10/2026) |
+| 7 | 2-2 | Night Shift | Iris ngủ trong thang hàng, để đèn cả thành phố sáng vì Wren sợ tối |
 | 8 | 2-3 | Signal | Iris phát hiện echo của Wren |
 | 9 | 2-4 | One More Loop | Iris bắt đầu duy trì vòng lặp |
-| 10 | 2-5 | **[CẦN BỔ SUNG]** | Mảnh mới (màn thêm 31/10/2026) |
+| 10 | 2-5 | Static | Iris ra lệnh cho lính gác chặn mọi người đi về tháp, trừ Wren, nhưng không chắc đã nói rõ |
 | 11 | 2-6 | ARC | Iris lập trình ARC để dẫn đường cho Wren |
 | 12 | 2-7 | Loop 112 | Iris đếm số vòng lặp |
 | 13 | 3-1 | The Letter | Iris nhận ra Wren đã từng viết gì đó |

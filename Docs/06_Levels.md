@@ -1,8 +1,8 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.3.2 — 10/11/2026 (Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 18 màn; phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b))
+> Phiên bản: v0.3.3 — 13/11/2026 (Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 18 màn; phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5)
 > Tên màn hiển thị trong game bằng tiếng Anh.
-> Bố cục chi tiết màn Khu 2–3 **[CẦN BỔ SUNG]** khi thiết kế trên graybox (task 3.5, 3.7).
+> Bố cục chi tiết màn Khu 3 **[CẦN BỔ SUNG]** khi thiết kế trên graybox (task 3.7).
 
 ---
 
@@ -37,21 +37,21 @@
 | 1-4 | Two Hands | Cần gạt, chồng 2 tiếng vọng, thứ tự lượt | 2 | 2 | Cần gạt mở cửa A; bệ ở chân gờ 8 ô giữ cửa B; leo lên 2 tiếng vọng chồng nhau | Chữ trên tường: 19:47 |
 | 1-5 | Countdown | Nút hẹn giờ, logic AND, căn thời điểm | 2 | 2 | Một lần bấm nút mở cả cửa D lẫn cửa C (C = nút AND bệ trong hố); tiếng vọng phải chờ rồi mới bấm | Kết hồi: tiếng vọng mang túi thư |
 
-### Khu 2 — The Skyline (Warped City 2) — 7 màn
+### Khu 2 — The Skyline (Warped City 2) — 7 màn, đã chốt (task 3.5)
 
 **Khối dựng Khu 2 (3.4)** trong sơ đồ chữ: `#` mái tím (phiến lơ lửng tự có cột đỡ), `=` mái gạch đỏ (tường, khối, đáy hố), `O` / `U` tháp tròn rộng 4 ô (tháp trụ / mái vòm), vẽ từ hàng mái xuống chân. Tháp đứng sau đường đi: Wren đi xuyên thân, đứng dưới nhảy lên được mái (mái là bệ một chiều, cao ≤ 3 ô so với chỗ đứng thì nhảy tới). Mỗi màn 1–2 tháp, đặt ở chỗ cần thêm độ cao hoặc cho đẹp; phần còn lại dùng `#` / `=`. Thử khối mới trong `Sandbox_Skyline`.
 
-Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ khó trải dài; dùng lại cơ chế của khu, không thêm cơ chế mới. Tên, số tiếng vọng và ý tưởng của màn mới là **[CẦN BỔ SUNG]** (đề xuất, chốt ở task 3.5).
+Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ khó trải dài; mỗi màn thêm tối đa một thứ mới (bảng phân bổ bên dưới). Chi tiết từng màn ở mục 3b.
 
 | Màn | Tên (in-game) | Cơ chế mới | Max echo | Par | Ý tưởng câu đố | Cốt truyện |
 |---|---|---|---|---|---|---|
-| 2-1 | Rooftops | Nền di động | 2 | 1 | Tiếng vọng giữ bệ để nền di động chạy | Graffiti "DON'T LET HER READ THE LETTER — W." |
-| 2-2 | *(mới)* Cargo Lift | Kiểm tra: nền di động + chồng tiếng vọng | 2 | 2 | **[CẦN BỔ SUNG]** Đề xuất: tiếng vọng đứng trên nền di động làm bậc ở độ cao khác nhau | — |
-| 2-3 | Light Fence | Rào laser | 2 | 2 | Laser chỉ tắt khi bệ được giữ; tiếng vọng phải giữ đúng lúc Wren đi qua | Nhật ký Iris chuyển giọng |
-| 2-4 | Decoy | Kẻ địch tuần tra | 2 | 1 | Tiếng vọng đi trước dụ drone, Wren đi đường khác | ARC lỡ lời "You're faster this time." |
-| 2-5 | *(mới)* Patrol Route | Kiểm tra: drone + laser + nút hẹn giờ | 3 | 2 | **[CẦN BỔ SUNG]** Đề xuất: một tiếng vọng dụ drone trong lúc tiếng vọng khác bấm nút tắt laser | — |
-| 2-6 | Drift ⭐ | Tiếng vọng bị lệch khi môi trường đổi | 3 | 2 | Câu đố dựa trên việc tiếng vọng bị chặn và đi lệch có chủ đích | — |
-| 2-7 | Skyline | Tổng hợp Khu 2 | 3 | 3 | Laser + nền di động + kẻ địch | Kết hồi: hàng trăm tiếng vọng hướng về tháp |
+| 2-1 | Rooftops | Nền di động | 2 | 1 | Nền 1 tự chạy; nền 2 chỉ chạy khi tiếng vọng giữ bệ | Graffiti "DON'T LET HER READ THE LETTER - W." |
+| 2-2 | *(mới)* Cargo Lift | Tháp canh (kiểm tra: nền di động + chồng tiếng vọng) | 2 | 2 | Tiếng vọng đứng trên thang nâng làm bậc ở độ cao mới; hành lang trên có tháp canh | Nhật ký "Night Shift" |
+| 2-3 | Light Fence | Rào laser (cả laser đảo) | 2 | 2 | Một bệ tắt laser này và bật laser kia; tiếng vọng rời bệ đúng lúc | Nhật ký Iris chuyển giọng |
+| 2-4 | Decoy | Drone | 2 | 1 | Lượt chết vì drone thành tiếng vọng mồi nhử cho lượt sau | ARC lỡ lời "You're faster this time." |
+| 2-5 | *(mới)* Patrol Route | Cop tuần tra (kiểm tra: laser + nút hẹn giờ) | 3 | 2 | Nút trong hố bẫy tắt laser; trốn cop trên mái tháp và thùng; tiếng vọng giữ bệ cửa cuối | Nhật ký "Static" |
+| 2-6 | Drift ⭐ | Tiếng vọng đi lệch có chủ đích | 3 | 1 | Tiếng vọng đẩy vào cửa đóng, lượt sau cửa mở thì nó đi tiếp: một tiếng vọng làm hai việc | — |
+| 2-7 | Skyline | Tổng hợp Khu 2 | 3 | 3 | Nền di động + laser + cop, mỗi thứ cần một tiếng vọng | Kết hồi: hàng trăm tiếng vọng hướng về tháp |
 
 ### Khu 3 — Chronos Tower (tái dùng tileset, đổi ánh sáng) — 5 màn + màn kết
 
@@ -68,16 +68,16 @@ Tổng: 18 màn (5 + 7 + 6).
 
 ### Phân bổ kẻ địch và điểm nhấn Khu 2–3 (đề xuất 06/11/2026, chốt ở 3.5 / 3.7)
 
-Mỗi màn có **tối đa một** thứ mới (cơ chế hoặc kẻ địch, xem 01_GDD mục 7) để không màn nào giống màn trước; màn cuối khu ghép lại. Xe bay chạy ngang nền (task 2.17) có ở mọi màn Khu 1 và menu chính. Mỗi màn Khu 1 có 2–3 biển neon nhấp nháy và 1 đèn giao thông trong object `Props` (toạ độ ở từng màn bên dưới, quy tắc đặt ở 04_Conventions).
+Mỗi màn có **tối đa một** thứ mới (cơ chế hoặc kẻ địch, xem 01_GDD mục 7) để không màn nào giống màn trước; màn cuối khu ghép lại. Xe bay chạy ngang nền (task 2.17) có ở mọi màn Khu 1, Khu 2 (3.5) và menu chính. Mỗi màn Khu 1 có 2–3 biển neon nhấp nháy và 1 đèn giao thông trong object `Props` (toạ độ ở từng màn bên dưới, quy tắc đặt ở 04_Conventions); màn Khu 2 có 4–7 món, do builder đặt từ sơ đồ (mục 3b).
 
 | Màn | Thứ mới | Kẻ địch có mặt | Vai trò của tiếng vọng với kẻ địch |
 |---|---|---|---|
 | 2-1 Rooftops | Nền di động | — | — |
-| 2-2 Cargo Lift | Tháp canh (bắn theo nhịp) | Tháp canh | Chưa cần; học đọc nhịp bắn và né |
+| 2-2 Cargo Lift | Tháp canh (bắn theo nhịp) | 2 tháp canh | Chưa cần; học đọc nhịp bắn và né |
 | 2-3 Light Fence | Rào laser | Tháp canh | — |
-| 2-4 Decoy | Drone tuần tra | Drone | Mồi nhử: tiếng vọng đi trước, drone lao theo |
-| 2-5 Patrol Route | Cop tuần tra | Cop, drone | Tiếng vọng đứng chắn đạn cop hoặc dụ cop quay đầu |
-| 2-6 Drift ⭐ | Tiếng vọng đi lệch có chủ đích | Drone | Tiếng vọng bị drone làm tan biến giữa đường là một phần câu đố |
+| 2-4 Decoy | Drone tuần tra | 2 drone | Mồi nhử: tiếng vọng đi trước, drone lao theo; drone thứ 2 trên mái phải né |
+| 2-5 Patrol Route | Cop tuần tra | Cop, drone (canh fragment) | Trốn cop trên chỗ cao; tiếng vọng chắn đạn nếu cần |
+| 2-6 Drift ⭐ | Tiếng vọng đi lệch có chủ đích | — (bỏ drone ở 3.5) | — |
 | 2-7 Skyline | Ghép Khu 2 | Tháp canh, drone, cop | Mọi cách trên |
 | 3-1 Tower Lobby | Lá chắn bằng tiếng vọng | Tháp canh | Tiếng vọng đứng chắn đạn cho Wren đi qua |
 | 3-2 Turret Hall | Egg turret (ngắm mục tiêu gần nhất) | Egg turret, tháp canh | Tiếng vọng kéo hướng ngắm ra xa Wren |
@@ -181,6 +181,93 @@ Một buổi ngày 03/11/2026, tổng khoảng 21 phút, nhặt đủ 5/5 Memory
 
 Nhận xét chung và cách xử lý: hình ảnh tối, mặt đất lẫn với nền, vật giải đố là khối vuông → sprite pixel tự vẽ cho gai, cửa, bệ, cần gạt, nút, cổng; viền sáng trên mặt đất; Global Light 0.55 → 0.7. Muốn bảng phím → màn **Controls** + dòng nhắc phím trên HUD. Muốn màn sống động và có kẻ địch → task 2.17 và bảng phân bổ kẻ địch ở mục 2.
 
+## 3b. Thiết kế chi tiết Khu 2
+
+Bố cục chính thức nằm trong `Scripts/Editor/Level/SkylineBlueprints.cs` (sinh từ bản thiết kế `/mnt/project-files/task-3.5/design/maps.py`, ngoài repo; ảnh sơ đồ và ảnh trang trí ở `/mnt/project-files/task-3.5/`). Toạ độ ô = cột / hàng tính từ góc dưới trái. Dựng lại bằng EchoGame → Level → Build Skyline Levels: đồ trang trí (`Props`) cũng nằm trong sơ đồ nên dựng lại không mất. Mọi màn 60 s một lượt, nhạc tạm dùng nhạc Khu 1 (nhạc Khu 2 ở 3.10). Ký tự mới của 3.5: chữ thường là nền di động (vẽ 3 ô), laser (cột dọc) hoặc kẻ địch (`Platforms`, `Lasers`, `Enemies` trong sơ đồ); `Q`, `R` là bệ áp lực thứ 2, 3; hố chạm đáy bản đồ là rơi chết (`Pit_Bottom`).
+
+**Quy tắc rút ra khi chơi thử 3.5:**
+- Kẻ địch **không đứng sát cửa hay cổng**; đặt giữa đường đi, tuần tra, có chỗ trú (mái tháp một chiều cao 3 ô, thùng cao 2 ô: cop chỉ thấy cùng tầng ±1 ô). Wren không nhảy qua được cop (cao 3.125 ô), nên đường tuần tra của cop phải có chỗ trú.
+- Terminal và thoại **không giải thích kẻ địch hoạt động thế nào** (bắn theo nhịp, lao một lần...): người chơi tự khám phá. Gợi ý câu đố (bệ, cửa, đi lệch) thì vẫn được.
+- `K` là **một** chữ cho terminal rộng 2 ô; không vẽ `KK`.
+- Không vẽ ký tự nào khác bên trong cột tháp `O` / `U`.
+
+### Màn 2-1: Rooftops
+- maxEchoes / par: 2 / 1 (64 × 16 ô).
+- Bố cục: mái xuất phát → hố 13 ô với nền `m` (luôn chạy, qua lại 10 ô) → khối gạch giữa có bệ P (cột 28) và terminal → hố 13 ô với nền `n` (chạy vòng khi P được giữ) → mái cuối có tháp U (cột 54–57) và cổng (cột 60).
+- Lời giải: lượt 1 đi nền `m` qua hố, đứng P, F. Lượt 2 tiếng vọng giữ P, nền `n` chạy; Wren đi hai nền tới cổng.
+- Lách thử (không qua): tự giữ P cho nền `n` chạy rồi bỏ xuống (nền dừng tại chỗ, hai khoảng hở cộng lại vẫn 10 ô, không bên nào ≤ 4 ô); nhảy thẳng qua hố 13 ô.
+- Memory Fragment FRG_06 "Silence": mái tháp U (cao 6 ô so với mái), cần tiếng vọng thứ 2 đứng chân tháp làm bậc.
+- Thoại: `DLG_2-01_Intro` (roads move), `_Terminal` (ferry thứ 2 chỉ chạy khi bệ được giữ), `_Outro` (chữ viết tay của Wren).
+- Trang trí: graffiti 2 dòng xanh lơ trên khối gạch giữa (31, 2.5); Box (6, 2.5), Mini (1, 10), Screen (57, 2.5), Side (63, 10); đèn giao thông (9, 5).
+
+### Màn 2-2: Cargo Lift
+- maxEchoes / par: 2 / 2 (48 × 18 ô).
+- Bố cục: bệ P sát tường trái, terminal, tháp U (cột 8–11); thang nâng `m` (cột 14–16, chạy vòng lên 5 ô khi P được giữ) sát chân tường cao 13; hành lang trên có khối che (cột 24), tháp canh `y` giữa hành lang (cột 31) quay trái, cổng (cột 44). Tháp canh thứ 2 `z` trên mái tháp U (9.5, 12), người làm thêm sau chơi thử.
+- Lời giải: lượt 1 đứng P, F. Lượt 2 lên thang khi thang ở dưới, đứng sát mép phải, F. Lượt 3 lên thang cùng tiếng vọng 2, khi thang lên cao nhảy lên đầu tiếng vọng rồi lên tường (8 + 2.875 + 3.5 = 14.4 > 13); nhảy qua đạn rồi qua tháp canh tới cổng.
+- Lách thử (không qua): Wren một mình trên thang (11.5); hai tiếng vọng chồng dưới đất (12.25); tiếng vọng giữ P, Wren trên thang (11.5).
+- Memory Fragment FRG_07 "Night Shift": lơ lửng trên giếng thang ở (15.5, 15.5) (người làm dời lên sau chơi thử), lấy từ đầu tiếng vọng 2 khi thang ở trên cao.
+- Thoại: `DLG_2-02_Intro`, `_Terminal` ("Something up top is still awake..."), `_Outro` ("Then you learned its song.").
+- Trang trí: Mini (1, 10), Sushi (6, 1.5), Screen (24, 8), Life (35, 9.5), Bars (43, 4); đèn giao thông (20.5, 13).
+
+### Màn 2-3: Light Fence
+- maxEchoes / par: 2 / 2 (56 × 16 ô).
+- Nối tín hiệu: laser `i` (cột 11) ← P; laser `j` (cột 20) ← Q; laser `k` (cột 27) ← Q, **đảo** (Q bật nó). Cả 3 laser cao 5 ô sát trần.
+- Bố cục: tháp U (cột 3–6), P (cột 7) cạnh tháp; terminal, Q (cột 16); sau `k` là bậc lên tầng có tháp canh `y` (cột 45) quay trái giữa lối lên, cổng (cột 51).
+- Lời giải: lượt 1 đứng P, F. Lượt 2 qua `i`, đứng Q một lúc rồi lùi xuống, F. Lượt 3 theo tiếng vọng 2: qua `j` khi tiếng vọng đứng Q, qua `k` khi nó vừa bước xuống; nhảy qua đạn tháp canh tới cổng.
+- Lách thử (không qua): 1 tiếng vọng ở P, Wren tự đứng Q rồi chạy (Q cách `j` 4 ô, bước xuống là `j` bật lại); tiếng vọng 1 đứng Q (phải qua `i` trước).
+- Memory Fragment FRG_08 "Signal": mái tháp U ngay trên P, trèo lên đầu tiếng vọng 1 đang đứng P.
+- Thoại: `DLG_2-03_Intro`, `_Terminal` (bệ tắt rào này, bật rào kia), `_Outro`.
+- Trang trí: Kanji (11.5, 12), Screen (24, 12), Life (49, 5); đèn giao thông (32, 3).
+
+### Màn 2-4: Decoy
+- maxEchoes / par: 2 / 1 (40 × 21 ô).
+- Bố cục: sàn dưới, giếng rộng 3 ô với thang `m` luôn chạy (lên 10 ô); drone `d` bay qua lại 2 ô trên miệng giếng (13.5, 16.5); mái trên có tháp U (cột 30–33) và cổng (cột 37). Drone thứ 2 `e` (25.5, 18.5) bay qua lại 4 ô trên mái, người làm thêm sau chơi thử.
+- Lời giải: lượt 1 đi thang lên, bị drone lao vào chết (lượt chết thành tiếng vọng). Lượt 2 tiếng vọng lên thang trước, drone `d` lao vào nó và nổ; Wren đi chuyến sau, trên mái né drone `e` (chạy khi nó nháy đỏ), tới cổng.
+- Lách thử (không qua): né drone `d` trên thang (giếng bằng đúng bề rộng thang); đứng đáy giếng chờ (ngoài tầm nhìn).
+- Memory Fragment FRG_09 "One More Loop": mái tháp U, cần tiếng vọng thứ 2 lên sau khi drone đã nổ, đứng chân tháp làm bậc.
+- Thoại: `DLG_2-04_Intro` ("Something is waiting at the top."), `_Terminal`, `_Outro` ("You're faster this time.").
+- Trang trí: Mini (1, 12), Box (20, 8), Bars (27, 10.5), Life (34, 6); đèn giao thông (24, 13).
+
+### Màn 2-5: Patrol Route
+- maxEchoes / par: 3 / 2 (64 × 16 ô), nút hẹn giờ 4 s.
+- Nối tín hiệu: laser `i` (cột 23) ← T; cửa D (cột 56, cao 5) ← Q.
+- Bố cục: mái xuất phát (terminal, gờ fragment có drone canh) → hố bẫy rộng 4 ô sâu 5 ô có nút T (cột 15) → khối giữa, laser `i` → phố thấp hơn 5 ô: cop `c` tuần tra cột 34–48, hai mái tháp O (cột 30–33, 42–45, cao 3) và thùng cao 2 (cột 50–51) có bệ Q, nằm ngoài tầm nhìn của cop → cửa D → cổng (cột 59).
+- Lời giải: lượt 1 nhảy xuống hố, bấm T, F (kẹt dưới hố). Lượt 2 chờ trước laser, tiếng vọng 1 bấm T, qua laser, xuống phố, nhảy giữa hai mái tháp lúc cop quay lưng, lên thùng đứng Q, F. Lượt 3 đi lại đường đó, tiếng vọng 2 giữ Q nên cửa D mở, tới cổng.
+- Lách thử (không qua): Wren tự bấm T (kẹt dưới hố); chạy thẳng trên phố (cop thấy, Wren không nhảy qua được cop).
+- Memory Fragment FRG_10 "Static": gờ cao phía sau chỗ xuất phát, drone `d` canh; cần 2 tiếng vọng (một làm mồi, một làm bậc), fragment lưu ngay khi nhặt nên làm riêng với phần chính.
+- Thoại: `DLG_2-05_Intro` ("Street patrol below..."), `_Terminal` (nút 4 s; "The far door listens to the plate on the crate."), `_Outro`.
+- Trang trí: Screen (8, 4), Box (24, 4), Bars (38, 1), Side (56.5, 12); đèn giao thông (27, 8).
+- Lịch sử: bản bước 1 có cop đứng gác cuối hành lang trần thấp ngay trước cổng; bỏ sau chơi thử (kẻ địch đứng sát lối ra).
+
+### Màn 2-6: Drift ⭐
+- maxEchoes / par: 3 / **1** (48 × 14 ô).
+- Nối tín hiệu: B (tầng trên) ← P; A (đường hầm cao 3 ô) ← Q; E (cao 5, phòng cuối) ← R (cuối hầm cụt).
+- Lời giải (1 tiếng vọng): lượt 1 đứng P khoảng 4 s, rồi xuống đường hầm, đi vào cửa A đang đóng và **cứ giữ D** thêm vài giây, F. Lượt 2 tiếng vọng giữ P nên B mở; Wren lên tầng trên, qua B, đứng Q; A mở, tiếng vọng (vẫn giữ D) đi tiếp tới R; E mở; Wren rời Q, xuống phòng cuối, qua E tới cổng.
+- Lời giải vụng (3 tiếng vọng): một ở P, một qua B đứng Q, một qua hầm tới R.
+- Lách thử: không có cách 2 tiếng vọng nào ngoài mẹo đi lệch (người ở R cần người ở Q, người ở Q cần người ở P, người ở P không qua B được sau khi rời P).
+- Memory Fragment FRG_11 "ARC": mái tháp U ngay trên P, trèo lên đầu tiếng vọng 1 đang đứng P.
+- Thoại: `DLG_2-06_Intro`, `_Terminal` (tiếng vọng cứ đi, kể cả vào cửa đóng), `_Outro`.
+- Trang trí: Mini (1, 9), Sushi (14, 1.5), Life (22, 12), Screen (30, 12). Không có đèn giao thông (các sàn chỉ cao 3 ô).
+
+### Màn 2-7: Skyline
+- maxEchoes / par: 3 / 3 (72 × 18 ô), nút hẹn giờ 4 s.
+- Nối tín hiệu: nền `m` ← P; laser `i` (cột 34) ← T; cửa D (cột 64) ← Q.
+- Bố cục: mái xuất phát có P (sau lưng), terminal, tháp canh `y` (cột 10) quay phải bắn qua hố; hố 13 ô với nền `m` (chạy vòng khi P được giữ) và drone `e` (17.5, 9.5) bay trên hố (người làm thêm sau chơi thử); mái dài có hố bẫy với nút T (cột 29), laser `i`, tháp U (cột 37–40), phố có cop `c` tuần tra cột 43–56, mái tháp O (cột 48–51) làm chỗ trú, thùng cao 2 có bệ Q (cột 59), cửa D, cổng (cột 67).
+- Lời giải: lượt 1 đứng P, F. Lượt 2 đi nền qua hố (nhảy tránh đạn, né drone), xuống hố bẫy bấm T, F. Lượt 3 qua hố, qua laser khi tiếng vọng 2 bấm T, qua phố (trú trên mái tháp O lúc cop quay lưng), lên thùng đứng Q, F. Lượt 4 đi lại đường đó, cửa D mở, tới cổng.
+- Lách thử: mỗi chướng ngại cần một người riêng (giữ P, kẹt trong hố, giữ Q), chặn bằng địa hình; 2 tiếng vọng không đủ.
+- Memory Fragment FRG_12 "Loop 112": mái tháp U; ghi một tiếng vọng đứng chân tháp, trèo lên lấy, rồi Q xoá tiếng vọng đó và ghi lại.
+- Thoại: `DLG_2-07_Intro`, `_Terminal` ("Ferry, fence, door. Each one needs one of you."), `_Outro` (kết hồi 2: hàng trăm tiếng vọng).
+- Trang trí: Mini (1, 11), Life (6, 2.5), Side (34.5, 13.5), Screen (45, 2.5), Bars (62, 2.5), Kanji (64.5, 13.5); đèn giao thông (44, 5).
+
+### Chơi thử Khu 2 (task 3.5)
+
+Người làm chơi cả 7 màn trong Editor ngày 13/11/2026: giải được, độ khó tăng dần. Góp ý và cách xử lý:
+- 2 terminal chồng nhau (vẽ `KK`) → một chữ `K`.
+- Kẻ địch đứng sát cửa / cổng (cop gác ở 2-5, 2-7; tháp canh sát cổng ở 2-3) → cop tuần tra phố có chỗ trú, tháp canh dời vào giữa đường.
+- Terminal giải thích chiêu kẻ địch → viết lại 7 file thoại.
+- Người làm tự thêm: tháp canh thứ 2 ở 2-2 (fragment dời lên), drone thứ 2 ở 2-4, drone trên hố ở 2-7; đã đưa vào sơ đồ.
+- Đo `DesyncTestRunner` (menu Add Desync Test To Open Level) ở 2-4, 2-6, 2-7 và Profiler GC: người làm báo xong, không gửi dòng log.
+
 ## 4. Mẫu thiết kế chi tiết (điền cho từng màn)
 
 ```
@@ -202,7 +289,7 @@ Nhận xét chung và cách xử lý: hình ảnh tối, mặt đất lẫn vớ
 ## 5. Quy trình làm một màn
 
 1. Phác sơ đồ trên giấy (hoặc sơ đồ chữ), ghi lời giải và các cách lách; tính độ cao / khoảng cách bằng số liệu ở mục 1.
-2. Graybox: thêm `LevelDataSO`, `DLG_` và sơ đồ vào `<Khu>Blueprints.cs`, chạy EchoGame → Level → Build Graybox Levels (Khu 1) hoặc Build Skyline Levels (Khu 2) (scene + Scene List); thêm level data vào `LevelCatalog`.
+2. Graybox: thêm `LevelDataSO`, `DLG_` và sơ đồ vào `<Khu>Blueprints.cs`, chạy EchoGame → Level → Build Graybox Levels (Khu 1) hoặc Build Skyline Levels (Khu 2, đồ trang trí cũng ghi trong sơ đồ `Props`) (scene + Scene List); thêm level data vào `LevelCatalog`.
 3. Tự chơi và nhờ ít nhất một người khác chơi thử, không gợi ý.
 4. Điều chỉnh sơ đồ, dựng lại; khi đã chốt mới trang trí bằng Decor, đèn, chữ trên tường, âm thanh (sau đó không chạy lại builder).
 5. Cập nhật trạng thái trong file này và trong 07_Progress.
