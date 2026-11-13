@@ -53,6 +53,8 @@ namespace EchoGame.Editor.Level
         public LaserSpec[] Lasers = new LaserSpec[0];
         /// <summary>Enemies, one per lowercase letter used for them (task 3.5).</summary>
         public EnemySpec[] Enemies = new EnemySpec[0];
+        /// <summary>Decoration placed under the scene's Props object: neon signs, traffic lights, wall text (task 3.5).</summary>
+        public PropSpec[] Props = new PropSpec[0];
     }
 
     /// <summary>The art set a level is built with (01_GDD zones). Khu 3 reuses Skyline with other lighting (task 3.6).</summary>
@@ -148,6 +150,44 @@ namespace EchoGame.Editor.Level
         public static EnemySpec Cop(char key, bool facesRight, float patrolLeft = 0f, float patrolRight = 0f)
         {
             return new EnemySpec { Key = key, Kind = EnemyKind.Cop, FacesRight = facesRight, PatrolLeft = patrolLeft, PatrolRight = patrolRight };
+        }
+    }
+
+    public enum PropKind
+    {
+        Sign,
+        TrafficLight,
+        WallText,
+    }
+
+    /// <summary>
+    /// One decoration (task 3.5). <see cref="Position"/> is in world tiles: the centre of a neon sign, the foot of a
+    /// traffic light, the centre of a wall text. Whole or half tiles keep every sign pixel on the grid.
+    /// </summary>
+    public struct PropSpec
+    {
+        public PropKind Kind;
+        /// <summary>Sign: the part after "NeonSign_" (Screen, Life, Box, Bars, Mini, Kanji...). Wall text: the text.</summary>
+        public string Name;
+        public Vector2 Position;
+        /// <summary>Wall text only: font size, rotation in degrees, colour.</summary>
+        public float Size;
+        public float Angle;
+        public Color Color;
+
+        public static PropSpec Sign(string name, float x, float y)
+        {
+            return new PropSpec { Kind = PropKind.Sign, Name = name, Position = new Vector2(x, y) };
+        }
+
+        public static PropSpec TrafficLight(float x, float y)
+        {
+            return new PropSpec { Kind = PropKind.TrafficLight, Name = "TrafficLight", Position = new Vector2(x, y) };
+        }
+
+        public static PropSpec WallText(string text, float x, float y, float size, float angle, Color color)
+        {
+            return new PropSpec { Kind = PropKind.WallText, Name = text, Position = new Vector2(x, y), Size = size, Angle = angle, Color = color };
         }
     }
 }

@@ -16,6 +16,8 @@ namespace EchoGame.Editor.Level
         private const string FragmentFolder = "Assets/_Project/Data/Fragments/";
         private const string SandboxFolder = "Assets/_Project/Scenes/Sandbox/";
         private const string Or = "Assets/_Project/Data/Settings/Logic_Or.asset";
+        // Wren's own handwriting (02_Story): her echo cyan, half see-through, like paint on old brick.
+        private static readonly Color Graffiti = new Color32(120, 220, 255, 170);
 
         public static readonly LevelBlueprint[] All =
         {
@@ -35,6 +37,15 @@ namespace EchoGame.Editor.Level
                     new PlatformSpec('n', PlatformMode.LoopWhileOn, false, Vector2.zero, new Vector2(10f, 0f)),
                 },
                 Links = new[] { new DoorLink('n', "P", Or) },
+                Props = new[]
+                {
+                    PropSpec.Sign("Box", 6f, 2.5f),
+                    PropSpec.TrafficLight(9f, 5f),
+                    PropSpec.Sign("Mini", 1f, 10f),
+                    PropSpec.WallText("DON'T LET HER READ\nTHE LETTER - W.", 31f, 2.5f, 6f, -3f, Graffiti),
+                    PropSpec.Sign("Screen", 57f, 2.5f),
+                    PropSpec.Sign("Side", 63f, 10f),
+                },
                 Rows = new[]
                 {
                     "==............................................................==",
@@ -68,6 +79,15 @@ namespace EchoGame.Editor.Level
                 Platforms = new[] { new PlatformSpec('m', PlatformMode.LoopWhileOn, false, Vector2.zero, new Vector2(0f, 5f)) },
                 Enemies = new[] { EnemySpec.Turret('y', false) },
                 Links = new[] { new DoorLink('m', "P", Or) },
+                Props = new[]
+                {
+                    PropSpec.Sign("Mini", 1f, 10f),
+                    PropSpec.Sign("Sushi", 6f, 1.5f),
+                    PropSpec.Sign("Screen", 24f, 8f),
+                    PropSpec.Sign("Life", 35f, 9.5f),
+                    PropSpec.Sign("Bars", 43f, 4f),
+                    PropSpec.TrafficLight(20.5f, 13f),
+                },
                 Rows = new[]
                 {
                     "==..............................................",
@@ -108,6 +128,13 @@ namespace EchoGame.Editor.Level
                     new DoorLink('j', "Q", Or),
                     new DoorLink('k', "Q", Or),
                 },
+                Props = new[]
+                {
+                    PropSpec.Sign("Kanji", 11.5f, 12f),
+                    PropSpec.Sign("Screen", 24f, 12f),
+                    PropSpec.TrafficLight(32f, 3f),
+                    PropSpec.Sign("Life", 49f, 5f),
+                },
                 Rows = new[]
                 {
                     "==........===......==========.........................==",
@@ -140,6 +167,14 @@ namespace EchoGame.Editor.Level
                 FragmentPath = FragmentFolder + "FRG_09.asset",
                 Platforms = new[] { new PlatformSpec('m', PlatformMode.LoopWhileOn, true, Vector2.zero, new Vector2(0f, 10f)) },
                 Enemies = new[] { EnemySpec.Drone('d', new Vector2(-1f, 0f), new Vector2(1f, 0f)) },
+                Props = new[]
+                {
+                    PropSpec.Sign("Mini", 1f, 12f),
+                    PropSpec.Sign("Box", 20f, 8f),
+                    PropSpec.Sign("Bars", 27f, 10.5f),
+                    PropSpec.Sign("Life", 34f, 6f),
+                    PropSpec.TrafficLight(24f, 13f),
+                },
                 Rows = new[]
                 {
                     "==......................................",
@@ -188,6 +223,14 @@ namespace EchoGame.Editor.Level
                     new DoorLink('i', "T", Or),
                     new DoorLink('D', "Q", Or),
                 },
+                Props = new[]
+                {
+                    PropSpec.Sign("Screen", 8f, 4f),
+                    PropSpec.Sign("Box", 24f, 4f),
+                    PropSpec.TrafficLight(27f, 8f),
+                    PropSpec.Sign("Bars", 38f, 1f),
+                    PropSpec.Sign("Side", 56.5f, 12f),
+                },
                 Rows = new[]
                 {
                     "==....................===..............................===....==",
@@ -223,6 +266,13 @@ namespace EchoGame.Editor.Level
                     new DoorLink('B', "P", Or),
                     new DoorLink('A', "Q", Or),
                     new DoorLink('E', "R", Or),
+                },
+                Props = new[]
+                {
+                    PropSpec.Sign("Mini", 1f, 9f),
+                    PropSpec.Sign("Sushi", 14f, 1.5f),
+                    PropSpec.Sign("Life", 22f, 12f),
+                    PropSpec.Sign("Screen", 30f, 12f),
                 },
                 Rows = new[]
                 {
@@ -265,6 +315,16 @@ namespace EchoGame.Editor.Level
                     new DoorLink('m', "P", Or),
                     new DoorLink('i', "T", Or),
                     new DoorLink('D', "Q", Or),
+                },
+                Props = new[]
+                {
+                    PropSpec.Sign("Mini", 1f, 11f),
+                    PropSpec.Sign("Life", 6f, 2.5f),
+                    PropSpec.Sign("Side", 34.5f, 13.5f),
+                    PropSpec.TrafficLight(44f, 5f),
+                    PropSpec.Sign("Screen", 45f, 2.5f),
+                    PropSpec.Sign("Bars", 62f, 2.5f),
+                    PropSpec.Sign("Kanji", 64.5f, 13.5f),
                 },
                 Rows = new[]
                 {

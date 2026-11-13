@@ -9,6 +9,7 @@ using EchoGame.Gameplay.Narrative;
 using EchoGame.Gameplay.Player;
 using EchoGame.Gameplay.Puzzle;
 using EchoGame.Gameplay.Sandbox;
+using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -51,6 +52,11 @@ namespace EchoGame.Editor.Level
         private const string TurretPrefabPath = "Assets/_Project/Prefabs/Enemies/Turret.prefab";
         private const string DronePrefabPath = "Assets/_Project/Prefabs/Enemies/Drone.prefab";
         private const string CopPrefabPath = "Assets/_Project/Prefabs/Enemies/Cop.prefab";
+        // Decoration (task 3.5): NeonSign_<Name>.prefab and TrafficLight.prefab from task 2.17, wall text in Silkscreen.
+        private const string SignFolder = "Assets/_Project/Prefabs/Environment/Signs/";
+        private const string PropFontFolder = "Assets/_Project/Fonts/Silkscreen";
+        // In front of the Ground tilemap (-10), like the neon signs: a wall text on a brick face stays visible.
+        private const int WallTextOrder = -9;
         // Receivers that run without a link (an always-on platform) still need a logic asset.
         private const string DefaultLogicPath = "Assets/_Project/Data/Settings/Logic_Or.asset";
         // Pit.prefab's trigger is 40 × 2 tiles; it is stretched to the level width and hung just below it.
@@ -387,6 +393,21 @@ namespace EchoGame.Editor.Level
                 }
             }
 
+            foreach (PropSpec prop in blueprint.Props)
+            {
+                if (prop.Kind == PropKind.WallText)
+                {
+                    if (FindPropFont() == null)
+                    {
+                        problems.Add($"{name}: wall text needs a TMP font in {PropFontFolder}.");
+                    }
+                }
+                else if (AssetDatabase.LoadAssetAtPath<GameObject>(PropPrefabPath(prop)) == null)
+                {
+                    problems.Add($"{name}: missing {PropPrefabPath(prop)} (run EchoGame → Level → Build Neon Sign And Traffic Light Prefabs).");
+                }
+            }
+
             int bottom = blueprint.Rows.Length - 1;
             if (prefabs.Pit == null && blueprint.Rows[bottom].IndexOf('.') >= 0)
             {
@@ -483,6 +504,7 @@ namespace EchoGame.Editor.Level
             BoxCollider2D cameraBounds = null;
             LevelManager levelManager = null;
             GameObject background = null;
+            Transform props = null;
             foreach (GameObject root in scene.GetRootGameObjects())
             {
                 string source = PrefabUtility.IsAnyPrefabInstanceRoot(root)
@@ -524,6 +546,7 @@ namespace EchoGame.Editor.Level
                         DestroyChildren(root.transform);
                         break;
                     case "Props":
+                        props = root.transform;
                         if (!art.KeepProps)
                         {
                             DestroyChildren(root.transform);
@@ -682,6 +705,7 @@ namespace EchoGame.Editor.Level
 
             WireDoors(blueprint, doors, sources);
             PlaceKillZone(blueprint, prefabs, hazards);
+            PlaceProps(scene, blueprint, props);
 
             // LevelRig: level data, Wren's start, exit gate, camera start.
             SetObject(levelManager, "_levelData", AssetDatabase.LoadAssetAtPath<LevelDataSO>(blueprint.LevelDataPath));
@@ -739,6 +763,43 @@ namespace EchoGame.Editor.Level
             SetObject(runner, "_player", player);
             SetObject(runner, "_recorder", rig.GetComponentInChildren<CommandRecorder>(true));
             SetObject(runner, "_echoManager", rig.GetComponentInChildren<EchoManager>(true));
+        }
+
+        /// <summary>
+        /// Menu EchoGame → Level → Add Desync Test To Open Level (task 3.5): adds the same wired DesyncTest object to
+        /// the level that is open, to measure echo drift in a real level. Delete it before saving the scene.
+        /// </summary>
+        [MenuItem("EchoGame/Level/Add Desync Test To Open Level")]
+        private static void AddDesyncTestToOpenLevel()
+        {
+            const string title = "Add Desync Test To Open Level";
+            if (EditorApplication.isPlaying)
+            {
+                EditorUtility.DisplayDialog(title, "Leave Play Mode first.", "OK");
+                return;
+            }
+
+            var existing = Object.FindFirstObjectByType<DesyncTestRunner>(FindObjectsInactive.Include);
+            if (existing != null)
+            {
+                Selection.activeGameObject = existing.gameObject;
+                EditorUtility.DisplayDialog(title, "This scene already has " + existing.name + ".", "OK");
+                return;
+            }
+
+            var levelManager = Object.FindFirstObjectByType<LevelManager>(FindObjectsInactive.Include);
+            if (levelManager == null)
+            {
+                EditorUtility.DisplayDialog(title, "Open a level scene (with a LevelRig) first.", "OK");
+                return;
+            }
+
+            Scene scene = levelManager.gameObject.scene;
+            Transform rig = levelManager.transform.root;
+            AddDesyncTest(scene, rig, levelManager, rig.GetComponentInChildren<PlayerController>(true));
+            Selection.activeGameObject = Object.FindFirstObjectByType<DesyncTestRunner>(FindObjectsInactive.Include).gameObject;
+            EditorSceneManager.MarkSceneDirty(scene);
+            Debug.Log("[Level] Added DesyncTest to " + scene.name + ". Delete it before you save the scene.");
         }
 
         /// <summary>Hangs support pillars under the floating rooftop slabs ('#') of a Skyline level (Decor, no collider).</summary>
@@ -1159,6 +1220,73 @@ namespace EchoGame.Editor.Level
             GameObject pit = Place(prefabs.Pit, hazards, "Pit_Bottom", width * 0.5f, PitCentreY);
             pit.transform.localScale = new Vector3((width + 4f) / PitPrefabWidth, 1f, 1f);
             PrefabUtility.RecordPrefabInstancePropertyModifications(pit.transform);
+        }
+
+        private static string PropPrefabPath(PropSpec prop)
+        {
+            return prop.Kind == PropKind.TrafficLight ? SignFolder + "TrafficLight.prefab" : SignFolder + "NeonSign_" + prop.Name + ".prefab";
+        }
+
+        private static TMP_FontAsset FindPropFont()
+        {
+            string[] guids = AssetDatabase.FindAssets("t:TMP_FontAsset", new[] { PropFontFolder });
+            return guids.Length > 0 ? AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(AssetDatabase.GUIDToAssetPath(guids[0])) : null;
+        }
+
+        /// <summary>
+        /// Puts the blueprint's decoration under the scene's Props object (created if the template has none), so a
+        /// rebuilt level keeps its signs. Wall texts are TextMeshPro objects in front of the ground.
+        /// </summary>
+        private static void PlaceProps(Scene scene, LevelBlueprint blueprint, Transform props)
+        {
+            if (blueprint.Props.Length == 0)
+            {
+                return;
+            }
+
+            if (props == null)
+            {
+                var root = new GameObject("Props");
+                SceneManager.MoveGameObjectToScene(root, scene);
+                props = root.transform;
+            }
+
+            var counts = new Dictionary<string, int>();
+            foreach (PropSpec prop in blueprint.Props)
+            {
+                string baseName = prop.Kind == PropKind.WallText ? "WallText" : System.IO.Path.GetFileNameWithoutExtension(PropPrefabPath(prop));
+                counts.TryGetValue(baseName, out int count);
+                counts[baseName] = count + 1;
+                string objectName = count == 0 ? baseName : $"{baseName} ({count})";
+
+                if (prop.Kind == PropKind.WallText)
+                {
+                    AddWallText(props, objectName, prop);
+                    continue;
+                }
+
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PropPrefabPath(prop));
+                Place(prefab, props, objectName, prop.Position.x, prop.Position.y);
+            }
+        }
+
+        private static void AddWallText(Transform parent, string objectName, PropSpec prop)
+        {
+            var go = new GameObject(objectName);
+            go.transform.SetParent(parent, false);
+            go.transform.position = new Vector3(prop.Position.x, prop.Position.y, 0f);
+            go.transform.rotation = Quaternion.Euler(0f, 0f, prop.Angle);
+            var text = go.AddComponent<TextMeshPro>();
+            text.font = FindPropFont();
+            text.text = prop.Name;
+            text.fontSize = prop.Size;
+            text.color = prop.Color;
+            text.alignment = TextAlignmentOptions.Center;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.rectTransform.sizeDelta = new Vector2(14f, 3f);
+            var renderer = go.GetComponent<MeshRenderer>();
+            renderer.sortingLayerName = "Default";
+            renderer.sortingOrder = WallTextOrder;
         }
 
         private static GameObject Place(GameObject prefab, Transform parent, string name, float x, float y)
