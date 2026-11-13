@@ -69,6 +69,7 @@ namespace EchoGame.Editor.Level
             // 2-2 Cargo Lift: the lift (m) loops up 5 while P is held. An echo riding it is a step at a new
             // height: lift top 8 + echo 2.875 + jump 3.5 = 14.4 > wall 13 (lift alone 11.5, two stacked echoes
             // on the floor 12.25). New: a turret in the middle of the top corridor; jump its shots, then over it.
+            // A second turret on the tower roof; the fragment floats high above the lift.
             new LevelBlueprint
             {
                 SceneName = "Level_2-2",
@@ -77,7 +78,7 @@ namespace EchoGame.Editor.Level
                 TerminalDialoguePath = DialogueFolder + "DLG_2-02_Terminal.asset",
                 FragmentPath = FragmentFolder + "FRG_07.asset",
                 Platforms = new[] { new PlatformSpec('m', PlatformMode.LoopWhileOn, false, Vector2.zero, new Vector2(0f, 5f)) },
-                Enemies = new[] { EnemySpec.Turret('y', false) },
+                Enemies = new[] { EnemySpec.Turret('y', false), EnemySpec.Turret('z', false) },
                 Links = new[] { new DoorLink('m', "P", Or) },
                 Props = new[]
                 {
@@ -92,10 +93,10 @@ namespace EchoGame.Editor.Level
                 {
                     "==..............................................",
                     "==..............................................",
-                    "==..............................................",
+                    "==.............M................................",
                     "==......................=.......................",
                     "==......................=......y............X...",
-                    "==.......M.......===============================",
+                    "==.......z.......===============================",
                     "==......UUUU.....===============================",
                     "==......UUUU.....===============================",
                     "==......UUUU.....===============================",
@@ -158,6 +159,7 @@ namespace EchoGame.Editor.Level
             // 2-4 Decoy: a drone hovers over a 3-wide lift shaft. Riding up, Wren cannot dodge its dive; an echo
             // that rides first (a run that died here) takes the dive and the drone is gone for that run.
             // Fragment: dome roof 6 up, from a second echo that rides up after the drone is spent.
+            // A second drone patrols over the roof walk to the gate.
             new LevelBlueprint
             {
                 SceneName = "Level_2-4",
@@ -166,7 +168,7 @@ namespace EchoGame.Editor.Level
                 TerminalDialoguePath = DialogueFolder + "DLG_2-04_Terminal.asset",
                 FragmentPath = FragmentFolder + "FRG_09.asset",
                 Platforms = new[] { new PlatformSpec('m', PlatformMode.LoopWhileOn, true, Vector2.zero, new Vector2(0f, 10f)) },
-                Enemies = new[] { EnemySpec.Drone('d', new Vector2(-1f, 0f), new Vector2(1f, 0f)) },
+                Enemies = new[] { EnemySpec.Drone('d', new Vector2(-1f, 0f), new Vector2(1f, 0f)), EnemySpec.Drone('e', Vector2.zero, new Vector2(-4f, 0f)) },
                 Props = new[]
                 {
                     PropSpec.Sign("Mini", 1f, 12f),
@@ -179,7 +181,7 @@ namespace EchoGame.Editor.Level
                 {
                     "==......................................",
                     "==.............................M........",
-                    "==............................UUUU......",
+                    "==.......................e....UUUU......",
                     "==............................UUUU......",
                     "==...........d................UUUU......",
                     "==............................UUUU......",
@@ -292,7 +294,8 @@ namespace EchoGame.Editor.Level
                     "################################################",
                 },
             },
-            // 2-7 Skyline: everything at once, one echo per job. P runs the ferry (a turret fires across the gap),
+            // 2-7 Skyline: everything at once, one echo per job. P runs the ferry (a turret fires across the gap and a drone
+            // patrols above it),
             // T in the trap pit turns laser i off for 4 s, and plate Q on a crate past the cop's street holds
             // door D. Fragment: dome roof 6 up, from an echo recorded at its foot (then Q and record again).
             new LevelBlueprint
@@ -308,6 +311,7 @@ namespace EchoGame.Editor.Level
                 Enemies = new[]
                 {
                     EnemySpec.Turret('y', true),
+                    EnemySpec.Drone('e', Vector2.zero, new Vector2(-4f, 0f)),
                     EnemySpec.Cop('c', false, -10f, 3f),
                 },
                 Links = new[]
@@ -336,7 +340,7 @@ namespace EchoGame.Editor.Level
                     "==...............................===...........................===....==",
                     "==...............................===..M........................===....==",
                     "==...............................===.UUUU......................===....==",
-                    "==................................i..UUUU.......................D.....==",
+                    "==...............e................i..UUUU.......................D.....==",
                     "==................................i..UUUU.......................D.....==",
                     "==................................i..UUUU.......OOOO.......Q....D.....==",
                     "==................................i..UUUU.......OOOO......==....D.....==",
