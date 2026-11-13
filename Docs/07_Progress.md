@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 10/11/2026
+> Lần cập nhật gần nhất: 13/11/2026
 
 ---
 
@@ -51,13 +51,14 @@
 - Task 3.3 Tháp canh và Egg turret (08/11/2026)
 - Task 3.3b Patrol Cruiser (10/11/2026)
 - Task 3.4 Tilemap Khu 2 (10/11/2026)
+- Task 3.5 Thiết kế màn 2-1 đến 2-7 (13/11/2026)
 
 **Đang làm**
-M3 task 3.5 Thiết kế màn 2-1 đến 2-7.
+M3 task 3.6 Phong cách Khu 3.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.5 Thiết kế màn 2-1 đến 2-7.
-2. 3.6 Phong cách Khu 3.
+1. 3.6 Phong cách Khu 3.
+2. 3.7 Thiết kế màn 3-1 đến 3-5 (trước đó đổi menu chọn màn sang 18 dòng, tồn đọng #11).
 
 ## 3. Các mốc
 
@@ -280,10 +281,27 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 10/11/2026 | **Cột đỡ và giàn chéo do builder tự đặt** lên Decor dưới mỗi phiến mái tím lơ lửng (`SupportPillarPlanner`) | Người làm để Claude trang trí; tự đặt thì dựng lại màn không mất, và phiến nào cũng có chỗ "đứng" hợp lý |
 | 10/11/2026 | **Tháp tròn giữ nguyên hình** (`O` tháp trụ, `U` mái vòm, từ `front.png`) đứng **sau đường đi**: Wren đi xuyên thân, mái là **bệ một chiều** (`PlatformEffector2D`); motor chỉ coi đất một chiều là đất khi chân ở trên mặt nó; 1–2 tháp mỗi màn Khu 2 | Người làm muốn màn bớt phẳng như video demo ("AIR STEP"), và thấy tháp nằm sau mà lại chặn đường là vô lý. Mái một chiều cho phép đứng dưới nhảy lên; va chạm vẫn là hình hộp tĩnh nên echo không lệch |
 | 10/11/2026 | Đèn còi xe là 2 đèn 2D đỏ / xanh bật luân phiên (`SirenLights`, chỉ hình); xe dùng lại `Cue_TurretCharge` và `Cue_EnemyShoot`, không SFX mới | Nhận ra xe cảnh sát từ xa trong màn tối; tiếng ù báo trước giống tháp canh nên người chơi đã quen nghĩa của nó |
+| 11/11/2026 | Builder Khu 2 đọc **chữ thường** trong sơ đồ: nền di động (3 ô), laser (cột dọc), kẻ địch (một ô), mỗi chữ khai báo một lần trong `Platforms` / `Lasers` / `Enemies`; thêm bệ `Q`, `R`; hố chạm đáy bản đồ = vùng chết `Pit_Bottom` | Claude quyết: 7 màn dựng lại được bằng một menu; sửa bố cục chỉ cần sửa chữ |
+| 11/11/2026 | **2-6 Drift par 2 → 1** (một echo giữ P rồi đẩy vào cửa A đang đóng; lượt sau A mở thì echo đi tiếp tới R); cách vụng cần 3 echo | Cái hay của màn ⭐ hiện rõ; vẫn giải được vụng hơn (nguyên tắc 4 của 06). Người làm đồng ý 11/11/2026 |
+| 11/11/2026 | Bỏ drone ở 2-6; drone chỉ ở 2-4 (màn của nó), 2-5 (canh fragment) và 2-7 (người làm thêm) | Drone nhắm mục tiêu gần nhất: đặt gần đường đi của nhiều echo thì mỗi lượt mỗi khác, rối câu đố đi lệch |
+| 11/11/2026 | Tên Memory Fragment 7 "Night Shift", 10 "Static" (02); nhạc Khu 2 tạm dùng nhạc Khu 1 | Hai mảnh của màn thêm chưa có tên; nhạc Khu 2 làm ở 3.10 |
+| 13/11/2026 | **Kẻ địch không đứng sát cửa hay cổng**: tuần tra giữa đường, có chỗ trú (mái tháp cao 3, thùng cao 2, cop chỉ thấy cùng tầng ±1). 2-5, 2-7 bỏ cop gác hành lang, thay bằng cop tuần tra phố + bệ Q trên thùng giữ cửa D (par giữ nguyên) | Người làm chơi thử thấy kẻ địch đứng im ngay cửa là rẻ tiền; Wren không nhảy qua được cop nên phải có chỗ trú |
+| 13/11/2026 | **Terminal và thoại không giải thích chiêu kẻ địch** (7 file thoại viết lại); gợi ý câu đố vẫn được | Người làm muốn người chơi tự khám phá |
+| 13/11/2026 | Cop chỉ bắn ngang, không bắn chéo | Người làm hỏi, đồng ý giữ: chỗ trú trên cao là luật đọc được; bắn có ngắm đã có egg turret (Khu 3) |
+| 13/11/2026 | **Đồ trang trí Khu 2 nằm trong sơ đồ** (`Props`: biển neon, đèn giao thông, chữ trên tường), builder đặt khi dựng; biển chỉ gắn trên mặt khối đặc. Khác Khu 1 (đặt tay, không chạy lại builder) | Claude quyết: Khu 2 còn sửa bố cục nhiều lần; đặt tay sẽ mất mỗi lần dựng lại |
+| 13/11/2026 | Graffiti 2-1 viết `DON'T LET HER READ / THE LETTER - W.` (2 dòng, xanh lơ như echo, dấu `-` thay `—`) | Font Silkscreen có thể thiếu `—`; màu echo gợi ý là chữ của chính Wren. Lời cuối sửa ở 3.9 |
+| 13/11/2026 | Xe bay Khu 2 dùng chung `AmbientTraffic_Undercity` (con `Traffic` của `Background_Skyline`) | Giữ đúng số người làm đã chỉnh ở 2.17; tách config khi Khu 2 cần xe khác |
+| 13/11/2026 | Người làm tự thêm sau chơi thử: tháp canh thứ 2 trên mái tháp 2-2 (fragment dời lên (15.5, 15.5)), drone thứ 2 trên mái 2-4, drone trên hố nền di động 2-7; đưa vào sơ đồ với thông số mặc định của prefab | Người làm muốn thêm thử thách; giữ trong sơ đồ để dựng lại không mất |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 13/11/2026
+- Làm được: task 3.5 Thiết kế màn 2-1 đến 2-7. Thiết kế giấy 7 màn (ảnh sơ đồ, lời giải, cách lách); builder mở rộng (`PlatformSpec`, `LaserSpec`, `EnemySpec`, `PropSpec`, bệ `Q` / `R`, `Pit_Bottom`, menu Add Desync Test To Open Level); `SkylineBlueprints` 7 màn; dữ liệu `Level_2-1` … `Level_2-7`, 21 file thoại `DLG_2-0N_*`, `FRG_06` … `FRG_12` (bản nháp), `LevelCatalog` khu "The Skyline", `FragmentCatalog` 12 mảnh; trang trí 7 màn từ sơ đồ (biển neon WC2, đèn giao thông, graffiti 2-1) và xe bay ở `Background_Skyline`. Người làm chơi thử cả 7 màn, sửa theo góp ý, tự thêm 3 kẻ địch (đã đưa vào sơ đồ); đo desync ở 2-4, 2-6, 2-7 và GC: người làm báo xong, không gửi dòng log. Xong task 3.5.
+- Vấn đề gặp phải: tháp tròn vẽ chồng lên bệ / terminal báo lỗi "tower ... wide" (dời tháp sang cạnh bệ; luật: không vẽ gì trong cột tháp); `KK` đặt 2 terminal chồng nhau (`K` là một chữ); kẻ địch đứng sát cửa, thoại giải thích kẻ địch (sửa, xem mục 5).
+- Quyết định mới: xem mục 5 (builder chữ thường, 2-6 par 1, bỏ drone 2-6, kẻ địch tuần tra có chỗ trú, thoại không lộ chiêu, trang trí trong sơ đồ, graffiti, xe bay chung config).
+- Buổi sau: M3 task 3.6 Phong cách Khu 3.
+
 ### 10/11/2026
 - Làm được: task 3.4 Tilemap Khu 2. Sprite tự cắt `spr_skyline_ground` (mái tím), `spr_skyline_tower` (mái gạch đỏ), `spr_skyline_decor` (cột, giàn), `spr_skyline_landmark` (2 tháp tròn); `LayeredGroundTile` + `LayeredGroundRules`, `SupportPillarPlanner`, `LandmarkTowerPlanner`; menu `Build Skyline Tiles`, `Build Skyline Background Prefab` (`Background_Skyline`: trời, thành phố đỏ, tháp tím), `Build Skyline Levels`; builder theo khu (`LevelZone`, ký tự `=` `O` `U`, cột tự động, ánh sáng chiều, `DesyncTest` cho scene thử); scene thử `Sandbox_Skyline`; palette `pal_Skyline` làm tay. Người làm chạy thử: đứng đúng trên cả hai loại đất, nền không lộ mép, echo lệch 0 px (chạy qua hai loại đất, echo làm bậc lên phiến 3 ô, tháp), GC 0 B, test xanh (+15: `LayeredGroundRulesTests` 6, `SupportPillarPlannerTests` 5, `LandmarkTowerPlannerTests` 4); người làm báo xong, không gửi dòng log. Dọn `Sandbox_Movement`: PatrolCruiser tắt, MovingPlatform / Drone / Cop bật. Khu 1 không đổi. Xong task 3.4.
 - Vấn đề gặp phải: lớp nền gần chìm và nền xa lộ nhiều đỏ (sửa: tòa đỏ thành đất, hạ nền xa). Bước 1 Claude viết sai "chui qua gầm phiến 3 ô được" (gầm chỉ 2 ô), sửa bằng cách hạ sàn phải 1 ô. Tháp tròn bản đầu chặn đường dù vẽ phía sau; đổi sang mái một chiều.
@@ -546,9 +564,9 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 14 | Sprite "tiếng vọng lạ" chạy ở nền màn 1-3 (đề xuất ở 06, cần vẽ sprite riêng); không làm trong 2.17 | Thấp | Mở |
 | 15 | Nền di động không chống ép: nền đẩy Wren / echo vào tường hoặc trần sẽ đẩy xuyên qua. Hiện chặn bằng luật thiết kế ở 06 mục 1; nếu màn nào cần thì thêm "bị ép = chết" | Thấp | Mở |
 | 16 | Kẻ địch đi / lao qua laser không bị phá (GDD 7 có nhắc "đi vào laser"). Thêm khi một màn cần: kẻ địch kiểm tra overlap với laser đang bật | Thấp | Mở |
-| 17 | Độ khó drone / cop (tầm nhìn, thời gian báo trước, tốc độ đạn) mới thử trong Sandbox chật; người làm thấy cop khá dễ né. Chỉnh `Enemy_Drone` / `Enemy_Cop` khi dựng 2-4, 2-5 (3.5) | Thấp | Mở |
+| 17 | Độ khó drone / cop (tầm nhìn, thời gian báo trước, tốc độ đạn) mới thử trong Sandbox chật; người làm thấy cop khá dễ né. Chỉnh `Enemy_Drone` / `Enemy_Cop` khi dựng 2-4, 2-5 (3.5) | Thấp | Đã xử lý 13/11/2026 (3.5: giữ số mặc định; độ khó chỉnh bằng cách đặt: cop tuần tra có chỗ trú, thêm drone) |
 | 18 | Cop không có trọng lực và không tự dừng ở mép sàn; đi ra khỏi sàn thì lơ lửng. Chặn bằng luật đặt ở 04 / 06 | Thấp | Mở |
-| 19 | Độ khó tháp canh / egg turret (nhịp 2 s, báo trước 0.4 / 0.6 s, tốc độ đạn 8 / 7) mới thử trong Sandbox; chỉnh `Enemy_Turret` / `Enemy_EggTurret` khi dựng 2-2, 3-1, 3-2 (3.5, 3.7) | Thấp | Mở |
+| 19 | Độ khó tháp canh / egg turret (nhịp 2 s, báo trước 0.4 / 0.6 s, tốc độ đạn 8 / 7) mới thử trong Sandbox; chỉnh `Enemy_Turret` / `Enemy_EggTurret` khi dựng 2-2, 3-1, 3-2 (3.5, 3.7) | Thấp | Mở (tháp canh: chơi thử 2-2, 2-3, 2-7 ổn với số mặc định; egg turret chờ 3.7) |
 | 20 | Patrol Cruiser: chưa thử echo đứng cao hơn Wren trong cùng cột hứng bom (Sandbox chỉ có sàn phẳng; code chắn giống tháp canh, đã thử ở 3.3). Thử và chỉnh độ khó (`Enemy_Cruiser`: bay 3 ô/s, nhịp 1 s, báo trước 0.4 s, bom 8 ô/s) khi dựng 3-3 (3.7) | Thấp | Mở |
-| 21 | Tháp tròn Khu 2: Wren chưa xuống xuyên qua mái một chiều được (không có phím xuống); trang trí riêng từng màn Khu 2 (biển neon WC2, đèn giao thông, xe bay nền Khu 2) làm ở 3.5 khi chốt bố cục | Thấp | Mở |
+| 21 | Tháp tròn Khu 2: Wren chưa xuống xuyên qua mái một chiều được (không có phím xuống); trang trí riêng từng màn Khu 2 (biển neon WC2, đèn giao thông, xe bay nền Khu 2) làm ở 3.5 khi chốt bố cục | Thấp | Mở (trang trí xong 13/11/2026 ở 3.5; còn thiếu phím xuống qua mái, chưa màn nào cần) |
 

@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.4 — 10/11/2026 (task 3.3b: đặt Patrol Cruiser trong scene, sprite kẻ địch tự làm)
+> Phiên bản: v0.1.5 — 13/11/2026 (task 3.5: ký tự sơ đồ Khu 2, đồ trang trí trong sơ đồ)
 
 ---
 
@@ -160,9 +160,11 @@ namespace EchoGame.Gameplay.Echo
 - Sprite sheet tự làm có nhiều sprite đặt tên `<sheet>_<loại>_<cột>_<viền>` (vd. `spr_skyline_ground_top_0_n`); tile đọc sprite theo tên, nên không đổi tên sprite trong Sprite Editor.
 - Bệ, cửa và các thành phần giải đố đặt ngoài LevelRig, vị trí gõ số theo lưới (tâm ô = số nguyên + 0.5).
 - Màn mới (từ 2.15) dựng bằng EchoGame → Level → Build Graybox Levels từ sơ đồ chữ trong `Scripts/Editor/Level/<Khu>Blueprints.cs` (03 mục Editor). Scene dựng ra có `Grid` với góc dưới trái sơ đồ ở ô (0, 0) và 3 object gốc: `Puzzle` (cửa `Door_<chữ>`, `PressurePlate_P`, `TimedButton_T`, `Lever_L`), `Narrative` (Terminal, MemoryFragment), `Hazards` (Spike). Chỉ trang trí (Decor, `Lights`, chữ trên tường) khi bố cục đã chốt; sau đó sửa bố cục bằng tay, không chạy lại builder. Mỗi màn có `DLG_<màn>_Intro`, `_Terminal`, `_Outro`.
-- Chữ trên tường (vd. "19:47" ở 1-4): `Text - TextMeshPro` (3D) với `fnt_Silkscreen`, Sorting Layer `Default`, Order −15, đặt ở gốc scene.
+- Chữ trên tường (vd. "19:47" ở 1-4): `Text - TextMeshPro` (3D) với `fnt_Silkscreen`, Sorting Layer `Default`, Order −15 (vẽ lên Decor), đặt ở gốc scene. Khu 2 (3.5): chữ viết lên mặt khối đất nên Order −9 (trước Ground −10), nằm trong `Props` (`WallText`), do builder đặt từ `PropSpec.WallText`.
 - Nền parallax: prefab theo khu (`Prefabs/Level/Background_Undercity`, `Background_Skyline`), đặt trong scene mỗi màn; builder tự chọn theo `Zone`.
 - Màn Khu 2 dựng bằng EchoGame → Level → **Build Skyline Levels** từ `SkylineBlueprints.cs` (menu Khu 1 không đụng tới). Scene thử Khu 2: `Scenes/Sandbox/Sandbox_Skyline` (có sẵn `DesyncTest`).
+- Sơ đồ Khu 2 (3.5): mỗi chữ thường được khai báo **đúng một lần** trong `Platforms` (vẽ 3 ô liền: nền di động `MovingPlatform_<chữ>`), `Lasers` (cột dọc: `LaserBarrier_<chữ>`) hoặc `Enemies` (một ô: `Turret_`, `Drone_`, `Cop_<chữ>` dưới gốc `Enemies`, tự gán Level Manager). `Q`, `R` là bệ thứ 2, 3. `K` một chữ = terminal rộng 2 ô. Không vẽ gì bên trong cột tháp `O` / `U`. Hố chạm hàng đáy = rơi chết (`Pit_Bottom` trong `Hazards`). Khu 2 **sửa bố cục trong sơ đồ rồi dựng lại**, không sửa tay trong scene: đồ trang trí cũng nằm trong sơ đồ (`Props`), nên dựng lại không mất gì.
+- Đo lệch echo ở một màn thật: EchoGame → Level → **Add Desync Test To Open Level** (gắn tạm `DesyncTest` đã nối dây), đo xong xoá object đó rồi mới lưu scene.
 - Đối tượng cần trở lại trạng thái đầu mỗi lượt thì implement `IResettable` (`EchoGame.Gameplay.Level`); `RestoreState()` chỉ đặt lại trạng thái, không phát command và không phát event gameplay.
 - Màn mới: tạo `Level_<khu>-<số>` trong `Data/Levels` (điền `Level Id` dạng `1-02`, `Scene Name` = tên scene), thêm scene vào Scene List, rồi kéo level data vào đúng khu trong `Data/Levels/LevelCatalog` theo thứ tự chơi. Không đổi `Level Id` sau khi phát hành (save lưu theo id).
 - Level data dùng trong Sandbox đặt tên `Level_Test_<tên>` (vd. `Level_Test_Sandbox`).
@@ -230,6 +232,7 @@ Nhân vật có mỗi frame là một file (Wren, 71 × 67): Sprite Mode = Singl
 **Sprite gameplay quá to (từ 3.3b):** không thu nhỏ bằng Scale trong Unity (pixel to nhỏ lẫn lộn, lệch tông với Wren). Vẽ lại ở cỡ nhỏ hơn (vd. gộp mỗi ô 2 × 2 pixel giữ màu chiếm đa số, sửa tay chi tiết bị vỡ như chữ) và lưu thành `spr_<tên>` trong `Art/Sprites/Enemies` (vd. `spr_cruiser` từ `v-police`). Xe bay nền (2.17) chỉ trang trí nên vẫn được dùng scale.
 
 **Đồ trang trí sống (2.17):** biển neon (`NeonSign_*`) và đèn giao thông (`TrafficLight`) đặt dưới object `Props` ở gốc scene màn, Order −9 (sau vật giải đố, echo, Wren). Biển treo sát trần hoặc gắn sát mặt tường, không lơ lửng giữa trời; cách cửa, bệ, nút, cần gạt, terminal, fragment, cổng ít nhất 1 ô; biển ngang không đặt trên đường nhảy (dễ tưởng là bệ). Toạ độ là bội số 1/16; biển rộng lẻ pixel gắn mép phải vào tường ở x = W thì gốc ở `W − (w + 1)/32`, gắn mép trái thì `W + (w − 1)/32` (w tính bằng pixel). `TrafficLight` có gốc ở chân cột: Y = mặt sàn. Thông số chạy (nhấp nháy, pha đèn, xe bay) nằm trong SO ở `Data/Settings` (`AmbientTraffic_`, `NeonFlicker_`, `TrafficLight_` + tên khu).
+**Khu 2 (3.5):** builder đặt đồ trang trí từ danh sách `Props` của sơ đồ (`PropSpec.Sign("Screen", x, y)`, `TrafficLight(x, y)`, `WallText(...)`); toạ độ là tâm biển (chân cột với đèn giao thông), lấy số nguyên hoặc .5 là đúng lưới pixel (con `Visual` tự bù cạnh lẻ). Biển chỉ gắn **hẳn trên mặt khối đặc** (gạch `=`, mái `#`, tường, khối trần), không chồng lên khoảng trống Wren đi lại; đèn giao thông đứng trên sàn có ít nhất 4 ô trống phía trên. Nền `Background_Skyline` có xe bay (`Traffic`) dùng chung `AmbientTraffic_Undercity`.
 
 **Tilemap Decor:** mặt tiền, biển, ống chỉ vẽ lên tilemap `Decor` (Order −20, không collider). Ground chỉ chứa `tile_undercity_ground`; vẽ nhầm lên Ground thì chạy EchoGame → Level → Move Facade Tiles From Ground To Decor.
 
