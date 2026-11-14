@@ -1,19 +1,279 @@
+using EchoGame.Gameplay.Puzzle;
+using UnityEngine;
+
 namespace EchoGame.Editor.Level
 {
     /// <summary>
-    /// Layouts of the Chronos Tower levels (Khu 3, 06_Levels), built by EchoGame → Level → Build Tower Levels.
-    /// Task 3.6 only has Sandbox_Tower: a copy of Level_2-7 (every Khu 2 object: ferry, laser, turret, drone, cop,
-    /// plates, timed button, door, terminal, two landmark towers) in the Tower zone, so the two looks can be compared
-    /// side by side and every hazard can be checked for readability. Levels 3-1 to 3-5 join this list in task 3.7.
+    /// Layouts of the Chronos Tower levels (Khu 3, 06_Levels), built by EchoGame → Level → Build Tower Levels:
+    /// 3-1 to 3-5 (task 3.7) and Sandbox_Tower (task 3.6, a copy of Level_2-7 in the Tower look). The rows are
+    /// generated from the task 3.7 design sheet (design/maps.py + tools/gen_tower.py); edit a row here and rebuild.
+    /// Lowercase letters are moving platforms, lasers and enemies, described in each level's lists (LevelBlueprint).
     /// </summary>
     public static class TowerBlueprints
     {
         private const string LevelFolder = "Assets/_Project/Data/Levels/";
+        private const string DialogueFolder = "Assets/_Project/Data/Dialogue/";
+        private const string FragmentFolder = "Assets/_Project/Data/Fragments/";
         private const string SandboxFolder = "Assets/_Project/Scenes/Sandbox/";
         private const string StyleSourceLevel = "Level_2-7";
+        private const string Or = "Assets/_Project/Data/Settings/Logic_Or.asset";
+        private const string And = "Assets/_Project/Data/Settings/Logic_And.asset";
+        private const string Toggle = "Assets/_Project/Data/Settings/Logic_Toggle.asset";
+        // Painted room names: pale cyan, half see-through, so they read as part of the cold tower wall.
+        private static readonly Color SignText = new Color32(150, 225, 255, 150);
 
         public static readonly LevelBlueprint[] All =
         {
+            // 3-1 Tower Lobby: the turret fires down a 3-high tunnel every 1.5 s (no jumping inside, shots 12 apart).
+            // An echo running ahead takes one shot; Wren behind it reaches the drop hole (3 from the turret) before the
+            // next one. Door D below is held by plate P in the lobby. Fragment: tunnel roof, 5 up, from an echo's head.
+            new LevelBlueprint
+            {
+                SceneName = "Level_3-1",
+                Zone = LevelZone.Tower,
+                LevelDataPath = LevelFolder + "Level_3-1.asset",
+                TerminalDialoguePath = DialogueFolder + "DLG_3-01_Terminal.asset",
+                FragmentPath = FragmentFolder + "FRG_13.asset",
+                Enemies = new[] { EnemySpec.Turret('y', false, 1.5f, 1f) },
+                Links = new[] { new DoorLink('D', "P", Or) },
+                Props = new[]
+                {
+                    PropSpec.WallText("CHRONOS TOWER", 10f, 4f, 6f, 0f, SignText),
+                    PropSpec.Sign("Mini", 1f, 11f),
+                    PropSpec.Sign("Scroll", 23f, 3.5f),
+                    PropSpec.Sign("Kanji", 44f, 12f),
+                },
+                Rows = new[]
+                {
+                    "==................................==================",
+                    "==................................==================",
+                    "==................................==================",
+                    "==............................M...==================",
+                    "==................==================================",
+                    "==................==================================",
+                    "==..................................================",
+                    "==..................................================",
+                    "==.S..K...P........................y================",
+                    "===============================..===================",
+                    "===============================..===================",
+                    "=============================.............D.......==",
+                    "=============================.............D.......==",
+                    "=============================.............D....X..==",
+                    "====================================================",
+                    "====================================================",
+                },
+            },
+            // 3-2 Turret Hall: an 8-high wall (two stacked echoes) with a turret on top, then an egg turret at the end of
+            // a 3-high tunnel. The walk above the tunnel ends at an always-on laser but is closer to the egg: an echo
+            // there draws its aim while Wren runs the tunnel to the drop hole. Par 2: the top echo of the stack climbs
+            // on and becomes the decoy. Fragment: shelf 8 up at the far left (a second stack).
+            new LevelBlueprint
+            {
+                SceneName = "Level_3-2",
+                Zone = LevelZone.Tower,
+                LevelDataPath = LevelFolder + "Level_3-2.asset",
+                TerminalDialoguePath = DialogueFolder + "DLG_3-02_Terminal.asset",
+                FragmentPath = FragmentFolder + "FRG_14.asset",
+                Lasers = new[] { new LaserSpec('i', false) },
+                Enemies = new[] { EnemySpec.Turret('y', false), EnemySpec.EggTurret('g', false) },
+                Props = new[]
+                {
+                    PropSpec.Sign("Box", 2.5f, 6.5f),
+                    PropSpec.Sign("Mini", 1f, 16f),
+                    PropSpec.Sign("Kanji", 17.5f, 6.5f),
+                    PropSpec.WallText("FLOOR 12", 33f, 7f, 6f, 0f, SignText),
+                },
+                Rows = new[]
+                {
+                    "==...........................................i........======",
+                    "==...........................................i........======",
+                    "==...........................................i........======",
+                    "==...........................................i........======",
+                    "==...........................................i........======",
+                    "==.......................=====================........======",
+                    "==...................OOOO.............................======",
+                    "==...................OOOO.............................======",
+                    "==.M..............y..OOOO........................g....======",
+                    "=====.........================================..============",
+                    "=====.........================================............==",
+                    "=====.........================================............==",
+                    "=====.........================================............==",
+                    "=====.........================================.........X..==",
+                    "=====.........==============================================",
+                    "=====.........==============================================",
+                    "=====..K.S....==============================================",
+                    "############################################################",
+                    "############################################################",
+                    "############################################################",
+                },
+            },
+            // 3-3 Elevator Shaft: lift m always runs up 9. Lift n runs up 18 (6 s) only while P is held, and P sits under
+            // the cruiser's lane (bombed every 4-5 s): an echo standing on the holder's head takes the bomb (about 9 s).
+            // Landing B is 5 above lift n's top: an echo riding n is the step. Fragment: ledge 5 above lift m's top.
+            new LevelBlueprint
+            {
+                SceneName = "Level_3-3",
+                Zone = LevelZone.Tower,
+                LevelDataPath = LevelFolder + "Level_3-3.asset",
+                TerminalDialoguePath = DialogueFolder + "DLG_3-03_Terminal.asset",
+                FragmentPath = FragmentFolder + "FRG_15.asset",
+                Platforms = new[]
+                {
+                    new PlatformSpec('m', PlatformMode.LoopWhileOn, true, Vector2.zero, new Vector2(0f, 9f)),
+                    new PlatformSpec('n', PlatformMode.LoopWhileOn, false, Vector2.zero, new Vector2(0f, 18f)),
+                },
+                Enemies = new[] { EnemySpec.Cruiser('v', false, 6f, 6f, 1f, 1f) },
+                Links = new[] { new DoorLink('n', "P", Or) },
+                Props = new[]
+                {
+                    PropSpec.WallText("SHAFT B", 18f, 7f, 6f, 0f, SignText),
+                    PropSpec.Sign("Box", 28f, 6.5f),
+                    PropSpec.Sign("Scroll", 1f, 27f),
+                    PropSpec.Sign("Mini", 33f, 24f),
+                },
+                Rows = new[]
+                {
+                    "==..............................==",
+                    "==..............................==",
+                    "==..............................==",
+                    "==..............................==",
+                    "==............X.................==",
+                    "==..........=================...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==................v.........=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==..........................=...==",
+                    "==.M........................=...==",
+                    "======......................=...==",
+                    "==..........................=...==",
+                    "==..............................==",
+                    "==..............................==",
+                    "==.................P............==",
+                    "==.........==================nnn==",
+                    "==.........=======================",
+                    "==.........=======================",
+                    "==.........=======================",
+                    "==.........=======================",
+                    "==.........=======================",
+                    "==.........=======================",
+                    "==.........=======================",
+                    "==K.S......=======================",
+                    "########mmm#######################",
+                    "##################################",
+                    "##################################",
+                },
+            },
+            // 3-4 Server Room: TOGGLE. P flips door A and the inverted laser i together, so one press opens A and lights
+            // the laser, a second press shuts A and turns the laser off: an echo presses twice while Wren passes.
+            // R on the cop's street (5 below the tower roofs, no way back) flips door C, which stays open after the cop
+            // shoots that echo. Fragment: on the street, between the last two towers.
+            new LevelBlueprint
+            {
+                SceneName = "Level_3-4",
+                Zone = LevelZone.Tower,
+                LevelDataPath = LevelFolder + "Level_3-4.asset",
+                TerminalDialoguePath = DialogueFolder + "DLG_3-04_Terminal.asset",
+                FragmentPath = FragmentFolder + "FRG_16.asset",
+                Lasers = new[] { new LaserSpec('i', true) },
+                Enemies = new[] { EnemySpec.Cop('c', true, -5f, 15f) },
+                Links = new[]
+                {
+                    new DoorLink('A', "P", Toggle),
+                    new DoorLink('i', "P", Toggle),
+                    new DoorLink('C', "R", Toggle),
+                },
+                Props = new[]
+                {
+                    PropSpec.WallText("SERVER ROOM", 11f, 5f, 6f, 0f, SignText),
+                    PropSpec.Sign("Mini", 18.5f, 15.5f),
+                    PropSpec.Sign("Box", 55.5f, 15.5f),
+                    PropSpec.Sign("Kanji", 58f, 5f),
+                },
+                Rows = new[]
+                {
+                    "==.........===...===..................................===.....==",
+                    "==.........===...===..................................===.....==",
+                    "==.........===...===..................................===.....==",
+                    "==.........===...===..................................===.....==",
+                    "==.........===...===..................................===.....==",
+                    "==..........A.....i....................................C......==",
+                    "==..........A.....i....................................C......==",
+                    "==..........A.....i....................................C......==",
+                    "==..........A.....i....................................C......==",
+                    "==.S.K..P...A.....i....................................C...X..==",
+                    "========================..OOOO...OOOO...OOOO...OOOO=============",
+                    "========================..OOOO...OOOO...OOOO...OOOO=============",
+                    "========================..OOOO...OOOO...OOOO...OOOO=============",
+                    "========================..OOOO...OOOO...OOOO...OOOO=============",
+                    "========================..OOOO.c.OOOO.R.OOOO.M.OOOO=============",
+                    "################################################################",
+                    "################################################################",
+                    "################################################################",
+                },
+            },
+            // 3-5 Control Room: door A needs P and Q (Q on a ledge 6 up, from the head of the echo on P). R flips door B
+            // (TOGGLE) in front of a 4-high corridor with a drone deep inside: an echo walks in first as a decoy, and Wren
+            // must not press R again (jump over it). An egg turret guards the fragment on the shelf in the last room.
+            new LevelBlueprint
+            {
+                SceneName = "Level_3-5",
+                Zone = LevelZone.Tower,
+                LevelDataPath = LevelFolder + "Level_3-5.asset",
+                TerminalDialoguePath = DialogueFolder + "DLG_3-05_Terminal.asset",
+                FragmentPath = FragmentFolder + "FRG_17.asset",
+                Enemies = new[]
+                {
+                    EnemySpec.Drone('d', Vector2.zero, new Vector2(-3f, 0f)),
+                    EnemySpec.EggTurret('g', false),
+                },
+                Links = new[]
+                {
+                    new DoorLink('A', "PQ", And),
+                    new DoorLink('B', "R", Toggle),
+                },
+                Props = new[]
+                {
+                    PropSpec.Sign("Mini", 16.5f, 14f),
+                    PropSpec.WallText("CONTROL ROOM", 34.5f, 14f, 6f, 0f, SignText),
+                    PropSpec.Sign("Scroll", 27f, 11.5f),
+                    PropSpec.Sign("Box", 44.5f, 14f),
+                },
+                Rows = new[]
+                {
+                    "==.............===.....=======================................==",
+                    "==.............===.....=======================................==",
+                    "==.............===.....=======================................==",
+                    "==.............===.....=======================................==",
+                    "==.............===.....=======================................==",
+                    "==.............===.....=======================................==",
+                    "==.............===.....=======================................==",
+                    "==.............===.....=======================................==",
+                    "==.............===.....=======================................==",
+                    "==.............===.....=======================................==",
+                    "==..........Q..===.....=======================.......M...g....==",
+                    "==........####.===.....=======================......#######...==",
+                    "==..............A......====================B..................==",
+                    "==..............A..........................B..................==",
+                    "==..............A...................d......B..................==",
+                    "==..............A..........................B..................==",
+                    "==.S.K...P......A...R......................B................X.==",
+                    "################################################################",
+                    "################################################################",
+                    "################################################################",
+                },
+            },
             StyleTest(),
         };
 

@@ -20,7 +20,8 @@ namespace EchoGame.Editor.Level
     /// Lowercase letters are the task 3.5 objects, each described once in a list below:
     ///    a platform letter (Platforms) drawn 3 wide: a moving platform, its top on the top of the cell
     ///    a laser letter (Lasers) drawn as a vertical run: a vertical laser fence of that height
-    ///    an enemy letter (Enemies): a turret or cop standing on the bottom of the cell, or a drone at its centre
+    ///    an enemy letter (Enemies): a turret, egg turret or cop standing on the bottom of the cell, or a drone
+    ///    or Patrol Cruiser at its centre (task 3.7)
     /// </code>
     /// Doors, platforms and lasers listen to the sources named in <see cref="Links"/>.
     /// A gap that reaches the bottom row is a fall: the builder puts a kill zone under the level.
@@ -122,6 +123,10 @@ namespace EchoGame.Editor.Level
         Turret,
         Drone,
         Cop,
+        /// <summary>Task 3.7: aims at the closest target and fires a burst (3.3).</summary>
+        EggTurret,
+        /// <summary>Task 3.7: the flying police car that drops bombs on whoever is under it (3.3b).</summary>
+        Cruiser,
     }
 
     /// <summary>An enemy drawn as one <see cref="Key"/> letter (task 3.5). Unused fields are ignored.</summary>
@@ -130,12 +135,13 @@ namespace EchoGame.Editor.Level
         public char Key;
         public EnemyKind Kind;
         public bool FacesRight;
-        /// <summary>Turret: seconds between shots and the time of the first shot.</summary>
+        /// <summary>Turret and Cruiser: seconds between shots (drops) and the time of the first one.</summary>
         public float PeriodSeconds;
         public float FirstShotSeconds;
         /// <summary>Drone: patrol stops relative to where it is drawn, in tiles.</summary>
         public Vector2[] Points;
-        /// <summary>Cop: patrol ends relative to where it is drawn; both 0 = a guard that never walks.</summary>
+        /// <summary>Cop: patrol ends relative to where it is drawn; both 0 = a guard that never walks.
+        /// Cruiser: the lane's ends relative to where it is drawn.</summary>
         public float PatrolLeft;
         public float PatrolRight;
 
@@ -152,6 +158,21 @@ namespace EchoGame.Editor.Level
         public static EnemySpec Cop(char key, bool facesRight, float patrolLeft = 0f, float patrolRight = 0f)
         {
             return new EnemySpec { Key = key, Kind = EnemyKind.Cop, FacesRight = facesRight, PatrolLeft = patrolLeft, PatrolRight = patrolRight };
+        }
+
+        public static EnemySpec EggTurret(char key, bool facesRight)
+        {
+            return new EnemySpec { Key = key, Kind = EnemyKind.EggTurret, FacesRight = facesRight };
+        }
+
+        public static EnemySpec Cruiser(char key, bool facesRight, float laneLeft = 6f, float laneRight = 6f,
+            float periodSeconds = 1f, float firstShotSeconds = 1f)
+        {
+            return new EnemySpec
+            {
+                Key = key, Kind = EnemyKind.Cruiser, FacesRight = facesRight, PatrolLeft = laneLeft, PatrolRight = laneRight,
+                PeriodSeconds = periodSeconds, FirstShotSeconds = firstShotSeconds,
+            };
         }
     }
 

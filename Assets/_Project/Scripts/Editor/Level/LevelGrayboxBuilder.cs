@@ -54,6 +54,8 @@ namespace EchoGame.Editor.Level
         private const string TurretPrefabPath = "Assets/_Project/Prefabs/Enemies/Turret.prefab";
         private const string DronePrefabPath = "Assets/_Project/Prefabs/Enemies/Drone.prefab";
         private const string CopPrefabPath = "Assets/_Project/Prefabs/Enemies/Cop.prefab";
+        private const string EggTurretPrefabPath = "Assets/_Project/Prefabs/Enemies/EggTurret.prefab";
+        private const string CruiserPrefabPath = "Assets/_Project/Prefabs/Enemies/PatrolCruiser.prefab";
         // Decoration (task 3.5): NeonSign_<Name>.prefab and TrafficLight.prefab from task 2.17, wall text in Silkscreen.
         private const string SignFolder = "Assets/_Project/Prefabs/Environment/Signs/";
         private const string PropFontFolder = "Assets/_Project/Fonts/Silkscreen";
@@ -171,6 +173,7 @@ namespace EchoGame.Editor.Level
             DoorPrefabPath, PlatePrefabPath, ButtonPrefabPath, LeverPrefabPath, TerminalPrefabPath,
             FragmentPrefabPath, SpikePrefabPath, PitPrefabPath, NeonPrefabPath,
             PlatformPrefabPath, LaserPrefabPath, TurretPrefabPath, DronePrefabPath, CopPrefabPath,
+            EggTurretPrefabPath, CruiserPrefabPath,
         };
 
         private sealed class Prefabs
@@ -188,6 +191,8 @@ namespace EchoGame.Editor.Level
             public GameObject Turret;
             public GameObject Drone;
             public GameObject Cop;
+            public GameObject EggTurret;
+            public GameObject Cruiser;
         }
 
         [MenuItem("EchoGame/Level/Build Graybox Levels")]
@@ -225,6 +230,8 @@ namespace EchoGame.Editor.Level
                 Turret = AssetDatabase.LoadAssetAtPath<GameObject>(TurretPrefabPath),
                 Drone = AssetDatabase.LoadAssetAtPath<GameObject>(DronePrefabPath),
                 Cop = AssetDatabase.LoadAssetAtPath<GameObject>(CopPrefabPath),
+                EggTurret = AssetDatabase.LoadAssetAtPath<GameObject>(EggTurretPrefabPath),
+                Cruiser = AssetDatabase.LoadAssetAtPath<GameObject>(CruiserPrefabPath),
             };
             bool hasTemplate = AssetDatabase.LoadAssetAtPath<SceneAsset>(TemplateScenePath) != null;
             if (!hasTemplate || prefabs.Door == null || prefabs.Plate == null || prefabs.Button == null
@@ -518,6 +525,8 @@ namespace EchoGame.Editor.Level
             {
                 case EnemyKind.Turret: return prefabs.Turret;
                 case EnemyKind.Drone: return prefabs.Drone;
+                case EnemyKind.EggTurret: return prefabs.EggTurret;
+                case EnemyKind.Cruiser: return prefabs.Cruiser;
                 default: return prefabs.Cop;
             }
         }
@@ -1238,8 +1247,9 @@ namespace EchoGame.Editor.Level
                 return;
             }
 
-            // Turrets and cops stand with their root on the floor; a drone's root is its centre.
-            float enemyY = enemy.Kind == EnemyKind.Drone ? y + 0.5f : y;
+            // Turrets, egg turrets and cops stand with their root on the floor; a drone's and a cruiser's root
+            // is their centre (task 3.7: the cruiser's letter marks the middle of the car).
+            float enemyY = enemy.Kind == EnemyKind.Drone || enemy.Kind == EnemyKind.Cruiser ? y + 0.5f : y;
             GameObject instance = Place(EnemyPrefab(prefabs, enemy.Kind), enemies, enemy.Kind + "_" + c, x + 0.5f, enemyY);
             EnemyBrain brain = instance.GetComponent<EnemyBrain>();
             var brainSerialized = new SerializedObject(brain);
@@ -1264,6 +1274,12 @@ namespace EchoGame.Editor.Level
                 case EnemyKind.Cop:
                     brainSerialized.FindProperty("_patrolLeft").floatValue = enemy.PatrolLeft;
                     brainSerialized.FindProperty("_patrolRight").floatValue = enemy.PatrolRight;
+                    break;
+                case EnemyKind.Cruiser:
+                    brainSerialized.FindProperty("_laneLeft").floatValue = enemy.PatrolLeft;
+                    brainSerialized.FindProperty("_laneRight").floatValue = enemy.PatrolRight;
+                    brainSerialized.FindProperty("_periodSeconds").floatValue = enemy.PeriodSeconds;
+                    brainSerialized.FindProperty("_firstShotSeconds").floatValue = enemy.FirstShotSeconds;
                     break;
             }
 

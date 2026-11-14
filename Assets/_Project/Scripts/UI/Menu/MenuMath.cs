@@ -37,5 +37,25 @@ namespace EchoGame.UI.Menu
             string word = bestEchoes == 1 ? " ECHO" : " ECHOES";
             return "BEST " + bestEchoes + word + "  " + parText;
         }
+
+        /// <summary>
+        /// First row a scrolling list shows so that <paramref name="selected"/> is visible (task 3.7): moves the
+        /// window as little as possible, never past the last row. <paramref name="current"/> is the first row shown now.
+        /// </summary>
+        public static int FirstVisibleRow(int selected, int current, int visibleRows, int rowCount)
+        {
+            int lastFirst = Mathf.Max(0, rowCount - Mathf.Max(1, visibleRows));
+            int first = Mathf.Clamp(current, 0, lastFirst);
+            if (selected < first)
+            {
+                first = selected;
+            }
+            else if (selected >= first + visibleRows)
+            {
+                first = selected - visibleRows + 1;
+            }
+
+            return Mathf.Clamp(first, 0, lastFirst);
+        }
     }
 }
