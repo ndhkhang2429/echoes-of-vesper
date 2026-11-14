@@ -49,10 +49,10 @@ namespace EchoGame.Editor.Level
             colour.postExposure.Override(0.15f);
             colour.contrast.Override(12f);
             colour.colorFilter.Override(new Color32(244, 246, 255, 255));
-            colour.saturation.Override(-15f);
+            colour.saturation.Override(-20f);
 
             var toning = GetOrAdd<SplitToning>(profile);
-            toning.shadows.Override(new Color32(64, 80, 160, 255));
+            toning.shadows.Override(new Color32(56, 72, 168, 255));
             toning.highlights.Override(new Color32(192, 244, 255, 255));
             toning.balance.Override(-20f);
 

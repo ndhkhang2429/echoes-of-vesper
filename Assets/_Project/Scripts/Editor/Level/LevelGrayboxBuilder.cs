@@ -129,12 +129,12 @@ namespace EchoGame.Editor.Level
 
         // Chronos Tower (Khu 3, task 3.6): the same rooftop art under a cold, steady light, as if the frozen
         // time inside the tower drained the sunset out of it. Wren's warm Aura Light and the echoes' cyan glow
-        // are unchanged, so both read clearly against it. Values from the task 3.6 mock-up, tuned in Sandbox_Tower.
+        // are unchanged, so both read clearly against it. Values from the task 3.6 mock-up; the background was made colder after the first look in Sandbox_Tower.
         private static readonly Color TowerLightColor = new Color32(200, 210, 245, 255);
         private const float TowerLightIntensity = 0.95f;
         // The city far below goes night blue: its red walls fall into shadow and the white windows stay lit.
-        private static readonly Color TowerBackgroundLightColor = new Color32(120, 150, 220, 255);
-        private const float TowerBackgroundLightIntensity = 0.9f;
+        private static readonly Color TowerBackgroundLightColor = new Color32(104, 144, 224, 255);
+        private const float TowerBackgroundLightIntensity = 0.8f;
 
         private static ZoneArt ArtOf(LevelZone zone)
         {
