@@ -16,6 +16,8 @@ namespace EchoGame.UI.Menu
     /// completed; locked ones show "? ? ?" and cannot be started. The panel on the right shows the selected
     /// level's area, name, fewest echoes against par, and whether its Memory Fragment was found.
     /// Rows are filled once per opening, never per frame. Starting a level is left to the owner (LevelChosen).
+    /// When the list holds more rows than fit (task 3.7: 18 levels, room for 14), the rows sit in a clipped
+    /// content object that slides by whole rows so the selected row is always in view.
     /// </summary>
     public class LevelSelectMenu : MonoBehaviour
     {
@@ -34,6 +36,17 @@ namespace EchoGame.UI.Menu
         [SerializeField] private MenuRow _backRow;
         [SerializeField] private TMP_Text _countText;
 
+        [Header("Scrolling")]
+        [Tooltip("Optional. Parent of the rows inside a clipped viewport; moved up by whole rows. Empty = no scrolling.")]
+        [SerializeField] private RectTransform _listContent;
+        [Tooltip("How many rows the viewport shows at once.")]
+        [SerializeField, Min(1)] private int _visibleRows = 14;
+        [Tooltip("Height of one row in canvas units (the rows' spacing).")]
+        [SerializeField, Min(1f)] private float _rowHeight = 10f;
+        [Tooltip("Optional. Shown while rows are hidden above / below the viewport.")]
+        [SerializeField] private GameObject _moreAbove;
+        [SerializeField] private GameObject _moreBelow;
+
         [Header("Details")]
         [SerializeField] private TMP_Text _areaText;
         [SerializeField] private TMP_Text _titleText;
@@ -48,6 +61,7 @@ namespace EchoGame.UI.Menu
         private ISaveService _save;
         private IAudioService _audio;
         private int _shownCount;
+        private int _firstVisible;
 
         /// <summary>Raised when an open level is chosen. The owner loads it.</summary>
         public event Action<LevelDataSO> LevelChosen;
@@ -108,6 +122,8 @@ namespace EchoGame.UI.Menu
 
             FillRows();
             int start = LevelProgress.ContinueIndex(_catalog.LevelIds, Save);
+            _firstVisible = 0;
+            ScrollTo(start >= 0 && start < _shownCount ? start : 0);
             _screen.Show(start >= 0 && start < _shownCount ? _rows[start] : _backRow);
         }
 
@@ -220,6 +236,7 @@ namespace EchoGame.UI.Menu
                 return;
             }
 
+            ScrollTo(index);
             LevelDataSO level = _catalog.Get(index);
             string code = JournalMath.FormatLevel(level.LevelId);
             SetText(_areaText, _catalog.AreaNameOf(index).ToUpperInvariant());
@@ -239,6 +256,31 @@ namespace EchoGame.UI.Menu
             SetText(_recordText, MenuMath.FormatRecord(isClear, best, level.Par));
             SetText(_fragmentText, FragmentText(level.LevelId));
             SetText(_hintText, "ENTER  PLAY");
+        }
+
+        // Slides the list by whole rows so the row is in view (only when it is not already). Runs on selection
+        // changes, never per frame.
+        private void ScrollTo(int index)
+        {
+            if (_listContent == null)
+            {
+                return;
+            }
+
+            _firstVisible = MenuMath.FirstVisibleRow(index, _firstVisible, _visibleRows, _shownCount);
+            Vector2 position = _listContent.anchoredPosition;
+            position.y = _firstVisible * _rowHeight;
+            _listContent.anchoredPosition = position;
+            SetActive(_moreAbove, _firstVisible > 0);
+            SetActive(_moreBelow, _firstVisible + _visibleRows < _shownCount);
+        }
+
+        private static void SetActive(GameObject target, bool isActive)
+        {
+            if (target != null && target.activeSelf != isActive)
+            {
+                target.SetActive(isActive);
+            }
         }
 
         private void ShowBackDetails()

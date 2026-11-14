@@ -35,8 +35,9 @@ namespace EchoGame.Editor.UI
 
         // Below the dialogue box / journal (30), so the journal opens on top.
         private const int CanvasSortOrder = 10;
-        // 14 levels in the whole game (06_Levels).
-        private const int LevelRowCount = 14;
+        // 18 levels in the whole game (06_Levels, task 3.7). The panel shows 14 rows at a time and scrolls.
+        private const int LevelRowCount = 18;
+        private const int VisibleLevelRows = 14;
         // Image tiles 1:1 in game pixels: sprites are 16 PPU, the canvas reference is 100 PPU.
         private const float PixelsPerUnitMultiplier = 100f / 16f;
 
@@ -235,12 +236,22 @@ namespace EchoGame.Editor.UI
             CreateImage(CreateRect("ColumnRule", panel, TopLeft, TopLeft, new Vector2(columnX, listTop),
                 new Vector2(1f, LevelPanelSize.y + listTop - 18f)), RuleColor);
 
+            // The rows live in ListContent inside a clipped ListViewport; LevelSelectMenu slides the content by
+            // whole rows to keep the selected row in view (task 3.7). RectMask2D also stops clicks on hidden rows.
+            RectTransform viewport = CreateRect("ListViewport", panel, TopLeft, TopLeft, new Vector2(rowX, listTop),
+                new Vector2(rowWidth, VisibleLevelRows * LineHeight));
+            viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = CreateRect("ListContent", viewport, TopLeft, TopLeft, Vector2.zero,
+                new Vector2(rowWidth, LevelRowCount * LineHeight));
+            GameObject moreAbove = CreateMoreArrow("MoreAbove", panel, new Vector2(columnX + 2f, listTop - 1f), true);
+            GameObject moreBelow = CreateMoreArrow("MoreBelow", panel, new Vector2(columnX + 2f, listTop - VisibleLevelRows * LineHeight + 4f), false);
+
             var rows = new MenuRow[LevelRowCount];
             var statuses = new TMP_Text[LevelRowCount];
             var selectables = new Selectable[LevelRowCount + 1];
             for (int i = 0; i < LevelRowCount; i++)
             {
-                rows[i] = CreateButtonRow("Level" + (i + 1).ToString("00"), panel, new Vector2(rowX, listTop - i * LineHeight), rowWidth,
+                rows[i] = CreateButtonRow("Level" + (i + 1).ToString("00"), content, new Vector2(0f, -i * LineHeight), rowWidth,
                     font, "1-" + (i + 1) + " ? ? ?", cues, out _, 90f);
                 statuses[i] = AddText(CreateRect("Status", rows[i].transform, TopRight, TopRight, Vector2.zero, new Vector2(34f, LineHeight)),
                     font, SoftTextColor, TextAlignmentOptions.TopRight, "LOCKED");
@@ -279,6 +290,11 @@ namespace EchoGame.Editor.UI
                 statusProperty.GetArrayElementAtIndex(i).objectReferenceValue = statuses[i];
             }
 
+            menuObject.FindProperty("_listContent").objectReferenceValue = content;
+            menuObject.FindProperty("_visibleRows").intValue = VisibleLevelRows;
+            menuObject.FindProperty("_rowHeight").floatValue = LineHeight;
+            menuObject.FindProperty("_moreAbove").objectReferenceValue = moreAbove;
+            menuObject.FindProperty("_moreBelow").objectReferenceValue = moreBelow;
             menuObject.FindProperty("_backRow").objectReferenceValue = back;
             menuObject.FindProperty("_countText").objectReferenceValue = count;
             menuObject.FindProperty("_areaText").objectReferenceValue = area;
@@ -289,6 +305,22 @@ namespace EchoGame.Editor.UI
             menuObject.FindProperty("_lockedCue").objectReferenceValue = cues.Locked;
             menuObject.ApplyModifiedPropertiesWithoutUndo();
             return menu;
+        }
+
+        // A small 5 × 3 px triangle (rows of 5, 3 and 1 pixels) just right of the column rule: up when rows are hidden above,
+        // down when rows are hidden below. Hidden until the list scrolls.
+        private static GameObject CreateMoreArrow(string name, RectTransform panel, Vector2 topLeft, bool pointsUp)
+        {
+            RectTransform arrow = CreateRect(name, panel, TopLeft, TopLeft, topLeft, new Vector2(5f, 3f));
+            for (int row = 0; row < 3; row++)
+            {
+                int width = pointsUp ? 1 + 2 * row : 5 - 2 * row;
+                CreateImage(CreateRect("Row" + row, arrow, TopLeft, TopLeft, new Vector2((5 - width) * 0.5f, -row),
+                    new Vector2(width, 1f)), SoftTextColor);
+            }
+
+            arrow.gameObject.SetActive(false);
+            return arrow.gameObject;
         }
 
         private static void AddToSceneList()

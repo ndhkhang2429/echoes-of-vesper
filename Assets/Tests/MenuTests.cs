@@ -32,5 +32,25 @@ namespace EchoGame.Tests
             Assert.AreEqual("BEST 3 ECHOES  PAR 2", MenuMath.FormatRecord(true, 3, 2));
             Assert.AreEqual("BEST 0 ECHOES  PAR 0", MenuMath.FormatRecord(true, 0, 0));
         }
+
+        [Test]
+        public void FirstVisibleRow_KeepsSelectionInView()
+        {
+            // 18 rows, 14 shown.
+            Assert.AreEqual(0, MenuMath.FirstVisibleRow(0, 0, 14, 18));
+            Assert.AreEqual(0, MenuMath.FirstVisibleRow(13, 0, 14, 18));
+            Assert.AreEqual(1, MenuMath.FirstVisibleRow(14, 0, 14, 18));
+            Assert.AreEqual(4, MenuMath.FirstVisibleRow(17, 0, 14, 18));
+            // Moving back up only scrolls once the row leaves the top.
+            Assert.AreEqual(4, MenuMath.FirstVisibleRow(5, 4, 14, 18));
+            Assert.AreEqual(3, MenuMath.FirstVisibleRow(3, 4, 14, 18));
+        }
+
+        [Test]
+        public void FirstVisibleRow_NeverScrollsShortLists()
+        {
+            Assert.AreEqual(0, MenuMath.FirstVisibleRow(11, 3, 14, 12));
+            Assert.AreEqual(0, MenuMath.FirstVisibleRow(0, 0, 14, 0));
+        }
     }
 }
