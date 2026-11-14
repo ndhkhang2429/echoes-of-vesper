@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.0 — 14/11/2026 (task 3.6 xong)
+> Phiên bản: v0.2.1 — 14/11/2026 (task 3.7 xong; thêm 3.7b, 3.8b)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -123,9 +123,13 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **3.6 Phong cách Khu 3** — cùng tileset, đổi ánh sáng và màu bằng Volume.
  *Xong khi:* builder có vùng `Tower` (menu Build Tower Levels, `TowerBlueprints`), tự gán ánh sáng và `vol_Tower` (menu Build Tower Volume); `Sandbox_Tower` (bố cục 2-7) khác hẳn `Level_2-7` mà vẫn cùng thành phố; Wren, echo, đạn, laser, kẻ địch, bệ, cửa đọc rõ; Khu 1–2 không đổi; echo lệch 0 px, GC 0 B, EditMode test xanh; Docs 03, 04, 05, 06, 07, 08.
  ✅ *Kết quả:* hướng "tháp đóng băng" (xanh chàm lạnh, ít màu), bỏ hướng vàng vì giống Khu 2 và làm Wren chìm; sau ảnh chụp đầu, nền thành phố chỉnh lạnh hơn (`6890E0` 0.8, Saturation −20). Người làm báo desync / GC / test đều pass, không gửi dòng log.
-- [ ] **3.7 Thiết kế màn 3-1 đến 3-5** (3-3 Elevator Shaft là ⭐; 3-2 và 3-4 là màn thêm 31/10/2026). Trước đó đổi menu chọn màn sang 18 dòng (07 tồn đọng #11).
+- [x] **3.7 Thiết kế màn 3-1 đến 3-5** (3-3 Elevator Shaft là ⭐; 3-2 và 3-4 là màn thêm 31/10/2026). Trước đó đổi menu chọn màn sang 18 dòng (07 tồn đọng #11).
+ *Xong khi:* menu chọn màn 18 dòng có cuộn; 5 màn dựng bằng Build Tower Levels (builder thêm Egg turret `g` và Patrol Cruiser `v`), chơi nối tiếp 2-7 → 3-1 … 3-5; mỗi màn giải được với đúng par, cách lách ghi ở 06 không qua; bom 3-3 trúng tiếng vọng trên mà không trúng tiếng vọng dưới (07 #20); thoại đầu / terminal / thoại cuối và FRG_13 … FRG_17 (bản nháp, thoại không giải thích kẻ địch); trang trí sau khi chốt bố cục; echo lệch 0 px ở 3-3, 3-4, 3-5, GC 0 B, EditMode test xanh; Docs 01, 02, 03, 04, 06, 07, 08.
+ ✅ *Kết quả:* 3-2 par 3 → 2, 3-3 max 3 → 4, 3-4 max / par 4 / 3 → 3 / 2; người làm chơi cả 5 màn không cần sửa bố cục; trang trí chỉ màu lạnh. Người làm muốn game dài hơn với màn khó: thêm 3.7b và 3.8b. Desync / GC / test báo ổn, không gửi dòng log.
+- [ ] **3.7b Màn khó 3-6 và 3-7** (thêm 14/11/2026) — hai màn dài, khó, nhiều chướng ngại, đủ cả 6 loại kẻ địch (drone, cop, tháp canh, egg turret, Patrol Cruiser, laser / thang), đặt trước 3-F làm cao trào. Không thêm cơ chế mới; vẫn theo luật đặt kẻ địch của 06. Menu chọn màn thêm 2 dòng (cuộn sẵn).
 - [ ] **3.8 Màn kết 3-F và đoạn kết** — camera, text, bình minh 19:48.
-- [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 17 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm).
+- [ ] **3.8b Khu thử thách sau khi phá đảo** (thêm 14/11/2026) — khoảng 5 màn rất khó và dài, mở sau khi qua 3-F, không ảnh hưởng cốt truyện; một khu mới trong `LevelCatalog` và menu chọn màn; thiết kế sau khi có đoạn kết (3.8).
+- [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 17 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm; mảnh cho 3-6, 3-7 nếu 3.7b quyết có).
 - [ ] **3.10 Nhạc còn lại** — Khu 2, Khu 3, menu, kết.
 
 ## M4 — Hoàn thiện

@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 13/11/2026
+> Lần cập nhật gần nhất: 14/11/2026
 
 ---
 
@@ -53,13 +53,15 @@
 - Task 3.4 Tilemap Khu 2 (10/11/2026)
 - Task 3.5 Thiết kế màn 2-1 đến 2-7 (13/11/2026)
 - Task 3.6 Phong cách Khu 3 (14/11/2026)
+- Task 3.7 Thiết kế màn 3-1 đến 3-5 (14/11/2026)
 
 **Đang làm**
-M3 task 3.7 Thiết kế màn 3-1 đến 3-5.
+M3 task 3.7b Màn khó 3-6 và 3-7.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.7 Thiết kế màn 3-1 đến 3-5 (trước đó đổi menu chọn màn sang 18 dòng, tồn đọng #11).
+1. 3.7b Màn khó 3-6 và 3-7 (dài, đủ mọi loại kẻ địch, trước 3-F).
 2. 3.8 Màn kết 3-F và đoạn kết.
+3. 3.8b Khu thử thách sau khi phá đảo.
 
 ## 3. Các mốc
 
@@ -295,11 +297,24 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 13/11/2026 | Người làm tự thêm sau chơi thử: tháp canh thứ 2 trên mái tháp 2-2 (fragment dời lên (15.5, 15.5)), drone thứ 2 trên mái 2-4, drone trên hố nền di động 2-7; đưa vào sơ đồ với thông số mặc định của prefab | Người làm muốn thêm thử thách; giữ trong sơ đồ để dựng lại không mất |
 | 14/11/2026 | **Phong cách Khu 3 "tháp đóng băng"**: cùng asset Khu 2, ánh sáng lạnh (`Global Light 2D` `C8D2F5` 0.95, `Background Light 2D` `6890E0` 0.8) + `vol_Tower` (Bloom tint cyan, Saturation −20, Split Toning chàm / cyan, Vignette chàm) | Claude chọn (người làm cho phép): tương phản với hoàng hôn đỏ Khu 2, Wren áo vàng và echo cyan nổi rõ, để dành màu ấm cho bình minh 3-F. Hướng vàng bị loại: giống Khu 2, áo Wren chìm |
 | 14/11/2026 | Không dùng Chromatic Aberration thường trực ở Khu 3 | Giữ nó làm tín hiệu hết lượt (`vol_RunEnd`) |
+| 14/11/2026 | Menu chọn màn **18 dòng, hiện 14, cuộn từng dòng** (`ListViewport` có `RectMask2D`, `MenuMath.FirstVisibleRow`, mũi tên ▲ ▼ 5 × 3 px) thay vì thu nhỏ chữ hay chia trang | Claude quyết: khung 216 px không chứa 18 dòng chữ 10 px cùng tiêu đề; cuộn giữ cỡ chữ pixel, thêm màn sau (3-6, 3-7, khu thử thách) không phải sửa bố cục |
+| 14/11/2026 | Đổi so với 06: **3-2 par 3 → 2** (tiếng vọng trên cùng của chồng vừa làm bậc vừa làm mồi), **3-3 max 3 → 4** (tiếng vọng thứ 4 lấy fragment), **3-4 max / par 4 / 3 → 3 / 2** | Claude đề xuất ở bước 1, người làm đồng ý (không góp ý khi qua bước 1) |
+| 14/11/2026 | Câu đố Khu 3 đặt Egg turret và Patrol Cruiser vào chỗ người chơi **đứng yên hoặc không né được** (người giữ bệ, người trên thang, hầm thấp 3 ô); không đổi hành vi kẻ địch nào | Hai loại này dễ né khi đang chạy; đặt như vậy thì phải dùng tiếng vọng, không lách bằng tay được |
+| 14/11/2026 | Builder thêm `EnemySpec.EggTurret` (`g`) và `EnemySpec.Cruiser` (`v`, làn lưu trong `PatrolLeft` / `PatrolRight`); màn Khu 3 sinh từ bản thiết kế `maps.py` bằng `gen_tower.py` | Giống cách làm Khu 2: sửa bố cục ở một chỗ, dựng lại không mất gì |
+| 14/11/2026 | Tên Memory Fragment 14 "The Report", 16 "The Key"; bản nháp FRG_13 … FRG_17 | Hai mảnh của màn thêm chưa có tên; lời sửa ở 3.9 |
+| 14/11/2026 | Trang trí Khu 3 chỉ dùng **biển màu lạnh** (Kanji, Box, Scroll, Mini) và chữ tên phòng sơn mờ (`CHRONOS TOWER`, `FLOOR 12`, `SHAFT B`, `SERVER ROOM`, `CONTROL ROOM`); không đèn giao thông | Giữ hướng "tháp đóng băng", màu ấm để dành cho bình minh 3-F; các màn ở trong nhà |
+| 14/11/2026 | **Thêm màn khó: 3-6, 3-7 trước 3-F (task 3.7b) và khu thử thách khoảng 5 màn mở sau khi qua 3-F (task 3.8b)**; tổng 20 màn chính. Màn dài (lượt khoảng 120 s), nhiều chướng ngại, đủ cả 6 loại kẻ địch | Người làm thấy game hơi ít màn và muốn có màn dài, khó "để tạo độ ức chế"; chọn làm cả hai (cao trào trước kết + nội dung sau khi phá đảo) |
 | 14/11/2026 | Ánh sáng và Volume Khu 3 do builder gán theo vùng `Tower` (override trong scene, prefab LevelRig không đổi); một profile cho cả 5 màn | Dựng lại không mất, Khu 1–2 không bị ảnh hưởng; chưa cần đổi màu theo từng màn |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 14/11/2026
+- Làm được: task 3.7 Thiết kế màn 3-1 đến 3-5. Menu chọn màn 18 dòng có cuộn (+2 EditMode test); thiết kế giấy 5 màn (ảnh sơ đồ, lời giải, cách lách, mô phỏng nhịp xe); builder thêm Egg turret và Patrol Cruiser; `TowerBlueprints` 5 màn; dữ liệu `Level_3-1` … `Level_3-5`, 15 file thoại `DLG_3-0N_*`, `FRG_13` … `FRG_17` (bản nháp), `LevelCatalog` khu "Chronos Tower", `FragmentCatalog` 17 mảnh; trang trí 5 màn từ sơ đồ. Người làm chơi cả 5 màn: giải được, cách lách không qua, bom 3-3 trúng tiếng vọng trên mà không trúng tiếng vọng dưới (#20 đóng); desync 3-3 / 3-4 / 3-5, GC, test: báo ổn, không gửi dòng log. Xong task 3.7.
+- Vấn đề gặp phải: không có lỗi build; vài chỗ sửa trên giấy trước khi dựng (ô S 3-2 bị kệ ghi đè, hố 3-2 chạm đáy, P 3-3 dời sang chỗ lệch xe 1 ô vì giữa làn chỉ 9 s một quả bom).
+- Quyết định mới: xem mục 5 (menu cuộn, đổi par / max, cách đặt egg turret / xe, tên mảnh 14 / 16, trang trí lạnh, thêm màn khó 3.7b + khu thử thách 3.8b).
+- Buổi sau: M3 task 3.7b Màn khó 3-6 và 3-7.
+
 ### 14/11/2026
 - Làm được: task 3.6 Phong cách Khu 3. Vùng `LevelZone.Tower` trong builder (đèn + profile Volume gán trong scene), menu Build Tower Volume (`vol_Tower`), menu Build Tower Levels (`TowerBlueprints`), scene thử `Sandbox_Tower` (bố cục 2-7). Ảnh mô phỏng 2 hướng màu, chọn "tháp đóng băng"; sau ảnh chụp đầu làm nền lạnh hơn. Người làm chạy thử: đọc rõ, desync / GC / EditMode test pass (không gửi dòng log). Khu 1–2 không đổi.
 - Vấn đề gặp phải: thành phố nền còn hồng đỏ ở lần đầu (hạ `Background Light 2D` `7896DC` 0.9 → `6890E0` 0.8, Saturation −15 → −20).
@@ -568,7 +583,7 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 8 | Bệ `EchoPlatform` đi theo vị trí dự đoán của echo; tick echo va vào tường / đáp đất, bệ lệch 1 tick rồi bắt kịp (Wren đang đứng trên có thể rung nhẹ). Chưa thử Wren bị kẹp giữa echo đang nhảy lên và trần. Xem lại khi có level thật | Thấp | Mở |
 | 9 | Màn 1-2 chỉ rộng 1 màn hình, camera đứng yên nên parallax mới thử bằng cách kéo camera tay. Kiểm tra lại khi Cinemachine theo Wren (task 2.3) | Thấp | Mở | Đã sửa 27/10/2026 (task 2.3: Level_1-2 rộng 33 ô, camera theo Wren, parallax trôi đúng)
 | 10 | Bảng kết quả màn 1-1 (0 echo) vẫn hiện `ECHOES USED 0 / PAR 0 ON PAR` và `BEST 0`; có thể ẩn hai dòng này khi màn không có echo | Thấp | Đã sửa 03/11/2026 (task 2.16: `ResultsView.ShowEchoLines`) |
-| 11 | Menu chọn màn dựng sẵn 14 dòng (`MainMenuSceneBuilder.LevelRowCount`); game giờ có 18 màn. Đổi thành 18 và dựng lại MainMenu khi catalog vượt 14 màn (M3) | Trung bình | Mở |
+| 11 | Menu chọn màn dựng sẵn 14 dòng (`MainMenuSceneBuilder.LevelRowCount`); game giờ có 18 màn. Đổi thành 18 và dựng lại MainMenu khi catalog vượt 14 màn (M3) | Trung bình | Đã sửa 14/11/2026 (task 3.7: 18 dòng, hiện 14, cuộn) |
 | 12 | Luật đầu echo chỉ rắn khi đứng đất (2.16) mới được chơi lại bằng tay; chưa chạy `DesyncTestRunner` đo 0 px và Profiler GC với luật mới | Thấp | Mở |
 | 13 | Chó robot, cua máy, robot bay trắng (video demo Ansimuz) không có trong Warped City 1 và 2. Nếu muốn dùng: mua gói đầy đủ, kiểm tra giấy phép, thêm vào 05 | Thấp | Mở |
 | 14 | Sprite "tiếng vọng lạ" chạy ở nền màn 1-3 (đề xuất ở 06, cần vẽ sprite riêng); không làm trong 2.17 | Thấp | Mở |
@@ -576,7 +591,7 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 16 | Kẻ địch đi / lao qua laser không bị phá (GDD 7 có nhắc "đi vào laser"). Thêm khi một màn cần: kẻ địch kiểm tra overlap với laser đang bật | Thấp | Mở |
 | 17 | Độ khó drone / cop (tầm nhìn, thời gian báo trước, tốc độ đạn) mới thử trong Sandbox chật; người làm thấy cop khá dễ né. Chỉnh `Enemy_Drone` / `Enemy_Cop` khi dựng 2-4, 2-5 (3.5) | Thấp | Đã xử lý 13/11/2026 (3.5: giữ số mặc định; độ khó chỉnh bằng cách đặt: cop tuần tra có chỗ trú, thêm drone) |
 | 18 | Cop không có trọng lực và không tự dừng ở mép sàn; đi ra khỏi sàn thì lơ lửng. Chặn bằng luật đặt ở 04 / 06 | Thấp | Mở |
-| 19 | Độ khó tháp canh / egg turret (nhịp 2 s, báo trước 0.4 / 0.6 s, tốc độ đạn 8 / 7) mới thử trong Sandbox; chỉnh `Enemy_Turret` / `Enemy_EggTurret` khi dựng 2-2, 3-1, 3-2 (3.5, 3.7) | Thấp | Mở (tháp canh: chơi thử 2-2, 2-3, 2-7 ổn với số mặc định; egg turret chờ 3.7) |
-| 20 | Patrol Cruiser: chưa thử echo đứng cao hơn Wren trong cùng cột hứng bom (Sandbox chỉ có sàn phẳng; code chắn giống tháp canh, đã thử ở 3.3). Thử và chỉnh độ khó (`Enemy_Cruiser`: bay 3 ô/s, nhịp 1 s, báo trước 0.4 s, bom 8 ô/s) khi dựng 3-3 (3.7) | Thấp | Mở |
+| 19 | Độ khó tháp canh / egg turret (nhịp 2 s, báo trước 0.4 / 0.6 s, tốc độ đạn 8 / 7) mới thử trong Sandbox; chỉnh `Enemy_Turret` / `Enemy_EggTurret` khi dựng 2-2, 3-1, 3-2 (3.5, 3.7) | Thấp | Đã xử lý 14/11/2026 (3.7: chơi thử 3-1, 3-2, 3-5 ổn với số mặc định; độ khó chỉnh bằng cách đặt) |
+| 20 | Patrol Cruiser: chưa thử echo đứng cao hơn Wren trong cùng cột hứng bom (Sandbox chỉ có sàn phẳng; code chắn giống tháp canh, đã thử ở 3.3). Thử và chỉnh độ khó (`Enemy_Cruiser`: bay 3 ô/s, nhịp 1 s, báo trước 0.4 s, bom 8 ô/s) khi dựng 3-3 (3.7) | Thấp | Đã thử 14/11/2026 (3-3: bom trúng tiếng vọng trên, tiếng vọng dưới sống; giữ số mặc định) |
 | 21 | Tháp tròn Khu 2: Wren chưa xuống xuyên qua mái một chiều được (không có phím xuống); trang trí riêng từng màn Khu 2 (biển neon WC2, đèn giao thông, xe bay nền Khu 2) làm ở 3.5 khi chốt bố cục | Thấp | Mở (trang trí xong 13/11/2026 ở 3.5; còn thiếu phím xuống qua mái, chưa màn nào cần) |
 
