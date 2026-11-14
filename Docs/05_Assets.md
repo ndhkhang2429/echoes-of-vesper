@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.7 — 10/11/2026 (3.3b: sprite Patrol Cruiser vẽ lại, bom tự vẽ)
+> Phiên bản: v0.8 — 14/11/2026 (3.6: Khu 3 dùng lại asset Khu 2, chỉ đổi ánh sáng và `vol_Tower`)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -143,7 +143,7 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Tương tác | Idle + tia sáng / particle nhỏ |
 | Tiếp đất | Squash nhẹ bằng code + bụi particle |
 | Ánh sáng | ✅ URP 2D Light (task 2.5): Global Light ×2, Spot Light 2D cho Wren / echo / cổng / neon (prefab `NeonLight`); Freeform để sau cho laser. 2.17: mỗi biển neon và đèn giao thông có đèn `Glow` (copy `NeonLight`) bật / tắt theo nhấp nháy hoặc pha đèn |
-| Hậu kỳ | ✅ Volume: Bloom + Vignette (`vol_Undercity`), Chromatic Aberration khi hết lượt (`vol_RunEnd`) |
+| Hậu kỳ | ✅ Volume: Bloom + Vignette (`vol_Undercity`, Khu 1–2), Bloom + Color Adjustments + Split Toning + Vignette (`vol_Tower`, Khu 3, task 3.6), Chromatic Aberration khi hết lượt (`vol_RunEnd`) |
 | Chuyển cảnh | Fullscreen shader hoặc UI fade |
 
 ## 6. Âm thanh

@@ -52,13 +52,14 @@
 - Task 3.3b Patrol Cruiser (10/11/2026)
 - Task 3.4 Tilemap Khu 2 (10/11/2026)
 - Task 3.5 Thiết kế màn 2-1 đến 2-7 (13/11/2026)
+- Task 3.6 Phong cách Khu 3 (14/11/2026)
 
 **Đang làm**
-M3 task 3.6 Phong cách Khu 3.
+M3 task 3.7 Thiết kế màn 3-1 đến 3-5.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.6 Phong cách Khu 3.
-2. 3.7 Thiết kế màn 3-1 đến 3-5 (trước đó đổi menu chọn màn sang 18 dòng, tồn đọng #11).
+1. 3.7 Thiết kế màn 3-1 đến 3-5 (trước đó đổi menu chọn màn sang 18 dòng, tồn đọng #11).
+2. 3.8 Màn kết 3-F và đoạn kết.
 
 ## 3. Các mốc
 
@@ -292,10 +293,19 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 13/11/2026 | Graffiti 2-1 viết `DON'T LET HER READ / THE LETTER - W.` (2 dòng, xanh lơ như echo, dấu `-` thay `—`) | Font Silkscreen có thể thiếu `—`; màu echo gợi ý là chữ của chính Wren. Lời cuối sửa ở 3.9 |
 | 13/11/2026 | Xe bay Khu 2 dùng chung `AmbientTraffic_Undercity` (con `Traffic` của `Background_Skyline`) | Giữ đúng số người làm đã chỉnh ở 2.17; tách config khi Khu 2 cần xe khác |
 | 13/11/2026 | Người làm tự thêm sau chơi thử: tháp canh thứ 2 trên mái tháp 2-2 (fragment dời lên (15.5, 15.5)), drone thứ 2 trên mái 2-4, drone trên hố nền di động 2-7; đưa vào sơ đồ với thông số mặc định của prefab | Người làm muốn thêm thử thách; giữ trong sơ đồ để dựng lại không mất |
+| 14/11/2026 | **Phong cách Khu 3 "tháp đóng băng"**: cùng asset Khu 2, ánh sáng lạnh (`Global Light 2D` `C8D2F5` 0.95, `Background Light 2D` `6890E0` 0.8) + `vol_Tower` (Bloom tint cyan, Saturation −20, Split Toning chàm / cyan, Vignette chàm) | Claude chọn (người làm cho phép): tương phản với hoàng hôn đỏ Khu 2, Wren áo vàng và echo cyan nổi rõ, để dành màu ấm cho bình minh 3-F. Hướng vàng bị loại: giống Khu 2, áo Wren chìm |
+| 14/11/2026 | Không dùng Chromatic Aberration thường trực ở Khu 3 | Giữ nó làm tín hiệu hết lượt (`vol_RunEnd`) |
+| 14/11/2026 | Ánh sáng và Volume Khu 3 do builder gán theo vùng `Tower` (override trong scene, prefab LevelRig không đổi); một profile cho cả 5 màn | Dựng lại không mất, Khu 1–2 không bị ảnh hưởng; chưa cần đổi màu theo từng màn |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 14/11/2026
+- Làm được: task 3.6 Phong cách Khu 3. Vùng `LevelZone.Tower` trong builder (đèn + profile Volume gán trong scene), menu Build Tower Volume (`vol_Tower`), menu Build Tower Levels (`TowerBlueprints`), scene thử `Sandbox_Tower` (bố cục 2-7). Ảnh mô phỏng 2 hướng màu, chọn "tháp đóng băng"; sau ảnh chụp đầu làm nền lạnh hơn. Người làm chạy thử: đọc rõ, desync / GC / EditMode test pass (không gửi dòng log). Khu 1–2 không đổi.
+- Vấn đề gặp phải: thành phố nền còn hồng đỏ ở lần đầu (hạ `Background Light 2D` `7896DC` 0.9 → `6890E0` 0.8, Saturation −15 → −20).
+- Quyết định mới: xem mục 5 (hướng tháp đóng băng, không Chromatic Aberration thường trực, builder gán ánh sáng / Volume theo vùng).
+- Buổi sau: M3 task 3.7 Thiết kế màn 3-1 đến 3-5.
+
 ### 13/11/2026
 - Làm được: task 3.5 Thiết kế màn 2-1 đến 2-7. Thiết kế giấy 7 màn (ảnh sơ đồ, lời giải, cách lách); builder mở rộng (`PlatformSpec`, `LaserSpec`, `EnemySpec`, `PropSpec`, bệ `Q` / `R`, `Pit_Bottom`, menu Add Desync Test To Open Level); `SkylineBlueprints` 7 màn; dữ liệu `Level_2-1` … `Level_2-7`, 21 file thoại `DLG_2-0N_*`, `FRG_06` … `FRG_12` (bản nháp), `LevelCatalog` khu "The Skyline", `FragmentCatalog` 12 mảnh; trang trí 7 màn từ sơ đồ (biển neon WC2, đèn giao thông, graffiti 2-1) và xe bay ở `Background_Skyline`. Người làm chơi thử cả 7 màn, sửa theo góp ý, tự thêm 3 kẻ địch (đã đưa vào sơ đồ); đo desync ở 2-4, 2-6, 2-7 và GC: người làm báo xong, không gửi dòng log. Xong task 3.5.
 - Vấn đề gặp phải: tháp tròn vẽ chồng lên bệ / terminal báo lỗi "tower ... wide" (dời tháp sang cạnh bệ; luật: không vẽ gì trong cột tháp); `KK` đặt 2 terminal chồng nhau (`K` là một chữ); kẻ địch đứng sát cửa, thoại giải thích kẻ địch (sửa, xem mục 5).

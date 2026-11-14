@@ -1,6 +1,6 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.3.3 — 13/11/2026 (Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 18 màn; phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5)
+> Phiên bản: v0.3.4 — 14/11/2026 (Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 18 màn; phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6)
 > Tên màn hiển thị trong game bằng tiếng Anh.
 > Bố cục chi tiết màn Khu 3 **[CẦN BỔ SUNG]** khi thiết kế trên graybox (task 3.7).
 
@@ -54,6 +54,8 @@ Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ kh�
 | 2-7 | Skyline | Tổng hợp Khu 2 | 3 | 3 | Nền di động + laser + cop, mỗi thứ cần một tiếng vọng | Kết hồi: hàng trăm tiếng vọng hướng về tháp |
 
 ### Khu 3 — Chronos Tower (tái dùng tileset, đổi ánh sáng) — 5 màn + màn kết
+
+**Phong cách (3.6):** "tháp đóng băng": cùng ký tự sơ đồ, tile, tháp tròn và nền với Khu 2 (`#`, `=`, `O`, `U`), nhưng ánh sáng lạnh xanh chàm, ít màu, thành phố bên dưới chìm vào màu đêm (`vol_Tower`, chi tiết ở 03_Architecture). Màu ấm để dành cho bình minh 19:48 ở 3-F (3.8). Sơ đồ nằm trong `TowerBlueprints.cs` (`Zone = Tower`), dựng bằng Build Tower Levels; thử bố cục và độ đọc rõ trong `Sandbox_Tower`.
 
 | Màn | Tên (in-game) | Cơ chế mới | Max echo | Par | Ý tưởng câu đố | Cốt truyện |
 |---|---|---|---|---|---|---|
@@ -289,7 +291,7 @@ Người làm chơi cả 7 màn trong Editor ngày 13/11/2026: giải được, 
 ## 5. Quy trình làm một màn
 
 1. Phác sơ đồ trên giấy (hoặc sơ đồ chữ), ghi lời giải và các cách lách; tính độ cao / khoảng cách bằng số liệu ở mục 1.
-2. Graybox: thêm `LevelDataSO`, `DLG_` và sơ đồ vào `<Khu>Blueprints.cs`, chạy EchoGame → Level → Build Graybox Levels (Khu 1) hoặc Build Skyline Levels (Khu 2, đồ trang trí cũng ghi trong sơ đồ `Props`) (scene + Scene List); thêm level data vào `LevelCatalog`.
+2. Graybox: thêm `LevelDataSO`, `DLG_` và sơ đồ vào `<Khu>Blueprints.cs`, chạy EchoGame → Level → Build Graybox Levels (Khu 1) hoặc Build Skyline Levels (Khu 2, đồ trang trí cũng ghi trong sơ đồ `Props`) hoặc Build Tower Levels (Khu 3, `TowerBlueprints`) (scene + Scene List); thêm level data vào `LevelCatalog`.
 3. Tự chơi và nhờ ít nhất một người khác chơi thử, không gợi ý.
 4. Điều chỉnh sơ đồ, dựng lại; khi đã chốt mới trang trí bằng Decor, đèn, chữ trên tường, âm thanh (sau đó không chạy lại builder).
 5. Cập nhật trạng thái trong file này và trong 07_Progress.
