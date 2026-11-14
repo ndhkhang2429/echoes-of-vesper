@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.3 — 10/11/2026 (task 3.3b: hành vi Patrol Cruiser đã chốt)
+> Phiên bản: v0.3.4 — 14/11/2026 (task 3.7: 20 màn chính + khu thử thách sau khi phá đảo)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -15,7 +15,7 @@
 | Góc nhìn | Side-view, pixel art 16x16 |
 | Nền tảng | PC (Windows), bàn phím + tay cầm |
 | Engine | Unity 6.3 LTS, URP 2D |
-| Thời lượng | 2–2.5 giờ, 18 màn (chốt 31/10/2026, trước là 13–14) |
+| Thời lượng | 2.5–3 giờ, 20 màn chính (chốt 14/11/2026: thêm 3-6, 3-7 khó trước màn kết; trước là 18, và 13–14 trước 31/10/2026) + khu thử thách khoảng 5 màn mở sau khi phá đảo |
 | Người làm | 1 người (lập trình + thiết kế), asset có sẵn |
 
 **Tagline:** *Every time you fall, you leave a version of yourself behind. You'll need all of them to reach the top.*
@@ -146,9 +146,10 @@ Kẻ địch bị phá dùng hiệu ứng `enemy-explosion` / `Explosion` (3.2: 
 |---|---|---|---|
 | Khu 1 — The Undercity | 5 | Warped City | Làm quen tiếng vọng, bệ áp lực, cửa, cần gạt, nút hẹn giờ, chồng tiếng vọng |
 | Khu 2 — The Skyline | 7 | Warped City 2 | Nền di động, laser, kẻ địch, tiếng vọng làm mồi nhử |
-| Khu 3 — Chronos Tower | 5 + màn kết | Tái sử dụng cả hai, đổi ánh sáng và màu | Kết hợp mọi cơ chế, cao trào cốt truyện |
+| Khu 3 — Chronos Tower | 7 + màn kết | Tái sử dụng cả hai, đổi ánh sáng và màu | Kết hợp mọi cơ chế, cao trào cốt truyện; 3-6, 3-7 dài và khó, đủ mọi loại kẻ địch |
+| Khu thử thách (sau khi phá đảo) | khoảng 5 | Như Khu 3 | Màn dài, rất khó, nhiều chướng ngại và kẻ địch; không ảnh hưởng cốt truyện |
 
-Tổng 18 màn (chốt 31/10/2026). Mỗi cơ chế mới đi theo nhịp: màn giới thiệu → màn kiểm tra → màn ghép; độ khó tăng theo số tiếng vọng phải dùng cùng lúc (Khu 1 par 0–2, Khu 2 par 1–3, Khu 3 par 2–4).
+Tổng 20 màn chính (chốt 14/11/2026; 18 từ 31/10/2026) + khu thử thách mở sau khi qua 3-F. Người làm muốn có màn dài, khó, "gây ức chế" và game dài hơn: 3-6, 3-7 là cao trào trước màn kết, khu thử thách dành cho ai muốn chơi tiếp. Mỗi cơ chế mới đi theo nhịp: màn giới thiệu → màn kiểm tra → màn ghép; độ khó tăng theo số tiếng vọng phải dùng cùng lúc (Khu 1 par 0–2, Khu 2 par 1–3, Khu 3 par 2–4).
 
 Chi tiết từng màn ở 06_Levels.md.
 
