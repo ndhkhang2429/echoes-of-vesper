@@ -13,6 +13,7 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
@@ -26,6 +27,7 @@ namespace EchoGame.Editor.Level
     /// a terminal and a Memory Fragment; since task 3.5 also moving platforms, laser fences, enemies (Enemies root,
     /// wired to the LevelManager) and a kill zone under any gap that reaches the bottom row. The blueprint's zone picks the ground tile and the background prefab
     /// (a Skyline level swaps the Undercity background for Background_Skyline and drops the Undercity props).
+    /// A Tower level (Khu 3, task 3.6) is built like a Skyline level, then gets the Tower lights and volume.
     /// Catalog levels are added to the Scene List in LevelCatalog order. Running it again rebuilds them from
     /// scratch, so decorate a level only once its layout is final.
     /// </summary>
@@ -110,12 +112,29 @@ namespace EchoGame.Editor.Level
             public bool SetGlobalLight;
             public Color LightColor;
             public float LightIntensity;
+            /// <summary>True: the LevelRig's Background Light 2D gets <see cref="BackgroundLightColor"/> and its intensity (task 3.6).</summary>
+            public bool SetBackgroundLight;
+            public Color BackgroundLightColor;
+            public float BackgroundLightIntensity;
+            /// <summary>Profile for the LevelRig's Global Volume, or null to keep the prefab's vol_Undercity (task 3.6).</summary>
+            public string VolumeProfile;
         }
 
         // Skyline is lit by a warm dusk sky: brighter and pinker than the Undercity's blue 8C88B8 at 0.7.
         private static readonly Color SkylineLightColor = new Color32(235, 215, 235, 255);
         private const float SkylineLightIntensity = 0.85f;
         private const string GlobalLightName = "Global Light 2D";
+        private const string BackgroundLightName = "Background Light 2D";
+        private const string GlobalVolumeName = "Global Volume";
+
+        // Chronos Tower (Khu 3, task 3.6): the same rooftop art under a cold, steady light, as if the frozen
+        // time inside the tower drained the sunset out of it. Wren's warm Aura Light and the echoes' cyan glow
+        // are unchanged, so both read clearly against it. Values from the task 3.6 mock-up, tuned in Sandbox_Tower.
+        private static readonly Color TowerLightColor = new Color32(200, 210, 245, 255);
+        private const float TowerLightIntensity = 0.95f;
+        // The city far below goes night blue: its red walls fall into shadow and the white windows stay lit.
+        private static readonly Color TowerBackgroundLightColor = new Color32(120, 150, 220, 255);
+        private const float TowerBackgroundLightIntensity = 0.9f;
 
         private static ZoneArt ArtOf(LevelZone zone)
         {
@@ -129,6 +148,17 @@ namespace EchoGame.Editor.Level
                         Background = SkylineBackgroundPrefabPath,
                         BackgroundFromCamera = Vector2.zero, KeepProps = false,
                         SetGlobalLight = true, LightColor = SkylineLightColor, LightIntensity = SkylineLightIntensity,
+                    };
+                case LevelZone.Tower:
+                    return new ZoneArt
+                    {
+                        GroundTile = SkylineGroundTilePath, TowerTile = SkylineTowerTilePath, AutoPillars = true, Landmarks = true,
+                        Background = SkylineBackgroundPrefabPath,
+                        BackgroundFromCamera = Vector2.zero, KeepProps = false,
+                        SetGlobalLight = true, LightColor = TowerLightColor, LightIntensity = TowerLightIntensity,
+                        SetBackgroundLight = true, BackgroundLightColor = TowerBackgroundLightColor,
+                        BackgroundLightIntensity = TowerBackgroundLightIntensity,
+                        VolumeProfile = TowerVolumeBuilder.ProfilePath,
                     };
                 default:
                     return new ZoneArt { GroundTile = GroundTilePath, Background = BackgroundPrefabPath, BackgroundFromCamera = BackgroundFromCamera, KeepProps = true };
@@ -170,6 +200,12 @@ namespace EchoGame.Editor.Level
         private static void BuildSkyline()
         {
             BuildSet(SkylineBlueprints.All);
+        }
+
+        [MenuItem("EchoGame/Level/Build Tower Levels")]
+        private static void BuildTower()
+        {
+            BuildSet(TowerBlueprints.All);
         }
 
         private static void BuildSet(LevelBlueprint[] blueprints)
@@ -292,7 +328,7 @@ namespace EchoGame.Editor.Level
             }
 
             ZoneArt art = ArtOf(blueprint.Zone);
-            string hint = blueprint.Zone == LevelZone.Skyline ? " (run EchoGame → Art → Build Skyline Tiles first)" : string.Empty;
+            string hint = blueprint.Zone != LevelZone.Undercity ? " (run EchoGame → Art → Build Skyline Tiles first)" : string.Empty;
             if (AssetDatabase.LoadAssetAtPath<TileBase>(art.GroundTile) == null)
             {
                 problems.Add(name + ": missing ground tile " + art.GroundTile + hint);
@@ -306,11 +342,16 @@ namespace EchoGame.Editor.Level
 
             if (usesTower && art.TowerTile == null)
             {
-                problems.Add(name + ": '=' (tower ground) only exists in the Skyline zone.");
+                problems.Add(name + ": '=' (tower ground) only exists in the Skyline and Tower zones.");
             }
             else if (usesTower && AssetDatabase.LoadAssetAtPath<TileBase>(art.TowerTile) == null)
             {
                 problems.Add(name + ": missing tower tile " + art.TowerTile + hint);
+            }
+
+            if (art.VolumeProfile != null && AssetDatabase.LoadAssetAtPath<VolumeProfile>(art.VolumeProfile) == null)
+            {
+                problems.Add(name + ": missing " + art.VolumeProfile + " (run EchoGame → Art → Build Tower Volume first)");
             }
 
             var towerProblems = new List<string>();
@@ -322,7 +363,7 @@ namespace EchoGame.Editor.Level
 
             if (landmarks.Count > 0 && !art.Landmarks)
             {
-                problems.Add(name + ": 'O' and 'U' (landmark towers) only exist in the Skyline zone.");
+                problems.Add(name + ": 'O' and 'U' (landmark towers) only exist in the Skyline and Tower zones.");
             }
         }
 
@@ -571,7 +612,17 @@ namespace EchoGame.Editor.Level
             Transform rig = levelManager.transform.root;
             if (art.SetGlobalLight)
             {
-                SetGlobalLight(rig, art.LightColor, art.LightIntensity);
+                SetRigLight(rig, GlobalLightName, art.LightColor, art.LightIntensity);
+            }
+
+            if (art.SetBackgroundLight)
+            {
+                SetRigLight(rig, BackgroundLightName, art.BackgroundLightColor, art.BackgroundLightIntensity);
+            }
+
+            if (art.VolumeProfile != null)
+            {
+                SetVolumeProfile(rig, AssetDatabase.LoadAssetAtPath<VolumeProfile>(art.VolumeProfile));
             }
             int width = blueprint.Rows[0].Length;
             int height = blueprint.Rows.Length;
@@ -960,12 +1011,12 @@ namespace EchoGame.Editor.Level
             return top - height;
         }
 
-        // Light2D lives in URP, which this assembly does not reference: find it and set it by property name.
-        private static void SetGlobalLight(Transform rig, Color color, float intensity)
+        // Light2D is set by property name (written before this assembly referenced URP in task 3.6).
+        private static void SetRigLight(Transform rig, string lightName, Color color, float intensity)
         {
             foreach (Behaviour behaviour in rig.GetComponentsInChildren<Behaviour>(true))
             {
-                if (behaviour == null || behaviour.GetType().Name != "Light2D" || behaviour.gameObject.name != GlobalLightName)
+                if (behaviour == null || behaviour.GetType().Name != "Light2D" || behaviour.gameObject.name != lightName)
                 {
                     continue;
                 }
@@ -978,7 +1029,25 @@ namespace EchoGame.Editor.Level
                 return;
             }
 
-            Debug.LogWarning($"[Level] No '{GlobalLightName}' found in the LevelRig; the light was not changed.");
+            Debug.LogWarning($"[Level] No '{lightName}' found in the LevelRig; the light was not changed.");
+        }
+
+        /// <summary>Points the LevelRig's Global Volume at the zone's profile (a prefab override in this scene only).</summary>
+        private static void SetVolumeProfile(Transform rig, VolumeProfile profile)
+        {
+            foreach (Volume volume in rig.GetComponentsInChildren<Volume>(true))
+            {
+                if (volume.gameObject.name != GlobalVolumeName)
+                {
+                    continue;
+                }
+
+                volume.sharedProfile = profile;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(volume);
+                return;
+            }
+
+            Debug.LogWarning($"[Level] No '{GlobalVolumeName}' found in the LevelRig; the volume was not changed.");
         }
 
         private static void DestroyChildren(Transform parent)
