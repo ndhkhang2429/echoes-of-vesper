@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.5 — 13/11/2026 (task 3.5: ký tự sơ đồ Khu 2, đồ trang trí trong sơ đồ)
+> Phiên bản: v0.1.6 — 14/11/2026 (task 3.6: vùng Tower, `vol_Tower`, `Sandbox_Tower`)
 
 ---
 
@@ -138,7 +138,7 @@ namespace EchoGame.Gameplay.Echo
 | Font Asset (TextMeshPro) | `fnt_<tên font>`, cạnh file .ttf | `fnt_Silkscreen` |
 | Logic tín hiệu | `Logic_<luật>` | `Logic_And` |
 | Physics Material 2D | `phy_<tên>` | `phy_NoFriction` |
-| Volume Profile | `vol_<khu hoặc tên>` | `vol_Undercity`, `vol_RunEnd` |
+| Volume Profile | `vol_<khu hoặc tên>` | `vol_Undercity`, `vol_Tower`, `vol_RunEnd` |
 | Audio cue | `Cue_<tên>` | `Cue_Jump` |
 | Dialogue | `DLG_<màn>_<tên>` | `DLG_1-01_Intro` |
 | Người nói (SpeakerSO) | `SPK_<tên>` | `SPK_ARC` |
@@ -163,6 +163,7 @@ namespace EchoGame.Gameplay.Echo
 - Chữ trên tường (vd. "19:47" ở 1-4): `Text - TextMeshPro` (3D) với `fnt_Silkscreen`, Sorting Layer `Default`, Order −15 (vẽ lên Decor), đặt ở gốc scene. Khu 2 (3.5): chữ viết lên mặt khối đất nên Order −9 (trước Ground −10), nằm trong `Props` (`WallText`), do builder đặt từ `PropSpec.WallText`.
 - Nền parallax: prefab theo khu (`Prefabs/Level/Background_Undercity`, `Background_Skyline`), đặt trong scene mỗi màn; builder tự chọn theo `Zone`.
 - Màn Khu 2 dựng bằng EchoGame → Level → **Build Skyline Levels** từ `SkylineBlueprints.cs` (menu Khu 1 không đụng tới). Scene thử Khu 2: `Scenes/Sandbox/Sandbox_Skyline` (có sẵn `DesyncTest`).
+- Màn Khu 3 (3.6) dùng `Zone = LevelZone.Tower` trong `TowerBlueprints.cs`, dựng bằng EchoGame → Level → **Build Tower Levels**: cùng ký tự và tile với Khu 2, ánh sáng và `vol_Tower` do builder gán, **không chỉnh tay** đèn hay Volume trong scene (dựng lại sẽ ghi đè; muốn đổi số thì sửa hằng số trong `LevelGrayboxBuilder` / `TowerVolumeBuilder`). Cần chạy EchoGame → Art → Build Tower Volume một lần trước. Scene thử Khu 3: `Scenes/Sandbox/Sandbox_Tower` (bố cục 2-7, có `DesyncTest`), dùng để so sánh với `Level_2-7`.
 - Sơ đồ Khu 2 (3.5): mỗi chữ thường được khai báo **đúng một lần** trong `Platforms` (vẽ 3 ô liền: nền di động `MovingPlatform_<chữ>`), `Lasers` (cột dọc: `LaserBarrier_<chữ>`) hoặc `Enemies` (một ô: `Turret_`, `Drone_`, `Cop_<chữ>` dưới gốc `Enemies`, tự gán Level Manager). `Q`, `R` là bệ thứ 2, 3. `K` một chữ = terminal rộng 2 ô. Không vẽ gì bên trong cột tháp `O` / `U`. Hố chạm hàng đáy = rơi chết (`Pit_Bottom` trong `Hazards`). Khu 2 **sửa bố cục trong sơ đồ rồi dựng lại**, không sửa tay trong scene: đồ trang trí cũng nằm trong sơ đồ (`Props`), nên dựng lại không mất gì.
 - Đo lệch echo ở một màn thật: EchoGame → Level → **Add Desync Test To Open Level** (gắn tạm `DesyncTest` đã nối dây), đo xong xoá object đó rồi mới lưu scene.
 - Đối tượng cần trở lại trạng thái đầu mỗi lượt thì implement `IResettable` (`EchoGame.Gameplay.Level`); `RestoreState()` chỉ đặt lại trạng thái, không phát command và không phát event gameplay.

@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.1.9 — 13/11/2026 (task 3.5 xong)
+> Phiên bản: v0.2.0 — 14/11/2026 (task 3.6 xong)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -120,7 +120,9 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **3.5 Thiết kế màn 2-1 đến 2-7** (2-6 Drift là ⭐; 2-2 và 2-5 là màn thêm 31/10/2026). Dựng bằng menu Build Skyline Levels (thêm vào `SkylineBlueprints`), mỗi màn 1–2 tháp tròn.
  *Xong khi:* 7 màn dựng từ sơ đồ (builder tự đặt nền di động, laser, tháp canh, drone, cop, bệ `Q` / `R`, vùng chết dưới hố, đồ trang trí); chơi nối tiếp từ menu 1-5 → 2-1 … 2-7; mỗi màn giải được với đúng par, các cách lách ghi ở 06 không qua; có thoại đầu / terminal / thoại cuối và Memory Fragment FRG_06 … FRG_12 (bản nháp, sửa lời ở 3.9); mỗi màn có biển neon, đèn giao thông (trừ 2-6), xe bay nền, graffiti ở 2-1; echo lệch 0 px ở 2-4, 2-6, 2-7, GC 0 B; Docs 02, 03, 04, 06, 07, 08.
  ✅ *Kết quả:* 2-6 par 2 → 1 (mẹo đi lệch, cách vụng 3 echo); sau chơi thử kẻ địch không đứng sát cửa / cổng mà tuần tra giữa đường có chỗ trú, thoại không giải thích chiêu kẻ địch; người làm thêm tháp canh ở 2-2, drone ở 2-4 và 2-7; đồ trang trí Khu 2 nằm trong sơ đồ nên dựng lại không mất. Người làm báo đo desync / GC xong, không gửi dòng log.
-- [ ] **3.6 Phong cách Khu 3** — cùng tileset, đổi ánh sáng và màu bằng Volume.
+- [x] **3.6 Phong cách Khu 3** — cùng tileset, đổi ánh sáng và màu bằng Volume.
+ *Xong khi:* builder có vùng `Tower` (menu Build Tower Levels, `TowerBlueprints`), tự gán ánh sáng và `vol_Tower` (menu Build Tower Volume); `Sandbox_Tower` (bố cục 2-7) khác hẳn `Level_2-7` mà vẫn cùng thành phố; Wren, echo, đạn, laser, kẻ địch, bệ, cửa đọc rõ; Khu 1–2 không đổi; echo lệch 0 px, GC 0 B, EditMode test xanh; Docs 03, 04, 05, 06, 07, 08.
+ ✅ *Kết quả:* hướng "tháp đóng băng" (xanh chàm lạnh, ít màu), bỏ hướng vàng vì giống Khu 2 và làm Wren chìm; sau ảnh chụp đầu, nền thành phố chỉnh lạnh hơn (`6890E0` 0.8, Saturation −20). Người làm báo desync / GC / test đều pass, không gửi dòng log.
 - [ ] **3.7 Thiết kế màn 3-1 đến 3-5** (3-3 Elevator Shaft là ⭐; 3-2 và 3-4 là màn thêm 31/10/2026). Trước đó đổi menu chọn màn sang 18 dòng (07 tồn đọng #11).
 - [ ] **3.8 Màn kết 3-F và đoạn kết** — camera, text, bình minh 19:48.
 - [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 17 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm).
