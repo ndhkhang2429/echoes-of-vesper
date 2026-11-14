@@ -19,6 +19,8 @@ namespace EchoGame.Editor.Level
         private const string Or = "Assets/_Project/Data/Settings/Logic_Or.asset";
         private const string And = "Assets/_Project/Data/Settings/Logic_And.asset";
         private const string Toggle = "Assets/_Project/Data/Settings/Logic_Toggle.asset";
+        // Painted room names: pale cyan, half see-through, so they read as part of the cold tower wall.
+        private static readonly Color SignText = new Color32(150, 225, 255, 150);
 
         public static readonly LevelBlueprint[] All =
         {
@@ -34,6 +36,13 @@ namespace EchoGame.Editor.Level
                 FragmentPath = FragmentFolder + "FRG_13.asset",
                 Enemies = new[] { EnemySpec.Turret('y', false, 1.5f, 1f) },
                 Links = new[] { new DoorLink('D', "P", Or) },
+                Props = new[]
+                {
+                    PropSpec.WallText("CHRONOS TOWER", 10f, 4f, 6f, 0f, SignText),
+                    PropSpec.Sign("Mini", 1f, 11f),
+                    PropSpec.Sign("Scroll", 23f, 3.5f),
+                    PropSpec.Sign("Kanji", 44f, 12f),
+                },
                 Rows = new[]
                 {
                     "==................................==================",
@@ -67,6 +76,13 @@ namespace EchoGame.Editor.Level
                 FragmentPath = FragmentFolder + "FRG_14.asset",
                 Lasers = new[] { new LaserSpec('i', false) },
                 Enemies = new[] { EnemySpec.Turret('y', false), EnemySpec.EggTurret('g', false) },
+                Props = new[]
+                {
+                    PropSpec.Sign("Box", 2.5f, 6.5f),
+                    PropSpec.Sign("Mini", 1f, 16f),
+                    PropSpec.Sign("Kanji", 17.5f, 6.5f),
+                    PropSpec.WallText("FLOOR 12", 33f, 7f, 6f, 0f, SignText),
+                },
                 Rows = new[]
                 {
                     "==...........................................i........======",
@@ -108,6 +124,13 @@ namespace EchoGame.Editor.Level
                 },
                 Enemies = new[] { EnemySpec.Cruiser('v', false, 6f, 6f, 1f, 1f) },
                 Links = new[] { new DoorLink('n', "P", Or) },
+                Props = new[]
+                {
+                    PropSpec.WallText("SHAFT B", 18f, 7f, 6f, 0f, SignText),
+                    PropSpec.Sign("Box", 28f, 6.5f),
+                    PropSpec.Sign("Scroll", 1f, 27f),
+                    PropSpec.Sign("Mini", 33f, 24f),
+                },
                 Rows = new[]
                 {
                     "==..............................==",
@@ -171,6 +194,13 @@ namespace EchoGame.Editor.Level
                     new DoorLink('i', "P", Toggle),
                     new DoorLink('C', "R", Toggle),
                 },
+                Props = new[]
+                {
+                    PropSpec.WallText("SERVER ROOM", 11f, 5f, 6f, 0f, SignText),
+                    PropSpec.Sign("Mini", 18.5f, 15.5f),
+                    PropSpec.Sign("Box", 55.5f, 15.5f),
+                    PropSpec.Sign("Kanji", 58f, 5f),
+                },
                 Rows = new[]
                 {
                     "==.........===...===..................................===.....==",
@@ -212,6 +242,13 @@ namespace EchoGame.Editor.Level
                 {
                     new DoorLink('A', "PQ", And),
                     new DoorLink('B', "R", Toggle),
+                },
+                Props = new[]
+                {
+                    PropSpec.Sign("Mini", 16.5f, 14f),
+                    PropSpec.WallText("CONTROL ROOM", 34.5f, 14f, 6f, 0f, SignText),
+                    PropSpec.Sign("Scroll", 27f, 11.5f),
+                    PropSpec.Sign("Box", 44.5f, 14f),
                 },
                 Rows = new[]
                 {
