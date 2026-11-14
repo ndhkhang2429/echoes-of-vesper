@@ -7,8 +7,8 @@ namespace EchoGame.Editor.Level
     /// One level drawn as text, one character per tile, top row first (read by LevelGrayboxBuilder).
     /// <code>
     /// #  ground tile          .  empty
-    /// =  second ground: red brick tower roof (Skyline zone only, task 3.4)
-    /// O  landmark tower, round open-rim cylinder; U  landmark tower, domed roof (Skyline only, task 3.4):
+    /// =  second ground: red brick tower roof (Skyline and Tower zones, task 3.4)
+    /// O  landmark tower, round open-rim cylinder; U  landmark tower, domed roof (Skyline and Tower, task 3.4):
     ///    draw a 4-wide column from the roof row down to where it stands. The tower stands behind the play space:
     ///    Wren walks through its body, and its roof is a one-way platform she can jump onto from below
     /// S  Wren's start (feet on the bottom of the cell)
@@ -57,11 +57,13 @@ namespace EchoGame.Editor.Level
         public PropSpec[] Props = new PropSpec[0];
     }
 
-    /// <summary>The art set a level is built with (01_GDD zones). Khu 3 reuses Skyline with other lighting (task 3.6).</summary>
+    /// <summary>The art set a level is built with (01_GDD zones).</summary>
     public enum LevelZone
     {
         Undercity,
         Skyline,
+        /// <summary>Khu 3 Chronos Tower (task 3.6): the Skyline tiles and background under the Tower lights and vol_Tower.</summary>
+        Tower,
     }
 
     /// <summary>
