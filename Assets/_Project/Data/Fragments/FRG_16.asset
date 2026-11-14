@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef5ae94a8e311bc31e36451381dc0995, type: 3}
+  m_Name: FRG_16
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Narrative.MemoryFragmentSO
+  _id: frag_16
+  _number: 16
+  _title: "The Key"
+  _levelId: 3-04
+  _body: "The core has one switch, and I wear the key around my neck. Some nights I hold it over the slot for an hour. Then every clock says 19:47 again, and I put it back."

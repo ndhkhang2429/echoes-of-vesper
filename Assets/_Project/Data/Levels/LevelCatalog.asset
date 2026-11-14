@@ -29,3 +29,10 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 50517c59b3f670a0c2396227ac7d7242, type: 2}
     - {fileID: 11400000, guid: d9f380e90ce78f81597f566ee0831966, type: 2}
     - {fileID: 11400000, guid: 0033b225d73fe0474ec1dd0bb07b788f, type: 2}
+  - Name: Chronos Tower
+    Levels:
+    - {fileID: 11400000, guid: a492b4c00269ef4595a0565635e27e73, type: 2}
+    - {fileID: 11400000, guid: b5edc37f761ac88216f61c00786f7e6b, type: 2}
+    - {fileID: 11400000, guid: efad645f725fd46cc26f7e1258d88732, type: 2}
+    - {fileID: 11400000, guid: 9c31ae66c7ca06d3bc7ec99b96e49b05, type: 2}
+    - {fileID: 11400000, guid: 7d72a68b3183d60f33fe0931568b4369, type: 2}
