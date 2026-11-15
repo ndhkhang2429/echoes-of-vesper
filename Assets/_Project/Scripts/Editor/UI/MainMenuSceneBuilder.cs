@@ -35,8 +35,8 @@ namespace EchoGame.Editor.UI
 
         // Below the dialogue box / journal (30), so the journal opens on top.
         private const int CanvasSortOrder = 10;
-        // 18 levels in the whole game (06_Levels, task 3.7). The panel shows 14 rows at a time and scrolls.
-        private const int LevelRowCount = 18;
+        // 20 levels in the whole game (06_Levels, task 3.7b: 3-6 and 3-7 added). The panel shows 14 rows at a time and scrolls.
+        private const int LevelRowCount = 20;
         private const int VisibleLevelRows = 14;
         // Image tiles 1:1 in game pixels: sprites are 16 PPU, the canvas reference is 100 PPU.
         private const float PixelsPerUnitMultiplier = 100f / 16f;
