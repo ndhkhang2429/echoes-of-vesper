@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 14/11/2026
+> Lần cập nhật gần nhất: 15/11/2026
 
 ---
 
@@ -54,14 +54,15 @@
 - Task 3.5 Thiết kế màn 2-1 đến 2-7 (13/11/2026)
 - Task 3.6 Phong cách Khu 3 (14/11/2026)
 - Task 3.7 Thiết kế màn 3-1 đến 3-5 (14/11/2026)
+- Task 3.7b Màn khó 3-6 và 3-7 (15/11/2026)
 
 **Đang làm**
-M3 task 3.7b Màn khó 3-6 và 3-7.
+M3 task 3.8 Màn kết 3-F và đoạn kết.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.7b Màn khó 3-6 và 3-7 (dài, đủ mọi loại kẻ địch, trước 3-F).
-2. 3.8 Màn kết 3-F và đoạn kết.
-3. 3.8b Khu thử thách sau khi phá đảo.
+1. 3.8 Màn kết 3-F và đoạn kết.
+2. 3.8b Khu thử thách sau khi phá đảo.
+3. 3.9 Viết toàn bộ text (trước đó sửa nhật ký hiện đủ 19 trang, tồn đọng #22).
 
 ## 3. Các mốc
 
@@ -305,10 +306,22 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 14/11/2026 | Trang trí Khu 3 chỉ dùng **biển màu lạnh** (Kanji, Box, Scroll, Mini) và chữ tên phòng sơn mờ (`CHRONOS TOWER`, `FLOOR 12`, `SHAFT B`, `SERVER ROOM`, `CONTROL ROOM`); không đèn giao thông | Giữ hướng "tháp đóng băng", màu ấm để dành cho bình minh 3-F; các màn ở trong nhà |
 | 14/11/2026 | **Thêm màn khó: 3-6, 3-7 trước 3-F (task 3.7b) và khu thử thách khoảng 5 màn mở sau khi qua 3-F (task 3.8b)**; tổng 20 màn chính. Màn dài (lượt khoảng 120 s), nhiều chướng ngại, đủ cả 6 loại kẻ địch | Người làm thấy game hơi ít màn và muốn có màn dài, khó "để tạo độ ức chế"; chọn làm cả hai (cao trào trước kết + nội dung sau khi phá đảo) |
 | 14/11/2026 | Ánh sáng và Volume Khu 3 do builder gán theo vùng `Tower` (override trong scene, prefab LevelRig không đổi); một profile cho cả 5 màn | Dựng lại không mất, Khu 1–2 không bị ảnh hưởng; chưa cần đổi màu theo từng màn |
+| 15/11/2026 | **3-6 Night Watch, 3-7 The Long Stair: max 4 / par 3, lượt tối đa 120 s**; mẹo par là một tiếng vọng làm hai việc ở hai thời điểm (3-6: giữ P lúc người đi qua rồi giữ Q; 3-7: làm bậc trên thang rồi giữ R); 4 tiếng vọng là cách vụng | Claude quyết (người làm cho tự chọn): màn khó mà vẫn có chỗ cho người chưa nghĩ ra mẹo; tiếng vọng thứ 4 dùng cho Memory Fragment |
+| 15/11/2026 | Nửa đầu màn khó là việc của tiếng vọng, nửa sau **Wren đi một mình** qua kẻ địch phản ứng theo người (cop, drone, Egg turret) | Kẻ địch phản ứng theo người làm lượt phát lại khác đi nếu nhiều người cùng đi qua; để chúng ở nửa chỉ có Wren thì tiếng vọng luôn lặp đúng, độ khó nằm ở tay người chơi |
+| 15/11/2026 | 3-7 thang `n` dùng **GoToEndWhileOn** (lên đỉnh rồi dừng khi bệ còn giữ) và đi 20 ô (6.7 s) | Tiếng vọng làm bậc đứng yên ở đỉnh được; 20 ô dài hơn thời gian bệ sống khi không có mái che (5–6 s), nên 2 tiếng vọng không lách được |
+| 15/11/2026 | Memory Fragment 18 "Alarms" (3-6), 19 "Footsteps" (3-7), bản nháp; tổng 19 mảnh cho 20 màn | Mỗi màn một chi tiết cốt truyện (06 nguyên tắc 6); lời sửa ở 3.9 |
+| 15/11/2026 | Menu chọn màn **20 dòng** (`LevelRowCount` 20, hiện 14, cuộn) | 19 màn hiện có + 3-F |
+| 15/11/2026 | Thêm task **4.1b Cảnh quay xem trước màn** (camera lướt qua bản đồ trước lượt đầu, bỏ qua được) | Người làm đề xuất: màn dài khó hình dung đường đi và chướng ngại; để ở M4 vì là phần hoàn thiện, cách làm chốt khi bắt đầu |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 15/11/2026
+- Làm được: task 3.7b Màn khó 3-6 và 3-7. Thiết kế giấy 2 màn (ảnh sơ đồ, lời giải, cách lách, mô phỏng nhịp xe); `TowerBlueprints` thêm 3-6 Night Watch, 3-7 The Long Stair (sinh bằng `gen_tower_b.py`); dữ liệu `Level_3-6`, `Level_3-7` (120 s), 6 file thoại `DLG_3-06/07_*`, `FRG_18`, `FRG_19` (bản nháp), catalog; menu chọn màn 20 dòng; trang trí 2 màn. Người làm chơi cả hai màn, không góp ý bố cục; desync 3-6 / 3-7, GC, test: báo xong, không gửi dòng log. Xong task 3.7b.
+- Vấn đề gặp phải: lần dựng đầu builder báo tháp `O` 1–3 ô vì chữ cop `c` vẽ đè lên ô tháp; dời cop ra khoảng trống, đường tuần tra giữ nguyên. Phát hiện nhật ký (J) chỉ dựng 13 dòng trong khi có 19 mảnh (#22).
+- Quyết định mới: xem mục 5 (max / par 3-6 và 3-7, nửa sau Wren một mình, thang GoToEnd 3-7, mảnh 18 / 19, menu 20 dòng, task 4.1b cảnh quay xem trước màn).
+- Buổi sau: M3 task 3.8 Màn kết 3-F và đoạn kết.
+
 ### 14/11/2026
 - Làm được: task 3.7 Thiết kế màn 3-1 đến 3-5. Menu chọn màn 18 dòng có cuộn (+2 EditMode test); thiết kế giấy 5 màn (ảnh sơ đồ, lời giải, cách lách, mô phỏng nhịp xe); builder thêm Egg turret và Patrol Cruiser; `TowerBlueprints` 5 màn; dữ liệu `Level_3-1` … `Level_3-5`, 15 file thoại `DLG_3-0N_*`, `FRG_13` … `FRG_17` (bản nháp), `LevelCatalog` khu "Chronos Tower", `FragmentCatalog` 17 mảnh; trang trí 5 màn từ sơ đồ. Người làm chơi cả 5 màn: giải được, cách lách không qua, bom 3-3 trúng tiếng vọng trên mà không trúng tiếng vọng dưới (#20 đóng); desync 3-3 / 3-4 / 3-5, GC, test: báo ổn, không gửi dòng log. Xong task 3.7.
 - Vấn đề gặp phải: không có lỗi build; vài chỗ sửa trên giấy trước khi dựng (ô S 3-2 bị kệ ghi đè, hố 3-2 chạm đáy, P 3-3 dời sang chỗ lệch xe 1 ô vì giữa làn chỉ 9 s một quả bom).
@@ -595,3 +608,4 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 20 | Patrol Cruiser: chưa thử echo đứng cao hơn Wren trong cùng cột hứng bom (Sandbox chỉ có sàn phẳng; code chắn giống tháp canh, đã thử ở 3.3). Thử và chỉnh độ khó (`Enemy_Cruiser`: bay 3 ô/s, nhịp 1 s, báo trước 0.4 s, bom 8 ô/s) khi dựng 3-3 (3.7) | Thấp | Đã thử 14/11/2026 (3-3: bom trúng tiếng vọng trên, tiếng vọng dưới sống; giữ số mặc định) |
 | 21 | Tháp tròn Khu 2: Wren chưa xuống xuyên qua mái một chiều được (không có phím xuống); trang trí riêng từng màn Khu 2 (biển neon WC2, đèn giao thông, xe bay nền Khu 2) làm ở 3.5 khi chốt bố cục | Thấp | Mở (trang trí xong 13/11/2026 ở 3.5; còn thiếu phím xuống qua mái, chưa màn nào cần) |
 
+| 22 | Nhật ký (J) dựng sẵn 13 dòng (`JournalPrefabBuilder.RowCount`) nhưng `FragmentCatalog` có 19 mảnh (từ 3.7: 17): mảnh 14 trở đi không hiện, Console báo cảnh báo. Khung 176 px không chứa 19 dòng 10 px: cần cuộn như menu chọn màn (`MenuMath.FirstVisibleRow`) rồi dựng lại prefab Journal (giữ override trong LevelRig) | Trung bình | Mở (phát hiện 15/11/2026 ở 3.7b; sửa trước hoặc trong 3.9) |

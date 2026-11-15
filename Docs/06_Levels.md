@@ -1,8 +1,8 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.3.5 — 14/11/2026 (Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
+> Phiên bản: v0.3.6 — 15/11/2026 (3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
 > Tên màn hiển thị trong game bằng tiếng Anh.
-> Bố cục chi tiết 3-6, 3-7 **[CẦN BỔ SUNG]** ở task 3.7b; khu thử thách sau task 3.8.
+> Khu thử thách thiết kế sau task 3.8 (3.8b).
 
 ---
 
@@ -12,7 +12,7 @@
 2. **Giới thiệu → kiểm tra → biến tấu.** Màn đầu dạy an toàn, màn sau kiểm tra, màn sau nữa thêm một biến số.
 3. **Nhìn là hiểu.** Người chơi thấy được toàn bộ câu đố (hoặc gần hết) ngay khi vào màn.
 4. **Par hợp lý.** Par = số tiếng vọng tối thiểu. Thiết kế để giải được với par, và vẫn giải được (vụng hơn) với số tiếng vọng tối đa. Mỗi màn ghi rõ các cách "lách" với ít tiếng vọng hơn và kiểm tra chúng không qua được.
-5. **Kích thước nhỏ.** Một màn rộng 1–3 màn hình (1 màn hình = 24 × 13.5 tile ở 384 × 216; màn nhỏ nhất 24 × 14 tile để camera không lộ ra ngoài).
+5. **Kích thước nhỏ.** Một màn rộng 1–3 màn hình (1 màn hình = 24 × 13.5 tile ở 384 × 216; màn nhỏ nhất 24 × 14 tile để camera không lộ ra ngoài). Ngoại lệ: màn khó 3-6, 3-7 và khu thử thách được dài hơn (3-6 rộng khoảng 6 màn hình, 3-7 cao khoảng 4.5 màn hình).
 6. **Kể chuyện qua môi trường.** Mỗi màn có ít nhất một chi tiết cốt truyện: terminal, chữ trên tường, hoặc Memory Fragment.
 7. **Memory Fragment là thử thách phụ.** Đặt ở chỗ phải khám phá hoặc phải dùng cơ chế theo cách khác đường chính (vd. tiếng vọng đứng trên chỗ cao hơn), không chặn đường chính.
 
@@ -53,7 +53,7 @@ Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ kh�
 | 2-6 | Drift ⭐ | Tiếng vọng đi lệch có chủ đích | 3 | 1 | Tiếng vọng đẩy vào cửa đóng, lượt sau cửa mở thì nó đi tiếp: một tiếng vọng làm hai việc | — |
 | 2-7 | Skyline | Tổng hợp Khu 2 | 3 | 3 | Nền di động + laser + cop, mỗi thứ cần một tiếng vọng | Kết hồi: hàng trăm tiếng vọng hướng về tháp |
 
-### Khu 3 — Chronos Tower (tái dùng tileset, đổi ánh sáng) — 7 màn + màn kết (3-1 … 3-5 đã chốt ở 3.7)
+### Khu 3 — Chronos Tower (tái dùng tileset, đổi ánh sáng) — 7 màn + màn kết (3-1 … 3-5 chốt ở 3.7, 3-6 và 3-7 ở 3.7b)
 
 **Phong cách (3.6):** "tháp đóng băng": cùng ký tự sơ đồ, tile, tháp tròn và nền với Khu 2 (`#`, `=`, `O`, `U`), nhưng ánh sáng lạnh xanh chàm, ít màu, thành phố bên dưới chìm vào màu đêm (`vol_Tower`, chi tiết ở 03_Architecture). Màu ấm để dành cho bình minh 19:48 ở 3-F (3.8). Sơ đồ nằm trong `TowerBlueprints.cs` (`Zone = Tower`), dựng bằng Build Tower Levels; thử bố cục và độ đọc rõ trong `Sandbox_Tower`.
 
@@ -64,11 +64,11 @@ Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ kh�
 | 3-3 | Elevator Shaft ⭐ | Patrol Cruiser, câu đố dọc | **4** | 3 | Hai thang nối tiếp; bệ giữ thang nằm dưới làn xe, tiếng vọng đứng trên đầu người giữ bệ làm mái che | ARC thừa nhận sự thật |
 | 3-4 | *(mới)* Server Room | Logic TOGGLE | **3** | **2** | Một bệ đổi cả cửa và laser đảo: tiếng vọng nhấn 2 lần; cửa TOGGLE nhớ trạng thái sau khi tiếng vọng bị cop bắn | Chìa khoá lõi |
 | 3-5 | Control Room | Ghép AND + TOGGLE + mồi nhử | 4 | 3 | Cửa AND (bệ trên gờ), bệ TOGGLE trước hành lang drone: Wren phải nhảy qua bệ | ARC quyết định giúp Wren |
-| 3-6 | *(mới 14/11/2026)* **[CẦN BỔ SUNG]** | Màn dài và khó, đủ mọi loại kẻ địch | — | — | Thiết kế ở task 3.7b | — |
-| 3-7 | *(mới 14/11/2026)* **[CẦN BỔ SUNG]** | Màn dài và khó, đủ mọi loại kẻ địch | — | — | Thiết kế ở task 3.7b | — |
+| 3-6 | *(mới 14/11/2026)* Night Watch | Màn dài và khó: một tiếng vọng làm hai việc | 4 | 3 | Bảy phòng: bệ dưới xe chỉ cần giữ lúc người đi qua, hầm tháp canh, laser, phà, sảnh trứng, phố cop + drone | Chuông báo động: ARC mở mọi cửa |
+| 3-7 | *(mới 14/11/2026)* The Long Stair | Màn dọc dài và khó: bậc xong rồi giữ bệ | 4 | 3 | Hai thang; bệ giữ thang dưới làn xe cần mái che; tiếng vọng làm bậc trên thang rồi nhảy vào hốc giữ bệ tắt laser; Wren một mình qua drone, cop, Egg turret | Iris nghe tiếng bước chân |
 | 3-F | Chronos Core | Dùng tất cả | 4 | 4 | Bốn bệ phải giữ cùng lúc để mở lõi; Wren cần mọi phiên bản của mình | Gặp Iris, trao thư, kết thúc |
 
-Tổng: 20 màn chính (5 + 7 + 8), cộng khu thử thách khoảng 5 màn mở sau khi qua 3-F (thiết kế sau task 3.8). 3-6, 3-7 và khu thử thách: lượt dài hơn (khoảng 120 s), nhiều chướng ngại, đủ cả 6 loại kẻ địch; vẫn giữ luật "kẻ địch không đứng sát cửa" và "thoại không giải thích kẻ địch".
+Tổng: 20 màn chính (5 + 7 + 8), cộng khu thử thách khoảng 5 màn mở sau khi qua 3-F (thiết kế sau task 3.8). 3-6, 3-7 và khu thử thách: giới hạn lượt 120 s (lượt thật khoảng 45–60 s), nhiều chướng ngại, đủ cả 6 loại kẻ địch; vẫn giữ luật "kẻ địch không đứng sát cửa" và "thoại không giải thích kẻ địch".
 
 ### Phân bổ kẻ địch và điểm nhấn Khu 2–3 (đề xuất 06/11/2026, chốt ở 3.5 / 3.7)
 
@@ -87,7 +87,7 @@ Mỗi màn có **tối đa một** thứ mới (cơ chế hoặc kẻ địch, x
 | 3-2 Turret Hall | Egg turret (ngắm mục tiêu gần nhất) | Egg turret, tháp canh | Tiếng vọng kéo hướng ngắm ra xa Wren |
 | 3-3 Elevator Shaft ⭐ | Patrol Cruiser (xe cảnh sát bay thả đạn) | Patrol Cruiser | Tiếng vọng đứng trên đầu tiếng vọng giữ bệ làm mái che hứng bom |
 | 3-4 Server Room | Logic TOGGLE | Cop | Tiếng vọng xuống phố nhấn bệ rồi bị bắn; cửa vẫn mở |
-| 3-6, 3-7 (3.7b) | Màn dài, khó | Đủ mọi loại | Mọi cách trên |
+| 3-6 Night Watch, 3-7 The Long Stair (3.7b) | Màn dài, khó; một tiếng vọng hai việc | Đủ 6 loại | Lá chắn, mồi nhử, mái che, bậc trên thang; nửa sau Wren tự né cop / drone / Egg turret |
 | 3-5 Control Room | Ghép logic phức tạp | Drone, egg turret | Mồi nhử + lá chắn |
 | 3-F Chronos Core | Dùng tất cả | Ít kẻ địch, tập trung câu đố | — |
 
@@ -278,7 +278,7 @@ Người làm chơi cả 7 màn trong Editor ngày 13/11/2026: giải được, 
 
 ## 3c. Thiết kế chi tiết Khu 3
 
-Bố cục chính thức nằm trong `Scripts/Editor/Level/TowerBlueprints.cs` (sinh từ bản thiết kế `/mnt/project-files/task-3.7/design/maps.py` bằng `tools/gen_tower.py`, ngoài repo; ảnh sơ đồ ở `/mnt/project-files/task-3.7/step1/design/`, ảnh trang trí ở `step4/maps/`). Dựng lại bằng EchoGame → Level → Build Tower Levels. Mọi màn 60 s một lượt, nhạc tạm dùng nhạc Khu 1 (nhạc Khu 3 ở 3.10). Ký tự mới của 3.7: `g` Egg turret, `v` Patrol Cruiser (ô giữa thân xe). Trang trí: biển màu lạnh (Kanji, Box, Scroll cyan; Mini tím) và tên phòng sơn mờ, không đèn giao thông.
+Bố cục chính thức nằm trong `Scripts/Editor/Level/TowerBlueprints.cs` (sinh từ bản thiết kế `/mnt/project-files/task-3.7/design/maps.py` bằng `tools/gen_tower.py`, ngoài repo; ảnh sơ đồ ở `/mnt/project-files/task-3.7/step1/design/`, ảnh trang trí ở `step4/maps/`; 3-6, 3-7 sinh từ `/mnt/project-files/task-3.7b/design/maps.py` bằng `tools/gen_tower_b.py`, ảnh ở `task-3.7b/step3/`). Dựng lại bằng EchoGame → Level → Build Tower Levels. 3-1 … 3-5 60 s một lượt, 3-6 và 3-7 120 s, nhạc tạm dùng nhạc Khu 1 (nhạc Khu 3 ở 3.10). Ký tự mới của 3.7: `g` Egg turret, `v` Patrol Cruiser (ô giữa thân xe). Trang trí: biển màu lạnh (Kanji, Box, Scroll cyan; Mini tím) và tên phòng sơn mờ, không đèn giao thông.
 
 ### Màn 3-1: Tower Lobby
 - maxEchoes / par: 3 / 2 (52 × 16 ô). Nối: cửa D ← P.
@@ -328,9 +328,35 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/TowerBlueprints.cs` (
 - Thoại: `DLG_3-05_Intro` ("I was built not to."), `_Terminal` (cửa đầu cần cả hai bệ; cửa sau đổi mỗi lần nhấn; "Count your steps."), `_Outro` (ARC quyết định giúp: "Today I am choosing to let you arrive.").
 - Trang trí: Mini (16.5, 14), chữ `CONTROL ROOM` (34.5, 14), Scroll (27, 11.5), Box (44.5, 14).
 
+### Màn 3-6: Night Watch
+- maxEchoes / par: 4 / 3 (146 × 24 ô), lượt tối đa 120 s. Nối: cửa A ← P; laser `i` ← Q. Laser `k` luôn bật. Phà `m` luôn chạy (sang phải 11 ô).
+- Bố cục (trái sang phải): **sân**: Q (3, 3) sau chỗ xuất phát, P (19, 3) dưới làn xe `v` (18, 12; làn 12.5–24.5), cửa A (cột 26) → **hầm thấp 3 ô** (mặt 8, cột 32–53), tháp canh `y` (53, 8) bắn trái mỗi 1.5 s, hố rơi cột 49–50 (như 3-1) → **hành lang dưới** có laser `i` (cột 60) → **phà** qua hố 14 ô (cột 65–78) → **sảnh trứng** (như 3-2): tháp O lên mặt 8, hầm dưới tới hố cột 105–106, lối trên (mặt 12) kết thúc ở laser `k` (cột 104), Egg turret `g` (108, 8) → lối ra dưới sảnh → **phố**: gờ (cột 113–114), hai mái tháp O (cột 117–120, 125–128, mặt 6), cop `c` tuần tra phố cột 121–130, drone `d` (122, 10) bay trên mái → mái cổng (cột 132–143), cổng (140, 6).
+- Nhịp xe ở P: thả bom ở giây 5, 9, 14, 18 … (lệch xe 1 ô). Người giữ P phải rời trước giây khoảng 4.6.
+- Lời giải par 3: lượt 1 tới P (khoảng giây 2), giữ tới khoảng giây 4.5, rời P trước bom, về đứng Q tới hết lượt. Lượt 2 chạy ngay qua A, vào hầm làm lá chắn. Lượt 3 chạy sát sau tiếng vọng 2, qua laser, phà, lên lối trên sảnh trứng làm mồi. Lượt 4 (Wren) đi cùng tiếng vọng 3, vào hầm dưới khi trứng ngắm mồi, ra phố, nhảy mái tháp (cop bên dưới, né drone), tới cổng.
+- Lời giải vụng 4 tiếng vọng: một tiếng vọng giữ P, một tiếng vọng khác giữ Q.
+- Lách thử (không qua): không lá chắn (trúng đạn trong hầm), không mồi (trúng đạn trước hố), không ai giữ Q (laser chặn), Wren tự đứng P (cửa A đóng khi rời bệ).
+- Memory Fragment FRG_18 "Alarms": kệ (89, 17) cao 5 ô trên đầu lối trên; tiếng vọng mồi đứng chờ ở cột 91 cho Wren trèo đầu, rồi mới đi làm mồi.
+- Thoại: `DLG_3-06_Intro` ("Every guard in the tower is awake now." / "Because of me. I opened the doors."), `_Terminal` (cửa chỉ cần bệ lúc có người đi qua; rào phía trước nghe bệ phía sau; "A plate does not care who stands on it, or when."), `_Outro` ("She has been waiting at the top for seven years." / "Then I'm late.").
+- Trang trí: Mini (1, 12), Kanji (27, 15), chữ `FLOOR 88` (43, 16), Scroll (59.5, 14), chữ `ARCHIVE` (95, 5), Box (137, 4), Mini (145, 12).
+
+### Màn 3-7: The Long Stair
+- maxEchoes / par: 4 / 3 (48 × 62 ô, màn dọc), lượt tối đa 120 s. Thang `m` luôn chạy (lên 13 ô); thang `n` ← P, kiểu **GoToEndWhileOn** (lên 20 ô, khoảng 6.7 s, nhả bệ thì về chỗ cũ); laser `j` ← R.
+- Bố cục (dưới lên): **tầng trệt** (S, terminal), thang `m` (cột 34–36), tháp canh `y` (44, 3) bắn trái mỗi 2 s ngang chân thang → **tầng 1** (mặt 16): P (11, 16) dưới làn xe `v` (10, 25; làn 4.5–16.5), thang `n` (cột 24–26) → **đỉnh giếng** (mặt 36): sàn B (mặt 41, cột 2–20) cao hơn 5 ô bên trái; hốc L bên phải (mặt 39, cột 27–31, cao 3 ô) có R (29, 39) → **sàn B**: laser `j` (cột 16), drone `d` (11, 44), hai bậc lên → **sàn C** (mặt 49): ba mái tháp O (cột 13–16, 21–24, 29–32, mặt 52), cop `c` (19, 49) tuần tra phố cột 13–31, lối đi (mặt 52) có gai cột 36–38 dưới Egg turret `g` (37, 58) trên gờ cao → cổng (44, 52).
+- Nhịp xe ở P: thả bom ở giây 5, 9, 14, 18, 23, 27 … Đứng P ngay sau khi xe đi qua: có mái che thì giữ được khoảng 10 s (bom thứ nhất trúng mái, bom thứ hai trúng người giữ), không mái che chỉ khoảng 5–6 s, ít hơn 6.7 s thang cần.
+- Lời giải par 3: lượt 1 lên thang `m`, chờ ở cột 14–15 cho xe qua, đứng P. Lượt 2 nhảy lên đầu tiếng vọng 1 (mái che). Lượt 3 đứng trên thang `n`, tới đỉnh đứng yên khoảng 2 s (bậc), rồi nhảy vào hốc đứng R. Lượt 4 (Wren) trèo lên đầu tiếng vọng 3 trên thang `n`, ở đỉnh nhảy sang sàn B, chờ laser tắt, né drone, lên sàn C, nhảy qua mái tháp (cop bên dưới), chạy qua gai dưới Egg turret, tới cổng.
+- Lời giải vụng 4 tiếng vọng: một tiếng vọng làm bậc, một tiếng vọng khác vào hốc giữ R.
+- Lách thử (không qua): không mái che (bệ mất trước khi thang tới đỉnh); không bậc (sàn B cao 5 ô); không ai giữ R (laser chặn); từ hốc nhảy sang sàn B (6 ô, cao 2 ô: không tới).
+- Memory Fragment FRG_19 "Footsteps": mái hốc (29, 44), cao hơn đỉnh thang 8 ô: hai tiếng vọng chồng nhau trên thang `n`.
+- Thoại: `DLG_3-07_Intro` ("The last climb before the core." / "Enough to need all of you."), `_Terminal` (thang thứ hai chạy khi giữ bệ, đỉnh thang thấp hơn tầng trên; "A step does not have to stay a step."), `_Outro` ("Beyond this door is the core. And her.").
+- Trang trí: chữ `SERVICE STAIR` (18, 1.5), Mini (1, 30), chữ `FLOOR 199` (17, 15), Kanji (46.5, 22), Scroll (3, 44), chữ `CORE ACCESS` (40, 50).
+
 ### Chơi thử Khu 3 (task 3.7)
 
 Người làm chơi 3-1 … 3-5 trong Editor ngày 14/11/2026: giải được, các cách lách không qua, bom ở 3-3 trúng tiếng vọng trên mà không trúng tiếng vọng dưới (tồn đọng #20 đóng); trang trí ổn; đo desync ở 3-3, 3-4, 3-5, GC và EditMode test: người làm báo "mọi thứ đều ổn", không gửi dòng log. Không có góp ý sửa bố cục. Người làm muốn thêm màn dài và khó với đủ kẻ địch: thêm 3-6, 3-7 (task 3.7b) và khu thử thách sau khi phá đảo.
+
+### Chơi thử 3-6, 3-7 (task 3.7b)
+
+Người làm dựng và chơi cả hai màn ngày 15/11/2026. Lần dựng đầu builder báo tháp `O` sai bề rộng vì chữ cop vẽ đè lên ô tháp; đã dời cop ra khoảng trống giữa hai tháp (đường tuần tra giữ nguyên). Sau đó không có góp ý về bố cục. Trang trí, desync ở 3-6 / 3-7, GC và EditMode test: người làm báo xong, không gửi dòng log. **Quy tắc rút ra:** không vẽ chữ kẻ địch lên ô tháp `O` / `U`; đặt ở khoảng trống rồi chỉnh đường tuần tra.
 
 ## 4. Mẫu thiết kế chi tiết (điền cho từng màn)
 

@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.1 — 14/11/2026 (task 3.7 xong; thêm 3.7b, 3.8b)
+> Phiên bản: v0.2.2 — 15/11/2026 (task 3.7b xong; thêm 4.1b cảnh quay xem trước màn)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -126,15 +126,19 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **3.7 Thiết kế màn 3-1 đến 3-5** (3-3 Elevator Shaft là ⭐; 3-2 và 3-4 là màn thêm 31/10/2026). Trước đó đổi menu chọn màn sang 18 dòng (07 tồn đọng #11).
  *Xong khi:* menu chọn màn 18 dòng có cuộn; 5 màn dựng bằng Build Tower Levels (builder thêm Egg turret `g` và Patrol Cruiser `v`), chơi nối tiếp 2-7 → 3-1 … 3-5; mỗi màn giải được với đúng par, cách lách ghi ở 06 không qua; bom 3-3 trúng tiếng vọng trên mà không trúng tiếng vọng dưới (07 #20); thoại đầu / terminal / thoại cuối và FRG_13 … FRG_17 (bản nháp, thoại không giải thích kẻ địch); trang trí sau khi chốt bố cục; echo lệch 0 px ở 3-3, 3-4, 3-5, GC 0 B, EditMode test xanh; Docs 01, 02, 03, 04, 06, 07, 08.
  ✅ *Kết quả:* 3-2 par 3 → 2, 3-3 max 3 → 4, 3-4 max / par 4 / 3 → 3 / 2; người làm chơi cả 5 màn không cần sửa bố cục; trang trí chỉ màu lạnh. Người làm muốn game dài hơn với màn khó: thêm 3.7b và 3.8b. Desync / GC / test báo ổn, không gửi dòng log.
-- [ ] **3.7b Màn khó 3-6 và 3-7** (thêm 14/11/2026) — hai màn dài, khó, nhiều chướng ngại, đủ cả 6 loại kẻ địch (drone, cop, tháp canh, egg turret, Patrol Cruiser, laser / thang), đặt trước 3-F làm cao trào. Không thêm cơ chế mới; vẫn theo luật đặt kẻ địch của 06. Menu chọn màn thêm 2 dòng (cuộn sẵn).
+- [x] **3.7b Màn khó 3-6 và 3-7** (thêm 14/11/2026) — hai màn dài, khó, nhiều chướng ngại, đủ cả 6 loại kẻ địch (drone, cop, tháp canh, egg turret, Patrol Cruiser, laser / thang), đặt trước 3-F làm cao trào. Không thêm cơ chế mới; vẫn theo luật đặt kẻ địch của 06. Menu chọn màn thêm 2 dòng (cuộn sẵn).
+ *Xong khi:* 3-6, 3-7 dựng bằng Build Tower Levels, nằm sau 3-5 trong menu chọn màn 20 dòng; giải được với par 3, vẫn qua với 4 tiếng vọng, cách lách 2 tiếng vọng không qua; lượt khoảng 45–60 s (giới hạn 120 s); FRG_18, FRG_19 và thoại (bản nháp, không giải thích kẻ địch); trang trí màu lạnh; echo lệch 0 px, GC 0 B, EditMode test xanh; Docs 02, 03, 06, 07, 08.
+ ✅ *Kết quả:* 3-6 Night Watch (146 × 24) và 3-7 The Long Stair (48 × 62), cả hai max 4 / par 3, mẹo par: một tiếng vọng làm hai việc ở hai thời điểm; nửa sau Wren đi một mình qua cop / drone / Egg turret. Lỗi builder lần đầu (chữ cop vẽ đè lên tháp `O`) sửa ngay. Người làm chơi cả hai màn không góp ý bố cục; desync / GC / test báo ổn, không gửi dòng log. Phát hiện lỗi nhật ký chỉ hiện 13 / 19 trang (07 tồn đọng #22). Người làm đề xuất cảnh quay xem trước màn: thêm task 4.1b.
 - [ ] **3.8 Màn kết 3-F và đoạn kết** — camera, text, bình minh 19:48.
 - [ ] **3.8b Khu thử thách sau khi phá đảo** (thêm 14/11/2026) — khoảng 5 màn rất khó và dài, mở sau khi qua 3-F, không ảnh hưởng cốt truyện; một khu mới trong `LevelCatalog` và menu chọn màn; thiết kế sau khi có đoạn kết (3.8).
-- [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 17 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm; mảnh cho 3-6, 3-7 nếu 3.7b quyết có).
+- [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 19 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm, FRG_18 / 19 cho 3-6, 3-7). Trước đó sửa nhật ký để hiện đủ 19 trang (07 tồn đọng #22).
 - [ ] **3.10 Nhạc còn lại** — Khu 2, Khu 3, menu, kết.
 
 ## M4 — Hoàn thiện
 
 - [ ] **4.1 Juice** — screen shake, particle tiếp đất, squash/stretch, hiệu ứng khi kết thúc lượt.
+- [ ] **4.1b Cảnh quay xem trước màn** (người làm đề xuất 15/11/2026) — trước lượt đầu của một màn, camera lướt qua toàn bộ bản đồ (cổng ra, kẻ địch, bệ, cửa) rồi quay về chỗ Wren, để người chơi hình dung đường đi; bấm phím bất kỳ để bỏ qua. Cách làm chốt khi bắt đầu task (gợi ý: một Cinemachine Camera đi theo đường do builder tạo từ sơ đồ, chỉ tự chạy lần đầu vào màn, xem lại bằng một phím).
+ *Xong khi:* mọi màn có cảnh quay (màn nhỏ hơn 1 màn hình thì bỏ qua); lượt và bản ghi chỉ bắt đầu sau cảnh quay, nên tiếng vọng không lệch; bỏ qua được bằng phím; không phát lại sau khi đặt lại lượt; echo lệch 0 px, GC 0 B.
 - [ ] **4.2 Nhạc phân lớp theo số echo** ⭐
 - [ ] **4.3 Cài đặt** — âm lượng, toàn màn hình.
 - [ ] **4.4 Credits** — theo mục 8 của 05_Assets.
