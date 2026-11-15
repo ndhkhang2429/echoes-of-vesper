@@ -301,6 +301,16 @@ namespace EchoGame.Editor.Level
                     new DoorLink('A', "P", Or),
                     new DoorLink('i', "Q", Or),
                 },
+                Props = new[]
+                {
+                    PropSpec.Sign("Mini", 1f, 12f),
+                    PropSpec.Sign("Kanji", 27f, 15f),
+                    PropSpec.WallText("FLOOR 88", 43f, 16f, 6f, 0f, SignText),
+                    PropSpec.Sign("Scroll", 59.5f, 14f),
+                    PropSpec.WallText("ARCHIVE", 95f, 5f, 6f, 0f, SignText),
+                    PropSpec.Sign("Box", 137f, 4f),
+                    PropSpec.Sign("Mini", 145f, 12f),
+                },
                 Rows = new[]
                 {
                     "==......................=======================================................................................=................................==",
@@ -359,6 +369,15 @@ namespace EchoGame.Editor.Level
                 {
                     new DoorLink('n', "P", Or),
                     new DoorLink('j', "R", Or),
+                },
+                Props = new[]
+                {
+                    PropSpec.WallText("SERVICE STAIR", 18f, 1.5f, 6f, 0f, SignText),
+                    PropSpec.Sign("Mini", 1f, 30f),
+                    PropSpec.WallText("FLOOR 199", 17f, 15f, 6f, 0f, SignText),
+                    PropSpec.Sign("Kanji", 46.5f, 22f),
+                    PropSpec.Sign("Scroll", 3f, 44f),
+                    PropSpec.WallText("CORE ACCESS", 40f, 50f, 6f, 0f, SignText),
                 },
                 Rows = new[]
                 {
