@@ -1,6 +1,6 @@
 # 02 — Cốt truyện và thế giới
 
-> Phiên bản: v0.2.2 — 14/11/2026 (task 3.7: tên Memory Fragment 14 và 16, bản nháp FRG_13 … FRG_17)
+> Phiên bản: v0.2.3 — 15/11/2026 (task 3.7b: Memory Fragment 18, 19 cho 3-6, 3-7)
 > Toàn bộ text trong game (tên, thoại, UI) bằng **tiếng Anh**. Tài liệu viết bằng tiếng Việt, phần trích thoại giữ nguyên tiếng Anh.
 > File chứa spoiler: mục 4 là sự thật chỉ dùng để thiết kế.
 
@@ -89,7 +89,7 @@ Không dùng cutscene hoạt hình. Câu chuyện được kể qua:
 
 ## 9. Danh sách Memory Fragments (dàn ý)
 
-Mỗi màn có một mảnh (trừ màn kết 3-F): 17 mảnh cho 18 màn. Từ 31/10/2026 Khu 2 có 7 màn và Khu 3 có 5 màn + màn kết, nên số màn trong bảng đã đánh lại theo 06_Levels và có thêm 4 mảnh mới **[CẦN BỔ SUNG]** tiêu đề và nội dung (task 3.9). Khu 1 (1–5) đã có **bản nháp** trong `Data/Fragments/FRG_01` … `FRG_05` (task 2.12), sửa lời thoải mái ở task 3.9. Khu 2 (6–12) có bản nháp từ 3.5, Khu 3 (13–17) có bản nháp từ 3.7 trong `Data/Fragments`. 3-6, 3-7 (task 3.7b) và khu thử thách có mảnh hay không: quyết ở 3.7b.
+Mỗi màn có một mảnh (trừ màn kết 3-F): 19 mảnh cho 20 màn chính (3.7b thêm mảnh 18, 19 cho 3-6, 3-7). Từ 31/10/2026 Khu 2 có 7 màn và Khu 3 có 5 màn + màn kết, nên số màn trong bảng đã đánh lại theo 06_Levels và có thêm 4 mảnh mới **[CẦN BỔ SUNG]** tiêu đề và nội dung (task 3.9). Khu 1 (1–5) đã có **bản nháp** trong `Data/Fragments/FRG_01` … `FRG_05` (task 2.12), sửa lời thoải mái ở task 3.9. Khu 2 (6–12) có bản nháp từ 3.5, Khu 3 (13–17) có bản nháp từ 3.7 trong `Data/Fragments`. 3-6, 3-7 có mảnh 18, 19 (bản nháp từ 3.7b, ghi sau mảnh 17 vì cùng đêm cuối của Iris). Khu thử thách có mảnh hay không: quyết ở 3.8b.
 
 | # | Màn | Tiêu đề | Nội dung chính |
 |---|---|---|---|
@@ -110,3 +110,5 @@ Mỗi màn có một mảnh (trừ màn kết 3-F): 17 mảnh cho 18 màn. Từ 
 | 15 | 3-3 | Unopened | Iris sợ nội dung lá thư |
 | 16 | 3-4 | The Key | Lõi có một công tắc, chìa đeo trên cổ Iris; có đêm cô cầm chìa trên khe cả giờ rồi lại cất |
 | 17 | 3-5 | Waiting | Ghi chép cuối: "If you make it here, I'll read it." |
+| 18 | 3-6 | Alarms | Chuông báo động đánh thức Iris: ARC đã mở mọi cửa từ sảnh tới phòng cô, lần đầu trái lệnh, hay đang giữ lệnh đầu tiên "bring her home" |
+| 19 | 3-7 | Footsteps | Iris nghe tiếng bước chân trên cầu thang: nhiều bước, đều là Wren; cô sẽ tự mở cửa |
