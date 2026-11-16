@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, 3.8b thành Chương 2)
+> Phiên bản: v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -148,9 +148,9 @@ Kẻ địch bị phá dùng hiệu ứng `enemy-explosion` / `Explosion` (3.2: 
 | Khu 1 — The Undercity | 5 | Warped City | Làm quen tiếng vọng, bệ áp lực, cửa, cần gạt, nút hẹn giờ, chồng tiếng vọng |
 | Khu 2 — The Skyline | 7 | Warped City 2 | Nền di động, laser, kẻ địch, tiếng vọng làm mồi nhử |
 | Khu 3 — Chronos Tower | 7 + màn kết | Tái sử dụng cả hai, đổi ánh sáng và màu | Kết hợp mọi cơ chế, cao trào cốt truyện; 3-6, 3-7 dài và khó, đủ mọi loại kẻ địch |
-| Chương 2, khu 1 (sau khi phá đảo, task 3.8b) | khoảng 5 | Warped: Super Grotto Escape (miễn phí, CC0) | Thế giới và kẻ địch mới, cùng cơ chế tiếng vọng; thay cho "khu thử thách" cũ |
+| Chương 2, khu 1 (sau khi phá đảo, mốc M6 ở 08) | khoảng 5 | Warped: Super Grotto Escape (miễn phí, CC0) | Thế giới và kẻ địch mới, cùng cơ chế tiếng vọng; thay cho "khu thử thách" cũ |
 
-**Chương (chốt 16/11/2026):** 20 màn trên (Khu 1–3, kết ở 3-F) là **Chương 1**. Người làm muốn game có vài chương: mỗi chương là một thế giới mới (tileset, nền, kẻ địch riêng) nhưng giữ nguyên cơ chế tiếng vọng. Chương 2 bắt đầu bằng 3.8b, dùng gói miễn phí cùng tác giả Ansimuz (Super Grotto Escape); chương sau chọn gói khi tới (ngân sách asset vài USD, không mua gói 50 USD). Cốt truyện chương sau quyết khi thiết kế, không đổi kết Chương 1.
+**Chương (chốt 16/11/2026):** 20 màn trên (Khu 1–3, kết ở 3-F) là **Chương 1**. Người làm muốn game có vài chương: mỗi chương là một thế giới mới (tileset, nền, kẻ địch riêng) nhưng giữ nguyên cơ chế tiếng vọng. Chương 2 (mốc M6, làm sau khi Chương 1 phát hành `v1.0`) dùng gói miễn phí cùng tác giả Ansimuz (Super Grotto Escape); chương sau chọn gói khi tới (ngân sách asset vài USD, không mua gói 50 USD). Cốt truyện chương sau quyết khi thiết kế, không đổi kết Chương 1.
 
 Tổng 20 màn chính (chốt 14/11/2026; 18 từ 31/10/2026) + khu thử thách mở sau khi qua 3-F. Người làm muốn có màn dài, khó, "gây ức chế" và game dài hơn: 3-6, 3-7 là cao trào trước màn kết, khu thử thách dành cho ai muốn chơi tiếp. Mỗi cơ chế mới đi theo nhịp: màn giới thiệu → màn kiểm tra → màn ghép; độ khó tăng theo số tiếng vọng phải dùng cùng lúc (Khu 1 par 0–2, Khu 2 par 1–3, Khu 3 par 2–4).
 
@@ -162,6 +162,7 @@ Chi tiết từng màn ở 06_Levels.md.
 - Lưu tự động: Memory Fragment lưu **ngay khi nhặt** (thoát màn giữa chừng không mất); màn đã qua và số tiếng vọng ít nhất từng dùng (kỷ lục) lưu khi Wren chạm cổng thoát; cài đặt áp dụng ngay và lưu khi đóng màn cài đặt.
 - **Continue** ở màn hình chính vào màn đã mở đầu tiên chưa qua (qua hết thì màn cuối đã mở). Save trống thì nút này là **New Game**.
 - Một slot lưu duy nhất.
+- **Sao theo thời gian (đề xuất 16/11/2026, làm ở task 4.4b):** mỗi màn 0–3 sao theo tổng thời gian giải (cộng mọi lượt, kể cả chết / R, không tính lúc tạm dừng hay đọc thoại); 3 mốc thời gian mỗi màn; lưu sao tốt nhất, hiện ở bảng kết quả và menu chọn màn. Phần thưởng cho tổng sao chốt ở 4.4b.
 
 ## 10. Giao diện
 

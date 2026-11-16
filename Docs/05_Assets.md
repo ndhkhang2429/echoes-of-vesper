@@ -12,6 +12,7 @@
 |---|---|---|---|
 | Warped City | Luis Zuno (ansimuz) | CC0, không bắt buộc ghi credit | Khu 1; nhân vật chính Wren |
 | Warped City 2 | Luis Zuno (ansimuz) | CC0, không bắt buộc ghi credit | Khu 2; kèm 2 bản nhạc |
+| Warped: Super Grotto Escape | Ansimuz | CC0 (name-your-price, miễn phí) | Dự kiến cho Chương 2 (mốc M6, sau khi Chương 1 phát hành): tileset hang 16 × 16, nền, nhân vật, kẻ địch (có cua), đồ vật, nhạc. Chưa tải vào project; kiểm tra file giấy phép trong gói ở task 6.1 |
 | Kenney audio packs | Kenney | CC0 | Dự phòng, chưa dùng (SFX hiện tại tự tổng hợp, xem mục 6) |
 
 Không dùng: bản trả phí trên Unity Asset Store, các bộ sưu tập trả phí, Kenney Pixel Platformer (khác kích thước tile).

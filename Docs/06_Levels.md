@@ -2,7 +2,7 @@
 
 > Phiên bản: v0.3.7 — 16/11/2026 (3-F Chronos Core thiết kế, chơi thử, trang trí và đoạn kết ở 3.8; 3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
 > Tên màn hiển thị trong game bằng tiếng Anh.
-> Khu thử thách cũ đổi thành Chương 2 khu 1 (3.8b, thế giới Super Grotto Escape), thiết kế khi bắt đầu task đó.
+> Khu thử thách cũ đổi thành Chương 2 (mốc M6 ở 08, thế giới Super Grotto Escape), thiết kế sau khi Chương 1 phát hành.
 
 ---
 
@@ -68,7 +68,7 @@ Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ kh�
 | 3-7 | *(mới 14/11/2026)* The Long Stair | Màn dọc dài và khó: bậc xong rồi giữ bệ | 4 | 3 | Hai thang; bệ giữ thang dưới làn xe cần mái che; tiếng vọng làm bậc trên thang rồi nhảy vào hốc giữ bệ tắt laser; Wren một mình qua drone, cop, Egg turret | Iris nghe tiếng bước chân |
 | 3-F | Chronos Core | Dùng tất cả | 4 | 4 | Bốn bệ phải giữ cùng lúc để mở lõi; Wren cần mọi phiên bản của mình | Gặp Iris, trao thư, kết thúc |
 
-Tổng: 20 màn chính (5 + 7 + 8) = Chương 1, kết ở 3-F; sau đó Chương 2 khu 1 khoảng 5 màn (3.8b, thế giới mới, mở sau khi qua 3-F). 3-6, 3-7 và khu thử thách: giới hạn lượt 120 s (lượt thật khoảng 45–60 s), nhiều chướng ngại, đủ cả 6 loại kẻ địch; vẫn giữ luật "kẻ địch không đứng sát cửa" và "thoại không giải thích kẻ địch".
+Tổng: 20 màn chính (5 + 7 + 8) = Chương 1, kết ở 3-F; sau đó Chương 2 khoảng 5 màn đầu (mốc M6, thế giới mới, mở sau khi qua 3-F). 3-6, 3-7 và khu thử thách: giới hạn lượt 120 s (lượt thật khoảng 45–60 s), nhiều chướng ngại, đủ cả 6 loại kẻ địch; vẫn giữ luật "kẻ địch không đứng sát cửa" và "thoại không giải thích kẻ địch".
 
 ### Phân bổ kẻ địch và điểm nhấn Khu 2–3 (đề xuất 06/11/2026, chốt ở 3.5 / 3.7)
 

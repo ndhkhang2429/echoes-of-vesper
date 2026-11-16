@@ -68,7 +68,7 @@ Hình ảnh khớp với asset: bầu trời hoàng hôn tím cam của Warped C
 
 Iris (`SPK_Iris`, tên `IRIS`, màu `B8EBF0`, giọng blip thấp hơn Wren) chỉ xuất hiện ở đây. Bản nháp bỏ chi tiết "Iris khóc" vì sprite không diễn được; giữ cảm xúc trong lời thoại.
 
-**Chương 1 và các chương sau (16/11/2026):** câu chuyện trên là trọn vẹn **Chương 1**. Người làm muốn có thêm chương (thế giới khác, kẻ địch khác, cùng cơ chế). Cốt truyện chương sau chưa viết; quy tắc: không đổi ý nghĩa kết Chương 1 (Wren đã được giải thoát), chương sau có thể là một vòng lặp / người đưa thư khác hoặc chuyện ARC sau 19:48. Quyết khi thiết kế 3.8b.
+**Chương 1 và các chương sau (16/11/2026):** câu chuyện trên là trọn vẹn **Chương 1**. Người làm muốn có thêm chương (thế giới khác, kẻ địch khác, cùng cơ chế). Cốt truyện chương sau chưa viết; quy tắc: không đổi ý nghĩa kết Chương 1 (Wren đã được giải thoát), chương sau có thể là một vòng lặp / người đưa thư khác hoặc chuyện ARC sau 19:48. Quyết ở task 6.3 (mốc M6, sau khi Chương 1 phát hành).
 
 **Ghi chú về graffiti:** "DON'T LET HER READ THE LETTER" là lời cảnh báo mơ hồ có chủ đích. Người chơi tưởng lá thư nguy hiểm; thực ra Wren ở một vòng trước đã do dự, sợ Iris đọc thư sẽ khiến mình biến mất. Twist cuối đảo ngược ý nghĩa: Wren chọn để Iris đọc.
 
@@ -101,7 +101,7 @@ Không dùng cutscene hoạt hình. Câu chuyện được kể qua:
 
 ## 9. Danh sách Memory Fragments (dàn ý)
 
-Mỗi màn có một mảnh (trừ màn kết 3-F): 19 mảnh cho 20 màn chính (3.7b thêm mảnh 18, 19 cho 3-6, 3-7). Từ 31/10/2026 Khu 2 có 7 màn và Khu 3 có 5 màn + màn kết, nên số màn trong bảng đã đánh lại theo 06_Levels và có thêm 4 mảnh mới **[CẦN BỔ SUNG]** tiêu đề và nội dung (task 3.9). Khu 1 (1–5) đã có **bản nháp** trong `Data/Fragments/FRG_01` … `FRG_05` (task 2.12), sửa lời thoải mái ở task 3.9. Khu 2 (6–12) có bản nháp từ 3.5, Khu 3 (13–17) có bản nháp từ 3.7 trong `Data/Fragments`. 3-6, 3-7 có mảnh 18, 19 (bản nháp từ 3.7b, ghi sau mảnh 17 vì cùng đêm cuối của Iris). 3-F không có mảnh. Chương 2 (3.8b) có mảnh hay không: quyết khi thiết kế.
+Mỗi màn có một mảnh (trừ màn kết 3-F): 19 mảnh cho 20 màn chính (3.7b thêm mảnh 18, 19 cho 3-6, 3-7). Từ 31/10/2026 Khu 2 có 7 màn và Khu 3 có 5 màn + màn kết, nên số màn trong bảng đã đánh lại theo 06_Levels và có thêm 4 mảnh mới **[CẦN BỔ SUNG]** tiêu đề và nội dung (task 3.9). Khu 1 (1–5) đã có **bản nháp** trong `Data/Fragments/FRG_01` … `FRG_05` (task 2.12), sửa lời thoải mái ở task 3.9. Khu 2 (6–12) có bản nháp từ 3.5, Khu 3 (13–17) có bản nháp từ 3.7 trong `Data/Fragments`. 3-6, 3-7 có mảnh 18, 19 (bản nháp từ 3.7b, ghi sau mảnh 17 vì cùng đêm cuối của Iris). 3-F không có mảnh. Chương 2 (M6) có mảnh hay không: quyết khi thiết kế.
 
 | # | Màn | Tiêu đề | Nội dung chính |
 |---|---|---|---|

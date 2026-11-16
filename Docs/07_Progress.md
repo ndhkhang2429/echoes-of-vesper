@@ -58,12 +58,12 @@
 - Task 3.8 Màn kết 3-F và đoạn kết (16/11/2026): Chương 1 chơi được từ đầu tới THE END
 
 **Đang làm**
-M3 task 3.8b Chương 2, khu 1 (lên kế hoạch thế giới Super Grotto Escape).
+M3 task 3.9 Viết toàn bộ text.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.8b Chương 2, khu 1 (người làm tải gói Super Grotto Escape trước).
-2. 3.9 Viết toàn bộ text (trước đó sửa nhật ký hiện đủ 19 trang, tồn đọng #22).
-3. 3.10 Nhạc còn lại.
+1. 3.9 Viết toàn bộ text (trước đó sửa nhật ký hiện đủ 19 trang, tồn đọng #22).
+2. 3.10 Nhạc còn lại.
+3. M4 Hoàn thiện (có 4.1b cảnh quay xem trước màn, 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
 
 ## 3. Các mốc
 
@@ -319,6 +319,8 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 16/11/2026 | Iris là **Wren tô lại** (áo trắng, tóc bạch kim); lõi, thư, mặt trời tự vẽ; bỏ chi tiết "Iris khóc" | Không có sprite người khác hợp phong cách; không tốn tiền; cảm xúc để trong lời thoại |
 | 16/11/2026 | **Âm thanh và nhạc kết tự tổng hợp** (lõi tắt, chuông 19:48, bình minh, nhạc hộp nhạc 53 s); nhạc khu dừng hẳn khi lõi tắt, nhạc kết bắt đầu lúc bình minh và chạy qua THE END | Người làm thấy đoạn kết không có tiếng thì "đơn điệu"; khoảng lặng trước tiếng chuông làm 19:48 rõ hơn. Có thể thay nhạc tốt hơn ở 3.10 |
 | 16/11/2026 | Trang trí 3-F: biển lạnh + **một biển ấm** (Life đỏ) ở cầu thang, chữ `CHRONOS CORE`, `FLOOR 100` | Màu ấm để dành cho bình minh; một điểm đỏ nhỏ báo hiệu gần tới |
+| 16/11/2026 | Góp ý sau Chương 1, xếp vào M4: **4.1c cổng thoát cao hơn** (cổng thấp hơn Wren một cái đầu), **4.1b cảnh quay xem trước màn** (đã có), **4.4b sao theo thời gian** (0–3 sao theo tổng thời gian giải, mốc trong `LevelDataSO`, chỉnh ở 4.5). Phần thưởng khác Claude gợi ý, chốt ở 4.4b: (1) tổng sao mở màu áo / mũ cho Wren; (2) tổng sao mở trang nhật ký phụ / tranh concept trong menu; (3) huy hiệu `PAR` riêng khi dùng đúng số tiếng vọng tối thiểu; (4) thành tựu Steam (3 sao mọi màn, qua 3-F không chết…) | Người làm muốn giữ chân người chơi: chết chỉ chơi lại, không có gì để phấn đấu. Đồng hồ cộng mọi lượt nên chết nhiều = ít sao, có lý do chơi lại cho nhanh |
+| 16/11/2026 | **Chương 2 tách thành mốc riêng M6** (6.1–6.5), làm sau khi Chương 1 xong M3 → M5 và phát hành `v1.0`; bỏ task 3.8b. Thứ tự tiếp theo: 3.9 → 3.10 → M4 → M5 → M6 | Người làm còn nhiều thứ chưa chốt ở Chương 1 (text, nhạc, hoàn thiện), muốn làm xong và chốt Chương 1 trước khi mở thế giới mới |
 | 15/11/2026 | Thêm task **4.1b Cảnh quay xem trước màn** (camera lướt qua bản đồ trước lượt đầu, bỏ qua được) | Người làm đề xuất: màn dài khó hình dung đường đi và chướng ngại; để ở M4 vì là phần hoàn thiện, cách làm chốt khi bắt đầu |
 
 ## 6. Nhật ký buổi làm việc
@@ -328,7 +330,7 @@ Mẫu (thêm mới lên trên cùng):
 - Làm được: task 3.8 Màn kết 3-F và đoạn kết. Thiết kế giấy 3-F (64 × 42, 4 bệ AND, ký tự `W`), dữ liệu `Level_3-F` (max / par 4, 90 s, `Is Finale`), thoại Intro / Terminal, catalog. Đoạn kết: `EndingDirector` + `EndingMath` (4 test), `DawnLighting`, `EndingCard` (UI), `EndingSceneBuilder`, sprite Iris / lõi / thư / mặt trời, `vol_Dawn`, `SPK_Iris`, 3 thoại kết, 2 kênh sự kiện; âm thanh và nhạc kết tự tổng hợp; trang trí 3-F. Người làm xem đoạn kết, thích; desync / GC / test báo xong, không gửi dòng log. Xong task 3.8.
 - Vấn đề gặp phải: lỗi CS0246 `Light2D` (thiếu tham chiếu `Unity.RenderPipelines.Universal.2D.Runtime`), sửa trong asmdef. Về MainMenu báo lỗi `MainMenuPresenter needs ...` / `LevelSelectMenu needs ...`: ô Catalog trong `MainMenu.unity` trống từ commit 3.7 (#23), người làm gán lại `LevelCatalog`. Container không đẩy được file LFS nên mọi file đi bằng zip.
 - Quyết định mới: xem mục 5 (game chia chương, 3.8b thành Chương 2, bố cục 3-F, đoạn kết bằng state machine, Gameplay tham chiếu URP, Iris, âm thanh kết, trang trí 3-F).
-- Buổi sau: M3 task 3.8b Chương 2 khu 1 (người làm tải Warped: Super Grotto Escape).
+- Buổi sau: M3 task 3.9 Viết toàn bộ text (Chương 2 tách thành mốc M6, làm sau khi phát hành Chương 1).
 
 ### 15/11/2026
 - Làm được: task 3.7b Màn khó 3-6 và 3-7. Thiết kế giấy 2 màn (ảnh sơ đồ, lời giải, cách lách, mô phỏng nhịp xe); `TowerBlueprints` thêm 3-6 Night Watch, 3-7 The Long Stair (sinh bằng `gen_tower_b.py`); dữ liệu `Level_3-6`, `Level_3-7` (120 s), 6 file thoại `DLG_3-06/07_*`, `FRG_18`, `FRG_19` (bản nháp), catalog; menu chọn màn 20 dòng; trang trí 2 màn. Người làm chơi cả hai màn, không góp ý bố cục; desync 3-6 / 3-7, GC, test: báo xong, không gửi dòng log. Xong task 3.7b.

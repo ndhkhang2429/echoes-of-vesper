@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.3 — 16/11/2026 (task 3.8 xong; game chia chương, 3.8b thành Chương 2 khu 1)
+> Phiên bản: v0.2.5 — 16/11/2026 (task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -131,20 +131,22 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
  ✅ *Kết quả:* 3-6 Night Watch (146 × 24) và 3-7 The Long Stair (48 × 62), cả hai max 4 / par 3, mẹo par: một tiếng vọng làm hai việc ở hai thời điểm; nửa sau Wren đi một mình qua cop / drone / Egg turret. Lỗi builder lần đầu (chữ cop vẽ đè lên tháp `O`) sửa ngay. Người làm chơi cả hai màn không góp ý bố cục; desync / GC / test báo ổn, không gửi dòng log. Phát hiện lỗi nhật ký chỉ hiện 13 / 19 trang (07 tồn đọng #22). Người làm đề xuất cảnh quay xem trước màn: thêm task 4.1b.
 - [x] **3.8 Màn kết 3-F và đoạn kết** — camera, text, bình minh 19:48.
  *Xong khi:* 3-F dựng bằng Build Tower Levels (dòng 20 menu chọn màn), max 4 / par 4, 3 tiếng vọng không qua; chạm X phát đoạn kết thay cho màn hình kết quả: camera vào phòng lõi, gặp Iris, lá thư, lõi tắt, 19:47 → 19:48, bình minh (màu ấm đầu tiên của Khu 3), thoại cuối, Wren và tiếng vọng mờ dần, `ARC: Post Office 9 — Delivered.`, THE END, E về menu; có âm thanh và nhạc kết; Iris tự làm từ sprite CC0; echo lệch 0 px, GC 0 B, EditMode test xanh; Docs 01–08.
- ✅ *Kết quả:* đoạn kết là state machine `EndingDirector` do builder dựng; Gameplay giờ tham chiếu URP (Light2D). Sau bước 2 thêm âm thanh và nhạc kết tự tổng hợp vì người làm thấy "đơn điệu"; người làm thích đoạn kết. Phát hiện ô Catalog trống trong MainMenu từ 3.7 (07 #23, đã sửa). Desync / GC / test báo xong, không gửi dòng log. Người làm chốt game chia chương: 3-F kết Chương 1, 3.8b thành Chương 2.
-- [ ] **3.8b Chương 2, khu 1** (thêm 14/11/2026 là "khu thử thách"; đổi 16/11/2026) — thế giới mới bằng gói miễn phí **Warped: Super Grotto Escape** (Ansimuz, CC0): tileset, nền, kẻ địch mới, cùng cơ chế tiếng vọng; khoảng 5 màn, mở sau khi qua 3-F. Chia nhỏ khi bắt đầu: (a) tải gói, kiểm tra giấy phép, ghi 05; dựng vùng mới cho builder (tile, nền, ánh sáng) và scene thử; (b) kẻ địch mới (1–2 loại); (c) thiết kế và dựng màn; (d) cốt truyện và thoại Chương 2 (02). `LevelCatalog` thêm khu mới, menu chọn màn thêm dòng / chia theo chương.
- *Ghi chú chương:* game dự định có vài chương, mỗi chương một thế giới khác, chọn gói asset khi tới (ngân sách vài USD). Chương sau thêm task ở M3 hoặc sau M5 tuỳ người làm; M4 (hoàn thiện) có thể làm trước chương 3 để có bản phát hành sớm.
+ ✅ *Kết quả:* đoạn kết là state machine `EndingDirector` do builder dựng; Gameplay giờ tham chiếu URP (Light2D). Sau bước 2 thêm âm thanh và nhạc kết tự tổng hợp vì người làm thấy "đơn điệu"; người làm thích đoạn kết. Phát hiện ô Catalog trống trong MainMenu từ 3.7 (07 #23, đã sửa). Desync / GC / test báo xong, không gửi dòng log. Người làm chốt game chia chương: 3-F kết Chương 1, Chương 2 thành mốc riêng M6 (sau khi phát hành Chương 1).
 - [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 19 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm, FRG_18 / 19 cho 3-6, 3-7). Trước đó sửa nhật ký để hiện đủ 19 trang (07 tồn đọng #22).
 - [ ] **3.10 Nhạc còn lại** — Khu 2, Khu 3, menu, kết.
 
 ## M4 — Hoàn thiện
 
 - [ ] **4.1 Juice** — screen shake, particle tiếp đất, squash/stretch, hiệu ứng khi kết thúc lượt.
-- [ ] **4.1b Cảnh quay xem trước màn** (người làm đề xuất 15/11/2026) — trước lượt đầu của một màn, camera lướt qua toàn bộ bản đồ (cổng ra, kẻ địch, bệ, cửa) rồi quay về chỗ Wren, để người chơi hình dung đường đi; bấm phím bất kỳ để bỏ qua. Cách làm chốt khi bắt đầu task (gợi ý: một Cinemachine Camera đi theo đường do builder tạo từ sơ đồ, chỉ tự chạy lần đầu vào màn, xem lại bằng một phím).
+- [ ] **4.1b Cảnh quay xem trước màn** (người làm đề xuất 15/11/2026) — trước lượt đầu của một màn, camera lướt qua toàn bộ bản đồ (cổng ra, kẻ địch, bệ, cửa) rồi quay về chỗ Wren, để người chơi hình dung đường đi; bấm phím bất kỳ để bỏ qua (người làm nhắc lại 16/11/2026). Cách làm chốt khi bắt đầu task (gợi ý: một Cinemachine Camera đi theo đường do builder tạo từ sơ đồ, chỉ tự chạy lần đầu vào màn, xem lại bằng một phím).
  *Xong khi:* mọi màn có cảnh quay (màn nhỏ hơn 1 màn hình thì bỏ qua); lượt và bản ghi chỉ bắt đầu sau cảnh quay, nên tiếng vọng không lệch; bỏ qua được bằng phím; không phát lại sau khi đặt lại lượt; echo lệch 0 px, GC 0 B.
+- [ ] **4.1c Cổng thoát cao hơn** (người làm góp ý 16/11/2026) — cổng `spr_exit` 16 × 32 thấp hơn Wren cả một cái đầu, nhìn nhỏ. Vẽ lại cổng cao khoảng 3 ô (48 px, rộng 24–32 px), chỉnh collider / `Gate Light`, dựng lại mọi màn bằng builder; kiểm tra sơ đồ nào có trần thấp ngay trên `X` (cần ≥ 3 ô trống).
+ *Xong khi:* cổng cao hơn Wren rõ ràng ở cả 20 màn, không đè lên trần / khối, chạm cổng vẫn hoàn thành màn như cũ.
 - [ ] **4.2 Nhạc phân lớp theo số echo** ⭐
 - [ ] **4.3 Cài đặt** — âm lượng, toàn màn hình.
 - [ ] **4.4 Credits** — theo mục 8 của 05_Assets.
+- [ ] **4.4b Sao theo thời gian và phần thưởng** (người làm đề xuất 16/11/2026) — giữ người chơi ở lại: mỗi màn chấm 0–3 sao theo **tổng thời gian giải** (từ lúc vào màn tới khi chạm cổng, cộng mọi lượt, kể cả lượt chết / R; không tính lúc tạm dừng, hộp thoại, nhật ký). Mỗi màn có 3 mốc thời gian trong `LevelDataSO` (3 sao ≤ mốc vàng, 2 sao ≤ mốc bạc, 1 sao ≤ mốc đồng, quá thì 0 sao nhưng vẫn qua màn). Bảng kết quả hiện sao + thời gian + kỷ lục; menu chọn màn hiện sao tốt nhất mỗi màn và tổng sao; lưu trong save. Mốc thời gian chỉnh ở 4.5 (đo lời giải của người làm × hệ số). Phần thưởng thêm chốt khi bắt đầu task (gợi ý ở 07 mục 5, 16/11/2026).
+ *Xong khi:* mọi màn có 3 mốc, đồng hồ không lệch echo (chỉ đọc tick của `LevelManager`), sao lưu đúng và chỉ tăng, bảng kết quả / menu chọn màn hiện sao, EditMode test cho hàm chấm sao.
 - [ ] **4.5 Cân bằng** — par, maxEchoes, thời gian lượt; chơi thử toàn game với người ngoài.
 - [ ] **4.6 Sửa lỗi và hiệu năng** — Profiler, kiểm tra cấp phát bộ nhớ trong FixedUpdate.
 - [ ] **4.7 Gizmo quỹ đạo echo** ⭐
@@ -155,3 +157,16 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [ ] **5.2 Video demo và ảnh chụp** — nhấn mạnh cơ chế echo và kiến trúc.
 - [ ] **5.3 Báo cáo và slide** — sơ đồ kiến trúc, bảng design pattern, sơ đồ assembly, ví dụ code Command.
 - [ ] **5.4 README và release** — README trên GitHub, tag `v1.0`.
+
+## M6 — Chương 2 (sau khi Chương 1 phát hành)
+
+Chương 1 = 20 màn hiện có (Khu 1–3, kết ở 3-F), làm trọn M3 → M5 (bản `v1.0`) trước. Chương 2 là thế giới mới (gói miễn phí **Warped: Super Grotto Escape** của Ansimuz, CC0), kẻ địch mới, cùng cơ chế tiếng vọng; khoảng 5 màn đầu, mở sau khi qua 3-F, phát hành như bản cập nhật. Thay cho task 3.8b "khu thử thách" cũ (bỏ 16/11/2026). Thứ tự và số màn chốt khi bắt đầu M6.
+
+- [ ] **6.1 Gói asset và vùng mới** — tải gói, kiểm tra giấy phép, ghi 05; builder thêm vùng mới (tile, nền, ánh sáng, Volume) + scene thử.
+- [ ] **6.2 Kẻ địch Chương 2** — 1–2 loại mới từ gói (vd. cua), theo luật kẻ địch ở 01 mục 7 và 06.
+- [ ] **6.3 Cốt truyện Chương 2** — lý do câu chuyện tiếp sau 19:48 mà không đổi ý nghĩa kết Chương 1 (02); thoại, Memory Fragment nếu có.
+- [ ] **6.4 Thiết kế màn Chương 2** — khoảng 5 màn, chơi thử, trang trí; `LevelCatalog` và menu chọn màn chia theo chương.
+- [ ] **6.5 Nhạc, kiểm tra và phát hành bản cập nhật**
+
+Chương sau (3, 4 …) thêm mốc M7, M8 … theo cùng mẫu, chọn gói asset khi tới (ngân sách vài USD).
+
