@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using EchoGame.Editor.Narrative;
 using EchoGame.Editor.Tiles;
 using EchoGame.Gameplay.Commands;
 using EchoGame.Gameplay.Echo;
@@ -672,6 +673,7 @@ namespace EchoGame.Editor.Level
                         case 'P':
                         case 'Q':
                         case 'R':
+                        case 'W':
                             AddSource(sources, c, Place(prefabs.Plate, puzzle, "PressurePlate_" + c, x + 0.5f, y + PlateHalfThickness));
                             break;
                         case 'T':
@@ -773,6 +775,10 @@ namespace EchoGame.Editor.Level
             MoveInstance(player.transform, start);
             ExitGate gate = rig.GetComponentInChildren<ExitGate>(true);
             MoveInstance(gate.transform, exit);
+            if (blueprint.HasEnding)
+            {
+                EndingSceneBuilder.Add(scene, rig, levelManager, player, exit, height);
+            }
 
             cameraBounds.transform.position = Vector3.zero;
             cameraBounds.offset = new Vector2(width * 0.5f, height * 0.5f);

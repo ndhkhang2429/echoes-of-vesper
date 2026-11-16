@@ -131,7 +131,8 @@ namespace EchoGame.UI.Results
 
         private void HandleLevelCompleted(LevelDataSO level)
         {
-            if (_phase != Phase.Idle)
+            // The last level (3-F) ends with the ending instead (EndingDirector, task 3.8).
+            if (_phase != Phase.Idle || (level != null && level.IsFinale))
             {
                 return;
             }

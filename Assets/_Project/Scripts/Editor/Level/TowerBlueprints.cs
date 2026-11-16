@@ -5,8 +5,8 @@ namespace EchoGame.Editor.Level
 {
     /// <summary>
     /// Layouts of the Chronos Tower levels (Khu 3, 06_Levels), built by EchoGame → Level → Build Tower Levels:
-    /// 3-1 to 3-5 (task 3.7), 3-6 and 3-7 (task 3.7b) and Sandbox_Tower (task 3.6, a copy of Level_2-7 in the Tower look). The rows are
-    /// generated from the task 3.7 / 3.7b design sheets (design/maps.py + tools/gen_tower.py, gen_tower_b.py); edit a row here and rebuild.
+    /// 3-1 to 3-5 (task 3.7), 3-6 and 3-7 (task 3.7b), 3-F (task 3.8) and Sandbox_Tower (task 3.6, a copy of Level_2-7 in the Tower look). The rows are
+    /// generated from the task 3.7 / 3.7b / 3.8 design sheets (design/maps.py + tools/gen_tower.py, gen_tower_b.py, gen_tower_f.py); edit a row here and rebuild.
     /// Lowercase letters are moving platforms, lasers and enemies, described in each level's lists (LevelBlueprint).
     /// </summary>
     public static class TowerBlueprints
@@ -443,6 +443,88 @@ namespace EchoGame.Editor.Level
                     "##################################mmm###########",
                     "################################################",
                     "################################################",
+                },
+            },
+            // 3-F Chronos Core (task 3.8): four plates, held at once, open the core door D (AND). Each plate opens the
+            // way to the next: P (next to the start) holds door A, Q (on the shelf past the ferry and over the turret's
+            // line) runs lift n, R (up the lift, past the spikes) turns laser j off, W waits on the top step. Four echoes
+            // stand on the four plates, and Wren walks the whole way past them into the core room (exit X).
+            // No fragment. HasEnding: the builder adds the Ending object (core room west of X); it plays when Wren reaches X.
+            new LevelBlueprint
+            {
+                SceneName = "Level_3-F",
+                Zone = LevelZone.Tower,
+                LevelDataPath = LevelFolder + "Level_3-F.asset",
+                TerminalDialoguePath = DialogueFolder + "DLG_3-F_Terminal.asset",
+                HasEnding = true,
+                Platforms = new[]
+                {
+                    new PlatformSpec('m', PlatformMode.LoopWhileOn, true, Vector2.zero, new Vector2(9f, 0f)),
+                    new PlatformSpec('n', PlatformMode.LoopWhileOn, false, Vector2.zero, new Vector2(0f, 10f)),
+                },
+                Lasers = new[] { new LaserSpec('j', false) },
+                Enemies = new[] { EnemySpec.Turret('y', false, 2f, 1f) },
+                Links = new[]
+                {
+                    new DoorLink('A', "P", Or),
+                    new DoorLink('n', "Q", Or),
+                    new DoorLink('j', "R", Or),
+                    new DoorLink('D', "PQRW", And),
+                },
+                Props = new[]
+                {
+                    PropSpec.WallText("CHRONOS CORE", 32f, 21f, 6f, 0f, SignText),
+                    PropSpec.WallText("FLOOR 100", 20f, 12f, 6f, 0f, SignText),
+                    PropSpec.Sign("Mini", 1f, 7f),
+                    PropSpec.Sign("Box", 8f, 1.5f),
+                    PropSpec.Sign("Life", 43f, 16f),
+                    PropSpec.Sign("Mini", 63f, 17f),
+                    PropSpec.Sign("Mini", 1f, 30f),
+                },
+                Rows = new[]
+                {
+                    "==............................................................==",
+                    "==............................................................==",
+                    "==............................................................==",
+                    "==............................................................==",
+                    "==............................................................==",
+                    "==............................................................==",
+                    "==............................................................==",
+                    "==............................................................==",
+                    "==............................................................==",
+                    "==............................................................==",
+                    "==......................=.............=.......................==",
+                    "==......................=.............=.......................==",
+                    "==......................=.............=.......................==",
+                    "==......................=.............=.......................==",
+                    "==......................=.............=.......................==",
+                    "==......................=.............D.......................==",
+                    "==......................=.............D.......................==",
+                    "==......................=.............D.......................==",
+                    "==......................=.............D.......................==",
+                    "==......................=..........X..D.......................==",
+                    "==......................=================.....................==",
+                    "==......................=================.....................==",
+                    "==........................................W...................==",
+                    "==.......................................====.................==",
+                    "==.......................................====....j............==",
+                    "==.......................................====....j............==",
+                    "==.......................................=======.j............==",
+                    "==.......................................=======.j............==",
+                    "==.......................................=======.j.....^^..R..==",
+                    "==================================================...===========",
+                    "==================================================...===========",
+                    "==..............=.............................................==",
+                    "==..............=.............................................==",
+                    "==..............=.............................................==",
+                    "==..............A.............................................==",
+                    "==..............A.........................................Q...==",
+                    "==..............A.......................................========",
+                    "==..............A.....................==......................==",
+                    "==..S.K...P.....A.....................==....................y.==",
+                    "##########################mmm.........############nnn###########",
+                    "##########################............##########################",
+                    "##########################............##########################",
                 },
             },
             StyleTest(),

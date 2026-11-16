@@ -14,7 +14,7 @@ namespace EchoGame.Editor.Level
     /// S  Wren's start (feet on the bottom of the cell)
     /// X  exit gate            K  ARC terminal (2 tiles wide, from this cell to the right)
     /// M  Memory Fragment      ^  spike
-    /// P Q R  pressure plates (three letters so they can be wired apart)
+    /// P Q R W  pressure plates (four letters so they can be wired apart; W added in task 3.8 for 3-F)
     /// T  timed button         L  lever
     /// A-H  door; a vertical run of the same letter is one door of that height
     /// Lowercase letters are the task 3.5 objects, each described once in a list below:
@@ -56,6 +56,11 @@ namespace EchoGame.Editor.Level
         public EnemySpec[] Enemies = new EnemySpec[0];
         /// <summary>Decoration placed under the scene's Props object: neon signs, traffic lights, wall text (task 3.5).</summary>
         public PropSpec[] Props = new PropSpec[0];
+        /// <summary>
+        /// True for the last level (3-F, task 3.8): the builder adds the scene's Ending object (EndingSceneBuilder),
+        /// placed from the exit gate: the core room runs west of X.
+        /// </summary>
+        public bool HasEnding;
     }
 
     /// <summary>The art set a level is built with (01_GDD zones).</summary>

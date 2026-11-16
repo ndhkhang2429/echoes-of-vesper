@@ -41,6 +41,9 @@ namespace EchoGame.Gameplay.Level
         [SerializeField] private DialogueSO _introDialogue;
         [Tooltip("Optional. Wren and ARC's closing lines (DLG_<level>_Outro), shown after Wren reaches the exit gate, before the results screen.")]
         [SerializeField] private DialogueSO _outroDialogue;
+        [Tooltip("True only for the last level (3-F): reaching the exit plays the ending (EndingDirector in the scene) "
+                 + "instead of the outro and the results screen. The completion is still saved.")]
+        [SerializeField] private bool _isFinale;
 
         public string LevelId => _levelId;
         public string DisplayName => _displayName;
@@ -53,6 +56,8 @@ namespace EchoGame.Gameplay.Level
         public AudioCueSO Music => _music;
         public DialogueSO IntroDialogue => _introDialogue;
         public DialogueSO OutroDialogue => _outroDialogue;
+        /// <summary>True for 3-F: the ending replaces the results screen (task 3.8).</summary>
+        public bool IsFinale => _isFinale;
 
         private void OnValidate()
         {
