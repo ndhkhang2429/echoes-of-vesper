@@ -672,6 +672,7 @@ namespace EchoGame.Editor.Level
                         case 'P':
                         case 'Q':
                         case 'R':
+                        case 'W':
                             AddSource(sources, c, Place(prefabs.Plate, puzzle, "PressurePlate_" + c, x + 0.5f, y + PlateHalfThickness));
                             break;
                         case 'T':

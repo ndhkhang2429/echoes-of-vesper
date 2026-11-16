@@ -14,7 +14,7 @@ namespace EchoGame.Editor.Level
     /// S  Wren's start (feet on the bottom of the cell)
     /// X  exit gate            K  ARC terminal (2 tiles wide, from this cell to the right)
     /// M  Memory Fragment      ^  spike
-    /// P Q R  pressure plates (three letters so they can be wired apart)
+    /// P Q R W  pressure plates (four letters so they can be wired apart; W added in task 3.8 for 3-F)
     /// T  timed button         L  lever
     /// A-H  door; a vertical run of the same letter is one door of that height
     /// Lowercase letters are the task 3.5 objects, each described once in a list below:
