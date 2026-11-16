@@ -1,8 +1,8 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.3.6 — 15/11/2026 (3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
+> Phiên bản: v0.3.7 — 16/11/2026 (3-F Chronos Core thiết kế, chơi thử, trang trí và đoạn kết ở 3.8; 3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
 > Tên màn hiển thị trong game bằng tiếng Anh.
-> Khu thử thách thiết kế sau task 3.8 (3.8b).
+> Khu thử thách cũ đổi thành Chương 2 khu 1 (3.8b, thế giới Super Grotto Escape), thiết kế khi bắt đầu task đó.
 
 ---
 
@@ -68,7 +68,7 @@ Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ kh�
 | 3-7 | *(mới 14/11/2026)* The Long Stair | Màn dọc dài và khó: bậc xong rồi giữ bệ | 4 | 3 | Hai thang; bệ giữ thang dưới làn xe cần mái che; tiếng vọng làm bậc trên thang rồi nhảy vào hốc giữ bệ tắt laser; Wren một mình qua drone, cop, Egg turret | Iris nghe tiếng bước chân |
 | 3-F | Chronos Core | Dùng tất cả | 4 | 4 | Bốn bệ phải giữ cùng lúc để mở lõi; Wren cần mọi phiên bản của mình | Gặp Iris, trao thư, kết thúc |
 
-Tổng: 20 màn chính (5 + 7 + 8), cộng khu thử thách khoảng 5 màn mở sau khi qua 3-F (thiết kế sau task 3.8). 3-6, 3-7 và khu thử thách: giới hạn lượt 120 s (lượt thật khoảng 45–60 s), nhiều chướng ngại, đủ cả 6 loại kẻ địch; vẫn giữ luật "kẻ địch không đứng sát cửa" và "thoại không giải thích kẻ địch".
+Tổng: 20 màn chính (5 + 7 + 8) = Chương 1, kết ở 3-F; sau đó Chương 2 khu 1 khoảng 5 màn (3.8b, thế giới mới, mở sau khi qua 3-F). 3-6, 3-7 và khu thử thách: giới hạn lượt 120 s (lượt thật khoảng 45–60 s), nhiều chướng ngại, đủ cả 6 loại kẻ địch; vẫn giữ luật "kẻ địch không đứng sát cửa" và "thoại không giải thích kẻ địch".
 
 ### Phân bổ kẻ địch và điểm nhấn Khu 2–3 (đề xuất 06/11/2026, chốt ở 3.5 / 3.7)
 
@@ -349,6 +349,17 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/TowerBlueprints.cs` (
 - Memory Fragment FRG_19 "Footsteps": mái hốc (29, 44), cao hơn đỉnh thang 8 ô: hai tiếng vọng chồng nhau trên thang `n`.
 - Thoại: `DLG_3-07_Intro` ("The last climb before the core." / "Enough to need all of you."), `_Terminal` (thang thứ hai chạy khi giữ bệ, đỉnh thang thấp hơn tầng trên; "A step does not have to stay a step."), `_Outro` ("Beyond this door is the core. And her.").
 - Trang trí: chữ `SERVICE STAIR` (18, 1.5), Mini (1, 30), chữ `FLOOR 199` (17, 15), Kanji (46.5, 22), Scroll (3, 44), chữ `CORE ACCESS` (40, 50).
+
+### Màn 3-F: Chronos Core
+- maxEchoes / par: 4 / 4 (64 × 42 ô), lượt tối đa 90 s, không Memory Fragment, `Is Finale`. Bố cục trong `/mnt/project-files/task-3.8/design/maps.py` (ảnh `step1/map_3-F.png`, trang trí `step3/map_3-F_decor.png`), sinh bằng `tools/gen_tower_f.py`. Ký tự mới: bệ thứ 4 `W`.
+- Ý tưởng: bốn bệ phải giữ **cùng lúc** để mở cửa lõi D (AND P Q R W), và mỗi bệ mở đường tới bệ sau, nên bốn tiếng vọng đi nối tiếp nhau, Wren đi qua chỗ cả bốn đang đứng. Cơ chế và chủ đề trùng nhau: cần mọi phiên bản của mình.
+- Bố cục: **tầng 0** (mặt 3): S (4, 3), terminal (6, 3), P (10, 3) ← cửa A (cột 16) → phà `m` (luôn chạy, đi 9 ô) qua hố cột 26–37 → bậc cao 2 ô (cột 38–39) chắn đạn tháp canh `y` (60, 3; bắn trái mỗi 2 s, phát đầu 1 s) → Q (58, 6) trên kệ cột 56–61 (cao hơn làn đạn) ← thang `n` (cột 50–52, LoopWhileOn, lên 10 ô) qua giếng lên **tầng 1** (mặt 13): gai cột 55–56, R (59, 13) ← laser `j` (cột 49) chắn lối sang trái → cầu thang (cột 45–47 mặt 16, cột 41–44 mặt 19), W (42, 19) trên bậc cao nhất → **phòng lõi** (sàn mặt 22, cột 24–40, hở trời): cửa D (cột 38), cổng X (35, 22).
+- Lời giải (4 tiếng vọng, cũng là par): lượt 1 đứng P. Lượt 2 qua A, đi phà, núp sau bậc, lên kệ đứng Q. Lượt 3 đi thang `n` lên tầng 1, nhảy qua gai, đứng R. Lượt 4 qua laser đã tắt, lên cầu thang đứng W. Lượt 5 (Wren) đi theo cả bốn, cửa D mở, vào phòng lõi chạm X. Lượt chừng 30–40 s.
+- Lách thử (không qua): 3 tiếng vọng rồi Wren tự đứng W: cửa D đóng lại ngay khi Wren rời W, nên không vào kịp phòng lõi. Bậc cao 2 ô (cột 38–39) chắn làn đạn tháp canh, nên người đi phà và người giữ Q an toàn khi núp đúng chỗ.
+- Thoại: `DLG_3-F_Intro`, `DLG_3-F_Terminal` (02_Story mục 5). Không có thoại cuối màn: chạm X là đoạn kết.
+- Đoạn kết: object `Ending` do builder đặt (03 `EndingSceneBuilder`); Iris đứng X − 5, lõi X − 8.5, đồng hồ trên tường X − 3.5.
+- Trang trí (chỉ trên khối đặc): chữ `CHRONOS CORE` (32, 21) dưới sàn phòng lõi, `FLOOR 100` (20, 12), Mini (1, 7), Box (8, 1.5), **Life đỏ** (43, 16) ở cầu thang (biển ấm duy nhất, để bình minh là ánh sáng ấm thật sự đầu tiên), Mini (63, 17), Mini (1, 30) (thấy khi camera lên trời).
+- Chơi thử (16/11/2026): người làm chơi được, thấy bố cục ổn, thích đoạn kết; desync / GC / test báo xong, không gửi dòng log.
 
 ### Chơi thử Khu 3 (task 3.7)
 

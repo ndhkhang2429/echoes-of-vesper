@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.4 — 14/11/2026 (task 3.7: 20 màn chính + khu thử thách sau khi phá đảo)
+> Phiên bản: v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, 3.8b thành Chương 2)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -79,6 +79,7 @@ Quan sát màn chơi
 - Chỉ Wren chạm cổng thoát mới tính là hoàn thành. Tiếng vọng chạm cổng không có tác dụng.
 - Lượt chạm cổng không thành tiếng vọng; Wren dừng lại, các tiếng vọng vẫn tiếp tục phát lại phía sau.
 - Khoảng 1 giây sau khi chạm cổng (tiếng vọng vẫn chạy), hiện đoạn thoại cuối màn nếu màn có, rồi tới màn hình kết quả: số tiếng vọng đã dùng so với "par" (số tối thiểu do người thiết kế đặt). Từ lúc chạm cổng, các phím gameplay (R, Esc, J...) không còn tác dụng; chơi lại bằng nút Replay.
+- **Màn kết (3-F, task 3.8):** màn đánh dấu *Is Finale* không có màn hình kết quả. Chạm lõi thì phát **đoạn kết** dựng bằng chính cảnh trong màn (không phải video): camera vào phòng lõi, gặp Iris, trao thư, Iris đọc, lõi tắt, đồng hồ 19:47 → 19:48, camera lên trời xem bình minh (màu ấm đầu tiên của Khu 3), thoại cuối, Wren và mọi tiếng vọng mờ dần, màn hình tối với dòng terminal `ARC: Post Office 9 — Delivered.` rồi `THE END`; bấm E về menu chính. Thoại bấm E như thường; cả đoạn khoảng 1,5–2 phút. Màn vẫn được lưu là đã qua (kỷ lục tiếng vọng như màn thường).
 
 ## 5. Điều khiển
 
@@ -147,7 +148,9 @@ Kẻ địch bị phá dùng hiệu ứng `enemy-explosion` / `Explosion` (3.2: 
 | Khu 1 — The Undercity | 5 | Warped City | Làm quen tiếng vọng, bệ áp lực, cửa, cần gạt, nút hẹn giờ, chồng tiếng vọng |
 | Khu 2 — The Skyline | 7 | Warped City 2 | Nền di động, laser, kẻ địch, tiếng vọng làm mồi nhử |
 | Khu 3 — Chronos Tower | 7 + màn kết | Tái sử dụng cả hai, đổi ánh sáng và màu | Kết hợp mọi cơ chế, cao trào cốt truyện; 3-6, 3-7 dài và khó, đủ mọi loại kẻ địch |
-| Khu thử thách (sau khi phá đảo) | khoảng 5 | Như Khu 3 | Màn dài, rất khó, nhiều chướng ngại và kẻ địch; không ảnh hưởng cốt truyện |
+| Chương 2, khu 1 (sau khi phá đảo, task 3.8b) | khoảng 5 | Warped: Super Grotto Escape (miễn phí, CC0) | Thế giới và kẻ địch mới, cùng cơ chế tiếng vọng; thay cho "khu thử thách" cũ |
+
+**Chương (chốt 16/11/2026):** 20 màn trên (Khu 1–3, kết ở 3-F) là **Chương 1**. Người làm muốn game có vài chương: mỗi chương là một thế giới mới (tileset, nền, kẻ địch riêng) nhưng giữ nguyên cơ chế tiếng vọng. Chương 2 bắt đầu bằng 3.8b, dùng gói miễn phí cùng tác giả Ansimuz (Super Grotto Escape); chương sau chọn gói khi tới (ngân sách asset vài USD, không mua gói 50 USD). Cốt truyện chương sau quyết khi thiết kế, không đổi kết Chương 1.
 
 Tổng 20 màn chính (chốt 14/11/2026; 18 từ 31/10/2026) + khu thử thách mở sau khi qua 3-F. Người làm muốn có màn dài, khó, "gây ức chế" và game dài hơn: 3-6, 3-7 là cao trào trước màn kết, khu thử thách dành cho ai muốn chơi tiếp. Mỗi cơ chế mới đi theo nhịp: màn giới thiệu → màn kiểm tra → màn ghép; độ khó tăng theo số tiếng vọng phải dùng cùng lúc (Khu 1 par 0–2, Khu 2 par 1–3, Khu 3 par 2–4).
 
@@ -194,7 +197,7 @@ Chi tiết từng màn ở 06_Levels.md.
 - Nhiều kết thúc
 - Trình tạo màn cho người chơi
 - Multiplayer, mobile
-- Lồng tiếng, cutscene hoạt hình
+- Lồng tiếng, cutscene hoạt hình (đoạn kết 3-F dựng bằng cảnh trong màn, camera và thoại, không phải phim vẽ riêng)
 - Đổi phím tuỳ chỉnh (keybinding) — có thể xem xét nếu dư thời gian
 
 ## 13. Câu hỏi mở

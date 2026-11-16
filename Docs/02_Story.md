@@ -1,6 +1,6 @@
 # 02 — Cốt truyện và thế giới
 
-> Phiên bản: v0.2.3 — 15/11/2026 (task 3.7b: Memory Fragment 18, 19 cho 3-6, 3-7)
+> Phiên bản: v0.2.4 — 16/11/2026 (task 3.8: đoạn kết 3-F, Iris, thoại kết bản nháp; Chương 1)
 > Toàn bộ text trong game (tên, thoại, UI) bằng **tiếng Anh**. Tài liệu viết bằng tiếng Việt, phần trích thoại giữ nguyên tiếng Anh.
 > File chứa spoiler: mục 4 là sự thật chỉ dùng để thiết kế.
 
@@ -58,6 +58,18 @@ Hình ảnh khớp với asset: bầu trời hoàng hôn tím cam của Warped C
 - **Màn cuối:** lõi Chronos chỉ mở khi tất cả bệ được giữ cùng lúc. Wren phải dùng số echo tối đa của game, nghĩa là cần "mọi phiên bản của chính mình" để đi đến cùng. Cơ chế và chủ đề trùng nhau ở khoảnh khắc này.
 - **Kết:** Wren gặp Iris, trao thư. Iris đọc, khóc, rồi tắt lõi. Đồng hồ nhảy sang 19:48. Bình minh đầu tiên sau bảy năm. Wren mỉm cười và tan biến cùng các echo. Dòng chữ cuối trên terminal: "ARC: Post Office 9 — Delivered."
 
+**Đoạn kết trong game (task 3.8, thoại bản nháp, sửa lời ở 3.9):** trước khi vào, `DLG_3-F_Intro` (ARC: "Top Floor, Chronos Tower. Current time: 19:47." / Wren: "Four plates. One door." / ARC: "Then it will take all of you."), terminal `DLG_3-F_Terminal` (bốn bệ giữ cùng lúc; "Every one of you has a place to stand."). Chạm lõi thì:
+1. `DLG_3-F_Meeting`: Iris: "Wren." / Wren: "Delivery for Dr. Iris Vale. Top Floor, Chronos Tower." / Iris: "You always get this far. Then the loop takes you back to the post office." / Wren: "Not this time. Read it. Please."
+2. Lá thư bay từ Wren sang Iris.
+3. `DLG_3-F_Letter`: Iris nhận ra chữ của Wren; Wren viết thư vài vòng trước nhưng sợ không dám giao; Iris đọc: "Let me go. Let the clock move. I am not afraid anymore."; "I kept the whole city at 19:47 so I would not lose you." / "You did not lose me. You can let go now." / "...All right."
+4. Lõi tắt, nhạc dừng; đồng hồ 19:47 → 19:48 kèm tiếng chuông; bình minh, nhạc kết.
+5. `DLG_3-F_Farewell`: ARC: "Current time: 19:48." / Wren: "Look at that. The sun." / Iris: "Goodbye, little sister." / Wren: "Thanks for reading it, Iris."
+6. Wren và các tiếng vọng mờ dần, chỉ còn Iris. Màn hình tối: `ARC: Post Office 9 — Delivered.`, `THE END`.
+
+Iris (`SPK_Iris`, tên `IRIS`, màu `B8EBF0`, giọng blip thấp hơn Wren) chỉ xuất hiện ở đây. Bản nháp bỏ chi tiết "Iris khóc" vì sprite không diễn được; giữ cảm xúc trong lời thoại.
+
+**Chương 1 và các chương sau (16/11/2026):** câu chuyện trên là trọn vẹn **Chương 1**. Người làm muốn có thêm chương (thế giới khác, kẻ địch khác, cùng cơ chế). Cốt truyện chương sau chưa viết; quy tắc: không đổi ý nghĩa kết Chương 1 (Wren đã được giải thoát), chương sau có thể là một vòng lặp / người đưa thư khác hoặc chuyện ARC sau 19:48. Quyết khi thiết kế 3.8b.
+
 **Ghi chú về graffiti:** "DON'T LET HER READ THE LETTER" là lời cảnh báo mơ hồ có chủ đích. Người chơi tưởng lá thư nguy hiểm; thực ra Wren ở một vòng trước đã do dự, sợ Iris đọc thư sẽ khiến mình biến mất. Twist cuối đảo ngược ý nghĩa: Wren chọn để Iris đọc.
 
 ## 6. Cách kể chuyện
@@ -89,7 +101,7 @@ Không dùng cutscene hoạt hình. Câu chuyện được kể qua:
 
 ## 9. Danh sách Memory Fragments (dàn ý)
 
-Mỗi màn có một mảnh (trừ màn kết 3-F): 19 mảnh cho 20 màn chính (3.7b thêm mảnh 18, 19 cho 3-6, 3-7). Từ 31/10/2026 Khu 2 có 7 màn và Khu 3 có 5 màn + màn kết, nên số màn trong bảng đã đánh lại theo 06_Levels và có thêm 4 mảnh mới **[CẦN BỔ SUNG]** tiêu đề và nội dung (task 3.9). Khu 1 (1–5) đã có **bản nháp** trong `Data/Fragments/FRG_01` … `FRG_05` (task 2.12), sửa lời thoải mái ở task 3.9. Khu 2 (6–12) có bản nháp từ 3.5, Khu 3 (13–17) có bản nháp từ 3.7 trong `Data/Fragments`. 3-6, 3-7 có mảnh 18, 19 (bản nháp từ 3.7b, ghi sau mảnh 17 vì cùng đêm cuối của Iris). Khu thử thách có mảnh hay không: quyết ở 3.8b.
+Mỗi màn có một mảnh (trừ màn kết 3-F): 19 mảnh cho 20 màn chính (3.7b thêm mảnh 18, 19 cho 3-6, 3-7). Từ 31/10/2026 Khu 2 có 7 màn và Khu 3 có 5 màn + màn kết, nên số màn trong bảng đã đánh lại theo 06_Levels và có thêm 4 mảnh mới **[CẦN BỔ SUNG]** tiêu đề và nội dung (task 3.9). Khu 1 (1–5) đã có **bản nháp** trong `Data/Fragments/FRG_01` … `FRG_05` (task 2.12), sửa lời thoải mái ở task 3.9. Khu 2 (6–12) có bản nháp từ 3.5, Khu 3 (13–17) có bản nháp từ 3.7 trong `Data/Fragments`. 3-6, 3-7 có mảnh 18, 19 (bản nháp từ 3.7b, ghi sau mảnh 17 vì cùng đêm cuối của Iris). 3-F không có mảnh. Chương 2 (3.8b) có mảnh hay không: quyết khi thiết kế.
 
 | # | Màn | Tiêu đề | Nội dung chính |
 |---|---|---|---|

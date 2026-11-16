@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.2 — 15/11/2026 (task 3.7b xong; thêm 4.1b cảnh quay xem trước màn)
+> Phiên bản: v0.2.3 — 16/11/2026 (task 3.8 xong; game chia chương, 3.8b thành Chương 2 khu 1)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -129,8 +129,11 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **3.7b Màn khó 3-6 và 3-7** (thêm 14/11/2026) — hai màn dài, khó, nhiều chướng ngại, đủ cả 6 loại kẻ địch (drone, cop, tháp canh, egg turret, Patrol Cruiser, laser / thang), đặt trước 3-F làm cao trào. Không thêm cơ chế mới; vẫn theo luật đặt kẻ địch của 06. Menu chọn màn thêm 2 dòng (cuộn sẵn).
  *Xong khi:* 3-6, 3-7 dựng bằng Build Tower Levels, nằm sau 3-5 trong menu chọn màn 20 dòng; giải được với par 3, vẫn qua với 4 tiếng vọng, cách lách 2 tiếng vọng không qua; lượt khoảng 45–60 s (giới hạn 120 s); FRG_18, FRG_19 và thoại (bản nháp, không giải thích kẻ địch); trang trí màu lạnh; echo lệch 0 px, GC 0 B, EditMode test xanh; Docs 02, 03, 06, 07, 08.
  ✅ *Kết quả:* 3-6 Night Watch (146 × 24) và 3-7 The Long Stair (48 × 62), cả hai max 4 / par 3, mẹo par: một tiếng vọng làm hai việc ở hai thời điểm; nửa sau Wren đi một mình qua cop / drone / Egg turret. Lỗi builder lần đầu (chữ cop vẽ đè lên tháp `O`) sửa ngay. Người làm chơi cả hai màn không góp ý bố cục; desync / GC / test báo ổn, không gửi dòng log. Phát hiện lỗi nhật ký chỉ hiện 13 / 19 trang (07 tồn đọng #22). Người làm đề xuất cảnh quay xem trước màn: thêm task 4.1b.
-- [ ] **3.8 Màn kết 3-F và đoạn kết** — camera, text, bình minh 19:48.
-- [ ] **3.8b Khu thử thách sau khi phá đảo** (thêm 14/11/2026) — khoảng 5 màn rất khó và dài, mở sau khi qua 3-F, không ảnh hưởng cốt truyện; một khu mới trong `LevelCatalog` và menu chọn màn; thiết kế sau khi có đoạn kết (3.8).
+- [x] **3.8 Màn kết 3-F và đoạn kết** — camera, text, bình minh 19:48.
+ *Xong khi:* 3-F dựng bằng Build Tower Levels (dòng 20 menu chọn màn), max 4 / par 4, 3 tiếng vọng không qua; chạm X phát đoạn kết thay cho màn hình kết quả: camera vào phòng lõi, gặp Iris, lá thư, lõi tắt, 19:47 → 19:48, bình minh (màu ấm đầu tiên của Khu 3), thoại cuối, Wren và tiếng vọng mờ dần, `ARC: Post Office 9 — Delivered.`, THE END, E về menu; có âm thanh và nhạc kết; Iris tự làm từ sprite CC0; echo lệch 0 px, GC 0 B, EditMode test xanh; Docs 01–08.
+ ✅ *Kết quả:* đoạn kết là state machine `EndingDirector` do builder dựng; Gameplay giờ tham chiếu URP (Light2D). Sau bước 2 thêm âm thanh và nhạc kết tự tổng hợp vì người làm thấy "đơn điệu"; người làm thích đoạn kết. Phát hiện ô Catalog trống trong MainMenu từ 3.7 (07 #23, đã sửa). Desync / GC / test báo xong, không gửi dòng log. Người làm chốt game chia chương: 3-F kết Chương 1, 3.8b thành Chương 2.
+- [ ] **3.8b Chương 2, khu 1** (thêm 14/11/2026 là "khu thử thách"; đổi 16/11/2026) — thế giới mới bằng gói miễn phí **Warped: Super Grotto Escape** (Ansimuz, CC0): tileset, nền, kẻ địch mới, cùng cơ chế tiếng vọng; khoảng 5 màn, mở sau khi qua 3-F. Chia nhỏ khi bắt đầu: (a) tải gói, kiểm tra giấy phép, ghi 05; dựng vùng mới cho builder (tile, nền, ánh sáng) và scene thử; (b) kẻ địch mới (1–2 loại); (c) thiết kế và dựng màn; (d) cốt truyện và thoại Chương 2 (02). `LevelCatalog` thêm khu mới, menu chọn màn thêm dòng / chia theo chương.
+ *Ghi chú chương:* game dự định có vài chương, mỗi chương một thế giới khác, chọn gói asset khi tới (ngân sách vài USD). Chương sau thêm task ở M3 hoặc sau M5 tuỳ người làm; M4 (hoàn thiện) có thể làm trước chương 3 để có bản phát hành sớm.
 - [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 19 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm, FRG_18 / 19 cho 3-6, 3-7). Trước đó sửa nhật ký để hiện đủ 19 trang (07 tồn đọng #22).
 - [ ] **3.10 Nhạc còn lại** — Khu 2, Khu 3, menu, kết.
 

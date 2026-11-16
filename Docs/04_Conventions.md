@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.7 — 14/11/2026 (task 3.7: ký tự `g`, `v`; màn Khu 3 trong `TowerBlueprints`)
+> Phiên bản: v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
 
 ---
 
@@ -164,7 +164,8 @@ namespace EchoGame.Gameplay.Echo
 - Nền parallax: prefab theo khu (`Prefabs/Level/Background_Undercity`, `Background_Skyline`), đặt trong scene mỗi màn; builder tự chọn theo `Zone`.
 - Màn Khu 2 dựng bằng EchoGame → Level → **Build Skyline Levels** từ `SkylineBlueprints.cs` (menu Khu 1 không đụng tới). Scene thử Khu 2: `Scenes/Sandbox/Sandbox_Skyline` (có sẵn `DesyncTest`).
 - Màn Khu 3 (3.6) dùng `Zone = LevelZone.Tower` trong `TowerBlueprints.cs`, dựng bằng EchoGame → Level → **Build Tower Levels**: cùng ký tự và tile với Khu 2, ánh sáng và `vol_Tower` do builder gán, **không chỉnh tay** đèn hay Volume trong scene (dựng lại sẽ ghi đè; muốn đổi số thì sửa hằng số trong `LevelGrayboxBuilder` / `TowerVolumeBuilder`). Cần chạy EchoGame → Art → Build Tower Volume một lần trước. Scene thử Khu 3: `Scenes/Sandbox/Sandbox_Tower` (bố cục 2-7, có `DesyncTest`), dùng để so sánh với `Level_2-7`. Màn 3-1 … 3-5 (3.7) sửa trong bản thiết kế `design/maps.py` rồi chạy `tools/gen_tower.py` (thư mục task 3.7 ngoài repo), không sửa tay `TowerBlueprints.cs` khi còn đổi bố cục. Trang trí Khu 3 chỉ dùng biển màu lạnh (Kanji, Box, Scroll, Mini) và chữ tên phòng; không đèn giao thông (trong nhà); màu ấm để dành cho 3-F.
-- Sơ đồ Khu 2 (3.5): mỗi chữ thường được khai báo **đúng một lần** trong `Platforms` (vẽ 3 ô liền: nền di động `MovingPlatform_<chữ>`), `Lasers` (cột dọc: `LaserBarrier_<chữ>`) hoặc `Enemies` (một ô: `Turret_`, `Drone_`, `Cop_<chữ>`, từ 3.7 thêm `EggTurret_` (`EnemySpec.EggTurret`) và `Cruiser_<chữ>` (`EnemySpec.Cruiser`, ô vẽ là giữa thân xe) dưới gốc `Enemies`, tự gán Level Manager). `Q`, `R` là bệ thứ 2, 3. `K` một chữ = terminal rộng 2 ô. Không vẽ gì bên trong cột tháp `O` / `U`. Hố chạm hàng đáy = rơi chết (`Pit_Bottom` trong `Hazards`). Khu 2 **sửa bố cục trong sơ đồ rồi dựng lại**, không sửa tay trong scene: đồ trang trí cũng nằm trong sơ đồ (`Props`), nên dựng lại không mất gì.
+- Sơ đồ Khu 2 (3.5): mỗi chữ thường được khai báo **đúng một lần** trong `Platforms` (vẽ 3 ô liền: nền di động `MovingPlatform_<chữ>`), `Lasers` (cột dọc: `LaserBarrier_<chữ>`) hoặc `Enemies` (một ô: `Turret_`, `Drone_`, `Cop_<chữ>`, từ 3.7 thêm `EggTurret_` (`EnemySpec.EggTurret`) và `Cruiser_<chữ>` (`EnemySpec.Cruiser`, ô vẽ là giữa thân xe) dưới gốc `Enemies`, tự gán Level Manager). `Q`, `R` là bệ thứ 2, 3; `W` là bệ thứ 4 (3.8, `PressurePlate_W`). `K` một chữ = terminal rộng 2 ô. Không vẽ gì bên trong cột tháp `O` / `U`. Hố chạm hàng đáy = rơi chết (`Pit_Bottom` trong `Hazards`). Khu 2 **sửa bố cục trong sơ đồ rồi dựng lại**, không sửa tay trong scene: đồ trang trí cũng nằm trong sơ đồ (`Props`), nên dựng lại không mất gì.
+- Màn kết (3.8): `LevelBlueprint.HasEnding = true` thì builder đặt thêm object gốc `Ending` (camera, Iris, lõi, đồng hồ, mặt trời, Volume bình minh, `EndingDirector`, canvas `EndingCard`) theo vị trí cổng X; phòng chứa X phải rộng ít nhất 10 ô bên trái X (lõi ở X − 8.5) và hở trời phía trên. `LevelDataSO` của màn đó bật `Is Finale` (không có thoại cuối màn, không có màn hình kết quả). Chỉnh đoạn kết bằng số trong `EndingSceneBuilder` / Inspector `EndingDirector` rồi dựng lại; không sửa tay trong scene. Chỉ một màn kết mỗi chương.
 - Đo lệch echo ở một màn thật: EchoGame → Level → **Add Desync Test To Open Level** (gắn tạm `DesyncTest` đã nối dây), đo xong xoá object đó rồi mới lưu scene.
 - Đối tượng cần trở lại trạng thái đầu mỗi lượt thì implement `IResettable` (`EchoGame.Gameplay.Level`); `RestoreState()` chỉ đặt lại trạng thái, không phát command và không phát event gameplay.
 - Màn mới: tạo `Level_<khu>-<số>` trong `Data/Levels` (điền `Level Id` dạng `1-02`, `Scene Name` = tên scene), thêm scene vào Scene List, rồi kéo level data vào đúng khu trong `Data/Levels/LevelCatalog` theo thứ tự chơi. Không đổi `Level Id` sau khi phát hành (save lưu theo id).
@@ -200,7 +201,7 @@ Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix)
 - Code chỉ phát `AudioCueSO` (`Data/Audio/Cue_<Tên>`), không cầm `AudioClip`. Đổi tiếng = kéo clip khác vào cue.
 - Mixer `Audio/Mixers/mx_Main`: `Master` → `Music`, `SFX` (→ `Echo`), `UI`. Tham số expose: `MasterVolume`, `MusicVolume`, `SfxVolume`, `UiVolume` (tên phải khớp với `AudioService`).
 - Tiếng do echo tạo ra đi kênh `Echo` (-6 dB, Lowpass 2500 Hz, Echo 120 ms / decay 0.35 / wet 0.45).
-- SFX: WAV mono 44.1 kHz, Load Type *Decompress On Load*, PCM. Nhạc: Load Type *Streaming*, Vorbis.
+- SFX: WAV mono 44.1 kHz, Load Type *Decompress On Load*, PCM. Nhạc: Load Type *Streaming*, Vorbis (nhạc tự làm để trong `Audio/Music/mus_<tên>_01.wav`, cue `Cue_Music_<Tên>` kênh Music, max voices 1).
 - Tiếng menu: `Cue_UiMove` (chọn dòng), `Cue_UiConfirm` (bấm / mở menu tạm dừng), `Cue_UiBack` (quay lại / đóng), `Cue_UiLocked` (màn bị khoá), kênh `Ui`. Thanh Sound chỉnh cả bus `Sfx` và `Ui`.
 - Thành phần giải đố mới: gắn `SignalAudio` vào prefab. Nhân vật mới: `CharacterAudio`. Kẻ địch: `EnemyAudio` (cue `Cue_Enemy*`, `Cue_Turret*`). Âm thanh cấp màn thêm vào `LevelAudio`.
 

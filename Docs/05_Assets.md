@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.8 — 14/11/2026 (3.6: Khu 3 dùng lại asset Khu 2, chỉ đổi ánh sáng và `vol_Tower`)
+> Phiên bản: v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -132,6 +132,8 @@ Nhân vật chính riêng của bộ này **không dùng** (game chỉ có Wren)
 | Nền trơn | `Art/Sprites/Environment/spr_bg_fill` (16 × 16 trắng, Full Rect): mảng trời / mảng nối dài của `Background_Skyline` (3.4) | ✅ |
 | Đèn giao thông | `Art/Sprites/Environment/spr_traffic_light` (48 × 64, cắt 64 px trên cùng của `trafic-light.png` WC2, gốc ở chân cột) + `spr_traffic_panel` (bảng đèn đỏ đổi thành trắng giữ độ sáng, tô xanh / vàng / đỏ bằng code) (2.17) | ✅ |
 
+| Đoạn kết 3-F | `Art/Sprites/Narrative/`: `spr_iris_idle_1..4` (Iris = Wren idle tô lại: áo khoác trắng, tóc bạch kim, pivot tuỳ chỉnh 0.5211, 0 cho khớp chân), `spr_core_on` / `spr_core_off` (lõi Chronos 32 × 80, ống kính cyan / tối, gốc giữa chân), `spr_letter` (8 × 6), `spr_dawn_sun` (64 × 64, đĩa vàng cam có quầng) — tự làm bằng script (task 3.8), dựa trên WC CC0 | ✅ |
+
 Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng bảng màu. Công cụ: Aseprite hoặc LibreSprite.
 
 ## 5. Hiệu ứng tự làm
@@ -143,7 +145,7 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Tương tác | Idle + tia sáng / particle nhỏ |
 | Tiếp đất | Squash nhẹ bằng code + bụi particle |
 | Ánh sáng | ✅ URP 2D Light (task 2.5): Global Light ×2, Spot Light 2D cho Wren / echo / cổng / neon (prefab `NeonLight`); Freeform để sau cho laser. 2.17: mỗi biển neon và đèn giao thông có đèn `Glow` (copy `NeonLight`) bật / tắt theo nhấp nháy hoặc pha đèn |
-| Hậu kỳ | ✅ Volume: Bloom + Vignette (`vol_Undercity`, Khu 1–2), Bloom + Color Adjustments + Split Toning + Vignette (`vol_Tower`, Khu 3, task 3.6), Chromatic Aberration khi hết lượt (`vol_RunEnd`) |
+| Hậu kỳ | ✅ Volume: Bloom + Vignette (`vol_Undercity`, Khu 1–2), Bloom + Color Adjustments + Split Toning + Vignette (`vol_Tower`, Khu 3, task 3.6), Chromatic Aberration khi hết lượt (`vol_RunEnd`), bình minh ấm `vol_Dawn` (đoạn kết 3-F, weight 0 → 1, task 3.8) |
 | Chuyển cảnh | Fullscreen shader hoặc UI fade |
 
 ## 6. Âm thanh
@@ -154,7 +156,9 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Nhạc Khu 2 | `cyber city 2-b.ogg` (WC2) | ✅ |
 | Nhạc Khu 3 | [CẦN BỔ SUNG] | ❌ |
 | Nhạc menu | [CẦN BỔ SUNG] | ❌ |
-| Nhạc kết | [CẦN BỔ SUNG] — nhẹ nhàng, khác hẳn | ❌ |
+| Nhạc kết | `Audio/Music/mus_ending_01.wav` (53 s, lặp; hộp nhạc + pad + bass, 72 bpm, C – G/B – Am – F; cue `Cue_Music_Ending` 0.4), tự tổng hợp (task 3.8, `synth_ending.py` ở thư mục task-3.8), CC0 của dự án. Bắt đầu lúc bình minh, chạy qua màn THE END. Có thể thay bằng bản tốt hơn ở 3.10 | 🛠️ |
+| SFX đoạn kết (`sfx_core_off_01` lõi tắt: tiếng ù trầm dần + lách tách 2.2 s, `sfx_clock_chime_01` hai tiếng chuông quãng năm 3 s, `sfx_dawn_swell_01` hợp âm trưởng mở dần 6 s; cue `Cue_CoreOff`, `Cue_ClockChime`, `Cue_DawnSwell`) | Tự tổng hợp (task 3.8, `synth_ending.py`), CC0 của dự án | ✅ |
+| Giọng Iris | `Cue_VoiceIris` = `sfx_voice_blip_01`, cao độ 0.6 (3.8) | ✅ |
 | SFX nhân vật, giải đố, cấp màn (18 file `Audio/SFX/sfx_*`) | Tự tổng hợp bằng script (kiểu jsfxr), CC0 của dự án; script `synth_sfx.py` lưu ở thư mục task-2.9 | ✅ |
 | SFX hội thoại (`sfx_dialogue_open_01`, `sfx_voice_blip_01`; cue `Cue_DialogueOpen`, `Cue_VoiceArc`, `Cue_VoiceWren` = cùng blip, cao độ 0.72) | Tự tổng hợp (task 2.11), CC0 của dự án | ✅ |
 | SFX Memory Fragment, nhật ký (`sfx_fragment_collect_01` chuông 4 nốt, `sfx_journal_page_01` tiếng lật trang; cue `Cue_FragmentCollect`, `Cue_JournalOpen`, `Cue_JournalClose` = cùng file cao độ 0.85, `Cue_JournalSelect` = `sfx_voice_blip_01` cao độ 1.5) | Tự tổng hợp (task 2.12), CC0 của dự án | ✅ |

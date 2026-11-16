@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 15/11/2026
+> Lần cập nhật gần nhất: 16/11/2026
 
 ---
 
@@ -55,14 +55,15 @@
 - Task 3.6 Phong cách Khu 3 (14/11/2026)
 - Task 3.7 Thiết kế màn 3-1 đến 3-5 (14/11/2026)
 - Task 3.7b Màn khó 3-6 và 3-7 (15/11/2026)
+- Task 3.8 Màn kết 3-F và đoạn kết (16/11/2026): Chương 1 chơi được từ đầu tới THE END
 
 **Đang làm**
-M3 task 3.8 Màn kết 3-F và đoạn kết.
+M3 task 3.8b Chương 2, khu 1 (lên kế hoạch thế giới Super Grotto Escape).
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.8 Màn kết 3-F và đoạn kết.
-2. 3.8b Khu thử thách sau khi phá đảo.
-3. 3.9 Viết toàn bộ text (trước đó sửa nhật ký hiện đủ 19 trang, tồn đọng #22).
+1. 3.8b Chương 2, khu 1 (người làm tải gói Super Grotto Escape trước).
+2. 3.9 Viết toàn bộ text (trước đó sửa nhật ký hiện đủ 19 trang, tồn đọng #22).
+3. 3.10 Nhạc còn lại.
 
 ## 3. Các mốc
 
@@ -311,11 +312,24 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 15/11/2026 | 3-7 thang `n` dùng **GoToEndWhileOn** (lên đỉnh rồi dừng khi bệ còn giữ) và đi 20 ô (6.7 s) | Tiếng vọng làm bậc đứng yên ở đỉnh được; 20 ô dài hơn thời gian bệ sống khi không có mái che (5–6 s), nên 2 tiếng vọng không lách được |
 | 15/11/2026 | Memory Fragment 18 "Alarms" (3-6), 19 "Footsteps" (3-7), bản nháp; tổng 19 mảnh cho 20 màn | Mỗi màn một chi tiết cốt truyện (06 nguyên tắc 6); lời sửa ở 3.9 |
 | 15/11/2026 | Menu chọn màn **20 dòng** (`LevelRowCount` 20, hiện 14, cuộn) | 19 màn hiện có + 3-F |
+| 16/11/2026 | **Game chia chương.** 20 màn hiện có (Khu 1–3, kết 3-F) là Chương 1; task 3.8b đổi từ "khu thử thách cùng phong cách Khu 3" thành **Chương 2 khu 1**: thế giới mới (gói miễn phí Warped: Super Grotto Escape của Ansimuz, CC0), kẻ địch mới, cùng cơ chế tiếng vọng. Làm xong 3.8 trước rồi mới tới chương mới. Ngân sách asset vài USD: không mua Warped Collection / Ultimate (khoảng 55 USD) | Người làm muốn mở rộng game thành vài chương với thế giới và kẻ địch khác; tác giả có nhiều gói miễn phí cùng phong cách pixel 16 px, dùng được ngay với Pixel Perfect hiện tại |
+| 16/11/2026 | **3-F Chronos Core: max 4 / par 4, 90 s, 4 bệ AND (P Q R W)**, mỗi bệ mở đường tới bệ sau (P → cửa A, Q → thang, R → laser, W trên bậc cuối); thêm ký tự bệ thứ 4 `W` | 02_Story: cần "mọi phiên bản của mình"; xếp nối tiếp để Wren đi qua chỗ cả bốn tiếng vọng đang đứng; bậc cao 2 ô chắn đường đạn tháp canh nên người giữ bệ an toàn |
+| 16/11/2026 | **Đoạn kết dựng bằng cảnh trong màn**, máy trạng thái `EndingDirector` (không dùng Timeline), unscaled time; do builder dựng (`HasEnding`), không chỉnh tay. Màn chữ cuối ở UI (`EndingCard`) qua 2 kênh `EVT_EndingStarted` / `EVT_EndingFinished` | Mỗi đoạn chờ đoạn trước (thoại do người chơi bấm) nên state machine đơn giản hơn Timeline; giữ chiều phụ thuộc Core ← Gameplay ← UI; dựng lại màn không mất đoạn kết |
+| 16/11/2026 | **Gameplay tham chiếu URP** (`Universal.Runtime` + `Universal.2D.Runtime`) | Bình minh cần đổi màu / độ sáng `Light2D` mượt theo thời gian; trước đây tránh bằng `Behaviour`. Light2D nằm ở assembly 2D riêng (lỗi CS0246 lần đầu) |
+| 16/11/2026 | Iris là **Wren tô lại** (áo trắng, tóc bạch kim); lõi, thư, mặt trời tự vẽ; bỏ chi tiết "Iris khóc" | Không có sprite người khác hợp phong cách; không tốn tiền; cảm xúc để trong lời thoại |
+| 16/11/2026 | **Âm thanh và nhạc kết tự tổng hợp** (lõi tắt, chuông 19:48, bình minh, nhạc hộp nhạc 53 s); nhạc khu dừng hẳn khi lõi tắt, nhạc kết bắt đầu lúc bình minh và chạy qua THE END | Người làm thấy đoạn kết không có tiếng thì "đơn điệu"; khoảng lặng trước tiếng chuông làm 19:48 rõ hơn. Có thể thay nhạc tốt hơn ở 3.10 |
+| 16/11/2026 | Trang trí 3-F: biển lạnh + **một biển ấm** (Life đỏ) ở cầu thang, chữ `CHRONOS CORE`, `FLOOR 100` | Màu ấm để dành cho bình minh; một điểm đỏ nhỏ báo hiệu gần tới |
 | 15/11/2026 | Thêm task **4.1b Cảnh quay xem trước màn** (camera lướt qua bản đồ trước lượt đầu, bỏ qua được) | Người làm đề xuất: màn dài khó hình dung đường đi và chướng ngại; để ở M4 vì là phần hoàn thiện, cách làm chốt khi bắt đầu |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 16/11/2026
+- Làm được: task 3.8 Màn kết 3-F và đoạn kết. Thiết kế giấy 3-F (64 × 42, 4 bệ AND, ký tự `W`), dữ liệu `Level_3-F` (max / par 4, 90 s, `Is Finale`), thoại Intro / Terminal, catalog. Đoạn kết: `EndingDirector` + `EndingMath` (4 test), `DawnLighting`, `EndingCard` (UI), `EndingSceneBuilder`, sprite Iris / lõi / thư / mặt trời, `vol_Dawn`, `SPK_Iris`, 3 thoại kết, 2 kênh sự kiện; âm thanh và nhạc kết tự tổng hợp; trang trí 3-F. Người làm xem đoạn kết, thích; desync / GC / test báo xong, không gửi dòng log. Xong task 3.8.
+- Vấn đề gặp phải: lỗi CS0246 `Light2D` (thiếu tham chiếu `Unity.RenderPipelines.Universal.2D.Runtime`), sửa trong asmdef. Về MainMenu báo lỗi `MainMenuPresenter needs ...` / `LevelSelectMenu needs ...`: ô Catalog trong `MainMenu.unity` trống từ commit 3.7 (#23), người làm gán lại `LevelCatalog`. Container không đẩy được file LFS nên mọi file đi bằng zip.
+- Quyết định mới: xem mục 5 (game chia chương, 3.8b thành Chương 2, bố cục 3-F, đoạn kết bằng state machine, Gameplay tham chiếu URP, Iris, âm thanh kết, trang trí 3-F).
+- Buổi sau: M3 task 3.8b Chương 2 khu 1 (người làm tải Warped: Super Grotto Escape).
+
 ### 15/11/2026
 - Làm được: task 3.7b Màn khó 3-6 và 3-7. Thiết kế giấy 2 màn (ảnh sơ đồ, lời giải, cách lách, mô phỏng nhịp xe); `TowerBlueprints` thêm 3-6 Night Watch, 3-7 The Long Stair (sinh bằng `gen_tower_b.py`); dữ liệu `Level_3-6`, `Level_3-7` (120 s), 6 file thoại `DLG_3-06/07_*`, `FRG_18`, `FRG_19` (bản nháp), catalog; menu chọn màn 20 dòng; trang trí 2 màn. Người làm chơi cả hai màn, không góp ý bố cục; desync 3-6 / 3-7, GC, test: báo xong, không gửi dòng log. Xong task 3.7b.
 - Vấn đề gặp phải: lần dựng đầu builder báo tháp `O` 1–3 ô vì chữ cop `c` vẽ đè lên ô tháp; dời cop ra khoảng trống, đường tuần tra giữ nguyên. Phát hiện nhật ký (J) chỉ dựng 13 dòng trong khi có 19 mảnh (#22).
@@ -609,3 +623,4 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 21 | Tháp tròn Khu 2: Wren chưa xuống xuyên qua mái một chiều được (không có phím xuống); trang trí riêng từng màn Khu 2 (biển neon WC2, đèn giao thông, xe bay nền Khu 2) làm ở 3.5 khi chốt bố cục | Thấp | Mở (trang trí xong 13/11/2026 ở 3.5; còn thiếu phím xuống qua mái, chưa màn nào cần) |
 
 | 22 | Nhật ký (J) dựng sẵn 13 dòng (`JournalPrefabBuilder.RowCount`) nhưng `FragmentCatalog` có 19 mảnh (từ 3.7: 17): mảnh 14 trở đi không hiện, Console báo cảnh báo. Khung 176 px không chứa 19 dòng 10 px: cần cuộn như menu chọn màn (`MenuMath.FirstVisibleRow`) rồi dựng lại prefab Journal (giữ override trong LevelRig) | Trung bình | Mở (phát hiện 15/11/2026 ở 3.7b; sửa trước hoặc trong 3.9) |
+| 23 | Ô `Catalog` của `MainMenuPresenter` (gốc `MainMenu`) và `LevelSelectMenu` (`MainMenu/Frame/LevelSelect`) trong `MainMenu.unity` trống (`{fileID: 0}`) từ commit 3.7 (3e167d2): về menu báo lỗi `... needs ...`. Không thấy lúc kiểm tra 3.7 vì chỉ chơi từ scene màn | Trung bình | Đã sửa 16/11/2026 (người làm kéo lại `LevelCatalog`, commit `MainMenu.unity` cùng task 3.8). Khi kiểm tra task có dựng lại MainMenu: xem cả hai ô này |
