@@ -19,4 +19,4 @@ MonoBehaviour:
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
     _text: "And who stands on the plate while I walk through?"
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "Read the terminal. It explains everything."
+    _text: "Read the terminal. It explains almost everything."

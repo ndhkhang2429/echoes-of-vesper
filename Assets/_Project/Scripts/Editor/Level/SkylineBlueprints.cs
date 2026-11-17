@@ -18,6 +18,8 @@ namespace EchoGame.Editor.Level
         private const string Or = "Assets/_Project/Data/Settings/Logic_Or.asset";
         // Wren's own handwriting (02_Story): her echo cyan, half see-through, like paint on old brick.
         private static readonly Color Graffiti = new Color32(120, 220, 255, 170);
+        // "19:47" scratches, same red as the Undercity walls of 1-4 (UndercityDecorator).
+        private static readonly Color Scratch = new Color32(255, 79, 109, 120);
 
         public static readonly LevelBlueprint[] All =
         {
@@ -135,6 +137,8 @@ namespace EchoGame.Editor.Level
                     PropSpec.Sign("Screen", 24f, 12f),
                     PropSpec.TrafficLight(32f, 3f),
                     PropSpec.Sign("Life", 49f, 5f),
+                    // Task 3.9: on the brick face under the exit roof.
+                    PropSpec.WallText("IT IS ALWAYS\n19:47", 43f, 4.5f, 6f, 4f, Scratch),
                 },
                 Rows = new[]
                 {
@@ -231,6 +235,8 @@ namespace EchoGame.Editor.Level
                     PropSpec.Sign("Box", 24f, 4f),
                     PropSpec.TrafficLight(27f, 8f),
                     PropSpec.Sign("Bars", 38f, 1f),
+                    // Task 3.9: Wren's handwriting on the ground face below the last towers.
+                    PropSpec.WallText("KEEP WALKING - W.", 50f, 1.2f, 6f, 2f, Graffiti),
                     PropSpec.Sign("Side", 56.5f, 12f),
                 },
                 Rows = new[]
@@ -294,7 +300,7 @@ namespace EchoGame.Editor.Level
                     "################################################",
                 },
             },
-            // 2-7 Skyline: everything at once, one echo per job. P runs the ferry (a turret fires across the gap and a drone
+            // 2-7 Last Roof (named Skyline until task 3.9): everything at once, one echo per job. P runs the ferry (a turret fires across the gap and a drone
             // patrols above it),
             // T in the trap pit turns laser i off for 4 s, and plate Q on a crate past the cop's street holds
             // door D. Fragment: dome roof 6 up, from an echo recorded at its foot (then Q and record again).
@@ -328,6 +334,8 @@ namespace EchoGame.Editor.Level
                     PropSpec.TrafficLight(44f, 5f),
                     PropSpec.Sign("Screen", 45f, 2.5f),
                     PropSpec.Sign("Bars", 62f, 2.5f),
+                    // Task 3.9: one loop before Iris's "Loop 112" page (FRG_12).
+                    PropSpec.WallText("LOOP 111.\nSTILL HERE - W.", 53.5f, 2.3f, 6f, -2f, Graffiti),
                     PropSpec.Sign("Kanji", 64.5f, 13.5f),
                 },
                 Rows = new[]
