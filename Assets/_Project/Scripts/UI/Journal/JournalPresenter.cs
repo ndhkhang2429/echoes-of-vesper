@@ -5,6 +5,7 @@ using EchoGame.Core.Save;
 using EchoGame.Core.Services;
 using EchoGame.Gameplay.Input;
 using EchoGame.Gameplay.Narrative;
+using EchoGame.UI.Menu;
 using UnityEngine;
 
 namespace EchoGame.UI.Journal
@@ -15,7 +16,9 @@ namespace EchoGame.UI.Journal
     /// (ISaveService). Raises EVT_JournalToggled so LevelManager pauses the level while it is open, the
     /// same way as the dialogue box. Also shows a short "fragment found" notice when EVT_FragmentCollected
     /// arrives. Runs on unscaled time because the level is paused. Never changes gameplay itself.
-    /// Open() is public so the menus (task 2.13) can open it too.
+    /// Open() is public so the menus (task 2.13) can open it too. The view has fewer row slots than the
+    /// catalog has pages (13 slots, 19 pages): the list scrolls like the level select (MenuMath.FirstVisibleRow,
+    /// task 3.9, fixes 07 backlog #22).
     /// </summary>
     public class JournalPresenter : MonoBehaviour
     {
@@ -52,7 +55,9 @@ namespace EchoGame.UI.Journal
         private ISaveService _save;
         private IAudioService _audio;
         private MemoryFragmentSO _lastFound;
-        private int _shownCount;
+        private int _pageCount;
+        private int _slotCount;
+        private int _firstVisible;
         private int _selected;
         private float _toastTimeLeft;
         private bool _isOpen;
@@ -168,12 +173,12 @@ namespace EchoGame.UI.Journal
 
         private void ChangeSelection(int delta)
         {
-            if (!_isOpen || _shownCount <= 1)
+            if (!_isOpen || _pageCount <= 1)
             {
                 return;
             }
 
-            Select(JournalMath.Step(_selected, delta, _shownCount));
+            Select(JournalMath.Step(_selected, delta, _pageCount));
             PlayCue(_selectCue);
         }
 
@@ -198,39 +203,54 @@ namespace EchoGame.UI.Journal
             }
         }
 
-        // Builds the row texts once per opening, never per frame.
+        // Counts the pages found and sizes the list. Runs once per opening, never per frame.
         private void FillList()
         {
-            _shownCount = Mathf.Min(_catalog.Count, _view.RowCapacity);
-            if (_catalog.Count > _view.RowCapacity)
-            {
-                Debug.LogWarning($"{nameof(JournalPresenter)}: the catalog has {_catalog.Count} pages but the journal shows {_view.RowCapacity}. Rebuild the journal prefab.", this);
-            }
+            _pageCount = _catalog.Count;
+            _slotCount = Mathf.Min(_pageCount, _view.RowCapacity);
+            _firstVisible = 0;
+            _view.SetRowCount(_slotCount);
 
             int foundCount = 0;
-            _view.SetRowCount(_shownCount);
-            for (int i = 0; i < _shownCount; i++)
+            for (int i = 0; i < _pageCount; i++)
             {
-                MemoryFragmentSO fragment = _catalog.Get(i);
-                bool isFound = IsFound(fragment);
-                if (isFound)
+                if (IsFound(_catalog.Get(i)))
                 {
                     foundCount++;
                 }
-
-                string number = fragment != null ? fragment.Number.ToString("00") : "--";
-                string title = isFound ? fragment.Title : MissingTitle;
-                _view.SetRow(i, number + " " + title, isFound);
             }
 
-            _view.SetCount(foundCount + "/" + _shownCount);
+            _view.SetCount(foundCount + "/" + _pageCount);
+            FillRows();
+        }
+
+        // Writes the pages from _firstVisible into the row slots. Runs on opening and when the list scrolls.
+        private void FillRows()
+        {
+            for (int slot = 0; slot < _slotCount; slot++)
+            {
+                MemoryFragmentSO fragment = _catalog.Get(_firstVisible + slot);
+                bool isFound = IsFound(fragment);
+                string number = fragment != null ? fragment.Number.ToString("00") : "--";
+                string title = isFound ? fragment.Title : MissingTitle;
+                _view.SetRow(slot, number + " " + title, isFound);
+            }
+
+            _view.SetMoreArrows(_firstVisible > 0, _firstVisible + _slotCount < _pageCount);
         }
 
         private void Select(int index)
         {
             _selected = index;
-            _view.SelectRow(index);
-            MemoryFragmentSO fragment = index < _shownCount ? _catalog.Get(index) : null;
+            int first = MenuMath.FirstVisibleRow(index, _firstVisible, _slotCount, _pageCount);
+            if (first != _firstVisible)
+            {
+                _firstVisible = first;
+                FillRows();
+            }
+
+            _view.SelectRow(index - _firstVisible);
+            MemoryFragmentSO fragment = index < _pageCount ? _catalog.Get(index) : null;
             if (fragment == null)
             {
                 _view.SetPage(MissingTitle, string.Empty, string.Empty);
@@ -256,12 +276,12 @@ namespace EchoGame.UI.Journal
         private int DefaultSelection()
         {
             int lastIndex = _lastFound != null ? _catalog.IndexOf(_lastFound) : -1;
-            if (lastIndex >= 0 && lastIndex < _shownCount)
+            if (lastIndex >= 0 && lastIndex < _pageCount)
             {
                 return lastIndex;
             }
 
-            for (int i = 0; i < _shownCount; i++)
+            for (int i = 0; i < _pageCount; i++)
             {
                 if (IsFound(_catalog.Get(i)))
                 {

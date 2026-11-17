@@ -1,4 +1,5 @@
 using EchoGame.UI.Journal;
+using EchoGame.UI.Menu;
 using NUnit.Framework;
 
 namespace EchoGame.Tests
@@ -30,6 +31,19 @@ namespace EchoGame.Tests
             Assert.AreEqual(0.5f, JournalMath.ToastAlpha(0.25f, 0.5f), 1e-6f);
             Assert.AreEqual(0f, JournalMath.ToastAlpha(0f, 0.5f));
             Assert.AreEqual(0f, JournalMath.ToastAlpha(-1f, 0.5f));
+        }
+
+        [Test]
+        public void Scrolling_19PagesIn13Slots_ReachesEveryPage()
+        {
+            // Task 3.9 (07 backlog #22): the journal scrolls its 13 row slots over the 19 pages.
+            Assert.AreEqual(0, MenuMath.FirstVisibleRow(12, 0, 13, 19));
+            Assert.AreEqual(1, MenuMath.FirstVisibleRow(13, 0, 13, 19));
+            Assert.AreEqual(6, MenuMath.FirstVisibleRow(18, 0, 13, 19));
+            // Wrapping from the last page back to the first jumps to the top.
+            Assert.AreEqual(0, MenuMath.FirstVisibleRow(JournalMath.Step(18, 1, 19), 6, 13, 19));
+            // Wrapping from the first page to the last jumps to the bottom.
+            Assert.AreEqual(6, MenuMath.FirstVisibleRow(JournalMath.Step(0, -1, 19), 0, 13, 19));
         }
     }
 }

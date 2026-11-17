@@ -4,9 +4,11 @@ using UnityEngine;
 namespace EchoGame.UI.Journal
 {
     /// <summary>
-    /// View of Iris's journal (MVP): a list of every page on the left (found ones by title, the rest as
+    /// View of Iris's journal (MVP): a list of pages on the left (found ones by title, the rest as
     /// "? ? ?"), the selected page on the right, a count of pages found, and a small "fragment found" notice
-    /// in the top right corner that shows during play. Only shows what JournalPresenter tells it.
+    /// in the top right corner that shows during play. The list has a fixed number of row slots; when the
+    /// catalog has more pages (19 since task 3.7b), JournalPresenter scrolls by refilling the slots and the
+    /// small arrows show that more pages sit above or below (task 3.9). Only shows what JournalPresenter tells it.
     /// </summary>
     public class JournalView : MonoBehaviour
     {
@@ -15,13 +17,17 @@ namespace EchoGame.UI.Journal
         [SerializeField] private TMP_Text _countText;
 
         [Header("List")]
-        [Tooltip("One text per page, top to bottom. Rows past the catalog's size are hidden.")]
+        [Tooltip("Row slots, top to bottom. A longer catalog scrolls through them; slots past a short catalog are hidden.")]
         [SerializeField] private TMP_Text[] _rows = new TMP_Text[0];
         [Tooltip("Arrow next to the selected row.")]
         [SerializeField] private RectTransform _marker;
         [SerializeField] private Color _foundColor = Color.white;
         [SerializeField] private Color _missingColor = Color.gray;
         [SerializeField] private Color _selectedColor = Color.white;
+        [Tooltip("Optional. Small arrow above the list, shown while pages are hidden above (task 3.9).")]
+        [SerializeField] private GameObject _moreAbove;
+        [Tooltip("Optional. Small arrow below the list, shown while pages are hidden below (task 3.9).")]
+        [SerializeField] private GameObject _moreBelow;
 
         [Header("Page")]
         [SerializeField] private TMP_Text _pageTitle;
@@ -76,6 +82,13 @@ namespace EchoGame.UI.Journal
             }
         }
 
+        /// <summary>Shows or hides the "more pages" arrows. Either may be missing on an older prefab.</summary>
+        public void SetMoreArrows(bool isMoreAbove, bool isMoreBelow)
+        {
+            SetActive(_moreAbove, isMoreAbove);
+            SetActive(_moreBelow, isMoreBelow);
+        }
+
         public void SetRow(int index, string text, bool isFound)
         {
             _rows[index].text = text;
@@ -83,7 +96,7 @@ namespace EchoGame.UI.Journal
             _rows[index].color = RowColor(index);
         }
 
-        /// <summary>Moves the arrow to row <paramref name="index"/> and highlights it.</summary>
+        /// <summary>Moves the arrow to row slot <paramref name="index"/> and highlights it. -1 hides the arrow.</summary>
         public void SelectRow(int index)
         {
             int previous = _selectedRow;
@@ -129,6 +142,14 @@ namespace EchoGame.UI.Journal
 
             _shownToastAlpha = alpha;
             _toast.alpha = alpha;
+        }
+
+        private static void SetActive(GameObject target, bool isActive)
+        {
+            if (target != null && target.activeSelf != isActive)
+            {
+                target.SetActive(isActive);
+            }
         }
 
         private Color RowColor(int index)
