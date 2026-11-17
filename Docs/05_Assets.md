@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
+> Phiên bản: v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -13,6 +13,8 @@
 | Warped City | Luis Zuno (ansimuz) | CC0, không bắt buộc ghi credit | Khu 1; nhân vật chính Wren |
 | Warped City 2 | Luis Zuno (ansimuz) | CC0, không bắt buộc ghi credit | Khu 2; kèm 2 bản nhạc |
 | Warped: Super Grotto Escape | Ansimuz | CC0 (name-your-price, miễn phí) | Dự kiến cho Chương 2 (mốc M6, sau khi Chương 1 phát hành): tileset hang 16 × 16, nền, nhân vật, kẻ địch (có cua), đồ vật, nhạc. Chưa tải vào project; kiểm tra file giấy phép trong gói ở task 6.1 |
+| Ambient Synths | Robot Meadows (itch.io `robotmeadows`) | Miễn phí (name-your-price); tác giả ghi "free to use this music however you like, no credits in any form are necessary" | Nhạc menu (`Observation`) và nhạc kết (`Reunion`), task 3.10. Lưu ảnh trang itch làm bằng chứng giấy phép |
+| Lost and Faltering | Eric Matyas (soundimage.org), tải ở OpenGameArt | CC-BY, **bắt buộc ghi credit** (mục 8) | Nhạc Khu 3, task 3.10. Lưu ảnh trang OpenGameArt |
 | Kenney audio packs | Kenney | CC0 | Dự phòng, chưa dùng (SFX hiện tại tự tổng hợp, xem mục 6) |
 
 Không dùng: bản trả phí trên Unity Asset Store, các bộ sưu tập trả phí, Kenney Pixel Platformer (khác kích thước tile).
@@ -110,7 +112,7 @@ Nhân vật chính riêng của bộ này **không dùng** (game chỉ có Wren)
 | File | Dùng cho (đề xuất) |
 |---|---|
 | `cyberpunk city 2.ogg` | Khu 1 |
-| `cyber city 2-b.ogg` | Khu 2 |
+| `cyber city 2-b.ogg` | Khu 2 (✅ 3.10, cue `Cue_Music_Skyline`) |
 
 ## 4. Thành phần giải đố
 
@@ -154,10 +156,10 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Loại | Nguồn | Trạng thái |
 |---|---|---|
 | Nhạc Khu 1 | `cyberpunk city 2.ogg` (WC2) | ✅ |
-| Nhạc Khu 2 | `cyber city 2-b.ogg` (WC2) | ✅ |
-| Nhạc Khu 3 | [CẦN BỔ SUNG] | ❌ |
-| Nhạc menu | [CẦN BỔ SUNG] | ❌ |
-| Nhạc kết | `Audio/Music/mus_ending_01.wav` (53 s, lặp; hộp nhạc + pad + bass, 72 bpm, C – G/B – Am – F; cue `Cue_Music_Ending` 0.4), tự tổng hợp (task 3.8, `synth_ending.py` ở thư mục task-3.8), CC0 của dự án. Bắt đầu lúc bình minh, chạy qua màn THE END. Có thể thay bằng bản tốt hơn ở 3.10 | 🛠️ |
+| Nhạc Khu 2 | `cyber city 2-b.ogg` (WC2, CC0); cue `Cue_Music_Skyline` 0.357, màn 2-1 … 2-7 (3.10) | ✅ |
+| Nhạc Khu 3 | `Audio/Music/mus_tower_lost_and_faltering.mp3` = "Lost and Faltering" của Eric Matyas (CC-BY); cue `Cue_Music_Tower` 0.357, màn 3-1 … 3-7 và 3-F (3.10) | ✅ |
+| Nhạc menu | `Audio/Music/mus_menu_observation.ogg` = "Observation" trong Ambient Synths của Robot Meadows; cue `Cue_Music_Menu` 0.357, gán ở `MainMenuPresenter` (3.10) | ✅ |
+| Nhạc kết | **Từ 3.10:** `Audio/Music/mus_ending_reunion.ogg` = "Reunion" trong Ambient Synths của Robot Meadows (cue `Cue_Music_Ending` 0.4, bắt đầu lúc bình minh, chạy qua THE END). Bản cũ vẫn giữ trong project làm dự phòng: `Audio/Music/mus_ending_01.wav` (53 s, lặp; hộp nhạc + pad + bass, 72 bpm, C – G/B – Am – F; cue `Cue_Music_Ending` 0.4), tự tổng hợp (task 3.8, `synth_ending.py` ở thư mục task-3.8), CC0 của dự án. Bắt đầu lúc bình minh, chạy qua màn THE END. | ✅ |
 | SFX đoạn kết (`sfx_core_off_01` lõi tắt: tiếng ù trầm dần + lách tách 2.2 s, `sfx_clock_chime_01` hai tiếng chuông quãng năm 3 s, `sfx_dawn_swell_01` hợp âm trưởng mở dần 6 s; cue `Cue_CoreOff`, `Cue_ClockChime`, `Cue_DawnSwell`) | Tự tổng hợp (task 3.8, `synth_ending.py`), CC0 của dự án | ✅ |
 | Giọng Iris | `Cue_VoiceIris` = `sfx_voice_blip_01`, cao độ 0.6 (3.8) | ✅ |
 | SFX nhân vật, giải đố, cấp màn (18 file `Audio/SFX/sfx_*`) | Tự tổng hợp bằng script (kiểu jsfxr), CC0 của dự án; script `synth_sfx.py` lưu ở thư mục task-2.9 | ✅ |
@@ -172,6 +174,8 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Âm thanh môi trường | Freesound / Pixabay | ❌ |
 
 Khi thêm nhạc từ nguồn khác: kiểm tra license từng bài và ghi vào mục 8.
+
+Nhạc lấy từ nguồn ngoài (3.10) được **đổi tên theo quy ước `mus_*`** và đặt ở `Audio/Music/` thay vì `ThirdParty/` (ngoại lệ của quy tắc đầu file), vì mỗi bản chỉ là một file lẻ, không phải cả bộ; tên gốc và tác giả ghi ở bảng trên. Mọi file nhạc: Load Type = Streaming, Vorbis, không Preload, 2D.
 
 ## 7. Font
 
@@ -188,5 +192,7 @@ Game dùng tiếng Anh: chỉ cần font pixel hỗ trợ Latin cơ bản. Tạo
 Art & Music: "Warped City" and "Warped City 2" by Luis Zuno (ansimuz) — CC0
 Font: "Silkscreen", Copyright 2001 The Silkscreen Project Authors (Jason Kottke) — SIL Open Font License 1.1
 Font: "Tiny5", Copyright 2026 The Tiny5 Project Authors (Gissio) — SIL Open Font License 1.1
+Music: "Lost and Faltering" by Eric Matyas, www.soundimage.org (CC-BY)
+Music: "Observation" and "Reunion" from "Ambient Synths" by Robot Meadows
 [Bổ sung từng nguồn khi thêm]
 ```

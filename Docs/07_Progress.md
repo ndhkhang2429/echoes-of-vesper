@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 17/11/2026
+> Lần cập nhật gần nhất: 17/11/2026 (3.10)
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## 2. Trạng thái hiện tại
 
-**Giai đoạn:** Nội dung (M3)
+**Giai đoạn:** Hoàn thiện (M4)
 
 **Đã xong**
 - Chốt ý tưởng: Echoes of Vesper, 2D puzzle platformer
@@ -57,13 +57,13 @@
 - Task 3.7b Màn khó 3-6 và 3-7 (15/11/2026)
 - Task 3.8 Màn kết 3-F và đoạn kết (16/11/2026): Chương 1 chơi được từ đầu tới THE END
 - Task 3.9 Viết toàn bộ text (17/11/2026): nhật ký cuộn đủ 19 trang, đọc duyệt toàn bộ text, 4 graffiti mới
+- Task 3.10 Nhạc còn lại (17/11/2026): Khu 2, Khu 3, menu và đoạn kết có nhạc riêng
 
 **Đang làm**
-M3 task 3.10 Nhạc còn lại.
+M3 đã xong hết các task. Kế tiếp: M4 task 4.1 Juice.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.10 Nhạc còn lại.
-2. M4 Hoàn thiện (có 4.1b cảnh quay xem trước màn, 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
+1. M4 Hoàn thiện (có 4.1b cảnh quay xem trước màn, 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
 
 ## 3. Các mốc
 
@@ -74,7 +74,7 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 | M0 — Chuẩn bị | Tài liệu, project, asset, Git | 5% | Xong |
 | M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Xong |
 | M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Xong (07/11/2026) |
-| M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | Đang làm |
+| M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | ✅ Xong (17/11/2026) |
 | M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Chưa |
 | M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
 
@@ -324,11 +324,19 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 17/11/2026 | **Nhật ký cuộn 13 dòng trên 19 trang** (ô dòng cố định, presenter điền lại khi cuộn, `MenuMath.FirstVisibleRow` dùng chung với menu chọn màn, mũi tên 5 × 3 px); mũi tên thêm bằng menu **Add Journal Scroll Arrows** sửa prefab tại chỗ thay vì dựng lại | Khung 176 px không chứa 19 dòng; không dựng lại prefab để giữ override của Journal trong LevelRig và MainMenu. Sửa #22 |
 | 17/11/2026 | **Chốt lời toàn bộ text (3.9).** Sửa 3 mâu thuẫn: Iris ở 3-F nói "You came this far once before. Then you turned back…" (cũ: "You always get this far", trái với nhật ký 17, 19); viết lại `FRG_15` (Wren từng tới cửa phòng lõi rồi quay lại); Wren ở 3-6 nói "Her journal says…" (cô đọc, không nghe). 8 sửa nhỏ: than → "never go dark", túi đỏ → mailbag, ngoặc kép `FRG_11`, glitch ARC ở 1-5, "almost everything" ở 1-2, song → rhythm, ngữ pháp 2-6, **2-7 đổi tên Skyline → Last Roof** | Claude đọc duyệt, người làm duyệt "ổn" cả danh sách. Text nguồn là file `.asset` trong `Data/Dialogue`, `Data/Fragments`; 02 chỉ giữ dàn ý |
 | 17/11/2026 | **4 graffiti mới của Wren** (`PropSpec.WallText` trong sơ đồ): 2-3 `IT IS ALWAYS 19:47` (đỏ), 2-5 `KEEP WALKING - W.`, 2-7 `LOOP 111. STILL HERE - W.`, 3-7 `THIS TIME, DELIVER IT - W.` | 02_Story coi graffiti là kênh kể chuyện hồi 2 nhưng mới có 1 câu; mạch từ "đừng để chị đọc" (2-1) tới "lần này, giao nó đi" (3-7) báo trước twist |
+| 17/11/2026 | **Nhạc 3.10:** Khu 2 `cyber city 2-b` (WC2, CC0, có sẵn), Khu 3 "Lost and Faltering" (Eric Matyas, CC-BY), menu "Observation" và kết "Reunion" (Robot Meadows, Ambient Synths, không cần credit). Mỗi chỗ một `AudioCueSO` (`Cue_Music_Skyline` / `Tower` / `Menu`; `Cue_Music_Ending` đổi clip), âm lượng giữ như Khu 1 (0.357, kết 0.4). Hộp nhạc tự làm `mus_ending_01` giữ lại làm dự phòng | Người làm để Claude chọn; nghe thử "tất cả đều ổn", không cần chỉnh âm lượng. Menu và kết cùng một gói nên mở đầu và kết thúc game cùng chất nhạc; tên "Reunion" hợp cảnh gặp Iris. Chỉ nhận nhạc CC0 / CC-BY / giấy phép ghi rõ dùng tự do để bán được trên Steam (tránh Pixabay, YouTube Audio Library) |
+| 17/11/2026 | Nhạc ngoài lẻ đổi tên `mus_*` và đặt ở `Audio/Music/` (không vào `ThirdParty/`); `.meta` làm sẵn với GUID cố định để cue trỏ đúng ngay khi import | Một file lẻ không cần cả thư mục bộ asset; tên gốc / tác giả ghi ở 05 |
 | 15/11/2026 | Thêm task **4.1b Cảnh quay xem trước màn** (camera lướt qua bản đồ trước lượt đầu, bỏ qua được) | Người làm đề xuất: màn dài khó hình dung đường đi và chướng ngại; để ở M4 vì là phần hoàn thiện, cách làm chốt khi bắt đầu |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 17/11/2026 (3.10)
+- Làm được: task 3.10 Nhạc còn lại. Tìm nhạc miễn phí có giấy phép bán được trên Steam; chọn Khu 2 `cyber city 2-b`, Khu 3 "Lost and Faltering", menu "Observation", kết "Reunion". 3 cue mới, `Cue_Music_Ending` đổi clip, 15 `Level_2-*` / `Level_3-*` đổi ô Music, menu gán tay. Người làm nghe thử: "tất cả đều ổn". Không đổi code nên không chạy lại desync / GC. Xong task 3.10, xong mốc M3.
+- Vấn đề gặp phải: container không tải được từ itch.io / OpenGameArt nên người làm tự tải, đổi tên file theo `.meta` làm sẵn.
+- Quyết định mới: xem mục 5 (nhạc 3.10, nhạc ngoài ở `Audio/Music`).
+- Buổi sau: M4 task 4.1 Juice.
+
 ### 17/11/2026
 - Làm được: task 3.9 Viết toàn bộ text. Sửa nhật ký cuộn đủ 19 trang (#22) + 1 test; đọc duyệt 63 đoạn thoại, 19 trang nhật ký, chữ trên tường, tên 20 màn; sửa 11 file text (6 thoại, 4 nhật ký, tên 2-7); thêm 4 graffiti, dựng lại Khu 2 và Khu 3. Người làm thử nhật ký, duyệt text "ổn", báo xong bước kiểm tra graffiti / thoại. Xong task 3.9.
 - Vấn đề gặp phải: không có.

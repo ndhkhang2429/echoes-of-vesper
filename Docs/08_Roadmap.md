@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.6 — 17/11/2026 (task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
+> Phiên bản: v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -135,7 +135,9 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **3.9 Viết toàn bộ text** — terminal, graffiti, 19 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm, FRG_18 / 19 cho 3-6, 3-7). Trước đó sửa nhật ký để hiện đủ 19 trang (07 tồn đọng #22).
  *Xong khi:* nhật ký (J và từ menu) xem được đủ 19 trang; toàn bộ thoại, nhật ký, chữ trên tường, tên màn đọc duyệt và khớp sự thật trong 02; graffiti của Wren có thêm ở Khu 2; không tràn chữ; EditMode test xanh; Docs 02, 06, 07, 08.
  ✅ *Kết quả:* nhật ký cuộn 13 dòng trên 19 trang (mũi tên thêm vào prefab tại chỗ). Text đã có bản nháp từ các task trước nên 3.9 là vòng đọc duyệt: sửa 3 mâu thuẫn (Iris ở 3-F, `FRG_15`, thoại 3-6), 8 sửa nhỏ, 2-7 đổi tên Last Roof; thêm graffiti ở 2-3, 2-5, 2-7, 3-7. Người làm duyệt "ổn".
-- [ ] **3.10 Nhạc còn lại** — Khu 2, Khu 3, menu, kết.
+- [x] **3.10 Nhạc còn lại** — Khu 2, Khu 3, menu, kết.
+ *Xong khi:* Khu 2, Khu 3 (cả 3-F), menu và đoạn kết mỗi nơi có nhạc riêng; mọi bản có giấy phép bán được trên Steam, ghi ở 05 mục 1 và 8; chuyển khu crossfade mượt, lặp không khựng, âm lượng ngang Khu 1; import Streaming / Vorbis.
+ ✅ *Kết quả:* Khu 2 `cyber city 2-b` (WC2), Khu 3 "Lost and Faltering" (Eric Matyas, CC-BY), menu "Observation", kết "Reunion" (Robot Meadows). Chỉ đổi dữ liệu (3 cue mới, 15 màn), không đổi code. Người làm nghe thử: ổn hết.
 
 ## M4 — Hoàn thiện
 
