@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.5 — 16/11/2026 (task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
+> Phiên bản: v0.2.6 — 17/11/2026 (task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -132,7 +132,9 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **3.8 Màn kết 3-F và đoạn kết** — camera, text, bình minh 19:48.
  *Xong khi:* 3-F dựng bằng Build Tower Levels (dòng 20 menu chọn màn), max 4 / par 4, 3 tiếng vọng không qua; chạm X phát đoạn kết thay cho màn hình kết quả: camera vào phòng lõi, gặp Iris, lá thư, lõi tắt, 19:47 → 19:48, bình minh (màu ấm đầu tiên của Khu 3), thoại cuối, Wren và tiếng vọng mờ dần, `ARC: Post Office 9 — Delivered.`, THE END, E về menu; có âm thanh và nhạc kết; Iris tự làm từ sprite CC0; echo lệch 0 px, GC 0 B, EditMode test xanh; Docs 01–08.
  ✅ *Kết quả:* đoạn kết là state machine `EndingDirector` do builder dựng; Gameplay giờ tham chiếu URP (Light2D). Sau bước 2 thêm âm thanh và nhạc kết tự tổng hợp vì người làm thấy "đơn điệu"; người làm thích đoạn kết. Phát hiện ô Catalog trống trong MainMenu từ 3.7 (07 #23, đã sửa). Desync / GC / test báo xong, không gửi dòng log. Người làm chốt game chia chương: 3-F kết Chương 1, Chương 2 thành mốc riêng M6 (sau khi phát hành Chương 1).
-- [ ] **3.9 Viết toàn bộ text** — terminal, graffiti, 19 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm, FRG_18 / 19 cho 3-6, 3-7). Trước đó sửa nhật ký để hiện đủ 19 trang (07 tồn đọng #22).
+- [x] **3.9 Viết toàn bộ text** — terminal, graffiti, 19 Memory Fragments theo 02_Story (4 mảnh mới cho màn thêm, FRG_18 / 19 cho 3-6, 3-7). Trước đó sửa nhật ký để hiện đủ 19 trang (07 tồn đọng #22).
+ *Xong khi:* nhật ký (J và từ menu) xem được đủ 19 trang; toàn bộ thoại, nhật ký, chữ trên tường, tên màn đọc duyệt và khớp sự thật trong 02; graffiti của Wren có thêm ở Khu 2; không tràn chữ; EditMode test xanh; Docs 02, 06, 07, 08.
+ ✅ *Kết quả:* nhật ký cuộn 13 dòng trên 19 trang (mũi tên thêm vào prefab tại chỗ). Text đã có bản nháp từ các task trước nên 3.9 là vòng đọc duyệt: sửa 3 mâu thuẫn (Iris ở 3-F, `FRG_15`, thoại 3-6), 8 sửa nhỏ, 2-7 đổi tên Last Roof; thêm graffiti ở 2-3, 2-5, 2-7, 3-7. Người làm duyệt "ổn".
 - [ ] **3.10 Nhạc còn lại** — Khu 2, Khu 3, menu, kết.
 
 ## M4 — Hoàn thiện
