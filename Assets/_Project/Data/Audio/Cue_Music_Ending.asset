@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Cue_Music_Ending
   m_EditorClassIdentifier: EchoGame.Core::EchoGame.Core.Audio.AudioCueSO
   _clips:
-  - {fileID: 8300000, guid: c7731ef2a4538e15078ef58c69eb308b, type: 3}
+  - {fileID: 8300000, guid: a5a158f70176cd7c58fa0f1bc9b609fd, type: 3}
   _channel: 3
   _volume: 0.4
   _volumeVariation: 0
