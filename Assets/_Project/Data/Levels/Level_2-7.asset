@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level_2-7
   m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Level.LevelDataSO
   _levelId: 2-07
-  _displayName: Skyline
+  _displayName: Last Roof
   _sceneName: Level_2-7
   _maxEchoes: 3
   _par: 3

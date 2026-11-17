@@ -21,6 +21,8 @@ namespace EchoGame.Editor.Level
         private const string Toggle = "Assets/_Project/Data/Settings/Logic_Toggle.asset";
         // Painted room names: pale cyan, half see-through, so they read as part of the cold tower wall.
         private static readonly Color SignText = new Color32(150, 225, 255, 150);
+        // Wren's own handwriting, same colour as the graffiti of Khu 2 (task 3.9).
+        private static readonly Color Graffiti = new Color32(120, 220, 255, 170);
 
         public static readonly LevelBlueprint[] All =
         {
@@ -378,6 +380,8 @@ namespace EchoGame.Editor.Level
                     PropSpec.Sign("Kanji", 46.5f, 22f),
                     PropSpec.Sign("Scroll", 3f, 44f),
                     PropSpec.WallText("CORE ACCESS", 40f, 50f, 6f, 0f, SignText),
+                    // Task 3.9: answers the 2-1 graffiti "DON'T LET HER READ THE LETTER", on the slab under the cop's roofs.
+                    PropSpec.WallText("THIS TIME, DELIVER IT - W.", 26f, 47.5f, 6f, -2f, Graffiti),
                 },
                 Rows = new[]
                 {

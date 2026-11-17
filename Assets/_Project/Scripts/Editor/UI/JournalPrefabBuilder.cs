@@ -16,6 +16,8 @@ namespace EchoGame.Editor.UI
     /// an overlay canvas above the dialogue box with Iris's journal (dimmed backdrop, page list, page text,
     /// page count) and the small "fragment found" notice in the top right corner, every reference wired.
     /// Running it again rebuilds the prefab from scratch, so hand edits to it are lost.
+    /// Menu EchoGame → UI → Add Journal Scroll Arrows (task 3.9) only adds the two "more pages" arrows to the
+    /// prefab that already exists, keeping every other object (and the overrides LevelRig / MainMenu hold on them).
     /// </summary>
     public static class JournalPrefabBuilder
     {
@@ -28,7 +30,8 @@ namespace EchoGame.Editor.UI
 
         // Above the dialogue box (20) and the HUD (10), below the Boot fade (1000).
         private const int CanvasSortOrder = 30;
-        // 13 fragments in the whole game (02_Story section 9).
+        // Row slots that fit the panel (13 × 10 px). The catalog has 19 pages since task 3.7b, so the list
+        // scrolls through these slots (task 3.9, 07 backlog #22).
         private const int RowCount = 13;
 
         // Layout in game pixels, on the 384 × 216 reference resolution.
@@ -61,6 +64,9 @@ namespace EchoGame.Editor.UI
         private static readonly Color TextColor = new Color32(232, 238, 248, 255);
         private static readonly Color SoftTextColor = new Color32(150, 150, 180, 255);
         private static readonly Color MissingColor = new Color32(90, 90, 120, 255);
+        // "More pages" arrows (5 × 3 px) in the marker column: above the first row and below the last.
+        private static readonly Vector2 MoreAbovePosition = new Vector2(MarkerX, -(ListTop - 3f));
+        private static readonly Vector2 MoreBelowPosition = new Vector2(MarkerX, -(ListTop + RowCount * LineHeight + 1f));
 
         [MenuItem("EchoGame/UI/Build Journal Prefab")]
         private static void Build()
@@ -93,6 +99,63 @@ namespace EchoGame.Editor.UI
             Selection.activeObject = prefab;
             EditorGUIUtility.PingObject(prefab);
             Debug.Log($"Built {PrefabPath}. Put it inside LevelRig (next to DialogueBox).", prefab);
+        }
+
+        [MenuItem("EchoGame/UI/Add Journal Scroll Arrows")]
+        private static void AddScrollArrows()
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null)
+            {
+                EditorUtility.DisplayDialog("Add Journal Scroll Arrows", PrefabPath + " not found. Run Build Journal Prefab first.", "OK");
+                return;
+            }
+
+            GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view = root.GetComponent<JournalView>();
+                Transform list = root.transform.Find("Book/Frame/Panel/List");
+                if (view == null || list == null)
+                {
+                    Debug.LogError($"Add Journal Scroll Arrows: {PrefabPath} has no JournalView or no Book/Frame/Panel/List. Rebuild it with Build Journal Prefab.");
+                    return;
+                }
+
+                var viewObject = new SerializedObject(view);
+                if (viewObject.FindProperty("_moreAbove").objectReferenceValue != null)
+                {
+                    Debug.Log("Add Journal Scroll Arrows: the journal already has its arrows. Nothing to do.");
+                    return;
+                }
+
+                viewObject.FindProperty("_moreAbove").objectReferenceValue =
+                    CreateMoreArrow("MoreAbove", (RectTransform)list, MoreAbovePosition, true);
+                viewObject.FindProperty("_moreBelow").objectReferenceValue =
+                    CreateMoreArrow("MoreBelow", (RectTransform)list, MoreBelowPosition, false);
+                viewObject.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+                Debug.Log($"Added the scroll arrows to {PrefabPath}.", AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath));
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        // A small triangle of 1-px image rows, hidden until the list has pages out of view.
+        private static GameObject CreateMoreArrow(string name, RectTransform parent, Vector2 topLeft, bool pointsUp)
+        {
+            var corner = new Vector2(0f, 1f);
+            RectTransform arrow = CreateRect(name, parent, corner, corner, topLeft, new Vector2(5f, 3f));
+            for (int row = 0; row < 3; row++)
+            {
+                int width = pointsUp ? 1 + 2 * row : 5 - 2 * row;
+                CreateImage(CreateRect("Row" + row, arrow, corner, corner, new Vector2((5 - width) * 0.5f, -row),
+                    new Vector2(width, 1f)), SoftTextColor);
+            }
+
+            arrow.gameObject.SetActive(false);
+            return arrow.gameObject;
         }
 
         private static GameObject BuildHierarchy(TMP_FontAsset font)
@@ -148,6 +211,8 @@ namespace EchoGame.Editor.UI
             RectTransform marker = CreateRect("Marker", list, topLeft, topLeft, new Vector2(MarkerX, -ListTop),
                 new Vector2(6f, LineHeight));
             AddText(marker, font, AccentColor, TextAlignmentOptions.TopLeft, ">");
+            GameObject moreAbove = CreateMoreArrow("MoreAbove", list, MoreAbovePosition, true);
+            GameObject moreBelow = CreateMoreArrow("MoreBelow", list, MoreBelowPosition, false);
 
             // Selected page.
             TMP_Text pageTitle = AddText(CreateRect("PageTitle", panel, topLeft, topLeft, new Vector2(PageX, -ListTop),
@@ -192,6 +257,8 @@ namespace EchoGame.Editor.UI
             viewObject.FindProperty("_foundColor").colorValue = TextColor;
             viewObject.FindProperty("_missingColor").colorValue = MissingColor;
             viewObject.FindProperty("_selectedColor").colorValue = AccentColor;
+            viewObject.FindProperty("_moreAbove").objectReferenceValue = moreAbove;
+            viewObject.FindProperty("_moreBelow").objectReferenceValue = moreBelow;
             viewObject.FindProperty("_pageTitle").objectReferenceValue = pageTitle;
             viewObject.FindProperty("_pageMeta").objectReferenceValue = pageMeta;
             viewObject.FindProperty("_pageBody").objectReferenceValue = pageBody;

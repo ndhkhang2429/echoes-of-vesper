@@ -17,6 +17,6 @@ MonoBehaviour:
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
     _text: "ARC. That echo by the gate. It has a mailbag. My mailbag."
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "...Route confirmed. Proceed to the Skyline."
+    _text: "...Route confir\u2014 Route confirmed. Proceed to the Skyline."
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
     _text: "You didn't answer me."

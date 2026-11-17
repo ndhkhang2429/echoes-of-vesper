@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: 3-06_Outro
   _lines:
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
-    _text: "She said she would read it. If I made it."
+    _text: "Her journal says she will read it. If I make it."
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
     _text: "She has been waiting at the top for seven years."
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}

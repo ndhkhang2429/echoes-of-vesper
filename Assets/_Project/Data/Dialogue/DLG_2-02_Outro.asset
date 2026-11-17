@@ -17,4 +17,4 @@ MonoBehaviour:
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
     _text: "That gun never even looked at me."
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
-    _text: "Then you learned its song."
+    _text: "Then you learned its rhythm."

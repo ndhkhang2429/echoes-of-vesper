@@ -17,6 +17,6 @@ MonoBehaviour:
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
     _text: "Three doors, three plates. Two hands are not enough."
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
-    _text: "Two hands is all I have."
+    _text: "Two hands are all I have."
   - _speaker: {fileID: 11400000, guid: 7ed40dede749e4d70f39eae5e3304168, type: 2}
     _text: "Not exactly."

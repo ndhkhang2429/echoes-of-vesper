@@ -19,6 +19,6 @@ MonoBehaviour:
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
     _text: "Delivery for Dr. Iris Vale. Top Floor, Chronos Tower."
   - _speaker: {fileID: 11400000, guid: 71859220e565b2c36ee215d96c477e22, type: 2}
-    _text: "You always get this far. Then the loop takes you back to the post office."
+    _text: "You came this far once before. Then you turned back, and the loop took you."
   - _speaker: {fileID: 11400000, guid: 22d7a5e56614caa466cb2ae65861d592, type: 2}
     _text: "Not this time. Read it. Please."
