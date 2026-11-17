@@ -1,6 +1,6 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.3.7 — 16/11/2026 (3-F Chronos Core thiết kế, chơi thử, trang trí và đoạn kết ở 3.8; 3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
+> Phiên bản: v0.3.8 — 17/11/2026 (task 3.9: 2-7 đổi tên thành Last Roof, graffiti 2-3 / 2-5 / 2-7 / 3-7; 3-F Chronos Core thiết kế, chơi thử, trang trí và đoạn kết ở 3.8; 3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
 > Tên màn hiển thị trong game bằng tiếng Anh.
 > Khu thử thách cũ đổi thành Chương 2 (mốc M6 ở 08, thế giới Super Grotto Escape), thiết kế sau khi Chương 1 phát hành.
 
@@ -51,7 +51,7 @@ Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ kh�
 | 2-4 | Decoy | Drone | 2 | 1 | Lượt chết vì drone thành tiếng vọng mồi nhử cho lượt sau | ARC lỡ lời "You're faster this time." |
 | 2-5 | *(mới)* Patrol Route | Cop tuần tra (kiểm tra: laser + nút hẹn giờ) | 3 | 2 | Nút trong hố bẫy tắt laser; trốn cop trên mái tháp và thùng; tiếng vọng giữ bệ cửa cuối | Nhật ký "Static" |
 | 2-6 | Drift ⭐ | Tiếng vọng đi lệch có chủ đích | 3 | 1 | Tiếng vọng đẩy vào cửa đóng, lượt sau cửa mở thì nó đi tiếp: một tiếng vọng làm hai việc | — |
-| 2-7 | Skyline | Tổng hợp Khu 2 | 3 | 3 | Nền di động + laser + cop, mỗi thứ cần một tiếng vọng | Kết hồi: hàng trăm tiếng vọng hướng về tháp |
+| 2-7 | Last Roof | Tổng hợp Khu 2 | 3 | 3 | Nền di động + laser + cop, mỗi thứ cần một tiếng vọng | Kết hồi: hàng trăm tiếng vọng hướng về tháp |
 
 ### Khu 3 — Chronos Tower (tái dùng tileset, đổi ánh sáng) — 7 màn + màn kết (3-1 … 3-5 chốt ở 3.7, 3-6 và 3-7 ở 3.7b)
 
@@ -82,7 +82,7 @@ Mỗi màn có **tối đa một** thứ mới (cơ chế hoặc kẻ địch, x
 | 2-4 Decoy | Drone tuần tra | 2 drone | Mồi nhử: tiếng vọng đi trước, drone lao theo; drone thứ 2 trên mái phải né |
 | 2-5 Patrol Route | Cop tuần tra | Cop, drone (canh fragment) | Trốn cop trên chỗ cao; tiếng vọng chắn đạn nếu cần |
 | 2-6 Drift ⭐ | Tiếng vọng đi lệch có chủ đích | — (bỏ drone ở 3.5) | — |
-| 2-7 Skyline | Ghép Khu 2 | Tháp canh, drone, cop | Mọi cách trên |
+| 2-7 Last Roof | Ghép Khu 2 | Tháp canh, drone, cop | Mọi cách trên |
 | 3-1 Tower Lobby | Lá chắn bằng tiếng vọng | Tháp canh | Tiếng vọng đứng chắn đạn cho Wren đi qua |
 | 3-2 Turret Hall | Egg turret (ngắm mục tiêu gần nhất) | Egg turret, tháp canh | Tiếng vọng kéo hướng ngắm ra xa Wren |
 | 3-3 Elevator Shaft ⭐ | Patrol Cruiser (xe cảnh sát bay thả đạn) | Patrol Cruiser | Tiếng vọng đứng trên đầu tiếng vọng giữ bệ làm mái che hứng bom |
@@ -226,6 +226,7 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/SkylineBlueprints.cs`
 - Memory Fragment FRG_08 "Signal": mái tháp U ngay trên P, trèo lên đầu tiếng vọng 1 đang đứng P.
 - Thoại: `DLG_2-03_Intro`, `_Terminal` (bệ tắt rào này, bật rào kia), `_Outro`.
 - Trang trí: Kanji (11.5, 12), Screen (24, 12), Life (49, 5); đèn giao thông (32, 3).
+- Graffiti (3.9): vết cào đỏ `IT IS ALWAYS / 19:47` (43, 4.5) trên khối gạch dưới mái cổng ra.
 
 ### Màn 2-4: Decoy
 - maxEchoes / par: 2 / 1 (40 × 21 ô).
@@ -246,6 +247,7 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/SkylineBlueprints.cs`
 - Thoại: `DLG_2-05_Intro` ("Street patrol below..."), `_Terminal` (nút 4 s; "The far door listens to the plate on the crate."), `_Outro`.
 - Trang trí: Screen (8, 4), Box (24, 4), Bars (38, 1), Side (56.5, 12); đèn giao thông (27, 8).
 - Lịch sử: bản bước 1 có cop đứng gác cuối hành lang trần thấp ngay trước cổng; bỏ sau chơi thử (kẻ địch đứng sát lối ra).
+- Graffiti (3.9): `KEEP WALKING - W.` (50, 1.2) trên mặt đất dưới hai tháp cuối.
 
 ### Màn 2-6: Drift ⭐
 - maxEchoes / par: 3 / **1** (48 × 14 ô).
@@ -257,7 +259,8 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/SkylineBlueprints.cs`
 - Thoại: `DLG_2-06_Intro`, `_Terminal` (tiếng vọng cứ đi, kể cả vào cửa đóng), `_Outro`.
 - Trang trí: Mini (1, 9), Sushi (14, 1.5), Life (22, 12), Screen (30, 12). Không có đèn giao thông (các sàn chỉ cao 3 ô).
 
-### Màn 2-7: Skyline
+### Màn 2-7: Last Roof
+- Tên cũ "Skyline" (trùng tên khu), đổi ở 3.9.
 - maxEchoes / par: 3 / 3 (72 × 18 ô), nút hẹn giờ 4 s.
 - Nối tín hiệu: nền `m` ← P; laser `i` (cột 34) ← T; cửa D (cột 64) ← Q.
 - Bố cục: mái xuất phát có P (sau lưng), terminal, tháp canh `y` (cột 10) quay phải bắn qua hố; hố 13 ô với nền `m` (chạy vòng khi P được giữ) và drone `e` (17.5, 9.5) bay trên hố (người làm thêm sau chơi thử); mái dài có hố bẫy với nút T (cột 29), laser `i`, tháp U (cột 37–40), phố có cop `c` tuần tra cột 43–56, mái tháp O (cột 48–51) làm chỗ trú, thùng cao 2 có bệ Q (cột 59), cửa D, cổng (cột 67).
@@ -266,6 +269,7 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/SkylineBlueprints.cs`
 - Memory Fragment FRG_12 "Loop 112": mái tháp U; ghi một tiếng vọng đứng chân tháp, trèo lên lấy, rồi Q xoá tiếng vọng đó và ghi lại.
 - Thoại: `DLG_2-07_Intro`, `_Terminal` ("Ferry, fence, door. Each one needs one of you."), `_Outro` (kết hồi 2: hàng trăm tiếng vọng).
 - Trang trí: Mini (1, 11), Life (6, 2.5), Side (34.5, 13.5), Screen (45, 2.5), Bars (62, 2.5), Kanji (64.5, 13.5); đèn giao thông (44, 5).
+- Graffiti (3.9): `LOOP 111. / STILL HERE - W.` (53.5, 2.3) trên mặt đất giữa biển Screen và Bars.
 
 ### Chơi thử Khu 2 (task 3.5)
 
@@ -349,6 +353,7 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/TowerBlueprints.cs` (
 - Memory Fragment FRG_19 "Footsteps": mái hốc (29, 44), cao hơn đỉnh thang 8 ô: hai tiếng vọng chồng nhau trên thang `n`.
 - Thoại: `DLG_3-07_Intro` ("The last climb before the core." / "Enough to need all of you."), `_Terminal` (thang thứ hai chạy khi giữ bệ, đỉnh thang thấp hơn tầng trên; "A step does not have to stay a step."), `_Outro` ("Beyond this door is the core. And her.").
 - Trang trí: chữ `SERVICE STAIR` (18, 1.5), Mini (1, 30), chữ `FLOOR 199` (17, 15), Kanji (46.5, 22), Scroll (3, 44), chữ `CORE ACCESS` (40, 50).
+- Graffiti (3.9): `THIS TIME, DELIVER IT - W.` (26, 47.5) trên tấm sàn dưới ba mái tháp có cop; trả lời câu ở 2-1.
 
 ### Màn 3-F: Chronos Core
 - maxEchoes / par: 4 / 4 (64 × 42 ô), lượt tối đa 90 s, không Memory Fragment, `Is Finale`. Bố cục trong `/mnt/project-files/task-3.8/design/maps.py` (ảnh `step1/map_3-F.png`, trang trí `step3/map_3-F_decor.png`), sinh bằng `tools/gen_tower_f.py`. Ký tự mới: bệ thứ 4 `W`.

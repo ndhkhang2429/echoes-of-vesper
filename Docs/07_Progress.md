@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 16/11/2026
+> Lần cập nhật gần nhất: 17/11/2026
 
 ---
 
@@ -56,14 +56,14 @@
 - Task 3.7 Thiết kế màn 3-1 đến 3-5 (14/11/2026)
 - Task 3.7b Màn khó 3-6 và 3-7 (15/11/2026)
 - Task 3.8 Màn kết 3-F và đoạn kết (16/11/2026): Chương 1 chơi được từ đầu tới THE END
+- Task 3.9 Viết toàn bộ text (17/11/2026): nhật ký cuộn đủ 19 trang, đọc duyệt toàn bộ text, 4 graffiti mới
 
 **Đang làm**
-M3 task 3.9 Viết toàn bộ text.
+M3 task 3.10 Nhạc còn lại.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. 3.9 Viết toàn bộ text (trước đó sửa nhật ký hiện đủ 19 trang, tồn đọng #22).
-2. 3.10 Nhạc còn lại.
-3. M4 Hoàn thiện (có 4.1b cảnh quay xem trước màn, 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
+1. 3.10 Nhạc còn lại.
+2. M4 Hoàn thiện (có 4.1b cảnh quay xem trước màn, 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
 
 ## 3. Các mốc
 
@@ -321,11 +321,20 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 16/11/2026 | Trang trí 3-F: biển lạnh + **một biển ấm** (Life đỏ) ở cầu thang, chữ `CHRONOS CORE`, `FLOOR 100` | Màu ấm để dành cho bình minh; một điểm đỏ nhỏ báo hiệu gần tới |
 | 16/11/2026 | Góp ý sau Chương 1, xếp vào M4: **4.1c cổng thoát cao hơn** (cổng thấp hơn Wren một cái đầu), **4.1b cảnh quay xem trước màn** (đã có), **4.4b sao theo thời gian** (0–3 sao theo tổng thời gian giải, mốc trong `LevelDataSO`, chỉnh ở 4.5). Phần thưởng khác Claude gợi ý, chốt ở 4.4b: (1) tổng sao mở màu áo / mũ cho Wren; (2) tổng sao mở trang nhật ký phụ / tranh concept trong menu; (3) huy hiệu `PAR` riêng khi dùng đúng số tiếng vọng tối thiểu; (4) thành tựu Steam (3 sao mọi màn, qua 3-F không chết…) | Người làm muốn giữ chân người chơi: chết chỉ chơi lại, không có gì để phấn đấu. Đồng hồ cộng mọi lượt nên chết nhiều = ít sao, có lý do chơi lại cho nhanh |
 | 16/11/2026 | **Chương 2 tách thành mốc riêng M6** (6.1–6.5), làm sau khi Chương 1 xong M3 → M5 và phát hành `v1.0`; bỏ task 3.8b. Thứ tự tiếp theo: 3.9 → 3.10 → M4 → M5 → M6 | Người làm còn nhiều thứ chưa chốt ở Chương 1 (text, nhạc, hoàn thiện), muốn làm xong và chốt Chương 1 trước khi mở thế giới mới |
+| 17/11/2026 | **Nhật ký cuộn 13 dòng trên 19 trang** (ô dòng cố định, presenter điền lại khi cuộn, `MenuMath.FirstVisibleRow` dùng chung với menu chọn màn, mũi tên 5 × 3 px); mũi tên thêm bằng menu **Add Journal Scroll Arrows** sửa prefab tại chỗ thay vì dựng lại | Khung 176 px không chứa 19 dòng; không dựng lại prefab để giữ override của Journal trong LevelRig và MainMenu. Sửa #22 |
+| 17/11/2026 | **Chốt lời toàn bộ text (3.9).** Sửa 3 mâu thuẫn: Iris ở 3-F nói "You came this far once before. Then you turned back…" (cũ: "You always get this far", trái với nhật ký 17, 19); viết lại `FRG_15` (Wren từng tới cửa phòng lõi rồi quay lại); Wren ở 3-6 nói "Her journal says…" (cô đọc, không nghe). 8 sửa nhỏ: than → "never go dark", túi đỏ → mailbag, ngoặc kép `FRG_11`, glitch ARC ở 1-5, "almost everything" ở 1-2, song → rhythm, ngữ pháp 2-6, **2-7 đổi tên Skyline → Last Roof** | Claude đọc duyệt, người làm duyệt "ổn" cả danh sách. Text nguồn là file `.asset` trong `Data/Dialogue`, `Data/Fragments`; 02 chỉ giữ dàn ý |
+| 17/11/2026 | **4 graffiti mới của Wren** (`PropSpec.WallText` trong sơ đồ): 2-3 `IT IS ALWAYS 19:47` (đỏ), 2-5 `KEEP WALKING - W.`, 2-7 `LOOP 111. STILL HERE - W.`, 3-7 `THIS TIME, DELIVER IT - W.` | 02_Story coi graffiti là kênh kể chuyện hồi 2 nhưng mới có 1 câu; mạch từ "đừng để chị đọc" (2-1) tới "lần này, giao nó đi" (3-7) báo trước twist |
 | 15/11/2026 | Thêm task **4.1b Cảnh quay xem trước màn** (camera lướt qua bản đồ trước lượt đầu, bỏ qua được) | Người làm đề xuất: màn dài khó hình dung đường đi và chướng ngại; để ở M4 vì là phần hoàn thiện, cách làm chốt khi bắt đầu |
 
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 17/11/2026
+- Làm được: task 3.9 Viết toàn bộ text. Sửa nhật ký cuộn đủ 19 trang (#22) + 1 test; đọc duyệt 63 đoạn thoại, 19 trang nhật ký, chữ trên tường, tên 20 màn; sửa 11 file text (6 thoại, 4 nhật ký, tên 2-7); thêm 4 graffiti, dựng lại Khu 2 và Khu 3. Người làm thử nhật ký, duyệt text "ổn", báo xong bước kiểm tra graffiti / thoại. Xong task 3.9.
+- Vấn đề gặp phải: không có.
+- Quyết định mới: xem mục 5 (nhật ký cuộn, chốt lời text, 2-7 Last Roof, graffiti mới).
+- Buổi sau: M3 task 3.10 Nhạc còn lại.
+
 ### 16/11/2026
 - Làm được: task 3.8 Màn kết 3-F và đoạn kết. Thiết kế giấy 3-F (64 × 42, 4 bệ AND, ký tự `W`), dữ liệu `Level_3-F` (max / par 4, 90 s, `Is Finale`), thoại Intro / Terminal, catalog. Đoạn kết: `EndingDirector` + `EndingMath` (4 test), `DawnLighting`, `EndingCard` (UI), `EndingSceneBuilder`, sprite Iris / lõi / thư / mặt trời, `vol_Dawn`, `SPK_Iris`, 3 thoại kết, 2 kênh sự kiện; âm thanh và nhạc kết tự tổng hợp; trang trí 3-F. Người làm xem đoạn kết, thích; desync / GC / test báo xong, không gửi dòng log. Xong task 3.8.
 - Vấn đề gặp phải: lỗi CS0246 `Light2D` (thiếu tham chiếu `Unity.RenderPipelines.Universal.2D.Runtime`), sửa trong asmdef. Về MainMenu báo lỗi `MainMenuPresenter needs ...` / `LevelSelectMenu needs ...`: ô Catalog trong `MainMenu.unity` trống từ commit 3.7 (#23), người làm gán lại `LevelCatalog`. Container không đẩy được file LFS nên mọi file đi bằng zip.
@@ -624,5 +633,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 20 | Patrol Cruiser: chưa thử echo đứng cao hơn Wren trong cùng cột hứng bom (Sandbox chỉ có sàn phẳng; code chắn giống tháp canh, đã thử ở 3.3). Thử và chỉnh độ khó (`Enemy_Cruiser`: bay 3 ô/s, nhịp 1 s, báo trước 0.4 s, bom 8 ô/s) khi dựng 3-3 (3.7) | Thấp | Đã thử 14/11/2026 (3-3: bom trúng tiếng vọng trên, tiếng vọng dưới sống; giữ số mặc định) |
 | 21 | Tháp tròn Khu 2: Wren chưa xuống xuyên qua mái một chiều được (không có phím xuống); trang trí riêng từng màn Khu 2 (biển neon WC2, đèn giao thông, xe bay nền Khu 2) làm ở 3.5 khi chốt bố cục | Thấp | Mở (trang trí xong 13/11/2026 ở 3.5; còn thiếu phím xuống qua mái, chưa màn nào cần) |
 
-| 22 | Nhật ký (J) dựng sẵn 13 dòng (`JournalPrefabBuilder.RowCount`) nhưng `FragmentCatalog` có 19 mảnh (từ 3.7: 17): mảnh 14 trở đi không hiện, Console báo cảnh báo. Khung 176 px không chứa 19 dòng 10 px: cần cuộn như menu chọn màn (`MenuMath.FirstVisibleRow`) rồi dựng lại prefab Journal (giữ override trong LevelRig) | Trung bình | Mở (phát hiện 15/11/2026 ở 3.7b; sửa trước hoặc trong 3.9) |
+| 22 | Nhật ký (J) dựng sẵn 13 dòng (`JournalPrefabBuilder.RowCount`) nhưng `FragmentCatalog` có 19 mảnh (từ 3.7: 17): mảnh 14 trở đi không hiện, Console báo cảnh báo. Khung 176 px không chứa 19 dòng 10 px: cần cuộn như menu chọn màn (`MenuMath.FirstVisibleRow`) rồi dựng lại prefab Journal (giữ override trong LevelRig) | Trung bình | Đã sửa 17/11/2026 (task 3.9: nhật ký cuộn 13 dòng trên 19 trang, thêm mũi tên bằng menu Add Journal Scroll Arrows, không dựng lại prefab) |
 | 23 | Ô `Catalog` của `MainMenuPresenter` (gốc `MainMenu`) và `LevelSelectMenu` (`MainMenu/Frame/LevelSelect`) trong `MainMenu.unity` trống (`{fileID: 0}`) từ commit 3.7 (3e167d2): về menu báo lỗi `... needs ...`. Không thấy lúc kiểm tra 3.7 vì chỉ chơi từ scene màn | Trung bình | Đã sửa 16/11/2026 (người làm kéo lại `LevelCatalog`, commit `MainMenu.unity` cùng task 3.8). Khi kiểm tra task có dựng lại MainMenu: xem cả hai ô này |

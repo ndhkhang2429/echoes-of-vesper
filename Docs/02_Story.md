@@ -1,6 +1,6 @@
 # 02 — Cốt truyện và thế giới
 
-> Phiên bản: v0.2.4 — 16/11/2026 (task 3.8: đoạn kết 3-F, Iris, thoại kết bản nháp; Chương 1)
+> Phiên bản: v0.2.5 — 17/11/2026 (task 3.9: chốt toàn bộ text, sửa 3 chỗ mâu thuẫn, thêm 4 graffiti; task 3.8: đoạn kết 3-F, Iris; Chương 1)
 > Toàn bộ text trong game (tên, thoại, UI) bằng **tiếng Anh**. Tài liệu viết bằng tiếng Việt, phần trích thoại giữ nguyên tiếng Anh.
 > File chứa spoiler: mục 4 là sự thật chỉ dùng để thiết kế.
 
@@ -35,6 +35,7 @@ Hình ảnh khớp với asset: bầu trời hoàng hôn tím cam của Warped C
 - Wren hiện tại là một **echo có ý thức**. Đó là lý do cô không thể chết thật: mỗi lần gục ngã chỉ để lại thêm một echo.
 - Vòng lặp đã diễn ra hàng trăm lần. Mỗi vòng, Wren tỉnh dậy ở bưu cục với lá thư, đi về phía tháp, rồi thất bại và bị đặt lại.
 - **Lá thư do chính Wren viết** trong một vòng lặp trước, khi cô đã biết sự thật. Thư gửi Iris, xin chị buông tay.
+- Có một vòng Wren đã tới cửa phòng lõi với lá thư nhưng đứng rất lâu rồi quay lại vì sợ, và vòng lặp đưa cô về (nhật ký 15, thoại 3-F). Chưa vòng nào thư được giao.
 - ARC biết tất cả. Nó được Iris lập trình để giữ Wren tiếp tục đi, nhưng qua hàng trăm vòng, nó bắt đầu muốn Wren được giải thoát.
 
 ## 5. Cấu trúc ba hồi
@@ -48,6 +49,7 @@ Hình ảnh khớp với asset: bầu trời hoàng hôn tím cam của Warped C
 
 ### Act 2 — The Skyline (Khu 2)
 - Trên tường xuất hiện graffiti: "DON'T LET HER READ THE LETTER — W." Nét chữ của chính Wren.
+- Graffiti khác của Wren cũ (3.9): 2-3 `IT IS ALWAYS 19:47` (vết cào đỏ như ở 1-4), 2-5 `KEEP WALKING - W.`, 2-7 `LOOP 111. STILL HERE - W.` (một vòng trước trang nhật ký "Loop 112"), và ở Khu 3, màn 3-7 `THIS TIME, DELIVER IT - W.`.
 - Nhật ký của Iris chuyển dần từ khoa học sang ám ảnh: "Just one more loop."
 - ARC lỡ lời: "You're faster this time." Khi bị hỏi, nó im lặng.
 - **Kết hồi:** Wren đứng trên mái nhà, nhìn thấy hàng trăm echo mang túi thư rải rác khắp thành phố, tất cả cùng hướng về tháp. Cô hiểu mình đã đi con đường này rất nhiều lần.
@@ -58,8 +60,8 @@ Hình ảnh khớp với asset: bầu trời hoàng hôn tím cam của Warped C
 - **Màn cuối:** lõi Chronos chỉ mở khi tất cả bệ được giữ cùng lúc. Wren phải dùng số echo tối đa của game, nghĩa là cần "mọi phiên bản của chính mình" để đi đến cùng. Cơ chế và chủ đề trùng nhau ở khoảnh khắc này.
 - **Kết:** Wren gặp Iris, trao thư. Iris đọc, khóc, rồi tắt lõi. Đồng hồ nhảy sang 19:48. Bình minh đầu tiên sau bảy năm. Wren mỉm cười và tan biến cùng các echo. Dòng chữ cuối trên terminal: "ARC: Post Office 9 — Delivered."
 
-**Đoạn kết trong game (task 3.8, thoại bản nháp, sửa lời ở 3.9):** trước khi vào, `DLG_3-F_Intro` (ARC: "Top Floor, Chronos Tower. Current time: 19:47." / Wren: "Four plates. One door." / ARC: "Then it will take all of you."), terminal `DLG_3-F_Terminal` (bốn bệ giữ cùng lúc; "Every one of you has a place to stand."). Chạm lõi thì:
-1. `DLG_3-F_Meeting`: Iris: "Wren." / Wren: "Delivery for Dr. Iris Vale. Top Floor, Chronos Tower." / Iris: "You always get this far. Then the loop takes you back to the post office." / Wren: "Not this time. Read it. Please."
+**Đoạn kết trong game (task 3.8, lời chốt ở 3.9):** trước khi vào, `DLG_3-F_Intro` (ARC: "Top Floor, Chronos Tower. Current time: 19:47." / Wren: "Four plates. One door." / ARC: "Then it will take all of you."), terminal `DLG_3-F_Terminal` (bốn bệ giữ cùng lúc; "Every one of you has a place to stand."). Chạm lõi thì:
+1. `DLG_3-F_Meeting`: Iris: "Wren." / Wren: "Delivery for Dr. Iris Vale. Top Floor, Chronos Tower." / Iris: "You came this far once before. Then you turned back, and the loop took you." / Wren: "Not this time. Read it. Please."
 2. Lá thư bay từ Wren sang Iris.
 3. `DLG_3-F_Letter`: Iris nhận ra chữ của Wren; Wren viết thư vài vòng trước nhưng sợ không dám giao; Iris đọc: "Let me go. Let the clock move. I am not afraid anymore."; "I kept the whole city at 19:47 so I would not lose you." / "You did not lose me. You can let go now." / "...All right."
 4. Lõi tắt, nhạc dừng; đồng hồ 19:47 → 19:48 kèm tiếng chuông; bình minh, nhạc kết.
@@ -70,7 +72,7 @@ Iris (`SPK_Iris`, tên `IRIS`, màu `B8EBF0`, giọng blip thấp hơn Wren) ch�
 
 **Chương 1 và các chương sau (16/11/2026):** câu chuyện trên là trọn vẹn **Chương 1**. Người làm muốn có thêm chương (thế giới khác, kẻ địch khác, cùng cơ chế). Cốt truyện chương sau chưa viết; quy tắc: không đổi ý nghĩa kết Chương 1 (Wren đã được giải thoát), chương sau có thể là một vòng lặp / người đưa thư khác hoặc chuyện ARC sau 19:48. Quyết ở task 6.3 (mốc M6, sau khi Chương 1 phát hành).
 
-**Ghi chú về graffiti:** "DON'T LET HER READ THE LETTER" là lời cảnh báo mơ hồ có chủ đích. Người chơi tưởng lá thư nguy hiểm; thực ra Wren ở một vòng trước đã do dự, sợ Iris đọc thư sẽ khiến mình biến mất. Twist cuối đảo ngược ý nghĩa: Wren chọn để Iris đọc.
+**Ghi chú về graffiti:** "DON'T LET HER READ THE LETTER" là lời cảnh báo mơ hồ có chủ đích. Người chơi tưởng lá thư nguy hiểm; thực ra Wren ở một vòng trước đã do dự, sợ Iris đọc thư sẽ khiến mình biến mất. Twist cuối đảo ngược ý nghĩa: Wren chọn để Iris đọc. Graffiti cuối ở 3-7 "THIS TIME, DELIVER IT - W." báo trước sự đảo ngược đó ngay trước màn kết.
 
 ## 6. Cách kể chuyện
 
@@ -101,7 +103,7 @@ Không dùng cutscene hoạt hình. Câu chuyện được kể qua:
 
 ## 9. Danh sách Memory Fragments (dàn ý)
 
-Mỗi màn có một mảnh (trừ màn kết 3-F): 19 mảnh cho 20 màn chính (3.7b thêm mảnh 18, 19 cho 3-6, 3-7). Từ 31/10/2026 Khu 2 có 7 màn và Khu 3 có 5 màn + màn kết, nên số màn trong bảng đã đánh lại theo 06_Levels và có thêm 4 mảnh mới **[CẦN BỔ SUNG]** tiêu đề và nội dung (task 3.9). Khu 1 (1–5) đã có **bản nháp** trong `Data/Fragments/FRG_01` … `FRG_05` (task 2.12), sửa lời thoải mái ở task 3.9. Khu 2 (6–12) có bản nháp từ 3.5, Khu 3 (13–17) có bản nháp từ 3.7 trong `Data/Fragments`. 3-6, 3-7 có mảnh 18, 19 (bản nháp từ 3.7b, ghi sau mảnh 17 vì cùng đêm cuối của Iris). 3-F không có mảnh. Chương 2 (M6) có mảnh hay không: quyết khi thiết kế.
+Mỗi màn có một mảnh (trừ màn kết 3-F): 19 mảnh cho 20 màn chính, thứ tự trong `FragmentCatalog`. **Lời chốt ở task 3.9 (17/11/2026)**: nội dung đầy đủ nằm trong `Data/Fragments/FRG_01` … `FRG_19` (nguồn chính), bảng dưới chỉ là dàn ý. Thoại nằm trong `Data/Dialogue/DLG_*` (63 file). 3-F không có mảnh. Chương 2 (M6) có mảnh hay không: quyết khi thiết kế. Nhật ký (J) hiện 13 dòng một lúc và cuộn để xem đủ 19 trang (3.9).
 
 | # | Màn | Tiêu đề | Nội dung chính |
 |---|---|---|---|
@@ -119,7 +121,7 @@ Mỗi màn có một mảnh (trừ màn kết 3-F): 19 mảnh cho 20 màn chính
 | 12 | 2-7 | Loop 112 | Iris đếm số vòng lặp |
 | 13 | 3-1 | The Letter | Iris nhận ra Wren đã từng viết gì đó |
 | 14 | 3-2 | The Report | Biên bản sự cố: chỉ một người trong tháp lúc 19:47, một người đưa thư lên tầng thượng. Iris chưa ký: ký thì nó thành sự thật |
-| 15 | 3-3 | Unopened | Iris sợ nội dung lá thư |
+| 15 | 3-3 | Unopened | Wren từng tới cửa phòng lõi với lá thư rồi quay lại; Iris biết chữ em và sợ điều em sẽ xin |
 | 16 | 3-4 | The Key | Lõi có một công tắc, chìa đeo trên cổ Iris; có đêm cô cầm chìa trên khe cả giờ rồi lại cất |
 | 17 | 3-5 | Waiting | Ghi chép cuối: "If you make it here, I'll read it." |
 | 18 | 3-6 | Alarms | Chuông báo động đánh thức Iris: ARC đã mở mọi cửa từ sảnh tới phòng cô, lần đầu trái lệnh, hay đang giữ lệnh đầu tiên "bring her home" |
