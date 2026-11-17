@@ -15577,7 +15577,7 @@ MonoBehaviour:
   _controls: {fileID: 719209796}
   _journal: {fileID: 1708933004}
   _journalToggled: {fileID: 11400000, guid: a86d771c2b49b4d7621333382025017c, type: 2}
-  _music: {fileID: 11400000, guid: a90f724f71dd6a2dba28a064ad368781, type: 2}
+  _music: {fileID: 11400000, guid: 50c63cdf48d9d86058d370d951538ea4, type: 2}
   _backCue: {fileID: 11400000, guid: d9e5e5537bd4e8fda019e1b3aaba1698, type: 2}
 --- !u!114 &1345168250
 MonoBehaviour:
