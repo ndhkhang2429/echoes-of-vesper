@@ -2,6 +2,7 @@ using EchoGame.Core.Audio;
 using EchoGame.Gameplay.Enemies;
 using EchoGame.Gameplay.Environment;
 using EchoGame.Gameplay.Hazards;
+using Unity.Cinemachine;
 using UnityEditor;
 using UnityEngine;
 
@@ -60,6 +61,9 @@ namespace EchoGame.Editor.Enemies
         private const float DroneHitRadius = 0.75f;
         private const float DroneBobAmplitude = 0.125f;
         private const float DroneBobPerSecond = 1.2f;
+        // Explosion shake (task 4.1): seconds, and units from the camera where it fades out.
+        private const float DroneShakeDuration = 0.3f;
+        private const float DroneShakeDistance = 14f;
         private const float BulletHitRadius = 0.1875f;
         private static readonly Vector2 CopHitboxSize = new Vector2(0.875f, 3.125f);
         private const float CopVisualHeight = 2f;
@@ -124,6 +128,7 @@ namespace EchoGame.Editor.Enemies
                 // One frame only: the source frames spin the drone round; it hovers (bobs) instead.
                 AddAnimator(root, brain, visual, explosion, new[] { droneFrames[0] }, null, null, 10f, DroneBobAmplitude);
                 AddAudio(root, brain, alertCue, explodeCue, null);
+                AddExplosionShake(root, brain);
 
                 string path = PrefabFolder + "Drone.prefab";
                 PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -464,6 +469,26 @@ namespace EchoGame.Editor.Enemies
             serialized.ApplyModifiedPropertiesWithoutUndo();
             light.enabled = false;
             return light;
+        }
+
+        /// <summary>
+        /// Camera shake when the enemy blows up (task 4.1): an Impulse Source that fades with distance
+        /// from the camera, and EnemyShake to fire it from the brain's OnExploded.
+        /// </summary>
+        private static void AddExplosionShake(GameObject root, EnemyBrain brain)
+        {
+            var source = root.AddComponent<CinemachineImpulseSource>();
+            source.ImpulseDefinition.ImpulseType = CinemachineImpulseDefinition.ImpulseTypes.Dissipating;
+            source.ImpulseDefinition.ImpulseShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion;
+            source.ImpulseDefinition.ImpulseDuration = DroneShakeDuration;
+            source.ImpulseDefinition.DissipationDistance = DroneShakeDistance;
+            source.DefaultVelocity = Vector3.down;
+
+            var shake = root.AddComponent<EnemyShake>();
+            var serializedShake = new SerializedObject(shake);
+            serializedShake.FindProperty("_brain").objectReferenceValue = brain;
+            serializedShake.FindProperty("_impulseSource").objectReferenceValue = source;
+            serializedShake.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void SetFloat(SerializedObject serialized, string property, float value)
