@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
+> Phiên bản: v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -146,7 +146,8 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Echo | ✅ `sg_EchoGlitch` + `mat_EchoGlitch` (task 2.4): tint xanh lơ, alpha 0.6, viền sáng, sọc nhiễu + giật ngang |
 | Chết / tan biến | Echo: ✅ dissolve theo pixel trong `sg_EchoGlitch` (không cần noise texture). Wren: frame `hurt` (chưa dissolve) |
 | Tương tác | Idle + tia sáng / particle nhỏ |
-| Tiếp đất | Squash nhẹ bằng code + bụi particle |
+| Tiếp đất | ✅ (4.1) `CharacterSquash` co giãn con `Visual`; bụi là Particle System `Dust` trên Wren / Echo (người làm tự dựng): hạt `spr_fragment_spark` (Texture Sheet Animation, Sprites), material `mat_Dust` (Sprite-Unlit-Default, không bị đèn 2D làm tối), World space, Edge + Velocity X ±2.5 + Drag; bụi tiếng vọng xanh lơ `78DCFF` |
+| Hết lượt (tua lại) | ✅ (4.1) `sg_RunRewind` Fullscreen Shader Graph (người làm tự dựng): dải ngang lệch theo pixel, sọc quét, ánh xanh lơ; cùng lúc với `vol_RunEnd` |
 | Ánh sáng | ✅ URP 2D Light (task 2.5): Global Light ×2, Spot Light 2D cho Wren / echo / cổng / neon (prefab `NeonLight`); Freeform để sau cho laser. 2.17: mỗi biển neon và đèn giao thông có đèn `Glow` (copy `NeonLight`) bật / tắt theo nhấp nháy hoặc pha đèn |
 | Hậu kỳ | ✅ Volume: Bloom + Vignette (`vol_Undercity`, Khu 1–2), Bloom + Color Adjustments + Split Toning + Vignette (`vol_Tower`, Khu 3, task 3.6), Chromatic Aberration khi hết lượt (`vol_RunEnd`), bình minh ấm `vol_Dawn` (đoạn kết 3-F, weight 0 → 1, task 3.8) |
 | Chuyển cảnh | Fullscreen shader hoặc UI fade |

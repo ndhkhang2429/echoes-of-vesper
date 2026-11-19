@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 17/11/2026 (3.10)
+> Lần cập nhật gần nhất: 19/11/2026 (4.1)
 
 ---
 
@@ -58,9 +58,10 @@
 - Task 3.8 Màn kết 3-F và đoạn kết (16/11/2026): Chương 1 chơi được từ đầu tới THE END
 - Task 3.9 Viết toàn bộ text (17/11/2026): nhật ký cuộn đủ 19 trang, đọc duyệt toàn bộ text, 4 graffiti mới
 - Task 3.10 Nhạc còn lại (17/11/2026): Khu 2, Khu 3, menu và đoạn kết có nhạc riêng
+- Task 4.1 Juice (19/11/2026): co giãn, bụi, rung tiếp đất / drone nổ, hiệu ứng tua lại khi hết lượt
 
 **Đang làm**
-M3 đã xong hết các task. Kế tiếp: M4 task 4.1 Juice.
+M4 Hoàn thiện. Kế tiếp: task 4.1b Cảnh quay xem trước màn.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
 1. M4 Hoàn thiện (có 4.1b cảnh quay xem trước màn, 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
@@ -75,7 +76,7 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 | M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Xong |
 | M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Xong (07/11/2026) |
 | M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | ✅ Xong (17/11/2026) |
-| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Chưa |
+| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Đang làm (4.1 xong 19/11/2026) |
 | M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
 
 **Quy tắc cắt giảm:** nếu chậm hơn kế hoạch sau M2, cắt theo thứ tự: màn 2-4 → màn 3-2 → nhạc phân lớp → Patrol Cruiser → egg turret. Không cắt màn kết.
@@ -96,6 +97,11 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 19/11/2026 | **4.1 Juice:** co giãn (`CharacterSquash`) và bụi (`CharacterDust`) dùng chung cho Wren và tiếng vọng; rung chỉ cho Wren tiếp đất và drone nổ, không cho tiếng vọng | Tiếng vọng có cùng phản hồi hình ảnh nên dễ đọc là "Wren cũ"; tiếng vọng tiếp đất mà rung thì mỗi lượt phát lại màn hình rung liên tục |
+| 19/11/2026 | Rung tiếp đất đo theo **độ cao rơi** (≥ 6 ô, mạnh nhất ở 14 ô), không theo tốc độ rơi | Với `PlayerMovement` hiện tại, rơi ~2 ô đã đạt max 18 đơn vị/s, nên mọi cú nhảy chạm đất cùng tốc độ. Co giãn / bụi vẫn theo tốc độ (gần như lần nào cũng mức mạnh nhất), người làm thấy đẹp nên giữ |
+| 19/11/2026 | Hiệu ứng hết lượt thêm **`sg_RunRewind`** (Fullscreen Shader Graph qua Full Screen Pass trên Renderer2D, trước hậu kỳ), điều khiển bằng biến toàn cục `_RewindAmount` từ `RunEndFx` | GDD 11 chỉ có chromatic aberration, nhìn như viền màu; cần cảm giác "thời gian cuộn lại". Biến toàn cục (Scope Global) nên không sửa material lúc chạy |
+| 19/11/2026 | Particle System và Shader Graph của 4.1 **người làm tự dựng**, Claude giải thích từng module / node và soát ảnh chụp | Người làm muốn học Particle System và Shader Graph (17/11/2026) |
+| 19/11/2026 | Bụi `Dust` đặt y −1.6 (thấp hơn chân 1 px) thay cho −1.4375 | Người làm thử, thấy đẹp hơn |
 | 22/10/2026 | Chọn Echoes of Vesper thay vì Người Gác Đèn | Người Gác Đèn cần asset từ nhiều nguồn, khó đồng bộ; Echoes of Vesper có bộ kit hoàn chỉnh và cơ chế bản sao giảm nhu cầu asset |
 | 22/10/2026 | Làm 2D pixel art, không làm 3D | Asset Warped City đồng bộ; asset nước 3D tìm được chỉ chạy Built-in pipeline |
 | 22/10/2026 | Dùng bản miễn phí Warped City, chưa mua addon | Bản miễn phí đủ cho game giải đố |
@@ -331,6 +337,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 19/11/2026 (4.1)
+- Làm được: task 4.1 Juice. Code: `CharacterSquash`, `CharacterDust`, `CharacterLandShake`, `EnemyShake`, `RunEndFx` thêm `_RewindAmount`, Build Drone Prefab tự thêm rung. Người làm tự dựng Particle System `Dust` (Wren, Echo), `mat_Dust`, Shader Graph `sg_RunRewind` + `mat_RunRewind` và Full Screen Pass trên Renderer2D; gắn Impulse Source cho Wren và Drone. Desync / GC / test / chơi thử báo đúng hết, không gửi dòng log. Xong task 4.1.
+- Vấn đề gặp phải: `NullReferenceException` ở `CharacterLandShake.OnEnable` (đọc `Motor.Position` trước khi motor order 100 chạy `Awake`), đổi sang `transform.position`. Hiệu ứng tua lại lúc đầu không chạy vì `_RewindAmount` để Scope Per Material (bỏ tích Show In Inspector chỉ ẩn thanh trượt), đổi sang Global. Nối nhầm R thay cho G của Split (dải thành cột), sửa khi soát ảnh.
+- Quyết định mới: xem mục 5 (juice dùng chung Wren / echo, rung theo độ cao rơi, `sg_RunRewind`, người làm tự dựng PS / Shader Graph, bụi y −1.6).
+- Buổi sau: M4 task 4.1b Cảnh quay xem trước màn.
+
 ### 17/11/2026 (3.10)
 - Làm được: task 3.10 Nhạc còn lại. Tìm nhạc miễn phí có giấy phép bán được trên Steam; chọn Khu 2 `cyber city 2-b`, Khu 3 "Lost and Faltering", menu "Observation", kết "Reunion". 3 cue mới, `Cue_Music_Ending` đổi clip, 15 `Level_2-*` / `Level_3-*` đổi ô Music, menu gán tay. Người làm nghe thử: "tất cả đều ổn". Không đổi code nên không chạy lại desync / GC. Xong task 3.10, xong mốc M3.
 - Vấn đề gặp phải: container không tải được từ itch.io / OpenGameArt nên người làm tự tải, đổi tên file theo `.meta` làm sẵn.

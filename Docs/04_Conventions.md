@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
+> Phiên bản: v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
 
 ---
 
@@ -89,6 +89,9 @@ Lưu ý: tránh đặt class tên `Echo` trùng với namespace. Dùng `EchoCont
 - Thứ tự trong class: hằng số → field serialize → field private → property → Unity callback (`Awake`, `OnEnable`, `Start`, `FixedUpdate`, `Update`, `OnDisable`) → method public → method private.
 - `[SerializeField] private` thay cho `public` field. Dùng `[Header]` và `[Tooltip]` cho Inspector gọn gàng.
 - Đăng ký event trong `OnEnable`, huỷ trong `OnDisable`. Ngoại lệ: component tự bật/tắt (`enabled`) để tiết kiệm `Update` (vd. `RunEndFx`) thì đăng ký ở `Awake`, huỷ ở `OnDestroy`.
+- Script có `[DefaultExecutionOrder]` dương (vd. `CharacterMotor` 100) chạy `Awake` / `OnEnable` **sau** script thường. Script thường không đọc trạng thái của chúng (Rigidbody, `Position`) trong `OnEnable`; dùng `transform` hoặc đợi `FixedUpdate` (lỗi `CharacterLandShake`, 4.1).
+- Hiệu ứng juice (co giãn, bụi, rung, hậu kỳ) chỉ **nghe** event của motor / brain / level và chỉ đổi hình (con `Visual`, particle, camera, shader), không đụng collider hay Rigidbody, nên echo không lệch.
+- Biến shader do C# đặt cho cả màn hình: Shader Graph Scope **Global**, tên `_PascalCase` (vd. `_RewindAmount`), C# dùng `Shader.SetGlobalFloat` với ID cache bằng `Shader.PropertyToID`; không sửa material asset lúc chạy (tránh git báo thay đổi).
 - Không dùng LINQ, `new`, closure trong `FixedUpdate` / `Update`.
 - Không dùng `Find`, `FindObjectOfType`, `GetComponent` trong vòng lặp; cache ở `Awake`.
 - Comment bằng tiếng Anh; method public có XML doc (`/// <summary>`).
@@ -129,8 +132,8 @@ namespace EchoGame.Gameplay.Echo
 | Animation clip | `anim_<đối tượng>_<hành động>` | `anim_Wren_Jump` |
 | Animator Controller | `ac_<đối tượng>` | `ac_Wren` |
 | Prefab | PascalCase | `PressurePlate.prefab` |
-| Material | `mat_<tên>` | `mat_EchoGlitch` |
-| Shader Graph | `sg_<tên>` | `sg_EchoGlitch` |
+| Material | `mat_<tên>` | `mat_EchoGlitch`, `mat_Dust`, `mat_RunRewind` |
+| Shader Graph | `sg_<tên>` | `sg_EchoGlitch`, `sg_RunRewind` |
 | HLSL cho Custom Function | PascalCase, tên hàm `<Tên>_float` | `EchoSprite.hlsl` |
 | Level data | `Level_<khu>-<số>` | `Level_1-03` |
 | Event channel | `EVT_<tên>` | `EVT_EchoCountChanged` |

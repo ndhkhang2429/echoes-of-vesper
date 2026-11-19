@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
+> Phiên bản: v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -183,7 +183,9 @@ Chi tiết từng màn ở 06_Levels.md.
 - URP 2D Lights: đèn neon, đèn đường, Wren có ánh sáng nhẹ quanh người; tiếng vọng phát sáng màu xanh lơ.
 - Shader tiếng vọng: viền phát sáng, trong suốt nhẹ, nhiễu sọc kiểu glitch.
 - Post-processing: bloom, vignette; chromatic aberration ngắn khi kết thúc lượt.
-- Cinemachine: camera mượt, screen shake nhẹ khi chết.
+- **Hiệu ứng tua lại** (4.1): khi kết thúc lượt, cả màn hình giật như băng video đang tua trong 0.35 s (dải ngang lệch từng pixel, sọc quét, ánh xanh lơ màu tiếng vọng), cùng lúc với chromatic aberration.
+- Cinemachine: camera mượt, screen shake nhẹ khi chết; rung nhẹ khi Wren rơi từ cao hơn 6 ô, và khi drone nổ (yếu dần theo khoảng cách, nổ xa ngoài màn hình gần như không rung). Tiếng vọng tiếp đất không làm rung.
+- **Co giãn và bụi** (4.1): Wren và tiếng vọng dài ra khi bật nhảy, bẹp xuống khi tiếp đất rồi trở lại trong khoảng 0.15 s; bụi tạt ra hai bên chân khi tiếp đất và phả nhẹ khi bật nhảy (bụi tiếng vọng màu xanh lơ). Chỉ là hình: collider không đổi, tiếng vọng không lệch.
 - Âm nhạc: nhạc nền theo khu vực. **Đề xuất:** nhạc thêm một lớp nhạc cụ cho mỗi tiếng vọng đang tồn tại.
 - Âm thanh: bước chân, nhảy, tiếp đất, kích hoạt nút, cửa, tạo/tan tiếng vọng, terminal.
 - **Thế giới sống** (task 2.17, xong 07/11/2026): khoảng 6–15 giây một xe bay (`v-red`, `v-truck`, `v-yellow`) chạy ngang phía sau màn, hai chiều, hai lớp độ sâu (xa thì nhỏ, tối, chậm); mỗi màn 2–3 biển neon có hình động, thỉnh thoảng chập chờn như bóng sắp hỏng; đèn giao thông đổi xanh → vàng → đỏ. Có ở mọi màn Khu 1 (xe bay có cả ở màn hình chính). Chỉ để nhìn: không ảnh hưởng gameplay hay echo, không reset khi đặt lại lượt, dừng khi tạm dừng, không cần lặp lại giống nhau giữa các lần chơi.

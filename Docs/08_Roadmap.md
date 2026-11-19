@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
+> Phiên bản: v0.2.8 — 19/11/2026 (task 4.1 xong). Trước đó v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -141,7 +141,9 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 
 ## M4 — Hoàn thiện
 
-- [ ] **4.1 Juice** — screen shake, particle tiếp đất, squash/stretch, hiệu ứng khi kết thúc lượt.
+- [x] **4.1 Juice** — screen shake, particle tiếp đất, squash/stretch, hiệu ứng khi kết thúc lượt.
+ *Xong khi:* Wren và tiếng vọng dài ra khi bật nhảy, bẹp xuống khi tiếp đất (chỉ phần hình, collider giữ nguyên); có bụi khi tiếp đất và khi bật nhảy (bụi tiếng vọng xanh lơ); màn hình rung nhẹ khi chết, khi tiếp đất từ rất cao và khi drone nổ gần; hết lượt có hiệu ứng "tua lại" bằng Shader Graph cùng chromatic aberration cũ; tiếng vọng lệch 0 px, GC 0 B, EditMode test xanh; Docs 01, 03, 04, 05, 07, 08.
+ ✅ *Kết quả:* `CharacterSquash`, `CharacterDust`, `CharacterLandShake`, `EnemyShake`, `RunEndFx` thêm `_RewindAmount`. Particle System bụi và Shader Graph `sg_RunRewind` người làm tự dựng (học Particle System, Shader Graph) theo hướng dẫn từng module / từng node. Rung tiếp đất đo theo độ cao rơi (≥ 6 ô) vì tốc độ rơi đạt max chỉ sau ~2 ô; sửa lỗi `NullReferenceException` do đọc motor trong `OnEnable` (thứ tự chạy). Desync / GC / test báo đúng hết, không gửi dòng log.
 - [ ] **4.1b Cảnh quay xem trước màn** (người làm đề xuất 15/11/2026) — trước lượt đầu của một màn, camera lướt qua toàn bộ bản đồ (cổng ra, kẻ địch, bệ, cửa) rồi quay về chỗ Wren, để người chơi hình dung đường đi; bấm phím bất kỳ để bỏ qua (người làm nhắc lại 16/11/2026). Cách làm chốt khi bắt đầu task (gợi ý: một Cinemachine Camera đi theo đường do builder tạo từ sơ đồ, chỉ tự chạy lần đầu vào màn, xem lại bằng một phím).
  *Xong khi:* mọi màn có cảnh quay (màn nhỏ hơn 1 màn hình thì bỏ qua); lượt và bản ghi chỉ bắt đầu sau cảnh quay, nên tiếng vọng không lệch; bỏ qua được bằng phím; không phát lại sau khi đặt lại lượt; echo lệch 0 px, GC 0 B.
 - [ ] **4.1c Cổng thoát cao hơn** (người làm góp ý 16/11/2026) — cổng `spr_exit` 16 × 32 thấp hơn Wren cả một cái đầu, nhìn nhỏ. Vẽ lại cổng cao khoảng 3 ô (48 px, rộng 24–32 px), chỉnh collider / `Gate Light`, dựng lại mọi màn bằng builder; kiểm tra sơ đồ nào có trần thấp ngay trên `X` (cần ≥ 3 ô trống).
