@@ -4968,6 +4968,7 @@ GameObject:
   - component: {fileID: 8070362008988303095}
   - component: {fileID: 5327012258813293592}
   - component: {fileID: 89424822045765882}
+  - component: {fileID: 3644666062378157259}
   m_Layer: 8
   m_Name: Echo
   m_TagString: Untagged
@@ -5172,3 +5173,22 @@ MonoBehaviour:
   _minLandParticles: 3
   _maxLandParticles: 8
   _jumpParticles: 3
+--- !u!114 &3644666062378157259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5066137382636661926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4fdf7a7c87c4524d9f468f47f88e28f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Actors.CharacterSquash
+  _visual: {fileID: 2338462856608272881}
+  _jumpStretch: 1.15
+  _minLandSpeed: 3
+  _fullSquashSpeed: 18
+  _maxLandSquash: 0.75
+  _minLandSquash: 0.92
+  _recoverRate: 18
