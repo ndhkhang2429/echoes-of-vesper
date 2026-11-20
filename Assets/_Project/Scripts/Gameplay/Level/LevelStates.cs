@@ -12,6 +12,8 @@ namespace EchoGame.Gameplay.Level
     /// Everything is in its starting state. The first run starts on the next physics step,
     /// or, after a scene transition, once the screen has finished fading in.
     /// Gameplay input is off while waiting, so Wren cannot move before tick 0.
+    /// On entering it starts the level preview flyover (task 4.1b); the world is frozen while it plays
+    /// (no physics step, so FixedTick does not even run), and the first run starts on the step after it ends.
     /// </summary>
     public sealed class LevelReadyState : LevelState
     {
@@ -22,11 +24,12 @@ namespace EchoGame.Gameplay.Level
         public override void Enter()
         {
             Manager.SetGameplayInput(false);
+            Manager.BeginPreview();
         }
 
         public override LevelState FixedTick()
         {
-            return Manager.IsSceneTransitioning ? this : Manager.RunningState;
+            return Manager.IsSceneTransitioning || Manager.IsPreviewing ? this : Manager.RunningState;
         }
 
         public override void Exit()

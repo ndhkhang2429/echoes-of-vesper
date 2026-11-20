@@ -21,6 +21,8 @@ namespace EchoGame.Gameplay.Level
     /// and the new run's tick 0 is the very next step for the player and every echo alike.
     /// Also owns pausing: while the dialogue box, the journal or the pause menu is open, time scale is 0
     /// (no ticks run, so the run timer, recording and every echo freeze together) and gameplay input is off.
+    /// Before run 1 it plays the level preview flyover (task 4.1b) from the Ready state with the world frozen
+    /// (time scale 0), so run 1 still starts on tick 0 exactly like every later run; any button skips it.
     /// Saves the level as completed (with the fewest echoes used) when Wren reaches the exit gate,
     /// and keeps that result (echoes used, best, new best) for the results screen.
     /// </summary>
@@ -41,6 +43,8 @@ namespace EchoGame.Gameplay.Level
         [SerializeField] private CommandRecorder _recorder;
         [Tooltip("Optional. Without it finished runs do not become echoes.")]
         [SerializeField] private EchoManager _echoManager;
+        [Tooltip("Optional. Camera flyover before run 1 (LevelPreview on FollowCamera). Without it run 1 starts at once.")]
+        [SerializeField] private LevelPreview _preview;
 
         [Header("Listening to")]
         [SerializeField] private VoidEventChannelSO _playerDied;
@@ -68,6 +72,8 @@ namespace EchoGame.Gameplay.Level
         private ISaveService _save;
         // Overlays (dialogue box, journal, pause menu) open right now; the level stays paused while any is open.
         private int _openOverlays;
+        // True while the preview flyover plays: the world is frozen (time scale 0) and any button skips it.
+        private bool _isPreviewing;
 
         /// <summary>
         /// Raised on a tick boundary when a run is over, before anything is reset.
@@ -127,6 +133,9 @@ namespace EchoGame.Gameplay.Level
         /// <summary>True while the screen is still fading in. False when started without Boot.</summary>
         internal bool IsSceneTransitioning => _sceneService != null && _sceneService.IsTransitioning;
 
+        /// <summary>True while the level preview flyover plays (Ready waits for it).</summary>
+        public bool IsPreviewing => _isPreviewing;
+
         // A level without echoes has no run time limit: nothing would be gained by ending the run.
         internal bool IsOutOfTime => _levelData.UsesEchoes && _recorder.CurrentTick >= _maxRunTicks;
 
@@ -153,6 +162,7 @@ namespace EchoGame.Gameplay.Level
             _inputReader.OnEndRunPressed += HandleEndRunPressed;
             _inputReader.OnDeleteEchoPressed += HandleDeleteEchoPressed;
             _inputReader.OnRestartPressed += HandleRestartPressed;
+            _inputReader.OnAnyButtonPressed += HandleAnyButtonPressed;
             if (_playerDied != null)
             {
                 _playerDied.OnRaised += HandlePlayerDied;
@@ -179,6 +189,7 @@ namespace EchoGame.Gameplay.Level
             _inputReader.OnEndRunPressed -= HandleEndRunPressed;
             _inputReader.OnDeleteEchoPressed -= HandleDeleteEchoPressed;
             _inputReader.OnRestartPressed -= HandleRestartPressed;
+            _inputReader.OnAnyButtonPressed -= HandleAnyButtonPressed;
             if (_playerDied != null)
             {
                 _playerDied.OnRaised -= HandlePlayerDied;
@@ -201,6 +212,12 @@ namespace EchoGame.Gameplay.Level
 
             _openOverlays = 0;
 
+            // Leaving the level mid-preview (F5) must unfreeze time and stop listening to every button.
+            if (_isPreviewing)
+            {
+                EndPreview();
+            }
+
             // Leaving the level while paused (e.g. F5 during a dialogue) must not freeze the next scene.
             if (IsPaused)
             {
@@ -219,11 +236,25 @@ namespace EchoGame.Gameplay.Level
 
             _registry.CollectFromScene(gameObject.scene);
             _registry.CaptureAll();
-            ChangeState(ReadyState);
             // Optional: missing when Play From Boot is off, then the first run starts at once
-            // and nothing is saved.
+            // and nothing is saved. Read before Ready, whose preview waits for the fade-in.
             ServiceLocator.TryGet(out _sceneService);
             ServiceLocator.TryGet(out _save);
+            ChangeState(ReadyState);
+        }
+
+        // Update, not FixedUpdate: the preview runs while time scale is 0, when no physics step happens.
+        private void Update()
+        {
+            if (!_isPreviewing)
+            {
+                return;
+            }
+
+            if (!_preview.Tick(Time.unscaledDeltaTime, IsSceneTransitioning))
+            {
+                EndPreview();
+            }
         }
 
         private void FixedUpdate()
@@ -386,6 +417,41 @@ namespace EchoGame.Gameplay.Level
             }
         }
 
+
+        /// <summary>
+        /// Starts the preview flyover if the level has one and is bigger than a screen, freezing the world
+        /// (time scale 0) until it ends. Called once per level load, from Ready, never on a reset.
+        /// </summary>
+        internal void BeginPreview()
+        {
+            if (_preview == null || !_preview.Begin())
+            {
+                return;
+            }
+
+            _isPreviewing = true;
+            Time.timeScale = 0f;
+            _inputReader.EnableAnyButtonInput();
+        }
+
+        private void EndPreview()
+        {
+            _isPreviewing = false;
+            _inputReader.DisableAnyButtonInput();
+            // Ready keeps gameplay input off and overlays cannot open, so nothing else holds time at 0.
+            Time.timeScale = IsPaused ? 0f : 1f;
+        }
+
+        private void HandleAnyButtonPressed()
+        {
+            if (!_isPreviewing)
+            {
+                return;
+            }
+
+            _preview.Skip();
+            EndPreview();
+        }
 
         /// <summary>Puts every IResettable in the level back into its starting state.</summary>
         internal void ResetLevel()

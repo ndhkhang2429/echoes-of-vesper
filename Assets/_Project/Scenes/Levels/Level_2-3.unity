@@ -5524,7 +5524,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 2020429823
   m_fontColor: {r: 1, g: 0.30980393, b: 0.42745098, a: 0.47058824}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -5537,7 +5537,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -6698,6 +6698,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 48138100848282947, guid: 381b83185731c7f4e8331edd33300440, type: 3}
+      propertyPath: _brain
+      value: 
+      objectReference: {fileID: 228936883}
     - target: {fileID: 119024789830038602, guid: 381b83185731c7f4e8331edd33300440, type: 3}
       propertyPath: _levelData
       value: 
@@ -6816,11 +6820,11 @@ PrefabInstance:
       objectReference: {fileID: 786690451}
     - target: {fileID: 7013703199224252428, guid: 381b83185731c7f4e8331edd33300440, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12
+      value: 2.4999998
       objectReference: {fileID: 0}
     - target: {fileID: 7013703199224252428, guid: 381b83185731c7f4e8331edd33300440, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.75
+      value: 5.7875
       objectReference: {fileID: 0}
     - target: {fileID: 7013703199224252428, guid: 381b83185731c7f4e8331edd33300440, type: 3}
       propertyPath: m_LocalPosition.z

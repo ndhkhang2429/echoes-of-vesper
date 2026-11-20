@@ -31,6 +31,7 @@ namespace EchoGame.UI.Hud
         private int _echoCount;
         private bool _isRunActive;
         private bool _hasShownLevelName;
+        private bool _isSkipHintShown;
 
         private void Awake()
         {
@@ -63,11 +64,13 @@ namespace EchoGame.UI.Hud
             _view.SetTimeLeft(1f, false);
             _view.SetTimeBarVisible(_levelData.UsesEchoes);
             _view.SetKeyHintVisible(_levelData.UsesEchoes);
+            RefreshSkipHint();
         }
 
         // LateUpdate runs after this frame's physics steps, so the tick read here is final.
         private void LateUpdate()
         {
+            RefreshSkipHint();
             if (!_isRunActive || !_levelData.UsesEchoes)
             {
                 return;
@@ -119,6 +122,17 @@ namespace EchoGame.UI.Hud
             // The winning run never becomes an echo, so nothing will be replaced.
             _isRunActive = false;
             RefreshReplaceWarning();
+        }
+
+        // The level preview (task 4.1b) runs with time scale 0, so this is polled each frame, not ticked.
+        private void RefreshSkipHint()
+        {
+            bool isPreviewing = _levelManager.IsPreviewing;
+            if (isPreviewing != _isSkipHintShown)
+            {
+                _isSkipHintShown = isPreviewing;
+                _view.SetSkipHintVisible(isPreviewing);
+            }
         }
 
         // When every slot is full, this run's end will push out the oldest echo (FIFO).

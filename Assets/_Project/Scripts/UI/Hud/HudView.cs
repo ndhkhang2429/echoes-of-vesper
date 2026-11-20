@@ -36,6 +36,8 @@ namespace EchoGame.UI.Hud
         [Header("Key hint")]
         [Tooltip("Optional. Small reminder of F / Q / R at the bottom right; hidden in a level without echoes.")]
         [SerializeField] private GameObject _keyHint;
+        [Tooltip("Optional. \"PRESS ANY KEY TO SKIP\" at the bottom right while the level preview plays (task 4.1b).")]
+        [SerializeField] private GameObject _skipHint;
 
         [Header("Level name")]
         [SerializeField] private CanvasGroup _levelNameGroup;
@@ -55,6 +57,7 @@ namespace EchoGame.UI.Hud
         private bool _isTimeLow;
         private bool _isTimeBlinkOn = true;
         private bool _isLevelNameShowing;
+        private bool _isKeyHintWanted;
         private float _levelNameElapsed;
 
         private void Awake()
@@ -140,10 +143,19 @@ namespace EchoGame.UI.Hud
         /// <summary>Shows or hides the F / Q / R reminder (hidden in a level without echoes, where those keys do nothing).</summary>
         public void SetKeyHintVisible(bool isVisible)
         {
-            if (_keyHint != null && _keyHint.activeSelf != isVisible)
-            {
-                _keyHint.SetActive(isVisible);
-            }
+            _isKeyHintWanted = isVisible;
+            bool isSkipShowing = _skipHint != null && _skipHint.activeSelf;
+            SetActive(_keyHint, isVisible && !isSkipShowing);
+        }
+
+        /// <summary>
+        /// Shows or hides the skip hint of the level preview. It takes the key hint's place while shown,
+        /// and the key hint comes back (if the level wants it) when it hides.
+        /// </summary>
+        public void SetSkipHintVisible(bool isVisible)
+        {
+            SetActive(_skipHint, isVisible);
+            SetActive(_keyHint, _isKeyHintWanted && !isVisible);
         }
 
         /// <summary>
@@ -197,6 +209,14 @@ namespace EchoGame.UI.Hud
                 {
                     _echoSlots[i].sprite = sprite;
                 }
+            }
+        }
+
+        private static void SetActive(GameObject target, bool isActive)
+        {
+            if (target != null && target.activeSelf != isActive)
+            {
+                target.SetActive(isActive);
             }
         }
 

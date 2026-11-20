@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Utilities;
 
 namespace EchoGame.Gameplay.Input
 {
@@ -15,12 +16,15 @@ namespace EchoGame.Gameplay.Input
     /// The Journal map (choose a page, close) works the same way while the journal is open.
     /// The Menu map (Back) is on while a menu is shown; moving and choosing in menus goes through the
     /// EventSystem's own UI input module in the Boot scene.
+    /// "Any button" (skip the level preview, task 4.1b) is not an action map: it listens to every key,
+    /// mouse and gamepad button, and is only on while the preview plays.
     /// </summary>
     [CreateAssetMenu(fileName = "InputReader", menuName = "EchoGame/Input/Input Reader")]
     public class InputReaderSO : ScriptableObject, EchoInputActions.IGameplayActions, EchoInputActions.IDevActions,
         EchoInputActions.IDialogueActions, EchoInputActions.IJournalActions, EchoInputActions.IMenuActions
     {
         private EchoInputActions _actions;
+        private IDisposable _anyButtonListener;
 
         /// <summary>Raised when the horizontal axis changes. Value in [-1, 1].</summary>
         public event Action<float> OnMoveChanged;
@@ -56,6 +60,9 @@ namespace EchoGame.Gameplay.Input
         /// <summary>Menu map: leave the current menu screen (Esc / Backspace).</summary>
         public event Action OnMenuBackPressed;
 
+        /// <summary>Any key, mouse or gamepad button was pressed while any-button input is on (skips the level preview).</summary>
+        public event Action OnAnyButtonPressed;
+
         /// <summary>Latest horizontal axis value, for polling once per tick.</summary>
         public float MoveValue { get; private set; }
 
@@ -87,6 +94,7 @@ namespace EchoGame.Gameplay.Input
             _actions.Journal.RemoveCallbacks(this);
             _actions.Menu.RemoveCallbacks(this);
             _actions.Disable();
+            DisableAnyButtonInput();
             if (Application.isPlaying)
             {
                 _actions.Dispose();
@@ -160,6 +168,33 @@ namespace EchoGame.Gameplay.Input
         public void DisableMenuInput()
         {
             _actions.Menu.Disable();
+        }
+
+        /// <summary>
+        /// Starts listening to every button (any key, mouse button, gamepad button). Only a new press counts:
+        /// a key still held from the menu does not. Subscribes once, so it allocates once per level, not per frame.
+        /// </summary>
+        public void EnableAnyButtonInput()
+        {
+            if (_anyButtonListener == null)
+            {
+                _anyButtonListener = InputSystem.onAnyButtonPress.Call(HandleAnyButtonPress);
+            }
+        }
+
+        /// <summary>Stops listening to every button.</summary>
+        public void DisableAnyButtonInput()
+        {
+            if (_anyButtonListener != null)
+            {
+                _anyButtonListener.Dispose();
+                _anyButtonListener = null;
+            }
+        }
+
+        private void HandleAnyButtonPress(InputControl control)
+        {
+            OnAnyButtonPressed?.Invoke();
         }
 
         // IGameplayActions callbacks (called by the generated class).

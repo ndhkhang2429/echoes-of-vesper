@@ -50,6 +50,10 @@ namespace EchoGame.Editor.UI
         private const float KeyHintFontSize = 8f;
         private static readonly Vector2 KeyHintSize = new Vector2(240f, 10f);
         private static readonly Color KeyHintColor = new Color32(150, 150, 180, 170);
+        // Skip hint of the level preview (task 4.1b): same spot as the key hint, which hides meanwhile; brighter.
+        private const string SkipHintName = "SkipHint";
+        private const string SkipHintText = "PRESS ANY KEY TO SKIP";
+        private static readonly Color SkipHintColor = new Color32(232, 238, 248, 230);
 
         [MenuItem("EchoGame/UI/Build HUD Prefab")]
         private static void Build()
@@ -128,24 +132,80 @@ namespace EchoGame.Editor.UI
             }
         }
 
+        /// <summary>
+        /// Adds the level preview's skip hint to the existing Hud.prefab without rebuilding it (task 4.1b),
+        /// so LevelRig's nested Hud keeps its LevelManager reference. Does nothing if it is already there.
+        /// </summary>
+        [MenuItem("EchoGame/UI/Add Skip Hint To HUD")]
+        private static void AddSkipHintToExistingPrefab()
+        {
+            TMP_FontAsset font = FindFont();
+            if (font == null || AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null)
+            {
+                EditorUtility.DisplayDialog("Add Skip Hint To HUD", "Needs " + PrefabPath + " and a font in " + FontFolder + ".", "OK");
+                return;
+            }
+
+            GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                Transform frame = root.transform.Find("Frame");
+                var view = root.GetComponent<HudView>();
+                if (frame == null || view == null)
+                {
+                    Debug.LogError($"{PrefabPath} has no Frame or HudView. Rebuild it with EchoGame → UI → Build HUD Prefab.");
+                    return;
+                }
+
+                if (frame.Find(SkipHintName) != null)
+                {
+                    Debug.Log("HUD already has a skip hint.");
+                    return;
+                }
+
+                AddSkipHint((RectTransform)frame, view, font);
+                PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+                Debug.Log($"Added the skip hint to {PrefabPath}.");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
         // Bottom right of the game frame, right-aligned, one line.
         private static void AddKeyHint(RectTransform frame, HudView view, TMP_FontAsset font)
         {
+            GameObject hint = CreateHintText(KeyHintName, KeyHintText, KeyHintColor, frame, font);
+            var viewObject = new SerializedObject(view);
+            viewObject.FindProperty("_keyHint").objectReferenceValue = hint;
+            viewObject.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Same place as the key hint; hidden until the preview starts.
+        private static void AddSkipHint(RectTransform frame, HudView view, TMP_FontAsset font)
+        {
+            GameObject hint = CreateHintText(SkipHintName, SkipHintText, SkipHintColor, frame, font);
+            hint.SetActive(false);
+            var viewObject = new SerializedObject(view);
+            viewObject.FindProperty("_skipHint").objectReferenceValue = hint;
+            viewObject.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static GameObject CreateHintText(string name, string content, Color color, RectTransform frame, TMP_FontAsset font)
+        {
             var bottomRight = new Vector2(1f, 0f);
-            RectTransform rect = CreateRect(KeyHintName, frame, bottomRight, bottomRight, new Vector2(-EdgeMargin, EdgeMargin - 2f), KeyHintSize);
+            RectTransform rect = CreateRect(name, frame, bottomRight, bottomRight, new Vector2(-EdgeMargin, EdgeMargin - 2f), KeyHintSize);
             var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
             text.font = font;
             text.fontSize = KeyHintFontSize;
-            text.color = KeyHintColor;
+            text.color = color;
             text.alignment = TextAlignmentOptions.BottomRight;
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.overflowMode = TextOverflowModes.Overflow;
             text.raycastTarget = false;
-            text.text = KeyHintText;
-
-            var viewObject = new SerializedObject(view);
-            viewObject.FindProperty("_keyHint").objectReferenceValue = rect.gameObject;
-            viewObject.ApplyModifiedPropertiesWithoutUndo();
+            text.text = content;
+            return rect.gameObject;
         }
 
         private static GameObject BuildHierarchy(TMP_FontAsset font, Sprite slotFull, Sprite slotEmpty)
@@ -226,6 +286,7 @@ namespace EchoGame.Editor.UI
             presenterObject.ApplyModifiedPropertiesWithoutUndo();
 
             AddKeyHint(frame, view, font);
+            AddSkipHint(frame, view, font);
             return root;
         }
 
