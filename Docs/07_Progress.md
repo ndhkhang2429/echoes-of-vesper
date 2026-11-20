@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 19/11/2026 (4.1)
+> Lần cập nhật gần nhất: 20/11/2026 (4.1b)
 
 ---
 
@@ -59,12 +59,13 @@
 - Task 3.9 Viết toàn bộ text (17/11/2026): nhật ký cuộn đủ 19 trang, đọc duyệt toàn bộ text, 4 graffiti mới
 - Task 3.10 Nhạc còn lại (17/11/2026): Khu 2, Khu 3, menu và đoạn kết có nhạc riêng
 - Task 4.1 Juice (19/11/2026): co giãn, bụi, rung tiếp đất / drone nổ, hiệu ứng tua lại khi hết lượt
+- Task 4.1b Cảnh quay xem trước màn (20/11/2026): camera lướt từ cổng ra về Wren trước lượt 1, bỏ qua bằng phím bất kỳ
 
 **Đang làm**
-M4 Hoàn thiện. Kế tiếp: task 4.1b Cảnh quay xem trước màn.
+M4 Hoàn thiện. Kế tiếp: task 4.1c Cổng thoát cao hơn.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M4 Hoàn thiện (có 4.1b cảnh quay xem trước màn, 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
+1. M4 Hoàn thiện (có 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
 
 ## 3. Các mốc
 
@@ -76,7 +77,7 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 | M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Xong |
 | M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Xong (07/11/2026) |
 | M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | ✅ Xong (17/11/2026) |
-| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Đang làm (4.1 xong 19/11/2026) |
+| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Đang làm (4.1 xong 19/11/2026, 4.1b xong 20/11/2026) |
 | M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
 
 **Quy tắc cắt giảm:** nếu chậm hơn kế hoạch sau M2, cắt theo thứ tự: màn 2-4 → màn 3-2 → nhạc phân lớp → Patrol Cruiser → egg turret. Không cắt màn kết.
@@ -97,6 +98,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 20/11/2026 | **4.1b:** đường bay cảnh quay **tự tính lúc load** từ vật trong scene (`ExitGate`, `SignalSource`, `SignalReceiver`, `EnemyBrain`; không tính Memory Fragment), không do builder vẽ | 20 màn có ngay, dựng lại màn hay sửa tay vẫn đúng, không thêm dữ liệu từng màn. Fragment là thứ để tự tìm |
+| 20/11/2026 | Cảnh quay **mở ở cổng ra rồi bay ngược về Wren** (giữ 1 s ở cổng, 0.5 s ở Wren, lướt 1.5–7 s) | Người chơi thấy đích trước; kết thúc đúng chỗ bắt đầu chơi nên không có cú camera nhảy về Wren. Claude quyết (người làm để "làm sao cho game tốt nhất") |
+| 20/11/2026 | Dùng lại **FollowCamera** (đổi `Follow` sang Transform ẩn `PreviewTarget`), không thêm camera thứ hai | Giữ Confiner / Pixel Perfect / damping; không phải đổi Brain Default Blend 2 s mà đoạn kết 3-F đang dùng |
+| 20/11/2026 | Trong lúc xem trước **thế giới đứng yên** (time scale 0; camera và Brain dùng unscaled time; nhạc vẫn chạy) | Kẻ địch không thể bắn Wren trong mấy giây chờ, nền không chạy; không có bước vật lý nên lượt 1 vẫn bắt đầu ở tick 0, echo không thể lệch. Người chơi thấy màn đúng trạng thái đầu lượt |
+| 20/11/2026 | Cảnh quay **tự chạy mỗi lần tải màn** (menu, Next Level), không chạy lại khi R / chết / Replay; **không có phím xem lại**; bỏ qua bằng **bất kỳ phím, nút chuột, nút tay cầm** (`InputSystem.onAnyButtonPress` bọc trong `InputReaderSO`); HUD hiện `PRESS ANY KEY TO SKIP` | Xem lại giữa lượt phải dừng lượt, phức tạp hơn giá trị; bỏ qua chỉ một phím nên chạy lại mỗi lần vào màn không phiền. **Đề xuất** cho sau: dòng VIEW LEVEL trong menu tạm dừng (chạy cảnh quay lúc đang dừng) |
+| 20/11/2026 | Xoá `CinemachineBrain` thừa trong mọi scene màn (menu Remove Duplicate Camera Brains) | Phát hiện ở 4.1b: scene khuôn 1-2 có Brain thêm ở scene cạnh Brain của prefab, builder chép sang mọi màn; ô Brain trỏ sai. `LevelPreview` cũng tự lấy Brain từ `Camera.main` và đặt cho mọi Brain trên camera |
 | 19/11/2026 | **4.1 Juice:** co giãn (`CharacterSquash`) và bụi (`CharacterDust`) dùng chung cho Wren và tiếng vọng; rung chỉ cho Wren tiếp đất và drone nổ, không cho tiếng vọng | Tiếng vọng có cùng phản hồi hình ảnh nên dễ đọc là "Wren cũ"; tiếng vọng tiếp đất mà rung thì mỗi lượt phát lại màn hình rung liên tục |
 | 19/11/2026 | Rung tiếp đất đo theo **độ cao rơi** (≥ 6 ô, mạnh nhất ở 14 ô), không theo tốc độ rơi | Với `PlayerMovement` hiện tại, rơi ~2 ô đã đạt max 18 đơn vị/s, nên mọi cú nhảy chạm đất cùng tốc độ. Co giãn / bụi vẫn theo tốc độ (gần như lần nào cũng mức mạnh nhất), người làm thấy đẹp nên giữ |
 | 19/11/2026 | Hiệu ứng hết lượt thêm **`sg_RunRewind`** (Fullscreen Shader Graph qua Full Screen Pass trên Renderer2D, trước hậu kỳ), điều khiển bằng biến toàn cục `_RewindAmount` từ `RunEndFx` | GDD 11 chỉ có chromatic aberration, nhìn như viền màu; cần cảm giác "thời gian cuộn lại". Biến toàn cục (Scope Global) nên không sửa material lúc chạy |
@@ -337,6 +344,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 20/11/2026 (4.1b)
+- Làm được: task 4.1b Cảnh quay xem trước màn. Code: `LevelPreview`, `PreviewRoute` (7 test), `LevelPreviewSO` (asset `Data/Settings/LevelPreview`), `LevelManager` / Ready chạy cảnh quay với time scale 0, `InputReaderSO` any button, HUD `SkipHint` (menu Add Skip Hint To HUD), menu Remove Duplicate Camera Brains. Người làm gắn `LevelPreview` vào FollowCamera trong LevelRig, thử 2-3, 1-1, 3-7 và vài màn từ MainMenu; desync trong 2-3 (có và không bỏ qua), GC, test báo pass, không gửi dòng log. Xong task 4.1b.
+- Vấn đề gặp phải: ô Brain gán trong prefab nhưng trong scene trống: mọi scene màn có 2 `CinemachineBrain` trên Main Camera (Brain thừa thêm ở scene khuôn 1-2). Sửa: `LevelPreview` tự tìm Brain và đặt cho mọi Brain, rồi xoá Brain thừa bằng menu.
+- Quyết định mới: xem mục 5 (đường bay tự tính, cổng → Wren, dùng lại FollowCamera, thế giới đứng yên, chạy mỗi lần vào màn, bỏ qua bằng phím bất kỳ, xoá Brain thừa).
+- Buổi sau: M4 task 4.1c Cổng thoát cao hơn.
+
 ### 19/11/2026 (4.1)
 - Làm được: task 4.1 Juice. Code: `CharacterSquash`, `CharacterDust`, `CharacterLandShake`, `EnemyShake`, `RunEndFx` thêm `_RewindAmount`, Build Drone Prefab tự thêm rung. Người làm tự dựng Particle System `Dust` (Wren, Echo), `mat_Dust`, Shader Graph `sg_RunRewind` + `mat_RunRewind` và Full Screen Pass trên Renderer2D; gắn Impulse Source cho Wren và Drone. Desync / GC / test / chơi thử báo đúng hết, không gửi dòng log. Xong task 4.1.
 - Vấn đề gặp phải: `NullReferenceException` ở `CharacterLandShake.OnEnable` (đọc `Motor.Position` trước khi motor order 100 chạy `Awake`), đổi sang `transform.position`. Hiệu ứng tua lại lúc đầu không chạy vì `_RewindAmount` để Scope Per Material (bỏ tích Show In Inspector chỉ ẩn thanh trượt), đổi sang Global. Nối nhầm R thay cho G của Split (dải thành cột), sửa khi soát ảnh.

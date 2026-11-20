@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
+> Phiên bản: v0.3.7 — 20/11/2026 (task 4.1b: cảnh quay xem trước màn). Trước đó v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -33,7 +33,7 @@
 ## 3. Core loop
 
 ```
-Quan sát màn chơi
+Quan sát màn chơi (cảnh quay xem trước khi vào màn, 4.1b)
    → Chơi một lượt (lượt này đang được ghi lại)
    → Kết thúc lượt (chết hoặc chủ động bấm F)
    → Màn đặt lại, lượt cũ thành tiếng vọng phát lại song song
@@ -166,7 +166,7 @@ Chi tiết từng màn ở 06_Levels.md.
 
 ## 10. Giao diện
 
-- **HUD:** biểu tượng số tiếng vọng hiện có / tối đa (góc trên trái, mỗi ô một viên kim cương; khi đã đầy, ô của tiếng vọng cũ nhất nhấp nháy vì lượt này kết thúc sẽ thay nó); thanh thời gian lượt (giữa phía trên, chuyển đỏ và nhấp nháy ở 10 giây cuối); tên màn (hiện khi vào màn rồi mờ dần, không hiện lại khi đặt lại lượt). Màn không có tiếng vọng (1-1) không hiện ô tiếng vọng và thanh thời gian. Góc dưới phải có dòng nhắc phím `F END RUN   Q UNDO ECHO   R RESTART` (ẩn ở màn không có tiếng vọng), thêm sau chơi thử 2.16.
+- **HUD:** biểu tượng số tiếng vọng hiện có / tối đa (góc trên trái, mỗi ô một viên kim cương; khi đã đầy, ô của tiếng vọng cũ nhất nhấp nháy vì lượt này kết thúc sẽ thay nó); thanh thời gian lượt (giữa phía trên, chuyển đỏ và nhấp nháy ở 10 giây cuối); tên màn (hiện khi vào màn rồi mờ dần, không hiện lại khi đặt lại lượt). Màn không có tiếng vọng (1-1) không hiện ô tiếng vọng và thanh thời gian. Góc dưới phải có dòng nhắc phím `F END RUN   Q UNDO ECHO   R RESTART` (ẩn ở màn không có tiếng vọng), thêm sau chơi thử 2.16. Trong lúc cảnh quay xem trước màn chạy, chỗ đó hiện `PRESS ANY KEY TO SKIP` thay cho dòng nhắc phím (4.1b).
 - **Hộp thoại:** khung ở đáy màn hình, tên người nói (màu riêng), chân dung nhỏ nếu có (ARC: mặt trên màn hình), tối đa 3 dòng chữ chạy từng chữ kèm tiếng "blip"; bấm một lần hiện hết dòng, bấm nữa sang dòng sau. Khi hộp mở, cả màn tạm dừng (Wren, tiếng vọng, thời gian lượt). Gần terminal hiện phím **E**; terminal chưa đọc thì màn hình nhấp nháy.
 - **Nhật ký (Memory Fragments):** phím J mở; cả màn tạm dừng như hộp thoại. Danh sách mọi trang (đã nhặt hiện tên, chưa nhặt hiện `? ? ?`), số trang đã nhặt / tổng, trang đang chọn hiện tiêu đề, màn tìm thấy và nội dung. Nhặt một mảnh thì góc trên phải hiện thông báo "MEMORY FRAGMENT" + tên trang vài giây. Menu chính và menu tạm dừng (2.13) cũng mở được nhật ký.
 - **Màn hình chính:** nền Undercity 3 lớp trôi chậm, tên game, câu tagline; New Game / Continue, Levels, Journal, Settings, Controls, Quit. Nhạc Khu 1 bắt đầu từ đây và chạy liền vào màn.
@@ -184,6 +184,7 @@ Chi tiết từng màn ở 06_Levels.md.
 - Shader tiếng vọng: viền phát sáng, trong suốt nhẹ, nhiễu sọc kiểu glitch.
 - Post-processing: bloom, vignette; chromatic aberration ngắn khi kết thúc lượt.
 - **Hiệu ứng tua lại** (4.1): khi kết thúc lượt, cả màn hình giật như băng video đang tua trong 0.35 s (dải ngang lệch từng pixel, sọc quét, ánh xanh lơ màu tiếng vọng), cùng lúc với chromatic aberration.
+- **Cảnh quay xem trước màn** (4.1b): mỗi lần vào màn (từ menu hoặc Next Level), màn hiện dần ở chỗ cổng ra, đứng khoảng 1 giây, rồi camera lướt ngược về Wren, đi qua cửa, bệ, cần gạt, nút, laser, nền di động và kẻ địch (không chiếu Memory Fragment), dừng ở Wren nửa giây rồi vào lượt 1. Lướt tối thiểu 1.5 s, tối đa 7 s (màn dài lướt nhanh hơn). Trong lúc đó cả màn đứng yên (kẻ địch, nền, đồng hồ lượt; nhạc vẫn chạy), nên không gì xảy ra với Wren và lượt 1 bắt đầu y như mọi lượt sau. Bấm bất kỳ phím, nút chuột hay nút tay cầm để bỏ qua: camera cắt thẳng về Wren. Không chạy lại khi bấm R, chết hay Replay. Màn có cổng ra nằm ngay trong màn hình đầu thì không có cảnh quay.
 - Cinemachine: camera mượt, screen shake nhẹ khi chết; rung nhẹ khi Wren rơi từ cao hơn 6 ô, và khi drone nổ (yếu dần theo khoảng cách, nổ xa ngoài màn hình gần như không rung). Tiếng vọng tiếp đất không làm rung.
 - **Co giãn và bụi** (4.1): Wren và tiếng vọng dài ra khi bật nhảy, bẹp xuống khi tiếp đất rồi trở lại trong khoảng 0.15 s; bụi tạt ra hai bên chân khi tiếp đất và phả nhẹ khi bật nhảy (bụi tiếng vọng màu xanh lơ). Chỉ là hình: collider không đổi, tiếng vọng không lệch.
 - Âm nhạc: nhạc nền theo khu vực. **Đề xuất:** nhạc thêm một lớp nhạc cụ cho mỗi tiếng vọng đang tồn tại.
