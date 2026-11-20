@@ -6701,7 +6701,7 @@ PrefabInstance:
     - target: {fileID: 48138100848282947, guid: 381b83185731c7f4e8331edd33300440, type: 3}
       propertyPath: _brain
       value: 
-      objectReference: {fileID: 228936883}
+      objectReference: {fileID: 0}
     - target: {fileID: 119024789830038602, guid: 381b83185731c7f4e8331edd33300440, type: 3}
       propertyPath: _levelData
       value: 
