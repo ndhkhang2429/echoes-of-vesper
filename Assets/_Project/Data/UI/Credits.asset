@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceff72919a91cf74780fa7d7f4ba0bb3, type: 3}
+  m_Name: Credits
+  m_EditorClassIdentifier: EchoGame.UI::EchoGame.UI.Menu.CreditsSO
+  _sections:
+  - Heading: ECHOES OF VESPER
+    Lines: A game by Hoang Khang
+  - Heading: DESIGN, CODE AND LEVELS
+    Lines: Hoang Khang
+  - Heading: ART
+    Lines: "\"Warped City\" and \"Warped City 2\"\nby Luis Zuno (ansimuz) \u2014
+      CC0\nExtra sprites and effects made for this game"
+  - Heading: MUSIC
+    Lines: "\"Lost and Faltering\" by Eric Matyas\nwww.soundimage.org \u2014 CC BY\n\n\"Observation\"
+      and \"Reunion\"\nfrom \"Ambient Synths\" by Robot Meadows\n\nMusic from \"Warped
+      City 2\"\nby Luis Zuno (ansimuz) \u2014 CC0"
+  - Heading: SOUND EFFECTS
+    Lines: Made for this game
+  - Heading: FONTS
+    Lines: '"Silkscreen" by Jason Kottke
+
+      "Tiny5" by Gissio
+
+      SIL Open
+      Font License 1.1'
+  - Heading: MADE WITH
+    Lines: Unity
+  - Heading: 
+    Lines: Thank you for playing.

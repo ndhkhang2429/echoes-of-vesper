@@ -3,6 +3,7 @@ using EchoGame.Core.Events;
 using EchoGame.Core.Scenes;
 using EchoGame.Core.Services;
 using EchoGame.Gameplay.Input;
+using EchoGame.UI.Menu;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,7 +13,8 @@ namespace EchoGame.UI.Ending
     /// The ending card (task 3.8; Presenter in MVP, EndingCardView draws it), part of 3-F's Ending object.
     /// EVT_EndingStarted hides the HUD. EVT_EndingFinished (EndingDirector, after Wren and the echoes have faded)
     /// fades the screen to black, types ARC's line "ARC: Post Office 9 — Delivered." like a terminal, shows
-    /// "THE END", then waits for the advance key (E, Space, Enter: the dialogue map) and loads the main menu.
+    /// "THE END", then waits for the advance key (E, Space, Enter: the dialogue map) and loads the main menu,
+    /// which opens the credits first when the Credits Request is set (task 4.4).
     /// Runs on unscaled time.
     /// </summary>
     public class EndingCardPresenter : MonoBehaviour
@@ -45,6 +47,8 @@ namespace EchoGame.UI.Ending
         [SerializeField, Min(0.1f)] private float _endFadeTime = 1.5f;
         [Tooltip("Scene loaded at the end, by name.")]
         [SerializeField] private string _mainMenuScene = "MainMenu";
+        [Tooltip("Optional. CreditsRequest: the main menu opens the credits after the ending (task 4.4).")]
+        [SerializeField] private CreditsRequestSO _creditsRequest;
 
         [Header("Feel")]
         [Tooltip("Optional. Blip played every few letters while ARC's line types (Cue_VoiceArc).")]
@@ -162,6 +166,11 @@ namespace EchoGame.UI.Ending
 
             _phase = Phase.Leaving;
             _inputReader.DisableDialogueInput();
+            if (_creditsRequest != null)
+            {
+                _creditsRequest.Request();
+            }
+
             if (_sceneService != null)
             {
                 _sceneService.LoadScene(_mainMenuScene);
