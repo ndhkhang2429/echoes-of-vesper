@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: MusicLayers
   m_EditorClassIdentifier: EchoGame.Core::EchoGame.Core.Audio.MusicLayersSO
   _cutoffHz:
-  - 5500
-  - 10000
-  - 16000
+  - 1200
+  - 3000
+  - 7000
   - 22000
   _echoWet:
   - 0
-  - 0.12
-  - 0.2
-  - 0.28
+  - 0.3
+  - 0.4
+  - 0.5
   _smoothTime: 0.8

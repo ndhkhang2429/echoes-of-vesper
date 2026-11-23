@@ -14,10 +14,10 @@ namespace EchoGame.Core.Audio
     public class MusicLayersSO : ScriptableObject
     {
         [Tooltip("Low-pass cutoff in Hz for 0, 1, 2, 3+ echoes. 22000 = filter fully open.")]
-        [SerializeField] private float[] _cutoffHz = { 5500f, 10000f, 16000f, 22000f };
+        [SerializeField] private float[] _cutoffHz = { 1200f, 3000f, 7000f, 22000f };
 
         [Tooltip("Delay (Echo effect) wet mix, 0..1, for 0, 1, 2, 3+ echoes.")]
-        [SerializeField] private float[] _echoWet = { 0f, 0.12f, 0.2f, 0.28f };
+        [SerializeField] private float[] _echoWet = { 0f, 0.3f, 0.4f, 0.5f };
 
         [Tooltip("Seconds for the music to settle after the echo count changes (unscaled time).")]
         [SerializeField, Min(0f)] private float _smoothTime = 0.8f;
