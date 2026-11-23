@@ -322,6 +322,77 @@ namespace EchoGame.Editor.UI
             settingsObject.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// <summary>The 7 × 7 px white star (task 4.4b); StarRow tints it lit or dim.</summary>
+        public const string StarSpritePath = "Assets/_Project/Art/Sprites/UI/spr_ui_star.png";
+        public const float StarSize = 7f;
+
+        /// <summary>
+        /// Loads the star sprite, first fixing its import settings (Sprite, 100 PPU like the other UI sprites so one
+        /// sprite pixel is one canvas unit, Point, no compression). Call it after opening any scene: a sprite loaded
+        /// before EditorSceneManager.OpenScene can come back as a dead reference. Null when the file is missing.
+        /// </summary>
+        public static Sprite LoadStarSprite(string builderName)
+        {
+            if (AssetImporter.GetAtPath(StarSpritePath) is not TextureImporter importer)
+            {
+                Debug.LogWarning($"{builderName}: {StarSpritePath} not found. Copy it from the task 4.4b zip.");
+                return null;
+            }
+
+            bool isChanged = importer.textureType != TextureImporterType.Sprite
+                || importer.spriteImportMode != SpriteImportMode.Single
+                || !Mathf.Approximately(importer.spritePixelsPerUnit, 100f)
+                || importer.filterMode != FilterMode.Point
+                || importer.textureCompression != TextureImporterCompression.Uncompressed
+                || importer.mipmapEnabled;
+            if (isChanged)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = 100f;
+                importer.filterMode = FilterMode.Point;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
+                importer.SaveAndReimport();
+            }
+
+            return AssetDatabase.LoadAssetAtPath<Sprite>(StarSpritePath);
+        }
+
+        /// <summary>
+        /// Three stars side by side (StarRow), <paramref name="scale"/> × 7 px each with a 1 px × scale gap,
+        /// placed by its corner at <paramref name="anchor"/> (also the pivot), e.g. TopRight in a level row.
+        /// </summary>
+        public static StarRow CreateStarRow(string name, Transform parent, Vector2 anchor, Vector2 position, int scale, Sprite sprite)
+        {
+            float size = StarSize * scale;
+            float step = size + scale;
+            RectTransform rowRect = CreateRect(name, parent, anchor, anchor, position, new Vector2(3f * step - scale, size));
+            var row = rowRect.gameObject.AddComponent<StarRow>();
+            var images = new Image[3];
+            for (int i = 0; i < images.Length; i++)
+            {
+                // Pivot in the middle, so a star can pop (scale) around its own centre.
+                RectTransform star = CreateRect("Star" + (i + 1), rowRect, TopLeft, Centre,
+                    new Vector2(i * step + size * 0.5f, -size * 0.5f), new Vector2(size, size));
+                images[i] = CreateImage(star, Color.white);
+                images[i].sprite = sprite;
+            }
+
+            var rowObject = new SerializedObject(row);
+            SerializedProperty stars = rowObject.FindProperty("_stars");
+            stars.arraySize = images.Length;
+            for (int i = 0; i < images.Length; i++)
+            {
+                stars.GetArrayElementAtIndex(i).objectReferenceValue = images[i];
+            }
+
+            rowObject.ApplyModifiedPropertiesWithoutUndo();
+            row.Show(0);
+            return row;
+        }
+
         public static Selectable AsSelectable(this MenuRow row)
         {
             return row.GetComponent<Selectable>();

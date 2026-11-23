@@ -13,7 +13,7 @@ namespace EchoGame.UI.Results
     /// <summary>
     /// The results screen (GDD 4.6, 10), part of LevelRig (Presenter in MVP; ResultsView draws it).
     /// When EVT_LevelCompleted comes in it waits a moment (Wren stands at the gate, echoes keep replaying),
-    /// plays the level's closing lines if it has any, then shows echoes used against par, the best result,
+    /// plays the level's closing lines if it has any, then shows the stars and solve time (task 4.4b), echoes used against par, the best result,
     /// the level's Memory Fragment and Next Level / Replay / Main Menu. The echoes keep replaying behind it.
     /// Gameplay input is already off in the Completed state, so nothing else reacts to the keys meanwhile.
     /// </summary>
@@ -54,6 +54,8 @@ namespace EchoGame.UI.Results
         [Header("Feel")]
         [Tooltip("Optional. Played when the panel appears.")]
         [SerializeField] private AudioCueSO _showCue;
+        [Tooltip("Optional (task 4.4b). Played as each star lights up: first, second, third (rising pitch).")]
+        [SerializeField] private AudioCueSO[] _starCues = new AudioCueSO[0];
 
         private ISceneService _sceneService;
         private ISaveService _save;
@@ -82,6 +84,7 @@ namespace EchoGame.UI.Results
             _view.NextPressed += HandleNextPressed;
             _view.ReplayPressed += HandleReplayPressed;
             _view.MainMenuPressed += HandleMainMenuPressed;
+            _view.StarLit += HandleStarLit;
             if (_dialogueToggled != null)
             {
                 _dialogueToggled.OnRaised += HandleDialogueToggled;
@@ -94,6 +97,7 @@ namespace EchoGame.UI.Results
             _view.NextPressed -= HandleNextPressed;
             _view.ReplayPressed -= HandleReplayPressed;
             _view.MainMenuPressed -= HandleMainMenuPressed;
+            _view.StarLit -= HandleStarLit;
             if (_dialogueToggled != null)
             {
                 _dialogueToggled.OnRaised -= HandleDialogueToggled;
@@ -125,6 +129,7 @@ namespace EchoGame.UI.Results
                     break;
                 case Phase.Shown:
                     _view.KeepSelection();
+                    _view.Tick(Time.unscaledDeltaTime);
                     break;
             }
         }
@@ -185,6 +190,13 @@ namespace EchoGame.UI.Results
                 Par = _level != null ? _level.Par : 0,
                 BestEchoes = _levelManager.BestEchoes,
                 IsNewBest = _levelManager.IsNewBest,
+                Time = _levelManager.CompletedTime,
+                Stars = _levelManager.CompletedStars,
+                BestTime = _levelManager.BestTime,
+                IsNewBestTime = _levelManager.IsNewBestTime,
+                GoldTime = _level != null ? _level.GoldTime : 0f,
+                SilverTime = _level != null ? _level.SilverTime : 0f,
+                BronzeTime = _level != null ? _level.BronzeTime : 0f,
                 FragmentTitle = string.Empty,
             };
 
@@ -231,6 +243,20 @@ namespace EchoGame.UI.Results
             }
 
             return null;
+        }
+
+        private void HandleStarLit(int index)
+        {
+            if (_audio == null || _starCues.Length == 0)
+            {
+                return;
+            }
+
+            AudioCueSO cue = _starCues[Mathf.Clamp(index, 0, _starCues.Length - 1)];
+            if (cue != null)
+            {
+                _audio.Play(cue);
+            }
         }
 
         private void HandleNextPressed()

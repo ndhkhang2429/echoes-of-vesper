@@ -40,6 +40,12 @@ namespace EchoGame.Editor.UI
         private const float LevelNameFontSize = 16f;
         private static readonly Vector2 LevelNameSize = new Vector2(384f, 24f);
 
+        // Star timer (task 4.4b), top right: the bar's top edge sits this far below the frame top, under the stars.
+        private static readonly Vector2 StarBarSize = new Vector2(100f, 5f);
+        private const float StarBarTop = 17f;
+        private const float StarCountdownWidth = 24f;
+        private static readonly Color StarMarkColor = new Color32(150, 150, 180, 255);
+
         private static readonly Color TimeBarBackColor = new Color32(11, 11, 26, 200);
         private static readonly Color TimeFillColor = new Color32(232, 238, 248, 255);
         private static readonly Color LevelNameColor = new Color32(232, 238, 248, 255);
@@ -95,6 +101,51 @@ namespace EchoGame.Editor.UI
         /// Adds the F / Q / R key hint to the existing Hud.prefab without rebuilding it, so LevelRig's
         /// nested Hud keeps its LevelManager reference. Does nothing if the hint is already there.
         /// </summary>
+        /// <summary>
+        /// Adds the star timer (task 4.4b) to the existing Hud.prefab without rebuilding it, so LevelRig's nested
+        /// Hud keeps its LevelManager reference. Does nothing if HudPresenter already has one.
+        /// </summary>
+        [MenuItem("EchoGame/UI/Add Star Timer To HUD")]
+        private static void AddStarTimerToExistingPrefab()
+        {
+            const string title = "Add Star Timer To HUD";
+            TMP_FontAsset font = FindFont();
+            if (font == null || AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null)
+            {
+                EditorUtility.DisplayDialog(title, "Needs " + PrefabPath + " and a font in " + FontFolder + ".", "OK");
+                return;
+            }
+
+            GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            string report;
+            try
+            {
+                Transform frame = root.transform.Find("Frame");
+                var presenter = root.GetComponent<HudPresenter>();
+                if (frame == null || presenter == null)
+                {
+                    report = $"{PrefabPath} has no Frame or HudPresenter. Rebuild it with EchoGame → UI → Build HUD Prefab.";
+                }
+                else if (new SerializedObject(presenter).FindProperty("_starTimer").objectReferenceValue != null)
+                {
+                    report = "HUD already has a star timer. Nothing changed.";
+                }
+                else
+                {
+                    AddStarTimer((RectTransform)frame, presenter, font);
+                    PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+                    report = $"Added the star timer (top right) to {PrefabPath}.";
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+
+            Debug.Log($"[{title}] {report}");
+            EditorUtility.DisplayDialog(title, report, "OK");
+        }
+
         [MenuItem("EchoGame/UI/Add Key Hint To HUD")]
         private static void AddKeyHintToExistingPrefab()
         {
@@ -171,6 +222,75 @@ namespace EchoGame.Editor.UI
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
+        }
+
+        // Star timer, top right (task 4.4b): stars above three marks on a draining bar, countdown on the left.
+        // Marks and stars sit at x = 0 here; StarTimerView moves them to the level's times when the level starts.
+        private static void AddStarTimer(RectTransform frame, HudPresenter presenter, TMP_FontAsset font)
+        {
+            Sprite star = MenuBuildKit.LoadStarSprite("Build HUD Prefab");
+            var topRight = new Vector2(1f, 1f);
+            var topLeft = new Vector2(0f, 1f);
+            var centre = new Vector2(0.5f, 0.5f);
+            RectTransform timer = CreateRect("StarTimer", frame, topRight, topRight, new Vector2(-EdgeMargin, -EdgeMargin),
+                new Vector2(StarBarSize.x + StarCountdownWidth + 4f, StarBarTop - EdgeMargin + StarBarSize.y));
+            var view = timer.gameObject.AddComponent<StarTimerView>();
+
+            RectTransform bar = CreateRect("Bar", timer, topRight, topRight, new Vector2(0f, -(StarBarTop - EdgeMargin)), StarBarSize);
+            CreateImage(bar, TimeBarBackColor);
+            var leftMiddle = new Vector2(0f, 0.5f);
+            RectTransform fill = CreateRect("Fill", bar, leftMiddle, leftMiddle, new Vector2(1f, 0f),
+                new Vector2(StarBarSize.x - 2f, StarBarSize.y - 2f));
+            Image fillImage = CreateImage(fill, TimeFillColor);
+
+            // Same span as the fill, so a mark at x is where the fill's right edge is when that time is reached.
+            RectTransform marksRect = CreateRect("Marks", bar, topLeft, topLeft, new Vector2(1f, 0f), new Vector2(StarBarSize.x - 2f, StarBarSize.y));
+            string[] names = { "Gold", "Silver", "Bronze" };
+            var marks = new RectTransform[3];
+            var stars = new Image[3];
+            for (int i = 0; i < 3; i++)
+            {
+                marks[i] = CreateRect(names[i] + "Mark", marksRect, topLeft, topLeft, new Vector2(0f, 1f), new Vector2(1f, StarBarSize.y + 2f));
+                CreateImage(marks[i], StarMarkColor);
+                RectTransform starRect = CreateRect(names[i] + "Star", marksRect, topLeft, centre,
+                    new Vector2(0.5f, 2f + MenuBuildKit.StarSize * 0.5f), new Vector2(MenuBuildKit.StarSize, MenuBuildKit.StarSize));
+                stars[i] = CreateImage(starRect, Color.white);
+                stars[i].sprite = star;
+            }
+
+            RectTransform countdownRect = CreateRect("Countdown", timer, topRight, topRight,
+                new Vector2(-(StarBarSize.x + 4f), -(StarBarTop - EdgeMargin) + 3f), new Vector2(StarCountdownWidth, 10f));
+            var countdown = countdownRect.gameObject.AddComponent<TextMeshProUGUI>();
+            countdown.font = font;
+            countdown.fontSize = KeyHintFontSize;
+            countdown.color = LevelNameColor;
+            countdown.alignment = TextAlignmentOptions.TopRight;
+            countdown.textWrappingMode = TextWrappingModes.NoWrap;
+            countdown.overflowMode = TextOverflowModes.Overflow;
+            countdown.raycastTarget = false;
+            countdown.text = "0:40";
+
+            var viewObject = new SerializedObject(view);
+            viewObject.FindProperty("_fill").objectReferenceValue = fill;
+            viewObject.FindProperty("_fillImage").objectReferenceValue = fillImage;
+            viewObject.FindProperty("_fillWidth").intValue = Mathf.RoundToInt(fill.sizeDelta.x);
+            SerializedProperty marksProperty = viewObject.FindProperty("_marks");
+            SerializedProperty starsProperty = viewObject.FindProperty("_stars");
+            marksProperty.arraySize = 3;
+            starsProperty.arraySize = 3;
+            for (int i = 0; i < 3; i++)
+            {
+                marksProperty.GetArrayElementAtIndex(i).objectReferenceValue = marks[i];
+                starsProperty.GetArrayElementAtIndex(i).objectReferenceValue = stars[i];
+            }
+
+            viewObject.FindProperty("_countdown").objectReferenceValue = countdown;
+            viewObject.ApplyModifiedPropertiesWithoutUndo();
+
+            var presenterObject = new SerializedObject(presenter);
+            presenterObject.FindProperty("_starTimer").objectReferenceValue = view;
+            presenterObject.FindProperty("_starLostCue").objectReferenceValue = StarCues.LoadOrCreateStarLost("Build HUD Prefab");
+            presenterObject.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // Bottom right of the game frame, right-aligned, one line.
@@ -287,6 +407,7 @@ namespace EchoGame.Editor.UI
 
             AddKeyHint(frame, view, font);
             AddSkipHint(frame, view, font);
+            AddStarTimer(frame, presenter, font);
             return root;
         }
 

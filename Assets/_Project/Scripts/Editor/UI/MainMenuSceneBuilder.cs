@@ -308,6 +308,14 @@ namespace EchoGame.Editor.UI
             menuObject.FindProperty("_hintText").objectReferenceValue = hint;
             menuObject.FindProperty("_lockedCue").objectReferenceValue = cues.Locked;
             menuObject.ApplyModifiedPropertiesWithoutUndo();
+
+            // Task 4.4b: row stars, best time and star times, same as the Add Star Ratings menu.
+            Sprite star = LoadStarSprite(BuilderName);
+            if (star != null)
+            {
+                StarRatingsBuilder.AddToLevelSelect(menu, font, star);
+            }
+
             return menu;
         }
 
