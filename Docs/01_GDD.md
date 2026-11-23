@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.9 — 23/11/2026 (task 4.2: nhạc phân lớp theo số tiếng vọng). Trước đó v0.3.8 — 23/11/2026 (task 4.1c: cổng thoát cao hơn, bấm E để đi vào cổng). Trước đó v0.3.7 — 20/11/2026 (task 4.1b: cảnh quay xem trước màn). Trước đó v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
+> Phiên bản: v0.3.10 — 23/11/2026 (task 4.3: cài đặt Screen Shake, VSync). Trước đó v0.3.9 — 23/11/2026 (task 4.2: nhạc phân lớp theo số tiếng vọng). Trước đó v0.3.8 — 23/11/2026 (task 4.1c: cổng thoát cao hơn, bấm E để đi vào cổng). Trước đó v0.3.7 — 20/11/2026 (task 4.1b: cảnh quay xem trước màn). Trước đó v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -173,7 +173,7 @@ Chi tiết từng màn ở 06_Levels.md.
 - **Chọn màn:** danh sách màn (đã qua: `CLEAR`; chưa mở: `? ? ?` `LOCKED`), bên phải: khu, tên màn, kỷ lục tiếng vọng / par, Memory Fragment của màn đã nhặt chưa.
 - **Controls** (2.16): bảng liệt kê mọi phím và tác dụng (di chuyển, nhảy, E, F, Q, R, J / Tab, Esc), mở từ màn hình chính và menu tạm dừng; Esc hoặc BACK để đóng.
 - **Menu tạm dừng** (Esc): Resume, Journal, Settings, Controls, Main Menu; cả màn đứng yên như khi mở hộp thoại. Không có nút chơi lại (phím R).
-- **Cài đặt:** Music và Sound (10 nấc, 100% = mix gốc), Fullscreen bật / tắt (tắt = cửa sổ bội số nguyên của 384 × 216). Dùng chung cho màn hình chính và menu tạm dừng.
+- **Cài đặt:** Music và Sound (10 nấc, 100% = mix gốc), Fullscreen bật / tắt (tắt = cửa sổ bội số nguyên của 384 × 216), Screen Shake bật / tắt (tắt mọi rung màn hình, cho người dễ chóng mặt), VSync bật / tắt (tắt = tối đa 240 FPS; chỉ đổi hình, không đổi gameplay vì logic chạy theo tick). Mặc định bật hết. Dùng chung cho màn hình chính và menu tạm dừng (task 4.3).
 - Menu dùng được bằng chuột, bàn phím, tay cầm; rê chuột lên dòng nào là chọn dòng đó; có tiếng tick khi chọn, tiếng xác nhận, tiếng quay lại, tiếng báo khi chọn màn bị khoá.
 - **Credits:** làm ở M4.
 - **Màn hình kết quả** (2.14): bảng `LEVEL CLEAR` trên lớp tối, tiếng vọng vẫn phát lại phía sau. Tên màn + khu; `ECHOES USED x / PAR y` kèm nhãn `UNDER PAR!` / `ON PAR` / `OVER PAR`; `BEST` (kỷ lục ít echo nhất, kèm `NEW BEST` khi vừa phá kỷ lục cũ); `FRAGMENT`: tên trang hoặc `NOT FOUND` (chỉ hiện khi màn có Memory Fragment). Nút: Next Level (ẩn ở màn cuối), Replay (chơi lại từ lượt 1, xoá hết tiếng vọng, không tải lại màn), Main Menu.

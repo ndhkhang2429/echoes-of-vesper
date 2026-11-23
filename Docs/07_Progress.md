@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 23/11/2026 (4.2)
+> Lần cập nhật gần nhất: 23/11/2026 (4.3)
 
 ---
 
@@ -62,9 +62,10 @@
 - Task 4.1b Cảnh quay xem trước màn (20/11/2026): camera lướt từ cổng ra về Wren trước lượt 1, bỏ qua bằng phím bất kỳ
 - Task 4.1c Cổng thoát cao hơn (23/11/2026): cổng 28 × 56 px, cao hơn Wren ở cả 20 màn; cổng tự mở khi Wren lại gần, bấm E thì Wren đi vào
 - Task 4.2 Nhạc phân lớp theo số echo ⭐ (23/11/2026): nhạc đục khi đi một mình, mở dần và có tiếng dội theo số tiếng vọng đang hiện
+- Task 4.3 Cài đặt (23/11/2026): thêm Screen Shake và VSync bật / tắt vào trang Settings (âm lượng, Fullscreen có từ 2.13)
 
 **Đang làm**
-M4 Hoàn thiện. Kế tiếp: task 4.3 Cài đặt.
+M4 Hoàn thiện. Kế tiếp: task 4.4 Credits.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
 1. M4 Hoàn thiện (có 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
@@ -79,7 +80,7 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 | M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Xong |
 | M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Xong (07/11/2026) |
 | M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | ✅ Xong (17/11/2026) |
-| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Đang làm (4.1 xong 19/11/2026, 4.1b xong 20/11/2026, 4.1c xong 23/11/2026) |
+| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Đang làm (4.1 xong 19/11/2026, 4.1b xong 20/11/2026, 4.1c xong 23/11/2026, 4.2 và 4.3 xong 23/11/2026) |
 | M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
 
 **Quy tắc cắt giảm:** nếu chậm hơn kế hoạch sau M2, cắt theo thứ tự: màn 2-4 → màn 3-2 → nhạc phân lớp → Patrol Cruiser → egg turret. Không cắt màn kết.
@@ -100,6 +101,11 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 23/11/2026 | **4.3 Cài đặt:** roadmap ghi "âm lượng, toàn màn hình" nhưng đã làm ở 2.13, nên 4.3 thêm **Screen Shake** và **VSync** bật / tắt (mặc định bật); không làm đổi phím | Người làm chọn trên thẻ quyết định. Tắt rung là tuỳ chọn trợ năng cần sau 4.1; VSync chống xé hình. Đổi phím tốn 2–3 buổi trong khi game dùng ít phím |
+| 23/11/2026 | Tắt rung bằng **`Gain` của `CinemachineImpulseListener`** (component `ScreenShakeSetting` trên FollowCamera), báo thay đổi qua event channel mới `EVT_SettingsChanged` | Một chỗ cho cả 3 nguồn rung (chết, tiếp đất, drone), không nguồn nào phải đọc cài đặt; event channel đúng quy tắc giao tiếp giữa hệ thống (UI → Gameplay) |
+| 23/11/2026 | VSync tắt = `vSyncCount 0` + giới hạn **240 FPS**; không áp trong Editor | Logic chạy theo tick nên FPS chỉ đổi độ mượt; không giới hạn thì menu chạy hàng nghìn FPS làm nóng GPU. Đổi `QualitySettings` lúc Play trong Editor bị ghi vào ProjectSettings, nên chỉ thử trong Development build (bảng F3 thêm dòng FPS) |
+| 23/11/2026 | `SettingsData` thêm `ScreenShake`, `VSync` **không tăng Version** | `JsonUtility` chỉ ghi đè ô có trong file, save cũ thiếu ô thì giữ mặc định (có test) |
+| 23/11/2026 | Hai dòng mới thêm bằng menu **nâng cấp** (`Add Shake And VSync Settings`), không dựng lại PauseMenu / MainMenu | Giữ màn CONTROLS và các tham chiếu gán tay, giống cách 2.16 thêm CONTROLS |
 | 23/11/2026 | **4.2 Nhạc phân lớp:** các bản nhạc là bản trộn sẵn, không có stem, nên mỗi "lớp" là hiệu ứng trên nhóm Music: **Lowpass Simple** (đi một mình đục, càng nhiều tiếng vọng càng sáng) + **Echo** (tiếng dội, đúng nghĩa tiếng vọng). Bảng theo **số tiếng vọng tuyệt đối** 0 / 1 / 2 / 3+ (không chia theo `maxEchoes`), chỉ đếm tiếng vọng đang hiện (biến mất thì tụt lớp tới lượt sau); ngoài màn, sau khi qua cổng và đoạn kết không đổi | Claude quyết (người làm để "làm sao cho game tốt nhất"); không cần thêm asset, không phải tự làm nhạc khớp nhịp với bản của người khác. Đếm tuyệt đối nên "mỗi tiếng vọng thêm một lớp" giống nhau ở mọi màn |
 | 23/11/2026 | Số nhạc phân lớp: cutoff **1200 / 3000 / 7000 / 22000 Hz**, vang **0 / 0.3 / 0.4 / 0.5**, trượt 0.8 s (unscaled, cutoff theo quãng tám). Mixer do người làm tự thêm và expose (`MusicCutoff`, `MusicEchoWet`) | Bộ số đầu (5500 Hz, vang 0.12) người làm nghe không ra khác biệt; bộ mạnh hơn nghe "ổn". Tự làm mixer để quen Audio Mixer |
 | 20/11/2026 | **4.1b:** đường bay cảnh quay **tự tính lúc load** từ vật trong scene (`ExitGate`, `SignalSource`, `SignalReceiver`, `EnemyBrain`; không tính Memory Fragment), không do builder vẽ | 20 màn có ngay, dựng lại màn hay sửa tay vẫn đúng, không thêm dữ liệu từng màn. Fragment là thứ để tự tìm |
@@ -353,6 +359,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 23/11/2026 (4.3)
+- Làm được: task 4.3 Cài đặt. Code: `SettingsData.ScreenShake` / `VSync`, `GameSettings.ApplyVSync` / `TargetFrameRate` / `ShakeGain`, `ScreenShakeSetting` (FollowCamera trong LevelRig), `SettingsMenu` thêm 2 nút và phát `EVT_SettingsChanged`, `MenuMath.FormatOnOff`, FPS trên `DebugOverlay`, menu `EchoGame → UI → Add Shake And VSync Settings` (`SettingsRowsBuilder`), `MenuBuildKit.BuildSettings` 6 dòng, 6 test `SettingsTests`. Thử trong Editor (6 dòng, rung tắt / bật ngay, nhớ sau Play lại, test xanh) và trong Development build `Builds/Dev_4.3` (VSync ON / OFF, FPS), desync, GC.
+- Vấn đề gặp phải: lần chạy menu đầu không thêm gì vì panel có ảnh nền cũng tên `Back`, `Transform.Find("Back")` trả về ảnh nền thay vì nút BACK; sửa bằng cách duyệt mọi con cùng tên và lấy con có `Selectable`. Console bật Clear on Play nên dòng báo cáo của menu bị xoá khi bấm Play.
+- Quyết định mới: xem mục 5 (phạm vi 4.3, Gain của Impulse Listener, VSync 240 FPS, không tăng Version save, menu nâng cấp).
+- Buổi sau: M4 task 4.4 Credits.
+
 ### 23/11/2026 (4.2)
 - Làm được: task 4.2 Nhạc phân lớp theo số echo ⭐. Code: `MusicLayersSO` (asset `Data/Settings/MusicLayers`, gán sẵn ở Boot), `MusicLayerMath`, `IAudioService.SetMusicLayer`, `AudioService` trượt 2 tham số mixer, `LevelAudio` đếm tiếng vọng đang hiện, `EndingDirector` trả nhạc về nguyên bản lúc tắt lõi, 6 test `MusicLayerTests`. Người làm tự thêm Lowpass Simple + Echo vào nhóm Music và expose `MusicCutoff`, `MusicEchoWet`. Nghe thử: "ổn".
 - Vấn đề gặp phải: bộ số đầu quá nhẹ, nghe như không đổi; người làm push bản wip để Claude đọc mixer / Boot (nối đúng), tăng mạnh số là xong. Tham số mới expose có tên mặc định `MyExposedParam`, phải đổi tên.
