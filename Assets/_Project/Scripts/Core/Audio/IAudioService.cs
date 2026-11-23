@@ -21,6 +21,12 @@ namespace EchoGame.Core.Audio
         void StopMusic();
 
         /// <summary>
+        /// Layered music (task 4.2): <paramref name="echoCount"/> = echoes on screen in the level,
+        /// -1 = not in a level (music untouched). The change glides in over MusicLayersSO.SmoothTime.
+        /// </summary>
+        void SetMusicLayer(int echoCount);
+
+        /// <summary>
         /// Sets a volume from 0 (silent) to 1 (the level set in the Audio Mixer). For the settings menu.
         /// Relative to the mixer, so the designed mix (e.g. Music at -3.5 dB) stays as it is at 1.
         /// </summary>
