@@ -54,6 +54,8 @@ namespace EchoGame.UI.Diagnostics
         private bool _shownRecording;
         private int _shownLevelState = UnsetValue;
         private int _shownRunNumber = UnsetValue;
+        // Solve clock in tenths of a second (task 4.4b), so the text only rebuilds when the shown value changes.
+        private int _shownSolveTenths = UnsetValue;
         private int _shownTick = UnsetValue;
         private int _shownCommands = UnsetValue;
         private int _shownPlayerState = UnsetValue;
@@ -127,6 +129,7 @@ namespace EchoGame.UI.Diagnostics
             int commands = _recorder != null ? _recorder.CommandCount : 0;
             int levelState = _levelManager != null ? (int)_levelManager.CurrentStateId : UnsetValue;
             int runNumber = _levelManager != null ? _levelManager.RunNumber : UnsetValue;
+            int solveTenths = _levelManager != null ? Mathf.FloorToInt(_levelManager.SolveTime * 10f) : UnsetValue;
             int playerState = _player != null ? (int)_player.CurrentStateId : UnsetValue;
             int echoCount = _echoManager != null ? Mathf.Min(_echoManager.Count, _shownEchoTicks.Length) : UnsetValue;
             bool echoesChanged = echoCount != _shownEchoCount;
@@ -142,7 +145,7 @@ namespace EchoGame.UI.Diagnostics
 
             if (!echoesChanged && recording == _shownRecording && levelState == _shownLevelState
                 && runNumber == _shownRunNumber && tick == _shownTick && commands == _shownCommands
-                && playerState == _shownPlayerState && fps == _shownFps)
+                && playerState == _shownPlayerState && fps == _shownFps && solveTenths == _shownSolveTenths)
             {
                 return;
             }
@@ -150,6 +153,7 @@ namespace EchoGame.UI.Diagnostics
             _shownRecording = recording;
             _shownLevelState = levelState;
             _shownRunNumber = runNumber;
+            _shownSolveTenths = solveTenths;
             _shownTick = tick;
             _shownCommands = commands;
             _shownPlayerState = playerState;
@@ -202,6 +206,8 @@ namespace EchoGame.UI.Diagnostics
             {
                 _builder.Append("Run ").Append(_shownRunNumber).Append(": ")
                     .Append(_levelManager.CurrentStateId.ToString()).Append('\n');
+                // Whole level so far (task 4.4b); ints only, so the text costs no allocation.
+                _builder.Append("Solve: ").Append(_shownSolveTenths / 10).Append('.').Append(_shownSolveTenths % 10).Append(" s\n");
             }
             else
             {

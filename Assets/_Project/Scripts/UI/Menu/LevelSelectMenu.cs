@@ -4,7 +4,9 @@ using EchoGame.Core.Save;
 using EchoGame.Core.Services;
 using EchoGame.Gameplay.Level;
 using EchoGame.Gameplay.Narrative;
+using EchoGame.UI.Common;
 using EchoGame.UI.Journal;
+using EchoGame.UI.Results;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +20,8 @@ namespace EchoGame.UI.Menu
     /// Rows are filled once per opening, never per frame. Starting a level is left to the owner (LevelChosen).
     /// When the list holds more rows than fit (task 3.7: 18 levels, room for 14), the rows sit in a clipped
     /// content object that slides by whole rows so the selected row is always in view.
+    /// Task 4.4b: a completed row shows its best stars instead of CLEAR, the panel shows the best time and the
+    /// star goals, and the header counts every star earned.
     /// </summary>
     public class LevelSelectMenu : MonoBehaviour
     {
@@ -33,6 +37,8 @@ namespace EchoGame.UI.Menu
         [SerializeField] private MenuRow[] _rows = new MenuRow[0];
         [Tooltip("Small text at the right end of each row (CLEAR / LOCKED), same order as Rows.")]
         [SerializeField] private TMP_Text[] _rowStatus = new TMP_Text[0];
+        [Tooltip("Optional (task 4.4b). Best stars of each row, same order as Rows. Empty = rows say CLEAR.")]
+        [SerializeField] private StarRow[] _rowStars = new StarRow[0];
         [SerializeField] private MenuRow _backRow;
         [SerializeField] private TMP_Text _countText;
 
@@ -52,6 +58,10 @@ namespace EchoGame.UI.Menu
         [SerializeField] private TMP_Text _titleText;
         [SerializeField] private TMP_Text _recordText;
         [SerializeField] private TMP_Text _fragmentText;
+        [Tooltip("Optional (task 4.4b). \"BEST TIME 1:05.3\".")]
+        [SerializeField] private TMP_Text _timeText;
+        [Tooltip("Optional (task 4.4b). The times for 3, 2 and 1 stars.")]
+        [SerializeField] private TMP_Text _goalsText;
         [SerializeField] private TMP_Text _hintText;
 
         [Header("Feel")]
@@ -154,6 +164,7 @@ namespace EchoGame.UI.Menu
             }
 
             int clearCount = 0;
+            int starCount = 0;
             for (int i = 0; i < _rows.Length; i++)
             {
                 bool isShown = i < _shownCount;
@@ -174,18 +185,31 @@ namespace EchoGame.UI.Menu
                 if (isClear)
                 {
                     clearCount++;
+                    starCount += Save.GetBestStars(level.LevelId);
                 }
 
                 string code = JournalMath.FormatLevel(level.LevelId);
                 _rows[i].SetLabel(code + " " + (isOpen ? level.DisplayName.ToUpperInvariant() : LockedTitle));
                 _rows[i].SetDimmed(!isOpen);
-                _rowStatus[i].text = isClear ? "CLEAR" : isOpen ? string.Empty : "LOCKED";
+                StarRow stars = i < _rowStars.Length ? _rowStars[i] : null;
+                if (stars != null)
+                {
+                    stars.SetVisible(isClear);
+                    stars.Show(isClear ? Save.GetBestStars(level.LevelId) : 0);
+                    _rowStatus[i].text = isOpen ? string.Empty : "LOCKED";
+                }
+                else
+                {
+                    _rowStatus[i].text = isClear ? "CLEAR" : isOpen ? string.Empty : "LOCKED";
+                }
             }
 
             LinkNavigation();
             if (_countText != null)
             {
-                _countText.text = clearCount + "/" + _shownCount + " CLEAR";
+                _countText.text = _rowStars.Length > 0
+                    ? clearCount + "/" + _shownCount + " CLEAR  " + ResultsMath.FormatStarTotal(starCount, _shownCount, StarRating.MaxStars) + " STARS"
+                    : clearCount + "/" + _shownCount + " CLEAR";
             }
         }
 
@@ -245,6 +269,8 @@ namespace EchoGame.UI.Menu
                 SetText(_titleText, code + " " + LockedTitle);
                 SetText(_recordText, string.Empty);
                 SetText(_fragmentText, string.Empty);
+                SetText(_timeText, string.Empty);
+                SetText(_goalsText, string.Empty);
                 string previous = index > 0 ? JournalMath.FormatLevel(_catalog.Get(index - 1).LevelId) : string.Empty;
                 SetText(_hintText, "FINISH " + previous + " TO OPEN");
                 return;
@@ -255,6 +281,9 @@ namespace EchoGame.UI.Menu
             SetText(_titleText, code + " " + level.DisplayName.ToUpperInvariant());
             SetText(_recordText, MenuMath.FormatRecord(isClear, best, level.Par));
             SetText(_fragmentText, FragmentText(level.LevelId));
+            LevelRecord record = Save != null ? Save.GetRecord(level.LevelId) : null;
+            SetText(_timeText, "BEST TIME " + ResultsMath.FormatTime(record != null ? record.BestTime : 0f));
+            SetText(_goalsText, "STARS " + ResultsMath.FormatGoals(level.GoldTime, level.SilverTime, level.BronzeTime));
             SetText(_hintText, "ENTER  PLAY");
         }
 
@@ -289,6 +318,8 @@ namespace EchoGame.UI.Menu
             SetText(_titleText, string.Empty);
             SetText(_recordText, string.Empty);
             SetText(_fragmentText, string.Empty);
+            SetText(_timeText, string.Empty);
+            SetText(_goalsText, string.Empty);
             SetText(_hintText, "BACK TO THE TITLE");
         }
 

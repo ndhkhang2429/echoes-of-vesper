@@ -14,8 +14,11 @@ namespace EchoGame.Core.Save
     public class SaveData
     {
         /// <summary>Format of this class. Raise it when a field changes meaning, and convert old saves on load.</summary>
-        /// <remarks>2 (task 2.13): adds LevelRecords and Settings.</remarks>
-        public const int CurrentVersion = 2;
+        /// <remarks>2 (task 2.13): adds LevelRecords and Settings. 3 (task 4.4b): records keep BestTime and BestStars.</remarks>
+        public const int CurrentVersion = 3;
+
+        /// <summary>Most stars one level can give (StarRating.MaxStars in Gameplay).</summary>
+        public const int MaxStarsPerLevel = 3;
 
         public int Version = CurrentVersion;
         public List<string> CollectedFragmentIds = new List<string>();
@@ -25,6 +28,21 @@ namespace EchoGame.Core.Save
 
         public int FragmentCount => CollectedFragmentIds.Count;
         public int CompletedLevelCount => LevelRecords.Count;
+
+        /// <summary>Best stars of every completed level added up.</summary>
+        public int TotalStars
+        {
+            get
+            {
+                int total = 0;
+                for (int i = 0; i < LevelRecords.Count; i++)
+                {
+                    total += LevelRecords[i].BestStars;
+                }
+
+                return total;
+            }
+        }
 
         public bool HasFragment(string fragmentId)
         {
@@ -56,8 +74,67 @@ namespace EchoGame.Core.Save
             return index >= 0;
         }
 
+        /// <summary>The level's record, or null if it was never completed. Read only: change it through RecordCompletion.</summary>
+        public LevelRecord GetRecord(string levelId)
+        {
+            int index = IndexOfRecord(levelId);
+            return index >= 0 ? LevelRecords[index] : null;
+        }
+
+        /// <summary>Most stars earned on the level, 0 if never completed.</summary>
+        public int GetBestStars(string levelId)
+        {
+            LevelRecord record = GetRecord(levelId);
+            return record != null ? record.BestStars : 0;
+        }
+
         /// <summary>
-        /// Remembers that the level was completed with <paramref name="echoCount"/> echoes.
+        /// Remembers a completion (task 4.4b): keeps the fewest echoes, the fastest time and the most stars,
+        /// each on its own, so a record only ever gets better. Returns true when anything changed (the first
+        /// completion, or any new best), so the caller knows to write the file.
+        /// </summary>
+        public bool RecordCompletion(string levelId, int echoCount, float seconds, int stars)
+        {
+            if (string.IsNullOrEmpty(levelId))
+            {
+                return false;
+            }
+
+            echoCount = Math.Max(0, echoCount);
+            seconds = Math.Max(0f, seconds);
+            stars = Math.Max(0, Math.Min(MaxStarsPerLevel, stars));
+            int index = IndexOfRecord(levelId);
+            if (index < 0)
+            {
+                LevelRecords.Add(new LevelRecord(levelId, echoCount, seconds, stars));
+                return true;
+            }
+
+            LevelRecord record = LevelRecords[index];
+            bool isChanged = false;
+            if (echoCount < record.BestEchoes)
+            {
+                record.BestEchoes = echoCount;
+                isChanged = true;
+            }
+
+            if (seconds > 0f && (!record.HasTime || seconds < record.BestTime))
+            {
+                record.BestTime = seconds;
+                isChanged = true;
+            }
+
+            if (stars > record.BestStars)
+            {
+                record.BestStars = stars;
+                isChanged = true;
+            }
+
+            return isChanged;
+        }
+
+        /// <summary>
+        /// Remembers that the level was completed with <paramref name="echoCount"/> echoes (no time, no stars).
         /// Returns true the first time, or when this beats the record (fewer echoes).
         /// </summary>
         public bool RecordLevelCompleted(string levelId, int echoCount)
@@ -131,10 +208,19 @@ namespace EchoGame.Core.Save
                 }
 
                 record.BestEchoes = Math.Max(0, record.BestEchoes);
+                record.BestTime = Math.Max(0f, record.BestTime);
+                record.BestStars = Math.Max(0, Math.Min(MaxStarsPerLevel, record.BestStars));
                 int first = IndexOfRecord(record.LevelId);
                 if (first < i)
                 {
-                    LevelRecords[first].BestEchoes = Math.Min(LevelRecords[first].BestEchoes, record.BestEchoes);
+                    LevelRecord kept = LevelRecords[first];
+                    kept.BestEchoes = Math.Min(kept.BestEchoes, record.BestEchoes);
+                    if (record.HasTime && (!kept.HasTime || record.BestTime < kept.BestTime))
+                    {
+                        kept.BestTime = record.BestTime;
+                    }
+
+                    kept.BestStars = Math.Max(kept.BestStars, record.BestStars);
                     LevelRecords.RemoveAt(i);
                 }
             }

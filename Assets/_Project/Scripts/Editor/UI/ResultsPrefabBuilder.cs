@@ -1,6 +1,7 @@
 using EchoGame.Core.Events;
 using EchoGame.Gameplay.Level;
 using EchoGame.Gameplay.Narrative;
+using EchoGame.UI.Common;
 using EchoGame.UI.Menu;
 using EchoGame.UI.Results;
 using TMPro;
@@ -13,7 +14,7 @@ namespace EchoGame.Editor.UI
 {
     /// <summary>
     /// Builds Prefabs/UI/Results.prefab in one click (menu EchoGame → UI → Build Results Prefab): an overlay
-    /// canvas with a dimmed backdrop and the results panel (level, echoes / par, best, fragment, Next Level /
+    /// canvas with a dimmed backdrop and the results panel (level, stars, solve time, star times (task 4.4b), echoes / par, best, fragment, Next Level /
     /// Replay / Main Menu), every asset reference wired. Then puts it inside LevelRig (if it is not there yet)
     /// and links it to LevelRig's LevelManager. Running it again rebuilds the prefab, so hand edits are lost.
     /// </summary>
@@ -27,7 +28,7 @@ namespace EchoGame.Editor.UI
 
         // Above the HUD (10) and the dialogue box (20), below the pause menu (25), the journal (30) and the Boot fade (1000).
         private const int CanvasSortOrder = 24;
-        private static readonly Vector2 PanelSize = new Vector2(184f, 120f);
+        private static readonly Vector2 PanelSize = new Vector2(184f, 158f);
 
         [MenuItem("EchoGame/UI/Build Results Prefab")]
         private static void Build()
@@ -92,20 +93,32 @@ namespace EchoGame.Editor.UI
             TMP_Text areaName = AddText(CreateRect("AreaName", panel, TopRight, TopRight, new Vector2(-Padding, -24f),
                 new Vector2(innerWidth * 0.5f, LineHeight)), font, SoftTextColor, TextAlignmentOptions.TopRight, "THE UNDERCITY");
 
-            CreateStat(panel, font, "Echoes", -38f, "ECHOES USED", valueX, tagWidth, out TMP_Text echoesLabel, out TMP_Text echoesValue, out TMP_Text parTag,
+            // Task 4.4b: three stars (2× size) centred under the name, then the solve time and the star times.
+            Sprite star = LoadStarSprite(BuilderName);
+            const int starScale = 2;
+            float starsWidth = 3f * (StarSize * starScale + starScale) - starScale;
+            StarRow stars = CreateStarRow("Stars", panel, TopLeft, new Vector2((PanelSize.x - starsWidth) * 0.5f, -36f), starScale, star);
+            CreateStat(panel, font, "Time", -54f, "TIME", valueX, tagWidth, out _, out TMP_Text timeValue, out TMP_Text timeTag,
+                "0:42.5", "NEW BEST");
+            AddText(CreateRect("GoalsLabel", panel, TopLeft, TopLeft, new Vector2(left, -64f), new Vector2(valueX - left, LineHeight)),
+                font, SoftTextColor, TextAlignmentOptions.TopLeft, "STAR TIMES");
+            TMP_Text goalsValue = AddText(CreateRect("GoalsValue", panel, TopLeft, TopLeft, new Vector2(valueX, -64f),
+                new Vector2(PanelSize.x - valueX - Padding, LineHeight)), font, SoftTextColor, TextAlignmentOptions.TopLeft, "0:45  1:10  1:55");
+
+            CreateStat(panel, font, "Echoes", -76f, "ECHOES USED", valueX, tagWidth, out TMP_Text echoesLabel, out TMP_Text echoesValue, out TMP_Text parTag,
                 "1 / PAR 1", "ON PAR");
-            CreateStat(panel, font, "Best", -50f, "BEST", valueX, tagWidth, out TMP_Text bestLabel, out TMP_Text bestValue, out TMP_Text bestTag,
+            CreateStat(panel, font, "Best", -88f, "BEST", valueX, tagWidth, out TMP_Text bestLabel, out TMP_Text bestValue, out TMP_Text bestTag,
                 "1", "NEW BEST");
-            TMP_Text fragmentLabel = AddText(CreateRect("FragmentLabel", panel, TopLeft, TopLeft, new Vector2(left, -62f),
+            TMP_Text fragmentLabel = AddText(CreateRect("FragmentLabel", panel, TopLeft, TopLeft, new Vector2(left, -100f),
                 new Vector2(valueX - left, LineHeight)), font, SoftTextColor, TextAlignmentOptions.TopLeft, "FRAGMENT");
-            TMP_Text fragmentValue = AddText(CreateRect("FragmentValue", panel, TopLeft, TopLeft, new Vector2(valueX, -62f),
+            TMP_Text fragmentValue = AddText(CreateRect("FragmentValue", panel, TopLeft, TopLeft, new Vector2(valueX, -100f),
                 new Vector2(PanelSize.x - valueX - Padding, LineHeight)), font, AccentColor, TextAlignmentOptions.TopLeft, "MY SISTER");
             fragmentValue.overflowMode = TextOverflowModes.Ellipsis;
 
-            CreateImage(CreateRect("RowsRule", panel, TopLeft, TopLeft, new Vector2(6f, -76f),
+            CreateImage(CreateRect("RowsRule", panel, TopLeft, TopLeft, new Vector2(6f, -114f),
                 new Vector2(PanelSize.x - 12f, 1f)), RuleColor);
 
-            const float top = -82f;
+            const float top = -120f;
             MenuRow next = CreateButtonRow("NextLevel", panel, new Vector2(left, top), innerWidth, font, "NEXT LEVEL", cues, out _);
             MenuRow replay = CreateButtonRow("Replay", panel, new Vector2(left, top - RowStep), innerWidth, font, "REPLAY", cues, out _);
             MenuRow mainMenu = CreateButtonRow("MainMenu", panel, new Vector2(left, top - 2f * RowStep), innerWidth, font, "MAIN MENU", cues, out _);
@@ -125,6 +138,10 @@ namespace EchoGame.Editor.UI
             viewObject.FindProperty("_bestTag").objectReferenceValue = bestTag;
             viewObject.FindProperty("_fragmentLabel").objectReferenceValue = fragmentLabel;
             viewObject.FindProperty("_fragmentValue").objectReferenceValue = fragmentValue;
+            viewObject.FindProperty("_stars").objectReferenceValue = stars;
+            viewObject.FindProperty("_timeValue").objectReferenceValue = timeValue;
+            viewObject.FindProperty("_timeTag").objectReferenceValue = timeTag;
+            viewObject.FindProperty("_goalsValue").objectReferenceValue = goalsValue;
             viewObject.FindProperty("_nextButton").objectReferenceValue = next.GetComponent<Button>();
             viewObject.FindProperty("_replayButton").objectReferenceValue = replay.GetComponent<Button>();
             viewObject.FindProperty("_mainMenuButton").objectReferenceValue = mainMenu.GetComponent<Button>();

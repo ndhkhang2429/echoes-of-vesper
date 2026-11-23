@@ -1,4 +1,5 @@
 using System;
+using EchoGame.UI.Common;
 using EchoGame.UI.Menu;
 using TMPro;
 using UnityEngine;
@@ -10,6 +11,7 @@ namespace EchoGame.UI.Results
     /// The results panel (View in MVP): level name, echoes used against par, best, Memory Fragment, and the
     /// Next Level / Replay / Main Menu rows. Only shows what ResultsPresenter gives it and reports presses.
     /// Hides the Next Level row on the last level and moves the other rows up so there is no gap.
+    /// The stars (task 4.4b) light up one after another, on unscaled time, after the panel appears.
     /// </summary>
     public class ResultsView : MonoBehaviour
     {
@@ -34,6 +36,17 @@ namespace EchoGame.UI.Results
         [SerializeField] private TMP_Text _fragmentLabel;
         [SerializeField] private TMP_Text _fragmentValue;
 
+        [Header("Stars (task 4.4b)")]
+        [Tooltip("Optional. Three stars under the level name.")]
+        [SerializeField] private StarRow _stars;
+        [SerializeField] private TMP_Text _timeValue;
+        [Tooltip("NEW BEST, or the best time.")]
+        [SerializeField] private TMP_Text _timeTag;
+        [Tooltip("Optional. The times for 3, 2 and 1 stars.")]
+        [SerializeField] private TMP_Text _goalsValue;
+        [Tooltip("Seconds between one star lighting up and the next.")]
+        [SerializeField, Min(0f)] private float _starStep = 0.3f;
+
         [Header("Rows (top to bottom)")]
         [SerializeField] private Button _nextButton;
         [SerializeField] private Button _replayButton;
@@ -51,6 +64,9 @@ namespace EchoGame.UI.Results
         private float _fragmentY;
         private float _echoesY;
         private bool _isReady;
+        private int _starsToShow;
+        private int _starsShown;
+        private float _starTimer;
 
         public event Action NextPressed;
         public event Action ReplayPressed;
@@ -116,10 +132,28 @@ namespace EchoGame.UI.Results
                 SetText(_fragmentValue, string.Empty);
             }
 
+            ShowTime(info);
             LayOutRows(info.HasNextLevel);
             SetBackdrop(true);
             Button first = info.HasNextLevel ? _nextButton : _replayButton;
             _screen.Show(first.GetComponent<MenuRow>());
+        }
+
+        /// <summary>Call every frame while shown, with unscaled time: lights the stars one by one.</summary>
+        public void Tick(float deltaTime)
+        {
+            if (!_isReady || _stars == null || _starsShown >= _starsToShow)
+            {
+                return;
+            }
+
+            _starTimer -= deltaTime;
+            if (_starTimer <= 0f)
+            {
+                _starsShown++;
+                _stars.Show(_starsShown);
+                _starTimer = _starStep;
+            }
         }
 
         public void Hide()
@@ -175,6 +209,24 @@ namespace EchoGame.UI.Results
 
             SetText(_bestValue, info.BestEchoes.ToString());
             SetText(_bestTag, info.IsNewBest ? "NEW BEST" : string.Empty, _goodColor);
+        }
+
+        private void ShowTime(in ResultsInfo info)
+        {
+            SetText(_timeValue, ResultsMath.FormatTime(info.Time));
+            // NEW BEST when an older time was beaten; the older best when it was not; nothing on the first clear.
+            string tag = info.IsNewBestTime ? "NEW BEST"
+                : info.BestTime > 0f && info.BestTime < info.Time ? "BEST " + ResultsMath.FormatTime(info.BestTime)
+                : string.Empty;
+            SetText(_timeTag, tag, info.IsNewBestTime ? _goodColor : _plainColor);
+            SetText(_goalsValue, ResultsMath.FormatGoals(info.GoldTime, info.SilverTime, info.BronzeTime));
+            if (_stars != null)
+            {
+                _starsToShow = info.Stars;
+                _starsShown = 0;
+                _starTimer = _starStep;
+                _stars.Show(0);
+            }
         }
 
         private static void SetActive(TMP_Text text, bool isActive)

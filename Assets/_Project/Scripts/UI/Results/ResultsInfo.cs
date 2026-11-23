@@ -11,6 +11,17 @@ namespace EchoGame.UI.Results
         public int Par;
         public int BestEchoes;
         public bool IsNewBest;
+        /// <summary>Solve time of this completion, in seconds (task 4.4b).</summary>
+        public float Time;
+        /// <summary>Stars (0–3) this completion earned.</summary>
+        public int Stars;
+        /// <summary>Fastest time ever, this one included.</summary>
+        public float BestTime;
+        public bool IsNewBestTime;
+        /// <summary>Seconds for 3, 2 and 1 stars, shown under the time.</summary>
+        public float GoldTime;
+        public float SilverTime;
+        public float BronzeTime;
         /// <summary>False when the level has no Memory Fragment: the fragment line stays empty.</summary>
         public bool HasFragment;
         public bool IsFragmentFound;

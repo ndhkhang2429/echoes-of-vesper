@@ -25,6 +25,9 @@ namespace EchoGame.Gameplay.Level
     /// (time scale 0), so run 1 still starts on tick 0 exactly like every later run; any button skips it.
     /// Saves the level as completed (with the fewest echoes used) when Wren reaches the exit gate,
     /// and keeps that result (echoes used, best, new best) for the results screen.
+    /// Also keeps the solve clock (task 4.4b): it counts physics ticks from run 1 until Wren enters the exit
+    /// gate, through every death, Q and R, and stops by itself while paused (no ticks run at time scale 0).
+    /// Counting ticks, not frame time, keeps the clock exact and leaves the echoes untouched.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class LevelManager : MonoBehaviour
@@ -74,6 +77,9 @@ namespace EchoGame.Gameplay.Level
         private int _openOverlays;
         // True while the preview flyover plays: the world is frozen (time scale 0) and any button skips it.
         private bool _isPreviewing;
+        // Solve clock (task 4.4b): physics ticks since run 1 began; runs from the first BeginRun to CompleteLevel.
+        private int _solveTicks;
+        private bool _isClockRunning;
 
         /// <summary>
         /// Raised on a tick boundary when a run is over, before anything is reset.
@@ -116,6 +122,27 @@ namespace EchoGame.Gameplay.Level
 
         /// <summary>True when the last completion beat an earlier record. False the first time.</summary>
         public bool IsNewBest { get; private set; }
+
+        /// <summary>
+        /// Seconds spent solving the level so far (task 4.4b): every run added up, dead runs and restarts
+        /// included, pauses, dialogue, journal and the preview left out. Stops when Wren enters the exit gate.
+        /// </summary>
+        public float SolveTime => StarRating.TicksToSeconds(_solveTicks, Time.fixedDeltaTime);
+
+        /// <summary>Solve time of the last completion, in seconds.</summary>
+        public float CompletedTime { get; private set; }
+
+        /// <summary>Stars (0–3) the last completion earned.</summary>
+        public int CompletedStars { get; private set; }
+
+        /// <summary>Fastest solve time ever on this level, this completion included. 0 when unknown.</summary>
+        public float BestTime { get; private set; }
+
+        /// <summary>Most stars ever earned on this level, this completion included.</summary>
+        public int BestStars { get; private set; }
+
+        /// <summary>True when the last completion beat an earlier time. False the first time.</summary>
+        public bool IsNewBestTime { get; private set; }
 
         /// <summary>Number of IResettable objects found in the level.</summary>
         public int ResettableCount => _registry.Count;
@@ -259,6 +286,12 @@ namespace EchoGame.Gameplay.Level
 
         private void FixedUpdate()
         {
+            // FixedUpdate does not run while paused (time scale 0), so pauses never reach the clock.
+            if (_isClockRunning)
+            {
+                _solveTicks++;
+            }
+
             // Chained transitions (e.g. EndingRun → Resetting → Running) all happen in this
             // step, before the player, echoes and motors run their FixedUpdate.
             for (int i = 0; i < MaxTransitionsPerTick; i++)
@@ -318,6 +351,8 @@ namespace EchoGame.Gameplay.Level
         internal void BeginRun()
         {
             RunNumber++;
+            // The clock starts with the first run and keeps going through every later one (deaths, Q, R).
+            _isClockRunning = true;
             _runStartState = _player.Motor.CaptureSnapshot();
             _recorder.BeginRecording(_levelData.MaxRunDuration);
             _maxRunTicks = Mathf.CeilToInt(_levelData.MaxRunDuration / Time.fixedDeltaTime);
@@ -367,13 +402,17 @@ namespace EchoGame.Gameplay.Level
         internal void CompleteLevel()
         {
             _endReason = RunEndReason.LevelCompleted;
+            _isClockRunning = false;
             Recording recording = _recorder.EndRecording();
             OnRunEnded?.Invoke(_endReason, recording);
             _player.Finish();
 
             int echoCount = _echoManager != null ? _echoManager.Count : 0;
-            Debug.Log($"[Level] {_levelData.DisplayName} completed on run {RunNumber} with {echoCount} echo(es), par {_levelData.Par}.", this);
-            SaveCompletion(echoCount);
+            float seconds = SolveTime;
+            int stars = _levelData.RateStars(seconds);
+            Debug.Log($"[Level] {_levelData.DisplayName} completed on run {RunNumber} with {echoCount} echo(es), par {_levelData.Par}, "
+                      + $"in {seconds:0.00} s ({stars} star(s)).", this);
+            SaveCompletion(echoCount, seconds, stars);
 
             if (_levelCompleted != null)
             {
@@ -461,23 +500,37 @@ namespace EchoGame.Gameplay.Level
 
         // Once per completed level, so writing the file here is fine even though it runs inside a tick.
         // Without a save (Play From Boot off) the best is only this completion.
-        private void SaveCompletion(int echoCount)
+        private void SaveCompletion(int echoCount, float seconds, int stars)
         {
             CompletedEchoes = echoCount;
             BestEchoes = echoCount;
             IsNewBest = false;
+            CompletedTime = seconds;
+            CompletedStars = stars;
+            BestTime = seconds;
+            BestStars = stars;
+            IsNewBestTime = false;
             if (_save == null)
             {
                 return;
             }
 
-            if (_save.Data.TryGetBestEchoes(_levelData.LevelId, out int previousBest))
+            LevelRecord previous = _save.Data.GetRecord(_levelData.LevelId);
+            if (previous != null)
             {
-                IsNewBest = echoCount < previousBest;
-                BestEchoes = Mathf.Min(previousBest, echoCount);
+                IsNewBest = echoCount < previous.BestEchoes;
+                BestEchoes = Mathf.Min(previous.BestEchoes, echoCount);
+                // A record from before task 4.4b has no time: this one is the first, not a new best.
+                if (previous.HasTime)
+                {
+                    IsNewBestTime = seconds < previous.BestTime;
+                    BestTime = Mathf.Min(previous.BestTime, seconds);
+                }
+
+                BestStars = Mathf.Max(previous.BestStars, stars);
             }
 
-            if (_save.Data.RecordLevelCompleted(_levelData.LevelId, echoCount))
+            if (_save.Data.RecordCompletion(_levelData.LevelId, echoCount, seconds, stars))
             {
                 _save.Save();
             }
@@ -576,6 +629,12 @@ namespace EchoGame.Gameplay.Level
             if (!canDiscard)
             {
                 return;
+            }
+
+            // Replay from the results screen is a fresh attempt: the clock starts again from zero with run 1.
+            if (_currentState == CompletedState)
+            {
+                _solveTicks = 0;
             }
 
             SetEndRequest(reason, 0);
