@@ -25,6 +25,12 @@ namespace EchoGame.UI.Menu
             return (Mathf.Clamp(step, 0, VolumeSteps) * (100 / VolumeSteps)) + "%";
         }
 
+        /// <summary>"ON" or "OFF", for the settings toggles.</summary>
+        public static string FormatOnOff(bool isOn)
+        {
+            return isOn ? "ON" : "OFF";
+        }
+
         /// <summary>"BEST 1 ECHO  PAR 1", "BEST 0 ECHOES  PAR 0", or "PAR 2" when never completed.</summary>
         public static string FormatRecord(bool isCompleted, int bestEchoes, int par)
         {

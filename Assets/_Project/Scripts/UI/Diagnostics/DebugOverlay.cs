@@ -12,7 +12,8 @@ namespace EchoGame.UI.Diagnostics
 {
     /// <summary>
     /// Development-only text panel showing the run's tick, recorded command count,
-    /// run state, player state and the playback of every echo. Toggled with the Dev/ToggleOverlay action (F3).
+    /// run state, player state, the playback of every echo and the frame rate (task 4.3, to check VSync
+    /// in a build). Toggled with the Dev/ToggleOverlay action (F3).
     /// Dev/ReloadScene (F5) reloads the scene through the scene service.
     /// Only reads gameplay objects, never changes them, so it cannot cause echo desync.
     /// The text is rebuilt only when a shown value changes, never in OnGUI.
@@ -40,6 +41,8 @@ namespace EchoGame.UI.Diagnostics
         private const float PanelWidthFraction = 0.28f;
         private const int UnsetValue = int.MinValue;
         private const int VanishedValue = int.MinValue + 1;
+        // Frame rate is averaged over this many seconds (unscaled), so the number is readable.
+        private const float FpsWindow = 0.5f;
 
         private readonly StringBuilder _builder = new StringBuilder(256);
         private readonly GUIContent _content = new GUIContent();
@@ -56,6 +59,9 @@ namespace EchoGame.UI.Diagnostics
         private int _shownPlayerState = UnsetValue;
         private int _shownEchoCount = UnsetValue;
         private readonly int[] _shownEchoTicks = new int[LevelDataSO.MaxEchoesLimit];
+        private int _shownFps = UnsetValue;
+        private int _fpsFrames;
+        private float _fpsTime;
 
         private void Awake()
         {
@@ -114,6 +120,8 @@ namespace EchoGame.UI.Diagnostics
                 return;
             }
 
+            int fps = MeasureFps();
+
             bool recording = _recorder != null && _recorder.IsRecording;
             int tick = _recorder != null ? _recorder.CurrentTick : 0;
             int commands = _recorder != null ? _recorder.CommandCount : 0;
@@ -134,7 +142,7 @@ namespace EchoGame.UI.Diagnostics
 
             if (!echoesChanged && recording == _shownRecording && levelState == _shownLevelState
                 && runNumber == _shownRunNumber && tick == _shownTick && commands == _shownCommands
-                && playerState == _shownPlayerState)
+                && playerState == _shownPlayerState && fps == _shownFps)
             {
                 return;
             }
@@ -146,7 +154,24 @@ namespace EchoGame.UI.Diagnostics
             _shownCommands = commands;
             _shownPlayerState = playerState;
             _shownEchoCount = echoCount;
+            _shownFps = fps;
             RebuildText();
+        }
+
+        /// <summary>Frames per second over the last FpsWindow; keeps the last value between windows.</summary>
+        private int MeasureFps()
+        {
+            _fpsFrames++;
+            _fpsTime += Time.unscaledDeltaTime;
+            if (_fpsTime < FpsWindow)
+            {
+                return _shownFps;
+            }
+
+            int fps = Mathf.RoundToInt(_fpsFrames / _fpsTime);
+            _fpsFrames = 0;
+            _fpsTime = 0f;
+            return fps;
         }
 
         /// <summary>
@@ -168,6 +193,11 @@ namespace EchoGame.UI.Diagnostics
         {
             _builder.Clear();
             _builder.Append("DEBUG (F3)\n");
+            if (_shownFps != UnsetValue)
+            {
+                _builder.Append("FPS: ").Append(_shownFps).Append('\n');
+            }
+
             if (_levelManager != null)
             {
                 _builder.Append("Run ").Append(_shownRunNumber).Append(": ")
