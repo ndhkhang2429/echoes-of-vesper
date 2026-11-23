@@ -272,6 +272,8 @@ namespace EchoGame.Gameplay.Narrative
                     if (_audio != null)
                     {
                         _audio.StopMusic();
+                        // The ending is no longer about echoes: the dawn music plays unfiltered (task 4.2).
+                        _audio.SetMusicLayer(-1);
                         if (_coreOffCue != null)
                         {
                             _audio.Play(_coreOffCue);

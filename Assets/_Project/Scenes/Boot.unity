@@ -206,6 +206,7 @@ MonoBehaviour:
   _panAmount: 0.5
   _silentDistance: 2
   _musicFadeTime: 1.5
+  _musicLayers: {fileID: 11400000, guid: 48baa071c8d995af84dc36faab790b89, type: 2}
 --- !u!1 &327269328
 GameObject:
   m_ObjectHideFlags: 0

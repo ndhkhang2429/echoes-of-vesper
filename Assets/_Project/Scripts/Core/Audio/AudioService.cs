@@ -19,6 +19,9 @@ namespace EchoGame.Core.Audio
         private const string MusicVolumeParam = "MusicVolume";
         private const string SfxVolumeParam = "SfxVolume";
         private const string UiVolumeParam = "UiVolume";
+        // Layered music (4.2): Lowpass Simple "Cutoff freq" and Echo "Wetmix" on the Music group.
+        private const string MusicCutoffParam = "MusicCutoff";
+        private const string MusicEchoWetParam = "MusicEchoWet";
 
         [Header("Mixer")]
         [SerializeField] private AudioMixer _mixer;
@@ -38,6 +41,8 @@ namespace EchoGame.Core.Audio
         [Header("Music")]
         [Tooltip("Seconds to fade music in or out (unscaled time).")]
         [SerializeField, Min(0f)] private float _musicFadeTime = 1.5f;
+        [Tooltip("Filter and delay values per echo count (task 4.2). Empty = no layered music.")]
+        [SerializeField] private MusicLayersSO _musicLayers;
 
         private AudioSource[] _voices;
         private AudioCueSO[] _voiceCues;
@@ -48,6 +53,13 @@ namespace EchoGame.Core.Audio
         // The source playing the current music; the other one is fading out or idle.
         private AudioSource _musicCurrent;
         private AudioCueSO _currentMusic;
+
+        // Layered music: -1 = outside a level. Current values glide towards the layer's targets.
+        private int _musicLayer = -1;
+        private float _musicCutoff = MusicLayerMath.OpenCutoffHz;
+        private float _musicEchoWet;
+        private bool _musicLayersDirty = true;
+        private bool _warnedMissingLayerParams;
 
         private System.Random _random;
         private Camera _camera;
@@ -88,6 +100,7 @@ namespace EchoGame.Core.Audio
             float dt = Time.unscaledDeltaTime;
             FadeMusicSource(_musicA, dt);
             FadeMusicSource(_musicB, dt);
+            UpdateMusicLayers(dt);
         }
 
         /// <inheritdoc />
@@ -150,6 +163,12 @@ namespace EchoGame.Core.Audio
         public void StopMusic()
         {
             _currentMusic = null;
+        }
+
+        /// <inheritdoc />
+        public void SetMusicLayer(int echoCount)
+        {
+            _musicLayer = echoCount < 0 ? -1 : echoCount;
         }
 
         /// <inheritdoc />
@@ -306,6 +325,38 @@ namespace EchoGame.Core.Audio
             {
                 source.Stop();
                 source.clip = null;
+            }
+        }
+
+        /// <summary>
+        /// Glides the Music group's filter cutoff and delay mix towards the current layer. Writes the
+        /// mixer only while a value is still moving, so a settled level costs nothing.
+        /// </summary>
+        private void UpdateMusicLayers(float dt)
+        {
+            if (_mixer == null || _musicLayers == null)
+            {
+                return;
+            }
+
+            float targetCutoff = _musicLayers.CutoffFor(_musicLayer);
+            float targetWet = _musicLayers.EchoWetFor(_musicLayer);
+            if (!_musicLayersDirty && _musicCutoff == targetCutoff && _musicEchoWet == targetWet)
+            {
+                return;
+            }
+
+            float factor = MusicLayerMath.GlideFactor(dt, _musicLayers.SmoothTime);
+            _musicCutoff = MusicLayerMath.GlideCutoff(_musicCutoff, targetCutoff, factor);
+            _musicEchoWet = MusicLayerMath.GlideMix(_musicEchoWet, targetWet, factor);
+            _musicLayersDirty = false;
+
+            bool ok = _mixer.SetFloat(MusicCutoffParam, _musicCutoff);
+            ok &= _mixer.SetFloat(MusicEchoWetParam, _musicEchoWet);
+            if (!ok && !_warnedMissingLayerParams)
+            {
+                _warnedMissingLayerParams = true;
+                Debug.LogWarning($"{nameof(AudioService)}: expose \"{MusicCutoffParam}\" and \"{MusicEchoWetParam}\" in mx_Main for layered music.", this);
             }
         }
 

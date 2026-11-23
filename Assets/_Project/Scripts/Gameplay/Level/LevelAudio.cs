@@ -9,7 +9,8 @@ namespace EchoGame.Gameplay.Level
     /// <summary>
     /// Level-wide sounds and music (GDD 11), on the LevelRig: starts the level's music, plays the
     /// "rewind" when a run ends, a chime when echoes appear, the dissolve when an echo vanishes or
-    /// is removed, Wren's death and the level-complete jingle.
+    /// is removed, Wren's death and the level-complete jingle. Also tells the audio service how many
+    /// echoes are on screen, for the layered music (task 4.2; vanished echoes do not count).
     /// Listens to the global event channels and to the EchoManager in the same rig.
     /// Sound only. Silent when no audio service is registered (e.g. Play From Boot switched off).
     /// </summary>
@@ -33,6 +34,8 @@ namespace EchoGame.Gameplay.Level
         [SerializeField] private AudioCueSO _levelCompleteCue;
 
         private IAudioService _audio;
+        // After the exit the music layer stays as it was (results screen, ending); a new run clears it.
+        private bool _levelDone;
 
         private void OnEnable()
         {
@@ -61,6 +64,7 @@ namespace EchoGame.Gameplay.Level
             {
                 _echoManager.OnEchoVanished += HandleEchoGone;
                 _echoManager.OnEchoRemoved += HandleEchoGone;
+                _echoManager.OnEchoCountChanged += HandleEchoCountChanged;
             }
         }
 
@@ -90,6 +94,13 @@ namespace EchoGame.Gameplay.Level
             {
                 _echoManager.OnEchoVanished -= HandleEchoGone;
                 _echoManager.OnEchoRemoved -= HandleEchoGone;
+                _echoManager.OnEchoCountChanged -= HandleEchoCountChanged;
+            }
+
+            // Leaving the level (menu, ending, next scene): the music goes back to normal.
+            if (_audio != null)
+            {
+                _audio.SetMusicLayer(-1);
             }
         }
 
@@ -100,10 +111,15 @@ namespace EchoGame.Gameplay.Level
                 // Same cue as the level before (same area): the music just keeps going.
                 _audio.PlayMusic(_levelManager.LevelData.Music);
             }
+
+            UpdateMusicLayer();
         }
 
         private void HandleRunStarted()
         {
+            // Echoes that vanished last run are back (PlayAll runs before RunStarted).
+            _levelDone = false;
+            UpdateMusicLayer();
             if (_echoManager != null && _echoManager.Count > 0)
             {
                 Play(_echoSpawnCue);
@@ -122,15 +138,43 @@ namespace EchoGame.Gameplay.Level
 
         private void HandleLevelCompleted(LevelDataSO level)
         {
+            _levelDone = true;
             Play(_levelCompleteCue);
+        }
+
+        private void HandleEchoCountChanged(int count)
+        {
+            UpdateMusicLayer();
         }
 
         private void HandleEchoGone(EchoController echo)
         {
+            // A vanished echo is already flagged, so the music drops a layer for the rest of the run.
+            UpdateMusicLayer();
             if (_audio != null && _echoVanishCue != null)
             {
                 _audio.PlayAt(_echoVanishCue, echo.transform.position);
             }
+        }
+
+        /// <summary>Sends the number of echoes on screen (not vanished) to the layered music.</summary>
+        private void UpdateMusicLayer()
+        {
+            if (_audio == null || _echoManager == null || _levelDone)
+            {
+                return;
+            }
+
+            int onScreen = 0;
+            for (int i = 0; i < _echoManager.Count; i++)
+            {
+                if (!_echoManager.GetEcho(i).IsVanished)
+                {
+                    onScreen++;
+                }
+            }
+
+            _audio.SetMusicLayer(onScreen);
         }
 
         private void Play(AudioCueSO cue)
