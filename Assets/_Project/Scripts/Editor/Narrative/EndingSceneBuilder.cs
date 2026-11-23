@@ -333,6 +333,8 @@ namespace EchoGame.Editor.Narrative
             Set(serialized, "_endingStarted", LoadAsset<VoidEventChannelSO>(EventsFolder + "EVT_EndingStarted.asset", BuilderName));
             Set(serialized, "_endingFinished", LoadAsset<VoidEventChannelSO>(EventsFolder + "EVT_EndingFinished.asset", BuilderName));
             Set(serialized, "_typeCue", LoadAsset<AudioCueSO>(AudioFolder + "Cue_VoiceArc.asset", BuilderName));
+            // Task 4.4: the credits roll in the main menu after THE END, also when 3-F is rebuilt.
+            Set(serialized, "_creditsRequest", CreditsScreenBuilder.LoadOrCreateRequest());
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
