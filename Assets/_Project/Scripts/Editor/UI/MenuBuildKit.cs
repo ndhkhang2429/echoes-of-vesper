@@ -373,7 +373,9 @@ namespace EchoGame.Editor.UI
             var images = new Image[3];
             for (int i = 0; i < images.Length; i++)
             {
-                RectTransform star = CreateRect("Star" + (i + 1), rowRect, TopLeft, TopLeft, new Vector2(i * step, 0f), new Vector2(size, size));
+                // Pivot in the middle, so a star can pop (scale) around its own centre.
+                RectTransform star = CreateRect("Star" + (i + 1), rowRect, TopLeft, Centre,
+                    new Vector2(i * step + size * 0.5f, -size * 0.5f), new Vector2(size, size));
                 images[i] = CreateImage(star, Color.white);
                 images[i].sprite = sprite;
             }

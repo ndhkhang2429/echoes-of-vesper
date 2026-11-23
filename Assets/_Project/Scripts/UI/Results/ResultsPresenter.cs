@@ -54,6 +54,8 @@ namespace EchoGame.UI.Results
         [Header("Feel")]
         [Tooltip("Optional. Played when the panel appears.")]
         [SerializeField] private AudioCueSO _showCue;
+        [Tooltip("Optional (task 4.4b). Played as each star lights up: first, second, third (rising pitch).")]
+        [SerializeField] private AudioCueSO[] _starCues = new AudioCueSO[0];
 
         private ISceneService _sceneService;
         private ISaveService _save;
@@ -82,6 +84,7 @@ namespace EchoGame.UI.Results
             _view.NextPressed += HandleNextPressed;
             _view.ReplayPressed += HandleReplayPressed;
             _view.MainMenuPressed += HandleMainMenuPressed;
+            _view.StarLit += HandleStarLit;
             if (_dialogueToggled != null)
             {
                 _dialogueToggled.OnRaised += HandleDialogueToggled;
@@ -94,6 +97,7 @@ namespace EchoGame.UI.Results
             _view.NextPressed -= HandleNextPressed;
             _view.ReplayPressed -= HandleReplayPressed;
             _view.MainMenuPressed -= HandleMainMenuPressed;
+            _view.StarLit -= HandleStarLit;
             if (_dialogueToggled != null)
             {
                 _dialogueToggled.OnRaised -= HandleDialogueToggled;
@@ -239,6 +243,20 @@ namespace EchoGame.UI.Results
             }
 
             return null;
+        }
+
+        private void HandleStarLit(int index)
+        {
+            if (_audio == null || _starCues.Length == 0)
+            {
+                return;
+            }
+
+            AudioCueSO cue = _starCues[Mathf.Clamp(index, 0, _starCues.Length - 1)];
+            if (cue != null)
+            {
+                _audio.Play(cue);
+            }
         }
 
         private void HandleNextPressed()

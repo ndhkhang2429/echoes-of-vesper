@@ -44,8 +44,14 @@ namespace EchoGame.UI.Results
         [SerializeField] private TMP_Text _timeTag;
         [Tooltip("Optional. The times for 3, 2 and 1 stars.")]
         [SerializeField] private TMP_Text _goalsValue;
+        [Tooltip("Seconds after the panel appears before the first star lights up.")]
+        [SerializeField, Min(0f)] private float _starDelay = 0.7f;
         [Tooltip("Seconds between one star lighting up and the next.")]
-        [SerializeField, Min(0f)] private float _starStep = 0.3f;
+        [SerializeField, Min(0f)] private float _starStep = 0.65f;
+        [Tooltip("A star lights up this many times bigger, then shrinks back.")]
+        [SerializeField, Min(1f)] private float _starPopScale = 2f;
+        [Tooltip("Seconds the pop takes to shrink back.")]
+        [SerializeField, Min(0.01f)] private float _starPopTime = 0.25f;
 
         [Header("Rows (top to bottom)")]
         [SerializeField] private Button _nextButton;
@@ -67,10 +73,14 @@ namespace EchoGame.UI.Results
         private int _starsToShow;
         private int _starsShown;
         private float _starTimer;
+        private float _popTimer;
 
         public event Action NextPressed;
         public event Action ReplayPressed;
         public event Action MainMenuPressed;
+
+        /// <summary>Raised as each earned star lights up: 0 for the first, 2 for the third. The presenter plays its sound.</summary>
+        public event Action<int> StarLit;
 
         public bool IsShown => _screen != null && _screen.IsShown;
 
@@ -142,7 +152,13 @@ namespace EchoGame.UI.Results
         /// <summary>Call every frame while shown, with unscaled time: lights the stars one by one.</summary>
         public void Tick(float deltaTime)
         {
-            if (!_isReady || _stars == null || _starsShown >= _starsToShow)
+            if (!_isReady || _stars == null)
+            {
+                return;
+            }
+
+            UpdatePop(deltaTime);
+            if (_starsShown >= _starsToShow)
             {
                 return;
             }
@@ -153,6 +169,8 @@ namespace EchoGame.UI.Results
                 _starsShown++;
                 _stars.Show(_starsShown);
                 _starTimer = _starStep;
+                _popTimer = _starPopTime;
+                StarLit?.Invoke(_starsShown - 1);
             }
         }
 
@@ -224,8 +242,37 @@ namespace EchoGame.UI.Results
             {
                 _starsToShow = info.Stars;
                 _starsShown = 0;
-                _starTimer = _starStep;
+                _starTimer = _starDelay;
+                _popTimer = 0f;
                 _stars.Show(0);
+                for (int i = 0; i < _stars.Count; i++)
+                {
+                    SetStarScale(i, 1f);
+                }
+            }
+        }
+
+        // The newest lit star starts big and eases back to its size: the "weight" of the ting.
+        private void UpdatePop(float deltaTime)
+        {
+            if (_popTimer <= 0f)
+            {
+                return;
+            }
+
+            _popTimer = Mathf.Max(0f, _popTimer - deltaTime);
+            float t = 1f - _popTimer / _starPopTime;
+            // Ease out: fast at first, settling at the end.
+            float eased = 1f - (1f - t) * (1f - t);
+            SetStarScale(_starsShown - 1, Mathf.Lerp(_starPopScale, 1f, eased));
+        }
+
+        private void SetStarScale(int index, float scale)
+        {
+            RectTransform star = _stars.GetStar(index);
+            if (star != null)
+            {
+                star.localScale = new Vector3(scale, scale, 1f);
             }
         }
 

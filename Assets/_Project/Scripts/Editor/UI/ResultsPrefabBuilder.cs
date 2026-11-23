@@ -1,3 +1,4 @@
+using EchoGame.Core.Audio;
 using EchoGame.Core.Events;
 using EchoGame.Gameplay.Level;
 using EchoGame.Gameplay.Narrative;
@@ -161,6 +162,14 @@ namespace EchoGame.Editor.UI
             presenterObject.FindProperty("_dialogueRequested").objectReferenceValue =
                 LoadAsset<DialogueEventChannelSO>(EventsFolder + "EVT_DialogueRequested.asset", BuilderName);
             presenterObject.FindProperty("_showCue").objectReferenceValue = cues.Confirm;
+            AudioCueSO[] starCues = StarCues.LoadOrCreateStarGet(BuilderName);
+            SerializedProperty starCueProperty = presenterObject.FindProperty("_starCues");
+            starCueProperty.arraySize = starCues.Length;
+            for (int i = 0; i < starCues.Length; i++)
+            {
+                starCueProperty.GetArrayElementAtIndex(i).objectReferenceValue = starCues[i];
+            }
+
             presenterObject.ApplyModifiedPropertiesWithoutUndo();
             return root;
         }

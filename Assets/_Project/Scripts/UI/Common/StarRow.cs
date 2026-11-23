@@ -16,6 +16,12 @@ namespace EchoGame.UI.Common
 
         public int Count => _stars.Length;
 
+        /// <summary>The star's rect, e.g. to scale it for a pop; null when out of range.</summary>
+        public RectTransform GetStar(int index)
+        {
+            return index >= 0 && index < _stars.Length && _stars[index] != null ? _stars[index].rectTransform : null;
+        }
+
         /// <summary>Lights the first <paramref name="litCount"/> stars and dims the others.</summary>
         public void Show(int litCount)
         {

@@ -1,4 +1,6 @@
+using EchoGame.Core.Audio;
 using EchoGame.Core.Events;
+using EchoGame.Core.Services;
 using EchoGame.Gameplay.Level;
 using UnityEngine;
 
@@ -7,7 +9,7 @@ namespace EchoGame.UI.Hud
     /// <summary>
     /// Presenter of the in-level HUD (MVP). Listens to the level's event channels, reads the
     /// LevelManager (read-only) and tells HudView what to show. It never changes gameplay state,
-    /// so it cannot cause echo desync.
+    /// so it cannot cause echo desync. Also drives the star timer (task 4.4b) from LevelManager.SolveTime.
     /// </summary>
     public class HudPresenter : MonoBehaviour
     {
@@ -15,6 +17,11 @@ namespace EchoGame.UI.Hud
         [SerializeField] private HudView _view;
         [Tooltip("The level's LevelManager (in LevelRig). Gives the level data and the run's time left.")]
         [SerializeField] private LevelManager _levelManager;
+
+        [Tooltip("Optional (task 4.4b). The star timer, top right.")]
+        [SerializeField] private StarTimerView _starTimer;
+        [Tooltip("Optional. Played when the clock passes a star time and that star is lost.")]
+        [SerializeField] private AudioCueSO _starLostCue;
 
         [Header("Listening to")]
         [SerializeField] private VoidEventChannelSO _runStarted;
@@ -32,6 +39,7 @@ namespace EchoGame.UI.Hud
         private bool _isRunActive;
         private bool _hasShownLevelName;
         private bool _isSkipHintShown;
+        private IAudioService _audio;
 
         private void Awake()
         {
@@ -65,12 +73,20 @@ namespace EchoGame.UI.Hud
             _view.SetTimeBarVisible(_levelData.UsesEchoes);
             _view.SetKeyHintVisible(_levelData.UsesEchoes);
             RefreshSkipHint();
+            if (_starTimer != null)
+            {
+                // Optional: missing when Play From Boot is off.
+                ServiceLocator.TryGet(out _audio);
+                _starTimer.Setup(_levelData.GoldTime, _levelData.SilverTime, _levelData.BronzeTime);
+                _starTimer.SetTime(0f, _levelData.RateStars(0f), false);
+            }
         }
 
         // LateUpdate runs after this frame's physics steps, so the tick read here is final.
         private void LateUpdate()
         {
             RefreshSkipHint();
+            RefreshStarTimer();
             if (!_isRunActive || !_levelData.UsesEchoes)
             {
                 return;
@@ -122,6 +138,23 @@ namespace EchoGame.UI.Hud
             // The winning run never becomes an echo, so nothing will be replaced.
             _isRunActive = false;
             RefreshReplaceWarning();
+        }
+
+        // Reads the solve clock every frame; the view only changes what moved. A Replay sets the clock back to 0,
+        // which brings the stars back without the "lost" blink.
+        private void RefreshStarTimer()
+        {
+            if (_starTimer == null)
+            {
+                return;
+            }
+
+            float solveTime = _levelManager.SolveTime;
+            bool isLost = _starTimer.SetTime(solveTime, _levelData.RateStars(solveTime), true);
+            if (isLost && _audio != null && _starLostCue != null)
+            {
+                _audio.Play(_starLostCue);
+            }
         }
 
         // The level preview (task 4.1b) runs with time scale 0, so this is polled each frame, not ticked.
