@@ -8,7 +8,7 @@ namespace EchoGame.UI.Hud
     /// Star timer of the HUD (task 4.4b), top right: a bar that drains as the solve clock runs, from full at
     /// 0 s to empty at Bar Length × the bronze time, so the 0-star stretch after the last mark shows too. Three marks sit on it where the gold, silver and bronze times are, each
     /// with a star above it; when the bar drains past a mark that star goes dark (with a short blink), so the
-    /// player sees a star being lost. The text left of the bar counts down to the next lost star.
+    /// player sees a star being lost. The text left of the bar is the time spent, counting up from 0:00; the bar drains smoothly the whole time.
     /// View only: HudPresenter feeds it the solve time; nothing here allocates per frame.
     /// </summary>
     public class StarTimerView : MonoBehaviour
@@ -27,7 +27,7 @@ namespace EchoGame.UI.Hud
         [Tooltip("Star above each mark: gold, silver, bronze. Gold is lost first.")]
         [SerializeField] private Image[] _stars = new Image[3];
 
-        [Header("Countdown")]
+        [Header("Clock")]
         [SerializeField] private TMP_Text _countdown;
 
         [Header("Colours")]
@@ -49,8 +49,6 @@ namespace EchoGame.UI.Hud
         [SerializeField, Min(0f)] private float _loseBlinkTime = 0.6f;
         [SerializeField, Min(0.1f)] private float _loseBlinkRate = 8f;
 
-        private float _goldTime;
-        private float _silverTime;
         private float _bronzeTime;
         private float _barTime;
         private int _shownFillWidth = -1;
@@ -65,8 +63,6 @@ namespace EchoGame.UI.Hud
         /// <summary>Places the marks for this level's times. Call once, before the first SetTime.</summary>
         public void Setup(float goldTime, float silverTime, float bronzeTime)
         {
-            _goldTime = goldTime;
-            _silverTime = silverTime;
             _bronzeTime = Mathf.Max(0.01f, bronzeTime);
             _barTime = _bronzeTime * _barLength;
             PlaceMark(0, goldTime);
@@ -130,7 +126,7 @@ namespace EchoGame.UI.Hud
             SetStar(_blinkingStar, HudMath.IsBlinkOn(_blinkTimer, _loseBlinkRate));
         }
 
-        // Seconds until the next star is lost; once every star is gone, the time spent (dimmer).
+        // Time spent so far, counting up from 0:00 (whole seconds); dimmer once every star is gone.
         private void UpdateCountdown(float solveSeconds, int stars)
         {
             if (_countdown == null)
@@ -138,11 +134,8 @@ namespace EchoGame.UI.Hud
                 return;
             }
 
-            float next = stars >= 3 ? _goldTime : stars == 2 ? _silverTime : _bronzeTime;
             bool isOver = stars <= 0;
-            float shown = isOver ? solveSeconds : Mathf.Max(0f, next - solveSeconds);
-            // Countdown rounds up (0:01 until the star is really gone); the time spent rounds down.
-            int seconds = isOver ? Mathf.FloorToInt(shown) : Mathf.CeilToInt(shown);
+            int seconds = Mathf.FloorToInt(Mathf.Max(0f, solveSeconds));
             if (seconds == _shownSeconds && isOver == _shownOver)
             {
                 return;
