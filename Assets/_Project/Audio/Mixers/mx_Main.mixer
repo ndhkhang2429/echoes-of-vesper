@@ -82,6 +82,10 @@ AudioMixerController:
     name: MasterVolume
   - guid: 3361b665b89ee294884d85bb1dba59c8
     name: MusicVolume
+  - guid: 315fccb12a9f2e644b6d28b7083ce375
+    name: MusicEchoWet
+  - guid: ce93b72d1c84f8642b67de6f11b95eea
+    name: MusicCutoff
   - guid: 5302bc33c6d00d2498c0f3e1676b6d6f
     name: SfxVolume
   - guid: 2d1b63a770acd7345bddff1991a451e3
@@ -142,12 +146,16 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 46f037b991503d540826d14543948a40
   m_FloatValues:
+    315fccb12a9f2e644b6d28b7083ce375: 0
+    0e2f7f52eb2122d49b5bcbf40a248dcd: 450
     3361b665b89ee294884d85bb1dba59c8: -3.5090396
     e4dd0306b9fcefe44ab1bd90c508962a: 0.45
     3cbd3287a95b95d45983f83f2b9da58a: 1
     e8ff6b9782bf39640a8071d3ef7b323b: 0.35
+    d2f6b7c71bc220745a31b6023900ccd1: 0.35
     7171225b6a199f94c80f0c1378af89d7: 2500
     fd35040ce01c4cf458a29fe1aa3a4509: -6
+    ce93b72d1c84f8642b67de6f11b95eea: 22000
     80e5adcdc42a6d544b3b5e992d0035b4: 120
   m_TransitionOverrides: {}
 --- !u!243 &447277729122048234
@@ -169,6 +177,30 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!244 &1175029787351664907
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 869b4beb7861b9b4a8ea969168fcbc53
+  m_EffectName: Echo
+  m_MixLevel: 9e65a834e7005b941840c7d48465ca47
+  m_Parameters:
+  - m_ParameterName: Delay
+    m_GUID: 0e2f7f52eb2122d49b5bcbf40a248dcd
+  - m_ParameterName: Decay
+    m_GUID: d2f6b7c71bc220745a31b6023900ccd1
+  - m_ParameterName: Max channels
+    m_GUID: e62a15735bfc5ad41837580a6e1a2863
+  - m_ParameterName: Drymix
+    m_GUID: 7f15441f3c5cd9f47b2aab6adfb6c40f
+  - m_ParameterName: Wetmix
+    m_GUID: 315fccb12a9f2e644b6d28b7083ce375
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &2059616490372355847
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -190,6 +222,22 @@ AudioMixerEffectController:
     m_GUID: 3cbd3287a95b95d45983f83f2b9da58a
   - m_ParameterName: Wetmix
     m_GUID: e4dd0306b9fcefe44ab1bd90c508962a
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &3908133154866688784
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: e513db579259d4141b10f03137eaed88
+  m_EffectName: Lowpass Simple
+  m_MixLevel: 04365e65bcebc7d4fbab775e3cf5a0ed
+  m_Parameters:
+  - m_ParameterName: Cutoff freq
+    m_GUID: ce93b72d1c84f8642b67de6f11b95eea
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
@@ -243,6 +291,8 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 6476537493669391353}
+  - {fileID: 3908133154866688784}
+  - {fileID: 1175029787351664907}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
