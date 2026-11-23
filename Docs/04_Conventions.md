@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
+> Phiên bản: v0.1.11 — 23/11/2026 (task 4.3: Order in Layer của đồ vật giải đố phải thấp hơn nhân vật). Trước đó v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
 
 ---
 
@@ -192,7 +192,7 @@ namespace EchoGame.Gameplay.Echo
 | `Interactable` | 12 | Vùng trigger của vật bấm E được (`Lever`, `Terminal`). `CharacterInteractor` lọc theo layer này |
 | `Pickup` | 13 | Vật nhặt bằng cách chạm (`MemoryFragment`). Chỉ va chạm với `Player` trong Layer Collision Matrix, nên echo không bao giờ chạm |
 
-**Sorting Layer** (thứ tự vẽ, từ sau ra trước): `Background` (nền parallax: Far −30, Mid −20, Near −10) → `Default` (xe bay nền −27 / −23, Decor −20, Ground −10, biển neon và đèn giao thông −9, nhân vật và giải đố) → `Foreground` (tiền cảnh, chưa dùng). Khi thêm Sorting Layer mới phải tick nó trong **Target Sorting Layers** của đúng một Global Light trong prefab LevelRig (`Global Light 2D` cho lớp gameplay, `Background Light 2D` cho lớp nền), nếu không sprite Lit ở layer đó sẽ đen.
+**Sorting Layer** (thứ tự vẽ, từ sau ra trước): `Background` (nền parallax: Far −30, Mid −20, Near −10) → `Default` (xe bay nền −27 / −23, Decor −20, Ground −10, biển neon và đèn giao thông −9, đồ vật giải đố Wren đứng chồng lên −5 … −2 (Terminal −5 / −4, cổng thoát / cần gạt / bệ / nút −3 / −2, fragment −2), tiếng vọng −1, Wren 0, kẻ địch 1, đạn 2, chữ E 20) → `Foreground` (tiền cảnh, chưa dùng). **Không để hai sprite có thể chồng lên nhau cùng Order** (cùng Sorting Layer, cùng Z): Unity tự chọn cái nào ở trước và Editor với bản build có thể chọn khác nhau (4.3: Wren bị vẽ sau cổng thoát chỉ trong bản build). Khi thêm Sorting Layer mới phải tick nó trong **Target Sorting Layers** của đúng một Global Light trong prefab LevelRig (`Global Light 2D` cho lớp gameplay, `Background Light 2D` cho lớp nền), nếu không sprite Lit ở layer đó sẽ đen.
 
 Thành phần giải đố: cửa (`Door`) và nền di động (`MovingPlatform`, Rigidbody2D Kinematic) đặt layer `Ground` để mọi nhân vật va chạm và đứng được; rào laser (`LaserBarrier`) đặt layer `Hazard`; vùng trigger (`PressurePlate`, `TimedButton`, `ExitGate`) giữ layer như prefab gốc; `Lever` đặt layer `Interactable`.
 
