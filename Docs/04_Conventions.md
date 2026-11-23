@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
+> Phiên bản: v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
 
 ---
 
@@ -202,7 +202,7 @@ Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix)
 
 ### Âm thanh
 - Code chỉ phát `AudioCueSO` (`Data/Audio/Cue_<Tên>`), không cầm `AudioClip`. Đổi tiếng = kéo clip khác vào cue.
-- Mixer `Audio/Mixers/mx_Main`: `Master` → `Music`, `SFX` (→ `Echo`), `UI`. Tham số expose: `MasterVolume`, `MusicVolume`, `SfxVolume`, `UiVolume` (tên phải khớp với `AudioService`).
+- Mixer `Audio/Mixers/mx_Main`: `Master` → `Music`, `SFX` (→ `Echo`), `UI`. Tham số expose: `MasterVolume`, `MusicVolume`, `SfxVolume`, `UiVolume`, và từ 4.2 `MusicCutoff` (Cutoff freq của Lowpass Simple trên Music), `MusicEchoWet` (Wetmix của Echo trên Music) (tên phải khớp với `AudioService`). Nhóm Music: Attenuation → Lowpass Simple (mặc định 22000 Hz) → Echo (Delay 450 ms, Decay 35 %, Drymix 100 %, Wetmix 0); giá trị lúc chơi do `MusicLayersSO` quyết định, không chỉnh tay trong mixer.
 - Tiếng do echo tạo ra đi kênh `Echo` (-6 dB, Lowpass 2500 Hz, Echo 120 ms / decay 0.35 / wet 0.45).
 - SFX: WAV mono 44.1 kHz, Load Type *Decompress On Load*, PCM. Nhạc: Load Type *Streaming*, Vorbis (nhạc tự làm để trong `Audio/Music/mus_<tên>_01.wav`, cue `Cue_Music_<Tên>` kênh Music, max voices 1).
 - Tiếng menu: `Cue_UiMove` (chọn dòng), `Cue_UiConfirm` (bấm / mở menu tạm dừng), `Cue_UiBack` (quay lại / đóng), `Cue_UiLocked` (màn bị khoá), kênh `Ui`. Thanh Sound chỉnh cả bus `Sfx` và `Ui`.
