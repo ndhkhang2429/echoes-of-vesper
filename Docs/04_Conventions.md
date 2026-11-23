@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.11 — 23/11/2026 (task 4.3: Order in Layer của đồ vật giải đố phải thấp hơn nhân vật). Trước đó v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
+> Phiên bản: v0.1.12 — 23/11/2026 (task 4.4: thêm asset ngoài thì ghi vào `LICENSES.md` và `Data/UI/Credits`). Trước đó v0.1.11 — 23/11/2026 (task 4.3: Order in Layer của đồ vật giải đố phải thấp hơn nhân vật). Trước đó v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
 
 ---
 
@@ -59,6 +59,8 @@ Assets/
 ```
 
 Quy tắc: không bao giờ chỉnh sửa file trong `ThirdParty/`. Muốn chỉnh, copy sang `_Project/Art/` rồi sửa bản copy.
+
+Quy tắc credits (4.4): mỗi asset ngoài mới (art, nhạc, âm thanh, font), kể cả file lẻ đặt ngoài `ThirdParty/` như nhạc `mus_*`, phải được ghi ở **3 chỗ cùng lúc**: `ThirdParty/LICENSES.md` (nguồn, license, vị trí), 05_Assets mục 1 và 8, và asset `Data/UI/Credits` (dòng người chơi thấy, tiếng Anh đơn giản, chỉ ký tự ASCII và `—` vì font Tiny5). License CC-BY bắt buộc ghi đúng câu tác giả yêu cầu.
 
 ## 2. Namespace
 
