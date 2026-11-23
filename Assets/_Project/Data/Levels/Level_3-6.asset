@@ -18,9 +18,9 @@ MonoBehaviour:
   _maxEchoes: 4
   _par: 3
   _maxRunDuration: 120
-  _goldTime: 170
-  _silverTime: 270
-  _bronzeTime: 425
+  _goldTime: 130
+  _silverTime: 260
+  _bronzeTime: 440
   _music: {fileID: 11400000, guid: 6d4eb1387670d4d98cb53cb2af8ec644, type: 2}
   _introDialogue: {fileID: 11400000, guid: f7824984646082a3502b1e1f0424b301, type: 2}
   _outroDialogue: {fileID: 11400000, guid: 923b8b10922d953f4ae9ddda47741e51, type: 2}

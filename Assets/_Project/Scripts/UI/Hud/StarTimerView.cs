@@ -6,7 +6,7 @@ namespace EchoGame.UI.Hud
 {
     /// <summary>
     /// Star timer of the HUD (task 4.4b), top right: a bar that drains as the solve clock runs, from full at
-    /// 0 s to empty at the bronze time. Three marks sit on it where the gold, silver and bronze times are, each
+    /// 0 s to empty at Bar Length × the bronze time, so the 0-star stretch after the last mark shows too. Three marks sit on it where the gold, silver and bronze times are, each
     /// with a star above it; when the bar drains past a mark that star goes dark (with a short blink), so the
     /// player sees a star being lost. The text left of the bar counts down to the next lost star.
     /// View only: HudPresenter feeds it the solve time; nothing here allocates per frame.
@@ -18,6 +18,8 @@ namespace EchoGame.UI.Hud
         [SerializeField] private Image _fillImage;
         [Tooltip("Width of a full fill, in pixels.")]
         [SerializeField, Min(1)] private int _fillWidth = 98;
+        [Tooltip("The bar runs out at this many times the bronze time. 1.7 leaves the left part of the bar for 0 stars.")]
+        [SerializeField, Min(1f)] private float _barLength = 1.7f;
 
         [Header("Marks (gold, silver, bronze)")]
         [Tooltip("1 px marks on the bar: gold, silver, bronze.")]
@@ -50,6 +52,7 @@ namespace EchoGame.UI.Hud
         private float _goldTime;
         private float _silverTime;
         private float _bronzeTime;
+        private float _barTime;
         private int _shownFillWidth = -1;
         private int _shownStars = -1;
         private int _shownSeconds = -1;
@@ -65,6 +68,7 @@ namespace EchoGame.UI.Hud
             _goldTime = goldTime;
             _silverTime = silverTime;
             _bronzeTime = Mathf.Max(0.01f, bronzeTime);
+            _barTime = _bronzeTime * _barLength;
             PlaceMark(0, goldTime);
             PlaceMark(1, silverTime);
             PlaceMark(2, bronzeTime);
@@ -80,7 +84,7 @@ namespace EchoGame.UI.Hud
         /// </summary>
         public bool SetTime(float solveSeconds, int stars, bool animate)
         {
-            int width = HudMath.FillPixels(1f - solveSeconds / _bronzeTime, _fillWidth);
+            int width = HudMath.FillPixels(1f - solveSeconds / _barTime, _fillWidth);
             if (width != _shownFillWidth)
             {
                 _shownFillWidth = width;
@@ -159,7 +163,7 @@ namespace EchoGame.UI.Hud
             }
 
             // Whole pixels from the left end of the fill: the fill's right edge reaches the mark exactly then.
-            float x = Mathf.Round((1f - Mathf.Clamp01(seconds / _bronzeTime)) * _fillWidth);
+            float x = Mathf.Round((1f - Mathf.Clamp01(seconds / _barTime)) * _fillWidth);
             Vector2 markPosition = _marks[index].anchoredPosition;
             float offset = x - markPosition.x;
             markPosition.x = x;

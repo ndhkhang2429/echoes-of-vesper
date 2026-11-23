@@ -32,6 +32,7 @@ namespace EchoGame.Gameplay.Level
         [Tooltip("A run ends by itself after this many seconds (GDD 4.1). Ignored when Max Echoes is 0.")]
         [SerializeField, Min(1f)] private float _maxRunDuration = 60f;
 
+        // Rule of thumb (07, task 4.4b): silver = 2 × gold, bronze ≈ 3.4 × gold; the HUD bar runs to 1.7 × bronze.
         [Header("Stars (task 4.4b)")]
         [Tooltip("3 stars when the whole level (every run added up, deaths and R included, pauses left out) takes at most this many seconds.")]
         [SerializeField, Min(0f)] private float _goldTime = 60f;

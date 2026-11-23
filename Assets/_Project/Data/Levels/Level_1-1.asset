@@ -18,7 +18,7 @@ MonoBehaviour:
   _maxEchoes: 0
   _par: 0
   _maxRunDuration: 60
-  _goldTime: 20
+  _goldTime: 15
   _silverTime: 30
   _bronzeTime: 50
   _music: {fileID: 11400000, guid: a90f724f71dd6a2dba28a064ad368781, type: 2}
