@@ -14,10 +14,11 @@ using UnityEngine.UI;
 namespace EchoGame.UI.Menu
 {
     /// <summary>
-    /// The title screen in the MainMenu scene (GDD 10): New Game / Continue, Levels, Journal, Settings, Controls, Quit.
+    /// The title screen in the MainMenu scene (GDD 10): New Game / Continue, Levels, Journal, Settings, Controls, Credits, Quit.
     /// Continue starts the first open level not completed yet (LevelProgress). Esc / Backspace go back from
     /// the level select and the settings. Starts the area music so it carries on into the first level.
     /// Gameplay input stays off here; only the menu keys and the EventSystem (Boot scene) are used.
+    /// After the ending (CreditsRequestSO) the credits open first, and Back from them shows the title.
     /// </summary>
     public class MainMenuPresenter : MonoBehaviour
     {
@@ -37,6 +38,11 @@ namespace EchoGame.UI.Menu
         [Tooltip("Optional. Row and screen listing every key (EchoGame → UI → Add Controls Screen).")]
         [SerializeField] private Button _controlsButton;
         [SerializeField] private ControlsMenu _controls;
+        [Tooltip("Optional. Row and screen with the credits (EchoGame → UI → Add Credits Screen).")]
+        [SerializeField] private Button _creditsButton;
+        [SerializeField] private CreditsMenu _credits;
+        [Tooltip("Optional. Set by the ending card: open the credits instead of the title once.")]
+        [SerializeField] private CreditsRequestSO _creditsRequest;
         [Tooltip("Optional. The Journal prefab in this scene. Without it the Journal row does nothing.")]
         [SerializeField] private JournalPresenter _journal;
 
@@ -57,6 +63,7 @@ namespace EchoGame.UI.Menu
         private MenuRow _journalRow;
         private MenuRow _settingsRow;
         private MenuRow _controlsRow;
+        private MenuRow _creditsRow;
         private bool _isInJournal;
         private bool _isLeaving;
 
@@ -85,6 +92,12 @@ namespace EchoGame.UI.Menu
                 _controlsRow = _controlsButton.GetComponent<MenuRow>();
                 _controlsButton.onClick.AddListener(OpenControls);
             }
+
+            if (_creditsButton != null && _credits != null)
+            {
+                _creditsRow = _creditsButton.GetComponent<MenuRow>();
+                _creditsButton.onClick.AddListener(OpenCredits);
+            }
         }
 
         private void OnEnable()
@@ -102,6 +115,11 @@ namespace EchoGame.UI.Menu
             if (_controls != null)
             {
                 _controls.Closed += HandleControlsClosed;
+            }
+
+            if (_credits != null)
+            {
+                _credits.Closed += HandleCreditsClosed;
             }
 
             if (_journalToggled != null)
@@ -122,6 +140,11 @@ namespace EchoGame.UI.Menu
                 _controls.Closed -= HandleControlsClosed;
             }
 
+            if (_credits != null)
+            {
+                _credits.Closed -= HandleCreditsClosed;
+            }
+
             if (_journalToggled != null)
             {
                 _journalToggled.OnRaised -= HandleJournalToggled;
@@ -137,9 +160,17 @@ namespace EchoGame.UI.Menu
                 _playLabel.text = LevelProgress.HasProgress(Save) ? "CONTINUE" : "NEW GAME";
             }
 
-            if (_audio != null && _music != null)
+            // After the ending the credits open first, and the ending music (Reunion) keeps playing under them.
+            bool isAfterEnding = _creditsRequest != null && _creditsRequest.Consume() && _credits != null && _credits.enabled;
+            if (_audio != null && _music != null && !isAfterEnding)
             {
                 _audio.PlayMusic(_music);
+            }
+
+            if (isAfterEnding)
+            {
+                _credits.Open();
+                return;
             }
 
             _titleScreen.Show();
@@ -147,6 +178,7 @@ namespace EchoGame.UI.Menu
 
         private void Update()
         {
+            // KeepSelection does nothing while the title is hidden (another screen is open).
             if (!_isInJournal && !_isLeaving)
             {
                 _titleScreen.KeepSelection();
@@ -207,6 +239,28 @@ namespace EchoGame.UI.Menu
             }
         }
 
+        private void OpenCredits()
+        {
+            _titleScreen.Hide();
+            _credits.Open();
+        }
+
+        private void HandleCreditsClosed()
+        {
+            if (_isLeaving)
+            {
+                return;
+            }
+
+            // Back to the menu music if the credits came after the ending (does nothing if it already plays).
+            if (_audio != null && _music != null)
+            {
+                _audio.PlayMusic(_music);
+            }
+
+            _titleScreen.Show(_creditsRow);
+        }
+
         private void OpenJournal()
         {
             if (_journal == null)
@@ -255,6 +309,11 @@ namespace EchoGame.UI.Menu
             {
                 PlayCue(_backCue);
                 _controls.Close();
+            }
+            else if (_credits != null && _credits.IsOpen)
+            {
+                PlayCue(_backCue);
+                _credits.Close();
             }
         }
 
