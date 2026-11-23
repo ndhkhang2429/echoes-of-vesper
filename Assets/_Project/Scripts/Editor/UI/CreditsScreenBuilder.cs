@@ -147,15 +147,36 @@ namespace EchoGame.Editor.UI
             }
 
             Scene scene = EditorSceneManager.OpenScene(MainMenuScenePath, OpenSceneMode.Single);
+            // Opening a scene unloads assets that nothing references yet, so a Credits asset created a moment ago
+            // would be wired as empty (same as AmbientTrafficInstaller). Load both again by path.
+            credits = AssetDatabase.LoadAssetAtPath<CreditsSO>(CreditsPath);
+            request = AssetDatabase.LoadAssetAtPath<CreditsRequestSO>(CreditsRequestPath);
             MainMenuPresenter presenter = Object.FindFirstObjectByType<MainMenuPresenter>();
             if (presenter == null)
             {
                 return "MainMenu: no MainMenuPresenter in the scene.";
             }
 
-            if (presenter.GetComponentInChildren<CreditsMenu>(true) != null)
+            CreditsMenu existing = presenter.GetComponentInChildren<CreditsMenu>(true);
+            if (existing != null)
             {
-                return "MainMenu already has CREDITS.";
+                // Running again fills empty slots (e.g. a Credits asset lost by the first run).
+                var existingObject = new SerializedObject(existing);
+                SerializedProperty creditsProperty = existingObject.FindProperty("_credits");
+                var presenterCheck = new SerializedObject(presenter);
+                SerializedProperty requestProperty = presenterCheck.FindProperty("_creditsRequest");
+                if (creditsProperty.objectReferenceValue != null && requestProperty.objectReferenceValue != null)
+                {
+                    return "MainMenu already has CREDITS.";
+                }
+
+                creditsProperty.objectReferenceValue = credits;
+                existingObject.ApplyModifiedPropertiesWithoutUndo();
+                requestProperty.objectReferenceValue = request;
+                presenterCheck.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+                return "MainMenu already had CREDITS: empty Credits / Credits Request slots filled.";
             }
 
             // The title screen and its rows come from the presenter's own references, not from object names.
@@ -227,6 +248,7 @@ namespace EchoGame.Editor.UI
             }
 
             Scene scene = EditorSceneManager.OpenScene(FinaleScenePath, OpenSceneMode.Single);
+            request = AssetDatabase.LoadAssetAtPath<CreditsRequestSO>(CreditsRequestPath);
             EndingCardPresenter card = Object.FindFirstObjectByType<EndingCardPresenter>(FindObjectsInactive.Include);
             if (card == null)
             {
