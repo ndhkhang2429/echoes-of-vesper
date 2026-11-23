@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 23/11/2026 (4.4)
+> Lần cập nhật gần nhất: 23/11/2026 (4.4b)
 
 ---
 
@@ -64,12 +64,13 @@
 - Task 4.2 Nhạc phân lớp theo số echo ⭐ (23/11/2026): nhạc đục khi đi một mình, mở dần và có tiếng dội theo số tiếng vọng đang hiện
 - Task 4.3 Cài đặt (23/11/2026): thêm Screen Shake và VSync bật / tắt vào trang Settings (âm lượng, Fullscreen có từ 2.13)
 - Task 4.4 Credits (23/11/2026): dòng CREDITS ở màn hình chính, chữ cuộn chậm ghi nguồn mọi asset; credits tự mở sau THE END
+- Task 4.4b Sao theo thời gian (23/11/2026): mỗi màn 0–3 sao theo thời gian giải; thanh sao trên HUD, sao + tiếng "ting" ở bảng kết quả, sao và tổng sao ở menu chọn màn
 
 **Đang làm**
-M4 Hoàn thiện. Kế tiếp: task 4.4b Sao theo thời gian và phần thưởng.
+M4 Hoàn thiện. Kế tiếp: task 4.4c Token và tủ đồ (bộ màu), rồi 4.4d Phụ kiện.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M4 Hoàn thiện (có 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
+1. M4 Hoàn thiện (còn 4.4c token + tủ đồ, 4.4d phụ kiện, 4.5 cân bằng: đặt mốc sao thật), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
 
 ## 3. Các mốc
 
@@ -102,6 +103,13 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 23/11/2026 | **4.4b đồng hồ giải màn đếm tick** trong `LevelManager` (từ `BeginRun` đầu tiên tới `CompleteLevel`), không cộng thời gian khung hình; Replay từ bảng kết quả đưa về 0, R giữa màn thì không | Tạm dừng / thoại / nhật ký / cảnh xem trước đặt time scale 0 nên tự bị loại; chính xác, không phụ thuộc FPS, không đụng echo. Replay là lần thử mới, R là một phần của lần giải |
+| 23/11/2026 | **Save version 3:** `LevelRecord` thêm `BestTime`, `BestStars`; ít echo / nhanh nhất / nhiều sao giữ **riêng**, chỉ tốt lên; màn qua trước 4.4b có 0 sao, chưa có thời gian (không tính là "NEW BEST" lần đầu) | Người chơi có thể giải ít echo nhưng chậm, hoặc nhanh nhưng nhiều echo; không bắt chọn một. `JsonUtility` để 0 cho ô thiếu nên không cần chuyển đổi |
+| 23/11/2026 | **Tỉ lệ mốc sao vàng : bạc : đồng = 1 : 2 : 3.4**; mốc tạm = mốc vàng theo par (1-2: 30 / 60 / 100 s), mốc thật ở 4.5 (đo lời giải người làm → vàng, còn lại theo tỉ lệ) | Người làm thấy mốc cũ (1 : 1.6 : 2.5) dễ quá và vẽ tỉ lệ mong muốn `|-----------*------*----*----|` |
+| 23/11/2026 | **Thanh sao trên HUD** (góc trên phải, mọi màn): đồng hồ đếm lên từ `0:00`, thanh vơi liên tục tới **1.7 × mốc đồng** (phần trái là vùng 0 sao), 3 vạch có sao vàng, vượt vạch thì sao nhấp nháy rồi tắt + tiếng bíp; màu thanh vàng / bạc / đồng / xám | Người làm muốn canh được số sao trong lúc chơi (kiểu thanh thời gian game Pikachu, màu cơ bản, không cầu vồng). Bản đầu đếm ngược từng đoạn và cạn đúng mốc đồng: người làm hiểu nhầm là luôn được ít nhất 1 sao, nên đổi |
+| 23/11/2026 | **Bảng kết quả:** sao sáng **chậm** (chờ 0.7 s, cách 0.65 s), nảy gấp 2 rồi co lại, tiếng "ting" chuông tự tổng hợp cao dần (Mi6 / Son#6 / Si6) có tiếng trầm bên dưới | Người làm thấy bản đầu (0.3 s, không tiếng) nhanh và nhẹ quá, muốn có "độ nặng" kích thích người chơi |
+| 23/11/2026 | **Phần thưởng sao = token + tủ đồ:** mỗi sao mới = 1 token, mua bộ màu và phụ kiện trong màn WARDROBE; **không** vẽ lại trang phục (17 khung hình mỗi bộ). Tách thành **4.4c** (token, tủ đồ, bộ màu) và **4.4d** (phụ kiện); thay cho gợi ý cũ (huy hiệu PAR, trang nhật ký phụ, thành tựu Steam) | Người làm muốn sao thành tiền để mua đồ trang trí, nhiều phụ kiện để chọn. Tô màu làm tự động được như Iris; phụ kiện vẽ sprite nhỏ, vị trí đầu do công cụ tự dò |
+| 23/11/2026 | Đồ trong tủ gắn với **id nhân vật**; token dùng chung cả game. Ý tưởng cho M6: nhân vật mới chọn được như trang phục, mỗi nhân vật có bộ phụ kiện riêng (muốn sưu tầm hết). Nhân vật chính Chương 2 vẫn chốt ở 6.3 (Claude nghiêng về giữ Wren) | Người làm muốn Chương 2 có thể có nhân vật mới mà đồ đã mua không phí; làm Chương 1 xong trước |
 | 23/11/2026 | **4.4 Credits:** chữ **cuộn chậm** kiểu credits phim (đứng 2 s, 14 px/s, lặp lại) trong panel ở màn hình chính, dòng CREDITS ngay trên QUIT; **không** có trong menu tạm dừng. Sau THE END game về MainMenu và mở credits trước (cờ `CreditsRequestSO`), nhạc kết Reunion chạy tiếp, đóng credits mới đổi sang nhạc menu | Người làm cho phép tự chọn ("làm gì tốt nhất cho game"). Cuộn tự động không cần thêm phím; credits sau đoạn kết là kết thúc quen thuộc của game hoàn chỉnh; menu tạm dừng đã đủ dòng |
 | 23/11/2026 | Nội dung credits là **dữ liệu** (`Data/UI/Credits`, `CreditsSO`), không viết cứng trong code; tên người làm ghi "Hoang Khang" không dấu | Quy tắc dữ liệu nằm trong SO (03); thêm nguồn asset ở Chương 2 chỉ cần sửa Inspector. Font Tiny5 chỉ có ASCII |
 | 23/11/2026 | Cờ "mở credits" giữa 2 scene là một ScriptableObject runtime dùng một lần (`Request()` / `Consume()`), không lưu vào save, không thêm tham số cho `ISceneService` | Không cần Singleton hay biến static; chỉ 2 bên dùng, cờ tự xoá khi đọc |
@@ -364,6 +372,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 23/11/2026 (4.4b)
+- Làm được: task 4.4b Sao theo thời gian. Code: `StarRating` (hàm thuần), `LevelDataSO` 3 mốc + `RateStars`, đồng hồ `LevelManager.SolveTime` (đếm tick), save v3 (`LevelRecord.BestTime` / `BestStars`, `RecordCompletion`, `TotalStars`), `StarRow` (UI/Common), bảng kết quả (sao nảy + `Cue_StarGet1..3`, TIME, STAR TIMES, panel 158 px), menu chọn màn (sao mỗi dòng, BEST TIME, STARS, tổng sao), `StarTimerView` trên HUD + `Cue_StarLost`, dòng `Solve` trên F3. Menu `Add Star Ratings` (vá MainMenu), `Add Star Timer To HUD` (vá Hud.prefab), `Build Results Prefab` dựng lại; `StarCues` tạo 4 cue; sprite `spr_ui_star`, 4 SFX tự tổng hợp. Mốc tạm cho 21 file `Level_*`. 8 test `StarRatingTests`. Thử trong Editor: đồng hồ dừng khi tạm dừng, chết vẫn chạy, sao / thời gian / NEW BEST đúng, menu chọn màn hiện sao.
+- Vấn đề gặp phải: thanh HUD bản đầu đếm ngược từng đoạn và cạn đúng mốc đồng nên trông như luôn được 1 sao; đổi thành đồng hồ đếm lên và thanh dài 1.7 × mốc đồng. Một lần thử vẫn chạy file cũ (chưa chép / chưa compile bước 3c): so dòng `Solve` của F3 với đồng hồ để biết.
+- Quyết định mới: xem mục 5 (đồng hồ theo tick, save v3, tỉ lệ 1 : 2 : 3.4, thanh sao HUD, sao chậm có tiếng, phần thưởng token + tủ đồ tách 4.4c / 4.4d, đồ theo nhân vật).
+- Buổi sau: M4 task 4.4c Token và tủ đồ (bộ màu).
+
 ### 23/11/2026 (4.4)
 - Làm được: task 4.4 Credits. Code: `CreditsSO` (`Data/UI/Credits`), `CreditsRequestSO` (`Data/UI/CreditsRequest`), `CreditsMath`, `CreditsMenu`; `MainMenuPresenter` thêm dòng CREDITS, mở credits sau đoạn kết; `EndingCardPresenter` gọi `Request()`; menu `EchoGame → UI → Add Credits Screen` (`CreditsScreenBuilder`, vá MainMenu và Level_3-F, tìm theo component); `MainMenuSceneBuilder` và `EndingSceneBuilder` dựng lại vẫn có credits; 5 test `CreditsTests`; `ThirdParty/LICENSES.md` thêm 2 nguồn nhạc. Thử trong Editor (7 dòng menu, cuộn, Esc / BACK, test xanh), sau THE END của 3-F (mở thẳng credits, nhạc kết chạy tiếp) và trong bản build.
 - Vấn đề gặp phải: dựng lại 3-F bằng builder tạo lại `EndingCard` nên sẽ mất ô `Credits Request` gán tay; sửa bằng cách cho `EndingSceneBuilder` tự gán.
@@ -711,3 +725,4 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 
 | 22 | Nhật ký (J) dựng sẵn 13 dòng (`JournalPrefabBuilder.RowCount`) nhưng `FragmentCatalog` có 19 mảnh (từ 3.7: 17): mảnh 14 trở đi không hiện, Console báo cảnh báo. Khung 176 px không chứa 19 dòng 10 px: cần cuộn như menu chọn màn (`MenuMath.FirstVisibleRow`) rồi dựng lại prefab Journal (giữ override trong LevelRig) | Trung bình | Đã sửa 17/11/2026 (task 3.9: nhật ký cuộn 13 dòng trên 19 trang, thêm mũi tên bằng menu Add Journal Scroll Arrows, không dựng lại prefab) |
 | 23 | Ô `Catalog` của `MainMenuPresenter` (gốc `MainMenu`) và `LevelSelectMenu` (`MainMenu/Frame/LevelSelect`) trong `MainMenu.unity` trống (`{fileID: 0}`) từ commit 3.7 (3e167d2): về menu báo lỗi `... needs ...`. Không thấy lúc kiểm tra 3.7 vì chỉ chơi từ scene màn | Trung bình | Đã sửa 16/11/2026 (người làm kéo lại `LevelCatalog`, commit `MainMenu.unity` cùng task 3.8). Khi kiểm tra task có dựng lại MainMenu: xem cả hai ô này |
+| 24 | Mốc sao (`Gold / Silver / Bronze Time`) của 20 màn là số tạm theo par (4.4b), chưa đo lời giải thật; 3-F lưu sao nhưng không có bảng kết quả để thấy | Trung bình | Mở: đặt ở 4.5 (đo lời giải × hệ số → vàng, bạc = 2 ×, đồng = 3.4 ×) |

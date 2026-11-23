@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.14 — 23/11/2026 (4.4: mục 8 là nội dung màn Credits trong game, `Data/UI/Credits`). Trước đó v0.13 — 23/11/2026 (4.2: nhạc phân lớp bằng hiệu ứng mixer, không thêm file nhạc). Trước đó v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
+> Phiên bản: v0.15 — 23/11/2026 (4.4b: `spr_ui_star`, 4 SFX sao `sfx_star_get_01..03`, `sfx_star_lost_01`). Trước đó v0.14 — 23/11/2026 (4.4: mục 8 là nội dung màn Credits trong game, `Data/UI/Credits`). Trước đó v0.13 — 23/11/2026 (4.2: nhạc phân lớp bằng hiệu ứng mixer, không thêm file nhạc). Trước đó v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -172,6 +172,8 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | SFX tháp canh (`sfx_turret_charge_01` tiếng ù tăng dần 0.36 s, `sfx_turret_shoot_01` tiếng bắn trầm; cue `Cue_TurretCharge`, `Cue_TurretShoot`) | Tự tổng hợp (task 3.3, script `synth_turret.py` lưu ở thư mục task-3.3), CC0 của dự án | ✅ |
 | Sprite vật giải đố (`Art/Sprites/Puzzle/spr_*`), mặt đất Khu 1 (`Art/Sprites/Environment/spr_ground_*`) và đèn giao thông (`spr_traffic_*`, cắt từ WC2 CC0 ở 2.17), đất / trang trí / tháp Khu 2 (`spr_skyline_*`, cắt từ WC2 CC0 ở 3.4) | Tự vẽ bằng script (task 2.16), CC0 của dự án | ✅ |
 | Sprite kẻ địch tự làm (`Art/Sprites/Enemies`): `spr_cruiser` (vẽ lại từ `v-police`), `spr_cruiser_bomb_1..2` (bom 12 × 16 px, bảng màu tím của xe, dải đèn đỏ nhấp nháy 6 hình/s), `spr_bomb_blast_1..6` (thu nhỏ từ `enemy-explosion`) | Tự làm bằng script (task 3.3b), dựa trên WC CC0 | ✅ |
+| SFX sao (`sfx_star_get_01..03` tiếng "ting" chuông Mi6 / Son#6 / Si6 có tiếng trầm 150 Hz bên dưới, 1.2–1.6 s; `sfx_star_lost_01` 2 nốt đi xuống 0.45 s; cue `Cue_StarGet1..3`, `Cue_StarLost`, kênh UI) | Tự tổng hợp (task 4.4b, script `synth_stars.py` ở thư mục task-4.4b), CC0 của dự án | ✅ |
+| Sprite sao `Art/Sprites/UI/spr_ui_star` (7 × 7, trắng, tô màu bằng code: sáng `FFD65C`, tối `343A5C`) | Tự vẽ (task 4.4b), CC0 của dự án | ✅ |
 | SFX echo | Dùng lại SFX nhân vật, qua nhóm `Echo` của mixer (lọc + vang) | ✅ |
 | Âm thanh môi trường | Freesound / Pixabay | ❌ |
 
