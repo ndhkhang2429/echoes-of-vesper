@@ -200,10 +200,20 @@ namespace EchoGame.Editor.UI
             return where + ": SCREEN SHAKE and VSYNC added.";
         }
 
+        // Looks at every child with the name: the panel's background image is also called "Back",
+        // so Transform.Find("Back") would return that instead of the BACK row.
         private static Selectable Row(Transform parent, string name)
         {
-            Transform row = parent.Find(name);
-            return row != null ? row.GetComponent<Selectable>() : null;
+            for (int i = 0; i < parent.childCount; i++)
+            {
+                Transform child = parent.GetChild(i);
+                if (child.name == name && child.TryGetComponent(out Selectable selectable))
+                {
+                    return selectable;
+                }
+            }
+
+            return null;
         }
 
         private static TMP_Text ValueText(Transform row)
