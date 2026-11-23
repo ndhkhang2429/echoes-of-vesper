@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 23/11/2026 (4.3)
+> Lần cập nhật gần nhất: 23/11/2026 (4.4)
 
 ---
 
@@ -63,9 +63,10 @@
 - Task 4.1c Cổng thoát cao hơn (23/11/2026): cổng 28 × 56 px, cao hơn Wren ở cả 20 màn; cổng tự mở khi Wren lại gần, bấm E thì Wren đi vào
 - Task 4.2 Nhạc phân lớp theo số echo ⭐ (23/11/2026): nhạc đục khi đi một mình, mở dần và có tiếng dội theo số tiếng vọng đang hiện
 - Task 4.3 Cài đặt (23/11/2026): thêm Screen Shake và VSync bật / tắt vào trang Settings (âm lượng, Fullscreen có từ 2.13)
+- Task 4.4 Credits (23/11/2026): dòng CREDITS ở màn hình chính, chữ cuộn chậm ghi nguồn mọi asset; credits tự mở sau THE END
 
 **Đang làm**
-M4 Hoàn thiện. Kế tiếp: task 4.4 Credits.
+M4 Hoàn thiện. Kế tiếp: task 4.4b Sao theo thời gian và phần thưởng.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
 1. M4 Hoàn thiện (có 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
@@ -80,7 +81,7 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 | M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Xong |
 | M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Xong (07/11/2026) |
 | M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | ✅ Xong (17/11/2026) |
-| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Đang làm (4.1 xong 19/11/2026, 4.1b xong 20/11/2026, 4.1c xong 23/11/2026, 4.2 và 4.3 xong 23/11/2026) |
+| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Đang làm (4.1 xong 19/11/2026, 4.1b xong 20/11/2026, 4.1c xong 23/11/2026, 4.2, 4.3 và 4.4 xong 23/11/2026) |
 | M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
 
 **Quy tắc cắt giảm:** nếu chậm hơn kế hoạch sau M2, cắt theo thứ tự: màn 2-4 → màn 3-2 → nhạc phân lớp → Patrol Cruiser → egg turret. Không cắt màn kết.
@@ -101,6 +102,9 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 23/11/2026 | **4.4 Credits:** chữ **cuộn chậm** kiểu credits phim (đứng 2 s, 14 px/s, lặp lại) trong panel ở màn hình chính, dòng CREDITS ngay trên QUIT; **không** có trong menu tạm dừng. Sau THE END game về MainMenu và mở credits trước (cờ `CreditsRequestSO`), nhạc kết Reunion chạy tiếp, đóng credits mới đổi sang nhạc menu | Người làm cho phép tự chọn ("làm gì tốt nhất cho game"). Cuộn tự động không cần thêm phím; credits sau đoạn kết là kết thúc quen thuộc của game hoàn chỉnh; menu tạm dừng đã đủ dòng |
+| 23/11/2026 | Nội dung credits là **dữ liệu** (`Data/UI/Credits`, `CreditsSO`), không viết cứng trong code; tên người làm ghi "Hoang Khang" không dấu | Quy tắc dữ liệu nằm trong SO (03); thêm nguồn asset ở Chương 2 chỉ cần sửa Inspector. Font Tiny5 chỉ có ASCII |
+| 23/11/2026 | Cờ "mở credits" giữa 2 scene là một ScriptableObject runtime dùng một lần (`Request()` / `Consume()`), không lưu vào save, không thêm tham số cho `ISceneService` | Không cần Singleton hay biến static; chỉ 2 bên dùng, cờ tự xoá khi đọc |
 | 23/11/2026 | **4.3 Cài đặt:** roadmap ghi "âm lượng, toàn màn hình" nhưng đã làm ở 2.13, nên 4.3 thêm **Screen Shake** và **VSync** bật / tắt (mặc định bật); không làm đổi phím | Người làm chọn trên thẻ quyết định. Tắt rung là tuỳ chọn trợ năng cần sau 4.1; VSync chống xé hình. Đổi phím tốn 2–3 buổi trong khi game dùng ít phím |
 | 23/11/2026 | Tắt rung bằng **`Gain` của `CinemachineImpulseListener`** (component `ScreenShakeSetting` trên FollowCamera), báo thay đổi qua event channel mới `EVT_SettingsChanged` | Một chỗ cho cả 3 nguồn rung (chết, tiếp đất, drone), không nguồn nào phải đọc cài đặt; event channel đúng quy tắc giao tiếp giữa hệ thống (UI → Gameplay) |
 | 23/11/2026 | VSync tắt = `vSyncCount 0` + giới hạn **240 FPS**; không áp trong Editor | Logic chạy theo tick nên FPS chỉ đổi độ mượt; không giới hạn thì menu chạy hàng nghìn FPS làm nóng GPU. Đổi `QualitySettings` lúc Play trong Editor bị ghi vào ProjectSettings, nên chỉ thử trong Development build (bảng F3 thêm dòng FPS). Máy người làm: OFF = 240, ON = 1400–1500 vì NVIDIA Control Panel đặt Vertical sync **Off** (driver ghi đè `vSyncCount`); máy để mặc định "Use the 3D application setting" sẽ ra đúng tần số màn hình. Không thêm giới hạn khi ON vì Unity bỏ qua `targetFrameRate` khi `vSyncCount` > 0 |
@@ -360,6 +364,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 23/11/2026 (4.4)
+- Làm được: task 4.4 Credits. Code: `CreditsSO` (`Data/UI/Credits`), `CreditsRequestSO` (`Data/UI/CreditsRequest`), `CreditsMath`, `CreditsMenu`; `MainMenuPresenter` thêm dòng CREDITS, mở credits sau đoạn kết; `EndingCardPresenter` gọi `Request()`; menu `EchoGame → UI → Add Credits Screen` (`CreditsScreenBuilder`, vá MainMenu và Level_3-F, tìm theo component); `MainMenuSceneBuilder` và `EndingSceneBuilder` dựng lại vẫn có credits; 5 test `CreditsTests`; `ThirdParty/LICENSES.md` thêm 2 nguồn nhạc. Thử trong Editor (7 dòng menu, cuộn, Esc / BACK, test xanh), sau THE END của 3-F (mở thẳng credits, nhạc kết chạy tiếp) và trong bản build.
+- Vấn đề gặp phải: dựng lại 3-F bằng builder tạo lại `EndingCard` nên sẽ mất ô `Credits Request` gán tay; sửa bằng cách cho `EndingSceneBuilder` tự gán.
+- Quyết định mới: xem mục 5 (credits cuộn, credits sau đoạn kết, nội dung là dữ liệu, cờ giữa 2 scene).
+- Buổi sau: M4 task 4.4b Sao theo thời gian và phần thưởng.
+
 ### 23/11/2026 (4.3)
 - Làm được: task 4.3 Cài đặt. Code: `SettingsData.ScreenShake` / `VSync`, `GameSettings.ApplyVSync` / `TargetFrameRate` / `ShakeGain`, `ScreenShakeSetting` (FollowCamera trong LevelRig), `SettingsMenu` thêm 2 nút và phát `EVT_SettingsChanged`, `MenuMath.FormatOnOff`, FPS trên `DebugOverlay`, menu `EchoGame → UI → Add Shake And VSync Settings` (`SettingsRowsBuilder`), `MenuBuildKit.BuildSettings` 6 dòng, 6 test `SettingsTests`. Thử trong Editor (6 dòng, rung tắt / bật ngay, nhớ sau Play lại, test xanh) và trong Development build `Builds/Dev_4.3`: VSync OFF = 240 FPS; ON = 1400–1500 vì driver NVIDIA ép Vertical sync Off (không phải lỗi game); desync, GC báo đúng.
 - Vấn đề gặp phải: lần chạy menu đầu không thêm gì vì panel có ảnh nền cũng tên `Back`, `Transform.Find("Back")` trả về ảnh nền thay vì nút BACK; sửa bằng cách duyệt mọi con cùng tên và lấy con có `Selectable`. Console bật Clear on Play nên dòng báo cáo của menu bị xoá khi bấm Play. Bản build: Wren bị vẽ sau cổng thoát (lỗi có từ 4.1c, cùng Order in Layer 0); 4 prefab giải đố trừ 3.

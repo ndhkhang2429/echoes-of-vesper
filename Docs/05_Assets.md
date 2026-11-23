@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.13 — 23/11/2026 (4.2: nhạc phân lớp bằng hiệu ứng mixer, không thêm file nhạc). Trước đó v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
+> Phiên bản: v0.14 — 23/11/2026 (4.4: mục 8 là nội dung màn Credits trong game, `Data/UI/Credits`). Trước đó v0.13 — 23/11/2026 (4.2: nhạc phân lớp bằng hiệu ứng mixer, không thêm file nhạc). Trước đó v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -190,11 +190,42 @@ Game dùng tiếng Anh: chỉ cần font pixel hỗ trợ Latin cơ bản. Tạo
 
 ## 8. Credits
 
+Nội dung màn `CREDITS` trong game (task 4.4) nằm ở asset `Data/UI/Credits` (`CreditsSO`, mỗi mục một tiêu đề + các dòng). Bảng dưới là bản chép lại; khi đổi thì sửa **cả hai** và `ThirdParty/LICENSES.md` (quy tắc ở 04_Conventions). Chữ trong game chỉ dùng ASCII và `—` (font Tiny5), nên tên người làm viết không dấu.
+
 ```
-Art & Music: "Warped City" and "Warped City 2" by Luis Zuno (ansimuz) — CC0
-Font: "Silkscreen", Copyright 2001 The Silkscreen Project Authors (Jason Kottke) — SIL Open Font License 1.1
-Font: "Tiny5", Copyright 2026 The Tiny5 Project Authors (Gissio) — SIL Open Font License 1.1
-Music: "Lost and Faltering" by Eric Matyas, www.soundimage.org (CC-BY)
-Music: "Observation" and "Reunion" from "Ambient Synths" by Robot Meadows
-[Bổ sung từng nguồn khi thêm]
+ECHOES OF VESPER
+A game by Hoang Khang
+
+DESIGN, CODE AND LEVELS
+Hoang Khang
+
+ART
+"Warped City" and "Warped City 2"
+by Luis Zuno (ansimuz) — CC0
+Extra sprites and effects made for this game
+
+MUSIC
+"Lost and Faltering" by Eric Matyas
+www.soundimage.org — CC BY
+
+"Observation" and "Reunion"
+from "Ambient Synths" by Robot Meadows
+
+Music from "Warped City 2"
+by Luis Zuno (ansimuz) — CC0
+
+SOUND EFFECTS
+Made for this game
+
+FONTS
+"Silkscreen" by Jason Kottke
+"Tiny5" by Gissio
+SIL Open Font License 1.1
+
+MADE WITH
+Unity
+
+Thank you for playing.
 ```
+
+Bản đầy đủ có năm bản quyền của font (`Copyright 2001 The Silkscreen Project Authors`, `Copyright 2026 The Tiny5 Project Authors`) nằm trong `OFL.txt` cạnh mỗi font và `ThirdParty/LICENSES.md`. Robot Meadows không bắt buộc ghi credit nhưng vẫn ghi để cảm ơn; Eric Matyas (CC BY) **bắt buộc**.
