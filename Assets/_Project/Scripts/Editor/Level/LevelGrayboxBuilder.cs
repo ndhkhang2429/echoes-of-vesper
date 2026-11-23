@@ -87,6 +87,10 @@ namespace EchoGame.Editor.Level
         private const float WrenHalfHeight = 1.4375f;
         // Plates and buttons are a quarter tile thick and lie on the floor.
         private const float PlateHalfThickness = 0.125f;
+        // The exit gate art (task 4.1c) is 1.75 × 3.5 tiles, its bottom on the floor. The gate's root stays one
+        // tile above the floor (where the old 2-tile gate had its centre), so scenes built before 4.1c need no rebuild.
+        private const float ExitGateHalfWidth = 0.875f;
+        private const int ExitGateCellsTall = 4;
         // Spikes are half a tile tall.
         private const float SpikeHalfHeight = 0.25f;
         // Cinemachine keeps Wren a little below the centre of the screen (Screen Position Y 0.1 of 13.5 tiles).
@@ -298,6 +302,48 @@ namespace EchoGame.Editor.Level
             return folder + blueprint.SceneName + ".unity";
         }
 
+        /// <summary>
+        /// The exit gate (task 4.1c) must not overlap a block, door or anything else: every cell it covers, from the
+        /// X row up, must be empty ('.'). Rows above the top of the layout count as open sky.
+        /// </summary>
+        private static void ValidateExitSpace(LevelBlueprint blueprint, List<string> problems)
+        {
+            string[] rows = blueprint.Rows;
+            for (int row = 0; row < rows.Length; row++)
+            {
+                int x = rows[row].IndexOf('X');
+                if (x < 0)
+                {
+                    continue;
+                }
+
+                float centre = x + 0.5f + blueprint.ExitOffsetX;
+                int first = Mathf.FloorToInt(centre - ExitGateHalfWidth);
+                int last = Mathf.CeilToInt(centre + ExitGateHalfWidth) - 1;
+                for (int up = 0; up < ExitGateCellsTall; up++)
+                {
+                    int r = row - up;
+                    if (r < 0)
+                    {
+                        break;
+                    }
+
+                    for (int column = first; column <= last; column++)
+                    {
+                        char c = column >= 0 && column < rows[r].Length ? rows[r][column] : '#';
+                        if (c != '.' && c != 'X')
+                        {
+                            problems.Add($"{blueprint.SceneName}: the exit gate needs {ExitGateCellsTall} empty rows over "
+                                + $"columns {first}-{last} from the X row up; found '{c}' at column {column}, row {r}.");
+                            return;
+                        }
+                    }
+                }
+
+                return;
+            }
+        }
+
         private static void Validate(LevelBlueprint blueprint, List<string> problems)
         {
             string name = blueprint.SceneName;
@@ -328,6 +374,10 @@ namespace EchoGame.Editor.Level
             if (starts != 1 || exits != 1)
             {
                 problems.Add(name + ": needs exactly one S and one X.");
+            }
+            else
+            {
+                ValidateExitSpace(blueprint, problems);
             }
 
             if (AssetDatabase.LoadAssetAtPath<LevelDataSO>(blueprint.LevelDataPath) == null)
@@ -667,8 +717,8 @@ namespace EchoGame.Editor.Level
                             start = new Vector2(x + 0.5f, y + WrenHalfHeight);
                             break;
                         case 'X':
-                            // The gate is two tiles tall, standing on the floor.
-                            exit = new Vector2(x + 0.5f, y + 1f);
+                            // The gate's root sits one tile above the floor; the 3.5-tile art stands on the floor.
+                            exit = new Vector2(x + 0.5f + blueprint.ExitOffsetX, y + 1f);
                             break;
                         case 'P':
                         case 'Q':

@@ -110,6 +110,8 @@ namespace EchoGame.Gameplay.Player
 
         public override PlayerState CheckTransitions()
         {
+            // After the exit gate's E (task 4.1c): walk to the gate's centre, then stand still.
+            Controller.TickExitWalk();
             return this;
         }
     }

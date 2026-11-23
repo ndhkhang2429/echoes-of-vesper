@@ -10509,7 +10509,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: USE LEVER / READ TERMINAL
+  m_text: LEVER / TERMINAL / EXIT
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a0526748988ed8846b72b9a0f5d2ee0d, type: 2}
   m_sharedMaterial: {fileID: 1128239702670027391, guid: a0526748988ed8846b72b9a0f5d2ee0d, type: 2}

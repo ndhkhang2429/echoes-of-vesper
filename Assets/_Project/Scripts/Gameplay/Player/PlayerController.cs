@@ -23,6 +23,8 @@ namespace EchoGame.Gameplay.Player
         private const float RunSpeedThreshold = 0.1f;
         // Above this vertical speed the player counts as rising.
         private const float RiseSpeedThreshold = 0.01f;
+        // Walking into the exit gate (task 4.1c): close enough to its centre, in tiles.
+        private const float ExitArriveDistance = 0.1f;
 
         [Header("References")]
         [SerializeField] private InputReaderSO _inputReader;
@@ -44,6 +46,11 @@ namespace EchoGame.Gameplay.Player
         private bool _isJumpReleaseAfterPressPending;
         private bool _isInteractPending;
 
+        // Walk into the exit gate after the level is completed (task 4.1c). Never recorded: the run has ended.
+        private bool _isWalkingToExit;
+        private float _exitTargetX;
+        private float _exitDirection;
+
         /// <summary>Raised for every command sent to the motor. CommandRecorder listens to this.</summary>
         public event Action<ICommand> OnCommandIssued;
 
@@ -53,6 +60,9 @@ namespace EchoGame.Gameplay.Player
         public PlayerStateId CurrentStateId => _currentState.Id;
         public bool IsDead => _currentState == DeadState;
         public bool IsFinished => _currentState == FinishedState;
+
+        /// <summary>True once Wren, finished, has walked to the exit gate's centre (WalkToExit).</summary>
+        public bool IsAtExit { get; private set; }
         public CharacterMotor Motor => _motor;
 
         internal PlayerState IdleState { get; private set; }
@@ -156,6 +166,25 @@ namespace EchoGame.Gameplay.Player
             ChangeState(FinishedState);
         }
 
+        /// <summary>
+        /// After the level is completed: walks Wren to <paramref name="targetX"/> (the exit gate's centre) through
+        /// the motor, then stops and sets IsAtExit. The recording has already ended, so nothing here is recorded
+        /// and echoes are not affected. Does nothing unless Wren is finished.
+        /// </summary>
+        public void WalkToExit(float targetX)
+        {
+            if (!IsFinished)
+            {
+                return;
+            }
+
+            _exitTargetX = targetX;
+            float offset = targetX - _motor.Position.x;
+            _exitDirection = Mathf.Abs(offset) <= ExitArriveDistance ? 0f : Mathf.Sign(offset);
+            _isWalkingToExit = _exitDirection != 0f;
+            IsAtExit = !_isWalkingToExit;
+        }
+
         /// <inheritdoc />
         public void CaptureState()
         {
@@ -172,6 +201,8 @@ namespace EchoGame.Gameplay.Player
             // Match the motor's restored input, so a key still held is re-issued on tick 0.
             _lastMove = MoveCommand.FromAxis(_spawnState.MoveInput);
             ClearPendingInput();
+            _isWalkingToExit = false;
+            IsAtExit = false;
 
             if (_currentState != IdleState)
             {
@@ -185,6 +216,32 @@ namespace EchoGame.Gameplay.Player
             Issue(MoveCommand.Stop);
             _lastMove = MoveCommand.Stop;
             Issue(JumpReleaseCommand.Instance);
+        }
+
+        /// <summary>
+        /// Called every tick by the Finished state: keeps walking towards the exit gate's centre, and stops once there
+        /// (or once past it, so Wren never turns back and forth).
+        /// </summary>
+        internal void TickExitWalk()
+        {
+            if (!_isWalkingToExit)
+            {
+                return;
+            }
+
+            float remaining = (_exitTargetX - _motor.Position.x) * _exitDirection;
+            MoveCommand move = remaining > ExitArriveDistance ? MoveCommand.FromAxis(_exitDirection) : MoveCommand.Stop;
+            if (move != _lastMove)
+            {
+                _lastMove = move;
+                Issue(move);
+            }
+
+            if (move == MoveCommand.Stop)
+            {
+                _isWalkingToExit = false;
+                IsAtExit = true;
+            }
         }
 
         private void IssueInputCommands()

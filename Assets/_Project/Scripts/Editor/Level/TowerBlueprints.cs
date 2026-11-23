@@ -28,7 +28,7 @@ namespace EchoGame.Editor.Level
         {
             // 3-1 Tower Lobby: the turret fires down a 3-high tunnel every 1.5 s (no jumping inside, shots 12 apart).
             // An echo running ahead takes one shot; Wren behind it reaches the drop hole (3 from the turret) before the
-            // next one. Door D below is held by plate P in the lobby. Fragment: tunnel roof, 5 up, from an echo's head.
+            // next one. Door D below is held by plate P in the lobby; the exit room behind it is 4 high (task 4.1c gate). Fragment: tunnel roof, 5 up, from an echo's head.
             new LevelBlueprint
             {
                 SceneName = "Level_3-1",
@@ -57,7 +57,7 @@ namespace EchoGame.Editor.Level
                     "==..................................================",
                     "==.S..K...P........................y================",
                     "===============================..===================",
-                    "===============================..===================",
+                    "===============================..==========.......==",
                     "=============================.............D.......==",
                     "=============================.............D.......==",
                     "=============================.............D....X..==",

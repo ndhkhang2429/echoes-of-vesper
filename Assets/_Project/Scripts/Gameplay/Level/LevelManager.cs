@@ -276,7 +276,7 @@ namespace EchoGame.Gameplay.Level
         }
 
         /// <summary>
-        /// Called by the exit gate when Wren walks in. Only a run in progress can complete:
+        /// Called by the exit gate when Wren presses E in it (task 4.1c). Only a run in progress can complete:
         /// a dead Wren sliding into the gate (EndingRun) does not count.
         /// </summary>
         public void RequestComplete()

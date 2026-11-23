@@ -269,6 +269,8 @@ namespace EchoGame.Editor.Level
                 LevelDataPath = LevelFolder + "Level_2-6.asset",
                 TerminalDialoguePath = DialogueFolder + "DLG_2-06_Terminal.asset",
                 FragmentPath = FragmentFolder + "FRG_11.asset",
+                // X sits between door E and the wall: centre the 1.75-wide gate in that 2-cell gap (task 4.1c).
+                ExitOffsetX = 0.5f,
                 Links = new[]
                 {
                     new DoorLink('B', "P", Or),

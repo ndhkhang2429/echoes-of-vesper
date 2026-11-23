@@ -44,6 +44,11 @@ namespace EchoGame.Editor.Level
         public string FragmentPath;
         /// <summary>Seconds every timed button (T) in this level stays on.</summary>
         public float ButtonSeconds = 3f;
+        /// <summary>
+        /// Moves the exit gate sideways from the centre of its X cell, in tiles (task 4.1c). The gate is 1.75 tiles
+        /// wide, so in a 2-cell gap (a door on one side, a wall on the other) 0.5 centres it in the gap.
+        /// </summary>
+        public float ExitOffsetX;
         /// <summary>The level, top row first. Every row has the same length.</summary>
         public string[] Rows;
         /// <summary>Which sources each door, platform and laser listens to.</summary>

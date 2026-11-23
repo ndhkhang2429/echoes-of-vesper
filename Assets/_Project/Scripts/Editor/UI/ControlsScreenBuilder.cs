@@ -33,7 +33,7 @@ namespace EchoGame.Editor.UI
         {
             { "A D / ARROWS", "MOVE" },
             { "SPACE", "JUMP (HOLD TO JUMP HIGHER)" },
-            { "E", "USE LEVER / READ TERMINAL" },
+            { "E", "LEVER / TERMINAL / EXIT" },
             { "F", "END RUN: IT BECOMES AN ECHO" },
             { "Q", "ERASE THE NEWEST ECHO" },
             { "R", "RESTART LEVEL, NO ECHOES" },
