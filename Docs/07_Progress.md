@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 20/11/2026 (4.1b)
+> Lần cập nhật gần nhất: 23/11/2026 (4.1c)
 
 ---
 
@@ -60,9 +60,10 @@
 - Task 3.10 Nhạc còn lại (17/11/2026): Khu 2, Khu 3, menu và đoạn kết có nhạc riêng
 - Task 4.1 Juice (19/11/2026): co giãn, bụi, rung tiếp đất / drone nổ, hiệu ứng tua lại khi hết lượt
 - Task 4.1b Cảnh quay xem trước màn (20/11/2026): camera lướt từ cổng ra về Wren trước lượt 1, bỏ qua bằng phím bất kỳ
+- Task 4.1c Cổng thoát cao hơn (23/11/2026): cổng 28 × 56 px, cao hơn Wren ở cả 20 màn; cổng tự mở khi Wren lại gần, bấm E thì Wren đi vào
 
 **Đang làm**
-M4 Hoàn thiện. Kế tiếp: task 4.1c Cổng thoát cao hơn.
+M4 Hoàn thiện. Kế tiếp: task 4.2 Nhạc phân lớp theo số echo ⭐ (tuỳ chọn) hoặc 4.3 Cài đặt.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
 1. M4 Hoàn thiện (có 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
@@ -77,7 +78,7 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 | M1 — Prototype | Graybox: di chuyển, ghi/phát lại, FIFO, reset màn, bệ áp lực + cửa. Kiểm tra desync | 15% | Xong |
 | M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Xong (07/11/2026) |
 | M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | ✅ Xong (17/11/2026) |
-| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Đang làm (4.1 xong 19/11/2026, 4.1b xong 20/11/2026) |
+| M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Đang làm (4.1 xong 19/11/2026, 4.1b xong 20/11/2026, 4.1c xong 23/11/2026) |
 | M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
 
 **Quy tắc cắt giảm:** nếu chậm hơn kế hoạch sau M2, cắt theo thứ tự: màn 2-4 → màn 3-2 → nhạc phân lớp → Patrol Cruiser → egg turret. Không cắt màn kết.
@@ -104,6 +105,11 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 20/11/2026 | Trong lúc xem trước **thế giới đứng yên** (time scale 0; camera và Brain dùng unscaled time; nhạc vẫn chạy) | Kẻ địch không thể bắn Wren trong mấy giây chờ, nền không chạy; không có bước vật lý nên lượt 1 vẫn bắt đầu ở tick 0, echo không thể lệch. Người chơi thấy màn đúng trạng thái đầu lượt |
 | 20/11/2026 | Cảnh quay **tự chạy mỗi lần tải màn** (menu, Next Level), không chạy lại khi R / chết / Replay; **không có phím xem lại**; bỏ qua bằng **bất kỳ phím, nút chuột, nút tay cầm** (`InputSystem.onAnyButtonPress` bọc trong `InputReaderSO`); HUD hiện `PRESS ANY KEY TO SKIP` | Xem lại giữa lượt phải dừng lượt, phức tạp hơn giá trị; bỏ qua chỉ một phím nên chạy lại mỗi lần vào màn không phiền. **Đề xuất** cho sau: dòng VIEW LEVEL trong menu tạm dừng (chạy cảnh quay lúc đang dừng) |
 | 20/11/2026 | Xoá `CinemachineBrain` thừa trong mọi scene màn (menu Remove Duplicate Camera Brains) | Phát hiện ở 4.1b: scene khuôn 1-2 có Brain thêm ở scene cạnh Brain của prefab, builder chép sang mọi màn; ô Brain trỏ sai. `LevelPreview` cũng tự lấy Brain từ `Camera.main` và đặt cho mọi Brain trên camera |
+| 23/11/2026 | **4.1c: cổng thoát 28 × 56 px** (1.75 × 3.5 ô), không phải 48 px như roadmap ghi | Thân Wren cao 46 px nên cổng 48 px chỉ cao hơn 2 px, nhìn không khác; 56 px cao hơn khoảng 1/5, giữ dáng 1:2 của cổng cũ; 3-2 chỉ có 4 hàng trống nên không lên 64 px |
+| 23/11/2026 | Gốc `ExitGate` giữ ở chỗ cũ (1 ô trên sàn), dời hình / collider / đèn lên 0.75; trigger phủ cả lối cửa (1 × 3.5) | 20 scene không phải sửa vị trí, Khu 1 và màn mẫu 1-2 không phải dựng lại; nhảy vào phần trên của cổng cũng tính là chạm cổng, đúng với hình người chơi thấy |
+| 23/11/2026 | **Bấm E để vào cổng** (người làm yêu cầu, gộp vào 4.1c): cổng tự mở khi Wren lại gần (không mở cho tiếng vọng), chữ E khi đứng trong cổng, bấm E thì qua màn; Wren tự đi vào giữa, mờ dần, cửa đóng, rồi mới tới thoại cuối / kết quả. 3-F: cửa mở nhưng Wren ở ngoài | Người làm muốn giống các game khác, nhìn sinh động hơn; lượt kết thúc đúng tick bấm E và đoạn đi vào chạy sau khi dừng ghi, nên luật echo không đổi; 3-F cần Wren cho đoạn kết |
+| 23/11/2026 | Hình cổng tách thành **`ExitGateStyleSO`** (frame đóng → mở, thời gian, khoảng cách mở, có đưa Wren vào không); Chương 1 dùng `ExitGateStyle_Vesper` (cửa cuốn 5 frame) | Chương sau (vd. cửa hang ở Super Grotto Escape) chỉ cần asset mới, không sửa code |
+| 23/11/2026 | 3-1: phòng cổng sau cửa D cao 3 → 4 ô; 2-6: cổng dời 0.5 ô (`ExitOffsetX`) vào giữa cửa E và tường; builder báo lỗi khi cổng đè lên ô không trống | Hai chỗ duy nhất cổng mới đè lên khối / cửa; kiểm tra tự động để màn sau (Chương 2) không mắc lại |
 | 19/11/2026 | **4.1 Juice:** co giãn (`CharacterSquash`) và bụi (`CharacterDust`) dùng chung cho Wren và tiếng vọng; rung chỉ cho Wren tiếp đất và drone nổ, không cho tiếng vọng | Tiếng vọng có cùng phản hồi hình ảnh nên dễ đọc là "Wren cũ"; tiếng vọng tiếp đất mà rung thì mỗi lượt phát lại màn hình rung liên tục |
 | 19/11/2026 | Rung tiếp đất đo theo **độ cao rơi** (≥ 6 ô, mạnh nhất ở 14 ô), không theo tốc độ rơi | Với `PlayerMovement` hiện tại, rơi ~2 ô đã đạt max 18 đơn vị/s, nên mọi cú nhảy chạm đất cùng tốc độ. Co giãn / bụi vẫn theo tốc độ (gần như lần nào cũng mức mạnh nhất), người làm thấy đẹp nên giữ |
 | 19/11/2026 | Hiệu ứng hết lượt thêm **`sg_RunRewind`** (Fullscreen Shader Graph qua Full Screen Pass trên Renderer2D, trước hậu kỳ), điều khiển bằng biến toàn cục `_RewindAmount` từ `RunEndFx` | GDD 11 chỉ có chromatic aberration, nhìn như viền màu; cần cảm giác "thời gian cuộn lại". Biến toàn cục (Scope Global) nên không sửa material lúc chạy |
@@ -344,6 +350,11 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 23/11/2026 (4.1c)
+- Làm được: task 4.1c Cổng thoát cao hơn. Vẽ lại `spr_exit` 28 × 56, sửa prefab `ExitGate` (collider, Visual, Gate Light), builder thêm `ExitOffsetX` và kiểm tra chỗ trống quanh cổng; 3-1 nâng phòng cổng lên 4 ô, 2-6 dời cổng 0.5 ô. Người làm dựng lại Khu 2, Khu 3 và kiểm tra trong Editor, báo xong. Rồi người làm muốn cổng "sinh động hơn", gộp vào 4.1c: `ExitGate` thành vật bấm E, `ExitGateView` (cửa cuốn mở khi lại gần, chữ E, Wren đi vào và mờ dần, cửa đóng), `ExitGateStyleSO` + asset `ExitGateStyle_Vesper`, 4 frame `spr_exit_closed` / `open_1..3`, `PlayerController.WalkToExit`, 4 test `ExitGateTests`, màn CONTROLS dòng E `LEVER / TERMINAL / EXIT`. Người làm thử 1-1, Replay, tiếng vọng đi qua cổng ở 1-2, Test Runner: "đã đúng ý". Lượt vẫn kết thúc ở tick bấm E, đoạn đi vào không được ghi, nên echo không lệch.
+- Quyết định mới: xem mục 5 (cổng 28 × 56 thay vì 48 px, giữ gốc cổng ở chỗ cũ, trigger phủ cả lối cửa, bấm E để vào cổng, hình cổng theo `ExitGateStyleSO`).
+- Buổi sau: M4 task 4.2 Nhạc phân lớp theo số echo ⭐ (hoặc bỏ, sang 4.3 Cài đặt).
+
 ### 20/11/2026 (4.1b)
 - Làm được: task 4.1b Cảnh quay xem trước màn. Code: `LevelPreview`, `PreviewRoute` (7 test), `LevelPreviewSO` (asset `Data/Settings/LevelPreview`), `LevelManager` / Ready chạy cảnh quay với time scale 0, `InputReaderSO` any button, HUD `SkipHint` (menu Add Skip Hint To HUD), menu Remove Duplicate Camera Brains. Người làm gắn `LevelPreview` vào FollowCamera trong LevelRig, thử 2-3, 1-1, 3-7 và vài màn từ MainMenu; desync trong 2-3 (có và không bỏ qua), GC, test báo pass, không gửi dòng log. Xong task 4.1b.
 - Vấn đề gặp phải: ô Brain gán trong prefab nhưng trong scene trống: mọi scene màn có 2 `CinemachineBrain` trên Main Camera (Brain thừa thêm ở scene khuôn 1-2). Sửa: `LevelPreview` tự tìm Brain và đặt cho mọi Brain, rồi xoá Brain thừa bằng menu.

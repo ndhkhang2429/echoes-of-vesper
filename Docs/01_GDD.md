@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.7 — 20/11/2026 (task 4.1b: cảnh quay xem trước màn). Trước đó v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
+> Phiên bản: v0.3.8 — 23/11/2026 (task 4.1c: cổng thoát cao hơn, bấm E để đi vào cổng). Trước đó v0.3.7 — 20/11/2026 (task 4.1b: cảnh quay xem trước màn). Trước đó v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -38,7 +38,7 @@ Quan sát màn chơi (cảnh quay xem trước khi vào màn, 4.1b)
    → Kết thúc lượt (chết hoặc chủ động bấm F)
    → Màn đặt lại, lượt cũ thành tiếng vọng phát lại song song
    → Chơi lượt mới, phối hợp với các tiếng vọng
-   → Lặp lại cho đến khi Wren (không phải tiếng vọng) chạm cổng thoát
+   → Lặp lại cho đến khi Wren (không phải tiếng vọng) đứng trong cổng thoát và bấm E
 ```
 
 ## 4. Cơ chế tiếng vọng — luật chính xác
@@ -76,10 +76,10 @@ Quan sát màn chơi (cảnh quay xem trước khi vào màn, 4.1b)
 - Kẻ địch nhắm vào mục tiêu gần nhất, dù là Wren hay tiếng vọng, nên tiếng vọng có thể làm mồi nhử.
 
 ### 4.6 Hoàn thành màn
-- Chỉ Wren chạm cổng thoát mới tính là hoàn thành. Tiếng vọng chạm cổng không có tác dụng.
-- Lượt chạm cổng không thành tiếng vọng; Wren dừng lại, các tiếng vọng vẫn tiếp tục phát lại phía sau.
-- Khoảng 1 giây sau khi chạm cổng (tiếng vọng vẫn chạy), hiện đoạn thoại cuối màn nếu màn có, rồi tới màn hình kết quả: số tiếng vọng đã dùng so với "par" (số tối thiểu do người thiết kế đặt). Từ lúc chạm cổng, các phím gameplay (R, Esc, J...) không còn tác dụng; chơi lại bằng nút Replay.
-- **Màn kết (3-F, task 3.8):** màn đánh dấu *Is Finale* không có màn hình kết quả. Chạm lõi thì phát **đoạn kết** dựng bằng chính cảnh trong màn (không phải video): camera vào phòng lõi, gặp Iris, trao thư, Iris đọc, lõi tắt, đồng hồ 19:47 → 19:48, camera lên trời xem bình minh (màu ấm đầu tiên của Khu 3), thoại cuối, Wren và mọi tiếng vọng mờ dần, màn hình tối với dòng terminal `ARC: Post Office 9 — Delivered.` rồi `THE END`; bấm E về menu chính. Thoại bấm E như thường; cả đoạn khoảng 1,5–2 phút. Màn vẫn được lưu là đã qua (kỷ lục tiếng vọng như màn thường).
+- **Từ 4.1c:** cổng thoát tự mở (cửa cuốn kéo lên, đèn sáng dần) khi Wren lại gần khoảng 2.5 ô, đóng lại khi cô đi xa; không mở cho tiếng vọng. Wren đứng trong cổng thì hiện chữ **E**; bấm E thì hoàn thành màn. Chỉ Wren bấm mới tính; tiếng vọng lặp lại E ở cổng không có tác dụng. (Trước 4.1c: chạm cổng là xong.)
+- Lượt hoàn thành kết thúc ngay ở tick bấm E và không thành tiếng vọng. Sau đó Wren tự đi vào giữa cổng, mờ dần vào trong, cửa đóng lại; các tiếng vọng vẫn tiếp tục phát lại phía sau.
+- Khoảng 1 giây sau khi bấm E (tiếng vọng vẫn chạy), hiện đoạn thoại cuối màn nếu màn có, rồi tới màn hình kết quả: số tiếng vọng đã dùng so với "par" (số tối thiểu do người thiết kế đặt). Từ lúc bấm E ở cổng, các phím gameplay (R, Esc, J...) không còn tác dụng; chơi lại bằng nút Replay (Wren hiện lại ở chỗ xuất phát, cửa đóng).
+- **Màn kết (3-F, task 3.8):** màn đánh dấu *Is Finale* không có màn hình kết quả. Bấm E ở cổng phòng lõi thì phát **đoạn kết** (cửa mở nhưng Wren ở lại bên ngoài, không đi vào) dựng bằng chính cảnh trong màn (không phải video): camera vào phòng lõi, gặp Iris, trao thư, Iris đọc, lõi tắt, đồng hồ 19:47 → 19:48, camera lên trời xem bình minh (màu ấm đầu tiên của Khu 3), thoại cuối, Wren và mọi tiếng vọng mờ dần, màn hình tối với dòng terminal `ARC: Post Office 9 — Delivered.` rồi `THE END`; bấm E về menu chính. Thoại bấm E như thường; cả đoạn khoảng 1,5–2 phút. Màn vẫn được lưu là đã qua (kỷ lục tiếng vọng như màn thường).
 
 ## 5. Điều khiển
 
@@ -87,7 +87,7 @@ Quan sát màn chơi (cảnh quay xem trước khi vào màn, 4.1b)
 |---|---|---|
 | Di chuyển | A / D hoặc ← / → | Cần trái |
 | Nhảy (giữ để nhảy cao hơn) | Space | Nút South (A) |
-| Tương tác (terminal, cần gạt) | E | Nút West (X) |
+| Tương tác (terminal, cần gạt, cổng thoát) | E | Nút West (X) |
 | Đọc tiếp hội thoại (hiện hết dòng / sang dòng sau) | E, Space hoặc Enter | Nút South (A) hoặc West (X) |
 | Kết thúc lượt → tạo tiếng vọng | F | Nút North (Y) |
 | Xoá tiếng vọng gần nhất | Q | LB |
@@ -112,7 +112,7 @@ Cảm giác điều khiển: có coyote time và jump buffer (thông số trong 
 | Nút hẹn giờ | Bật đúng N giây kể từ lúc được chạm (chạm thêm không cộng giờ); hết giờ thì tắt, phải rời ra rồi chạm lại mới bật lại | Khu 1 |
 | Nền di động | Chạy giữa các điểm dừng khi nhận tín hiệu, chở Wren và tiếng vọng đứng trên. Hai kiểu: **chạy vòng** (có tín hiệu thì đi qua lại, dừng chốc lát ở mỗi điểm; mất tín hiệu thì đứng yên tại chỗ) và **đi tới cuối** (có tín hiệu thì đi tới điểm cuối; mất tín hiệu thì quay về điểm đầu). Có thể chạy luôn không cần tín hiệu. Đầu mỗi lượt về điểm đầu | Khu 2 |
 | Rào laser | Đang bật thì giết Wren khi chạm (tiếng vọng tan biến); tắt khi nhận tín hiệu. Có thể đảo: nhận tín hiệu thì bật (bẫy). Dọc hoặc ngang, cao từ 4 ô trở lên để không nhảy qua được | Khu 2 |
-| Cổng thoát | Hoàn thành màn khi Wren chạm vào | Khu 1 |
+| Cổng thoát | Mở khi Wren lại gần; Wren đứng trong cổng bấm E thì đi vào và hoàn thành màn (4.1c). Tiếng vọng không mở được, bấm E cũng không có tác dụng. Hình cổng theo từng thế giới (`ExitGateStyleSO`: Chương 1 cửa cuốn, sau này có thể là cửa hang) | Khu 1 |
 | Terminal ARC | Wren bấm E thì hiện đoạn hội thoại của ARC; cả màn tạm dừng khi đọc. Tiếng vọng lặp lại E ở terminal không có tác dụng | Khu 1 |
 | Memory Fragment | Vật phẩm tuỳ chọn (mỗi màn một mảnh), Wren chạm vào thì nhặt một trang nhật ký của Dr. Iris Vale; tiếng vọng đi qua không nhặt. Nhặt rồi thì không hiện lại khi đặt lại lượt; lần sau vào màn hiện mờ, không nhặt lại | Khu 1 |
 
@@ -185,6 +185,7 @@ Chi tiết từng màn ở 06_Levels.md.
 - Post-processing: bloom, vignette; chromatic aberration ngắn khi kết thúc lượt.
 - **Hiệu ứng tua lại** (4.1): khi kết thúc lượt, cả màn hình giật như băng video đang tua trong 0.35 s (dải ngang lệch từng pixel, sọc quét, ánh xanh lơ màu tiếng vọng), cùng lúc với chromatic aberration.
 - **Cảnh quay xem trước màn** (4.1b): mỗi lần vào màn (từ menu hoặc Next Level), màn hiện dần ở chỗ cổng ra, đứng khoảng 1 giây, rồi camera lướt ngược về Wren, đi qua cửa, bệ, cần gạt, nút, laser, nền di động và kẻ địch (không chiếu Memory Fragment), dừng ở Wren nửa giây rồi vào lượt 1. Lướt tối thiểu 1.5 s, tối đa 7 s (màn dài lướt nhanh hơn). Trong lúc đó cả màn đứng yên (kẻ địch, nền, đồng hồ lượt; nhạc vẫn chạy), nên không gì xảy ra với Wren và lượt 1 bắt đầu y như mọi lượt sau. Bấm bất kỳ phím, nút chuột hay nút tay cầm để bỏ qua: camera cắt thẳng về Wren. Không chạy lại khi bấm R, chết hay Replay. Màn có cổng ra nằm ngay trong màn hình đầu thì không có cảnh quay.
+- **Đi vào cổng** (4.1c): cửa cuốn kéo lên trong 0.3 s khi Wren lại gần, chữ E phía trên cổng; sau khi bấm E, Wren đi vào giữa, mờ dần trong 0.35 s, cửa hạ xuống.
 - Cinemachine: camera mượt, screen shake nhẹ khi chết; rung nhẹ khi Wren rơi từ cao hơn 6 ô, và khi drone nổ (yếu dần theo khoảng cách, nổ xa ngoài màn hình gần như không rung). Tiếng vọng tiếp đất không làm rung.
 - **Co giãn và bụi** (4.1): Wren và tiếng vọng dài ra khi bật nhảy, bẹp xuống khi tiếp đất rồi trở lại trong khoảng 0.15 s; bụi tạt ra hai bên chân khi tiếp đất và phả nhẹ khi bật nhảy (bụi tiếng vọng màu xanh lơ). Chỉ là hình: collider không đổi, tiếng vọng không lệch.
 - Âm nhạc: nhạc nền theo khu vực. **Đề xuất:** nhạc thêm một lớp nhạc cụ cho mỗi tiếng vọng đang tồn tại.

@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
+> Phiên bản: v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -124,7 +124,7 @@ Nhân vật chính riêng của bộ này **không dùng** (game chỉ có Wren)
 | Nút hẹn giờ | `spr_button` (16 × 4) tự vẽ (2.16), đổi màu khi đếm giờ bằng code | ✅ |
 | Nền di động | `Art/Sprites/Puzzle/spr_moving_platform` (16 × 8, tấm thép có vạch đèn cyan, 9-slice 3 px hai đầu, Tiled theo scale) tự vẽ (3.1) | ✅ |
 | Rào laser | `spr_laser_housing_v` / `_h` (đầu phát, 16 × 16, 9-slice 4 px) + `spr_laser_beam_v` / `_h` (tia đỏ 4 px, lõi hồng trắng, vật liệu Unlit) tự vẽ (3.1) + Light 2D đỏ (bản sao `NeonLight`) | ✅ |
-| Cổng thoát | `spr_exit` (16 × 32, cửa phát sáng) tự vẽ (2.16) + `Gate Light` | ✅ |
+| Cổng thoát | `spr_exit` tự vẽ: 16 × 32 ở 2.16, vẽ lại **28 × 56** (1.75 × 3.5 ô, cao hơn Wren 46 px) ở 4.1c: khung tối, nắp có đèn nhỏ, vòm bo góc, lõi xanh phát sáng (frame mở hẳn); 4 frame cửa cuốn kéo lên `spr_exit_closed`, `spr_exit_open_1..3` (cùng cỡ, tự vẽ ở 4.1c), xếp trong `ExitGateStyle_Vesper`; chữ E dùng lại hình `Prompt` của Terminal; + `Gate Light` (45 % khi đóng) | ✅ |
 | Terminal ARC | `control-box-1` (thân) + `monitorface` (4 frame, màn hình nổi phía trên, vật liệu Unlit; cũng là chân dung ARC trong hộp thoại). Phím E `Art/Sprites/Narrative/spr_prompt_e` (9 × 10) tự vẽ | ✅ |
 | Memory Fragment | `Art/Sprites/Narrative/spr_fragment_0…3` (tinh thể tím 16 × 16, frame 1–3 có vệt sáng chạy chéo) + `spr_fragment_spark` (2 × 2 trắng, hạt) + Light 2D + Particle System, tự vẽ bằng script (task 2.12), CC0 của dự án | ✅ |
 | Gai | `spr_spike` (16 × 8) tự vẽ (2.16); tileset không có gai | ✅ |
