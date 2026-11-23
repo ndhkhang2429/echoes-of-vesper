@@ -1,6 +1,6 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.3.9 — 23/11/2026 (task 4.1c: cổng thoát cao 3.5 ô; phòng cổng 3-1 cao 4 ô; cổng 2-6 dời 0.5 ô). Trước đó v0.3.8 — 17/11/2026 (task 3.9: 2-7 đổi tên thành Last Roof, graffiti 2-3 / 2-5 / 2-7 / 3-7; 3-F Chronos Core thiết kế, chơi thử, trang trí và đoạn kết ở 3.8; 3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
+> Phiên bản: v0.3.10 — 23/11/2026 (task 4.4b: mốc sao mỗi màn, tỉ lệ 1 : 2 : 3.4). Trước đó v0.3.9 — 23/11/2026 (task 4.1c: cổng thoát cao 3.5 ô; phòng cổng 3-1 cao 4 ô; cổng 2-6 dời 0.5 ô). Trước đó v0.3.8 — 17/11/2026 (task 3.9: 2-7 đổi tên thành Last Roof, graffiti 2-3 / 2-5 / 2-7 / 3-7; 3-F Chronos Core thiết kế, chơi thử, trang trí và đoạn kết ở 3.8; 3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
 > Tên màn hiển thị trong game bằng tiếng Anh.
 > Khu thử thách cũ đổi thành Chương 2 (mốc M6 ở 08, thế giới Super Grotto Escape), thiết kế sau khi Chương 1 phát hành.
 
@@ -19,6 +19,8 @@
 **Số liệu dùng khi thiết kế** (`PlayerMovement`, prefab Wren): Wren rộng 0.75, cao 2.875 ô (lối đi cao ≥ 3 ô); nhảy cao nhất 3.5 ô (bậc 3 ô leo được, 4 ô thì không); nhảy xa khoảng 5 ô khi chạy hết tốc (hố 4 ô dễ, cách ≥ 7 ô là không qua); đứng trên đầu tiếng vọng +2.875 ô (với tới khoảng 6.4 ô so với chân tiếng vọng, hai tiếng vọng chồng nhau khoảng 9.25 ô); chạy 7 ô/giây; nút hẹn giờ mặc định 3 giây.
 
 **Cổng thoát (4.1c):** 1.75 × 3.5 ô, chân trên sàn, tâm ở giữa ô `X`. Chừa **4 hàng trống** trên ô `X` ở cột `X` và hai cột kề (cổng lấn 0.375 ô sang mỗi bên); trong khe 2 ô sát cửa / tường thì đặt `ExitOffsetX = 0.5` trong sơ đồ để cổng nằm giữa khe. Builder báo lỗi nếu cổng đè lên thứ gì.
+
+**Mốc sao (4.4b):** mỗi `Level_*` có `Gold / Silver / Bronze Time` (giây, thời gian giải cả màn, cộng mọi lượt). Tỉ lệ **vàng : bạc : đồng = 1 : 2 : 3.4**, nên chỉ cần chọn mốc vàng: đo lời giải gọn của người làm (đi đúng par, không chết) rồi nhân hệ số ở 4.5. Hiện là số tạm theo par: par 0 → 15 / 30 / 50, par 1 → 30 / 60 / 100, par 2 → 50 / 100 / 170, par 3 → 65 / 130 / 220, 3-6 và 3-7 → 130 / 260 / 440, 3-F → 120 / 240 / 410.
 
 **Nền di động và laser (Khu 2, task 3.1):**
 - Nền mặc định 3 × 0.5 ô, chạy 3 ô/giây (đi lên 4 ô mất khoảng 1.3 giây), chờ 0.5 giây ở mỗi điểm (kiểu chạy vòng). Điểm dừng tính tương đối so với chỗ đặt nền.

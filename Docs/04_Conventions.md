@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.12 — 23/11/2026 (task 4.4: thêm asset ngoài thì ghi vào `LICENSES.md` và `Data/UI/Credits`). Trước đó v0.1.11 — 23/11/2026 (task 4.3: Order in Layer của đồ vật giải đố phải thấp hơn nhân vật). Trước đó v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
+> Phiên bản: v0.1.13 — 23/11/2026 (task 4.4b: đồng hồ người chơi thấy đọc từ tick; chữ đổi mỗi khung hình dùng `TMP_Text.SetText` có tham số). Trước đó v0.1.12 — 23/11/2026 (task 4.4: thêm asset ngoài thì ghi vào `LICENSES.md` và `Data/UI/Credits`). Trước đó v0.1.11 — 23/11/2026 (task 4.3: Order in Layer của đồ vật giải đố phải thấp hơn nhân vật). Trước đó v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
 
 ---
 
@@ -95,6 +95,8 @@ Lưu ý: tránh đặt class tên `Echo` trùng với namespace. Dùng `EchoCont
 - Hiệu ứng juice (co giãn, bụi, rung, hậu kỳ) chỉ **nghe** event của motor / brain / level và chỉ đổi hình (con `Visual`, particle, camera, shader), không đụng collider hay Rigidbody, nên echo không lệch.
 - Biến shader do C# đặt cho cả màn hình: Shader Graph Scope **Global**, tên `_PascalCase` (vd. `_RewindAmount`), C# dùng `Shader.SetGlobalFloat` với ID cache bằng `Shader.PropertyToID`; không sửa material asset lúc chạy (tránh git báo thay đổi).
 - Không dùng LINQ, `new`, closure trong `FixedUpdate` / `Update`.
+- Mọi thời gian gameplay người chơi thấy hoặc được chấm điểm (thời gian lượt, đồng hồ giải màn, sao) tính từ **tick** của `LevelManager` (`RunTimeLeft`, `SolveTime`), không cộng `Time.deltaTime` hay đọc `Time.time`: tạm dừng tự bị loại và kết quả không phụ thuộc FPS (4.4b).
+- Chữ UI đổi thường xuyên (đồng hồ, số đếm): chỉ đặt lại khi giá trị hiển thị đổi, và dùng `TMP_Text.SetText("{0}:{1:00}", a, b)` thay vì ghép chuỗi để không cấp phát (4.4b).
 - Không dùng `Find`, `FindObjectOfType`, `GetComponent` trong vòng lặp; cache ở `Awake`.
 - Comment bằng tiếng Anh; method public có XML doc (`/// <summary>`).
 - Không để magic number; đưa vào SO hoặc hằng số có tên.
