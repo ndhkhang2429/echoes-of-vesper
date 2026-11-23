@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
+> Phiên bản: v0.13 — 23/11/2026 (4.2: nhạc phân lớp bằng hiệu ứng mixer, không thêm file nhạc). Trước đó v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -161,6 +161,7 @@ Khi tự vẽ: lấy màu bằng eyedropper từ sprite gốc để giữ cùng 
 | Nhạc Khu 3 | `Audio/Music/mus_tower_lost_and_faltering.mp3` = "Lost and Faltering" của Eric Matyas (CC-BY); cue `Cue_Music_Tower` 0.357, màn 3-1 … 3-7 và 3-F (3.10) | ✅ |
 | Nhạc menu | `Audio/Music/mus_menu_observation.ogg` = "Observation" trong Ambient Synths của Robot Meadows; cue `Cue_Music_Menu` 0.357, gán ở `MainMenuPresenter` (3.10) | ✅ |
 | Nhạc kết | **Từ 3.10:** `Audio/Music/mus_ending_reunion.ogg` = "Reunion" trong Ambient Synths của Robot Meadows (cue `Cue_Music_Ending` 0.4, bắt đầu lúc bình minh, chạy qua THE END). Bản cũ vẫn giữ trong project làm dự phòng: `Audio/Music/mus_ending_01.wav` (53 s, lặp; hộp nhạc + pad + bass, 72 bpm, C – G/B – Am – F; cue `Cue_Music_Ending` 0.4), tự tổng hợp (task 3.8, `synth_ending.py` ở thư mục task-3.8), CC0 của dự án. Bắt đầu lúc bình minh, chạy qua màn THE END. | ✅ |
+| Nhạc phân lớp theo số tiếng vọng | Không có stem trong các bản nhạc trên, nên dùng hiệu ứng Lowpass Simple + Echo trên nhóm `Music` của `mx_Main`, cấu hình ở `Data/Settings/MusicLayers` (4.2); không thêm file | ✅ |
 | SFX đoạn kết (`sfx_core_off_01` lõi tắt: tiếng ù trầm dần + lách tách 2.2 s, `sfx_clock_chime_01` hai tiếng chuông quãng năm 3 s, `sfx_dawn_swell_01` hợp âm trưởng mở dần 6 s; cue `Cue_CoreOff`, `Cue_ClockChime`, `Cue_DawnSwell`) | Tự tổng hợp (task 3.8, `synth_ending.py`), CC0 của dự án | ✅ |
 | Giọng Iris | `Cue_VoiceIris` = `sfx_voice_blip_01`, cao độ 0.6 (3.8) | ✅ |
 | SFX nhân vật, giải đố, cấp màn (18 file `Audio/SFX/sfx_*`) | Tự tổng hợp bằng script (kiểu jsfxr), CC0 của dự án; script `synth_sfx.py` lưu ở thư mục task-2.9 | ✅ |

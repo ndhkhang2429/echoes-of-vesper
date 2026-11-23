@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.10 — 23/11/2026 (task 4.1c xong). Trước đó v0.2.9 — 20/11/2026 (task 4.1b xong). Trước đó v0.2.8 — 19/11/2026 (task 4.1 xong). Trước đó v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
+> Phiên bản: v0.2.11 — 23/11/2026 (task 4.2 xong). Trước đó v0.2.10 — 23/11/2026 (task 4.1c xong). Trước đó v0.2.9 — 20/11/2026 (task 4.1b xong). Trước đó v0.2.8 — 19/11/2026 (task 4.1 xong). Trước đó v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -150,7 +150,8 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **4.1c Cổng thoát cao hơn** (người làm góp ý 16/11/2026) — cổng `spr_exit` 16 × 32 thấp hơn Wren cả một cái đầu, nhìn nhỏ. Vẽ lại cổng cao khoảng 3 ô (48 px, rộng 24–32 px), chỉnh collider / `Gate Light`, dựng lại mọi màn bằng builder; kiểm tra sơ đồ nào có trần thấp ngay trên `X` (cần ≥ 3 ô trống).
  *Xong khi:* cổng cao hơn Wren rõ ràng ở cả 20 màn, không đè lên trần / khối, chạm cổng vẫn hoàn thành màn như cũ (đổi thành: bấm E trong cổng thì hoàn thành, tiếng vọng không mở / không dùng được cổng).
  ✅ *Kết quả:* cổng vẽ lại **28 × 56** (1.75 × 3.5 ô; 48 px chỉ cao hơn Wren 46 px có 2 px). Gốc cổng giữ chỗ cũ, hình / collider / đèn dời lên nên chỉ dựng lại Khu 2–3: 3-1 phòng cổng nâng lên 4 ô, 2-6 cổng dời 0.5 ô (`ExitOffsetX`). Builder tự kiểm tra 4 hàng trống quanh `X`. Trigger phủ cả lối cửa. Thêm theo yêu cầu người làm: **bấm E để vào cổng** (cửa cuốn tự mở khi Wren lại gần, chữ E, Wren đi vào giữa và mờ dần, cửa đóng; 3-F Wren ở ngoài), hình cổng trong `ExitGateStyleSO` để chương sau đổi được (cửa hang).
-- [ ] **4.2 Nhạc phân lớp theo số echo** ⭐
+- [x] **4.2 Nhạc phân lớp theo số echo** ⭐ — không có stem nên mỗi tiếng vọng mở bộ lọc Lowpass và thêm tiếng dội (Echo) trên nhóm Music; `MusicLayersSO`.
+- *Xong khi:* nhạc đổi mượt khi số tiếng vọng đổi (vào màn, hết lượt, Q, R, tiếng vọng biến mất); menu và đoạn kết không bị lọc; tiếng vọng không lệch; GC 0 B; EditMode test `MusicLayerTests`.
 - [ ] **4.3 Cài đặt** — âm lượng, toàn màn hình.
 - [ ] **4.4 Credits** — theo mục 8 của 05_Assets.
 - [ ] **4.4b Sao theo thời gian và phần thưởng** (người làm đề xuất 16/11/2026) — giữ người chơi ở lại: mỗi màn chấm 0–3 sao theo **tổng thời gian giải** (từ lúc vào màn tới khi chạm cổng, cộng mọi lượt, kể cả lượt chết / R; không tính lúc tạm dừng, hộp thoại, nhật ký). Mỗi màn có 3 mốc thời gian trong `LevelDataSO` (3 sao ≤ mốc vàng, 2 sao ≤ mốc bạc, 1 sao ≤ mốc đồng, quá thì 0 sao nhưng vẫn qua màn). Bảng kết quả hiện sao + thời gian + kỷ lục; menu chọn màn hiện sao tốt nhất mỗi màn và tổng sao; lưu trong save. Mốc thời gian chỉnh ở 4.5 (đo lời giải của người làm × hệ số). Phần thưởng thêm chốt khi bắt đầu task (gợi ý ở 07 mục 5, 16/11/2026).

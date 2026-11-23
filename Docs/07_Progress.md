@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 23/11/2026 (4.1c)
+> Lần cập nhật gần nhất: 23/11/2026 (4.2)
 
 ---
 
@@ -61,9 +61,10 @@
 - Task 4.1 Juice (19/11/2026): co giãn, bụi, rung tiếp đất / drone nổ, hiệu ứng tua lại khi hết lượt
 - Task 4.1b Cảnh quay xem trước màn (20/11/2026): camera lướt từ cổng ra về Wren trước lượt 1, bỏ qua bằng phím bất kỳ
 - Task 4.1c Cổng thoát cao hơn (23/11/2026): cổng 28 × 56 px, cao hơn Wren ở cả 20 màn; cổng tự mở khi Wren lại gần, bấm E thì Wren đi vào
+- Task 4.2 Nhạc phân lớp theo số echo ⭐ (23/11/2026): nhạc đục khi đi một mình, mở dần và có tiếng dội theo số tiếng vọng đang hiện
 
 **Đang làm**
-M4 Hoàn thiện. Kế tiếp: task 4.2 Nhạc phân lớp theo số echo ⭐ (tuỳ chọn) hoặc 4.3 Cài đặt.
+M4 Hoàn thiện. Kế tiếp: task 4.3 Cài đặt.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
 1. M4 Hoàn thiện (có 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
@@ -99,6 +100,8 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 23/11/2026 | **4.2 Nhạc phân lớp:** các bản nhạc là bản trộn sẵn, không có stem, nên mỗi "lớp" là hiệu ứng trên nhóm Music: **Lowpass Simple** (đi một mình đục, càng nhiều tiếng vọng càng sáng) + **Echo** (tiếng dội, đúng nghĩa tiếng vọng). Bảng theo **số tiếng vọng tuyệt đối** 0 / 1 / 2 / 3+ (không chia theo `maxEchoes`), chỉ đếm tiếng vọng đang hiện (biến mất thì tụt lớp tới lượt sau); ngoài màn, sau khi qua cổng và đoạn kết không đổi | Claude quyết (người làm để "làm sao cho game tốt nhất"); không cần thêm asset, không phải tự làm nhạc khớp nhịp với bản của người khác. Đếm tuyệt đối nên "mỗi tiếng vọng thêm một lớp" giống nhau ở mọi màn |
+| 23/11/2026 | Số nhạc phân lớp: cutoff **1200 / 3000 / 7000 / 22000 Hz**, vang **0 / 0.3 / 0.4 / 0.5**, trượt 0.8 s (unscaled, cutoff theo quãng tám). Mixer do người làm tự thêm và expose (`MusicCutoff`, `MusicEchoWet`) | Bộ số đầu (5500 Hz, vang 0.12) người làm nghe không ra khác biệt; bộ mạnh hơn nghe "ổn". Tự làm mixer để quen Audio Mixer |
 | 20/11/2026 | **4.1b:** đường bay cảnh quay **tự tính lúc load** từ vật trong scene (`ExitGate`, `SignalSource`, `SignalReceiver`, `EnemyBrain`; không tính Memory Fragment), không do builder vẽ | 20 màn có ngay, dựng lại màn hay sửa tay vẫn đúng, không thêm dữ liệu từng màn. Fragment là thứ để tự tìm |
 | 20/11/2026 | Cảnh quay **mở ở cổng ra rồi bay ngược về Wren** (giữ 1 s ở cổng, 0.5 s ở Wren, lướt 1.5–7 s) | Người chơi thấy đích trước; kết thúc đúng chỗ bắt đầu chơi nên không có cú camera nhảy về Wren. Claude quyết (người làm để "làm sao cho game tốt nhất") |
 | 20/11/2026 | Dùng lại **FollowCamera** (đổi `Follow` sang Transform ẩn `PreviewTarget`), không thêm camera thứ hai | Giữ Confiner / Pixel Perfect / damping; không phải đổi Brain Default Blend 2 s mà đoạn kết 3-F đang dùng |
@@ -350,6 +353,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 23/11/2026 (4.2)
+- Làm được: task 4.2 Nhạc phân lớp theo số echo ⭐. Code: `MusicLayersSO` (asset `Data/Settings/MusicLayers`, gán sẵn ở Boot), `MusicLayerMath`, `IAudioService.SetMusicLayer`, `AudioService` trượt 2 tham số mixer, `LevelAudio` đếm tiếng vọng đang hiện, `EndingDirector` trả nhạc về nguyên bản lúc tắt lõi, 6 test `MusicLayerTests`. Người làm tự thêm Lowpass Simple + Echo vào nhóm Music và expose `MusicCutoff`, `MusicEchoWet`. Nghe thử: "ổn".
+- Vấn đề gặp phải: bộ số đầu quá nhẹ, nghe như không đổi; người làm push bản wip để Claude đọc mixer / Boot (nối đúng), tăng mạnh số là xong. Tham số mới expose có tên mặc định `MyExposedParam`, phải đổi tên.
+- Quyết định mới: xem mục 5 (lớp = hiệu ứng mixer, đếm tuyệt đối 0–3+, bộ số).
+- Buổi sau: M4 task 4.3 Cài đặt.
+
 ### 23/11/2026 (4.1c)
 - Làm được: task 4.1c Cổng thoát cao hơn. Vẽ lại `spr_exit` 28 × 56, sửa prefab `ExitGate` (collider, Visual, Gate Light), builder thêm `ExitOffsetX` và kiểm tra chỗ trống quanh cổng; 3-1 nâng phòng cổng lên 4 ô, 2-6 dời cổng 0.5 ô. Người làm dựng lại Khu 2, Khu 3 và kiểm tra trong Editor, báo xong. Rồi người làm muốn cổng "sinh động hơn", gộp vào 4.1c: `ExitGate` thành vật bấm E, `ExitGateView` (cửa cuốn mở khi lại gần, chữ E, Wren đi vào và mờ dần, cửa đóng), `ExitGateStyleSO` + asset `ExitGateStyle_Vesper`, 4 frame `spr_exit_closed` / `open_1..3`, `PlayerController.WalkToExit`, 4 test `ExitGateTests`, màn CONTROLS dòng E `LEVER / TERMINAL / EXIT`. Người làm thử 1-1, Replay, tiếng vọng đi qua cổng ở 1-2, Test Runner: "đã đúng ý". Lượt vẫn kết thúc ở tick bấm E, đoạn đi vào không được ghi, nên echo không lệch.
 - Quyết định mới: xem mục 5 (cổng 28 × 56 thay vì 48 px, giữ gốc cổng ở chỗ cũ, trigger phủ cả lối cửa, bấm E để vào cổng, hình cổng theo `ExitGateStyleSO`).

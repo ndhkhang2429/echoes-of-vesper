@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.8 — 23/11/2026 (task 4.1c: cổng thoát cao hơn, bấm E để đi vào cổng). Trước đó v0.3.7 — 20/11/2026 (task 4.1b: cảnh quay xem trước màn). Trước đó v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
+> Phiên bản: v0.3.9 — 23/11/2026 (task 4.2: nhạc phân lớp theo số tiếng vọng). Trước đó v0.3.8 — 23/11/2026 (task 4.1c: cổng thoát cao hơn, bấm E để đi vào cổng). Trước đó v0.3.7 — 20/11/2026 (task 4.1b: cảnh quay xem trước màn). Trước đó v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -188,7 +188,8 @@ Chi tiết từng màn ở 06_Levels.md.
 - **Đi vào cổng** (4.1c): cửa cuốn kéo lên trong 0.3 s khi Wren lại gần, chữ E phía trên cổng; sau khi bấm E, Wren đi vào giữa, mờ dần trong 0.35 s, cửa hạ xuống.
 - Cinemachine: camera mượt, screen shake nhẹ khi chết; rung nhẹ khi Wren rơi từ cao hơn 6 ô, và khi drone nổ (yếu dần theo khoảng cách, nổ xa ngoài màn hình gần như không rung). Tiếng vọng tiếp đất không làm rung.
 - **Co giãn và bụi** (4.1): Wren và tiếng vọng dài ra khi bật nhảy, bẹp xuống khi tiếp đất rồi trở lại trong khoảng 0.15 s; bụi tạt ra hai bên chân khi tiếp đất và phả nhẹ khi bật nhảy (bụi tiếng vọng màu xanh lơ). Chỉ là hình: collider không đổi, tiếng vọng không lệch.
-- Âm nhạc: nhạc nền theo khu vực. **Đề xuất:** nhạc thêm một lớp nhạc cụ cho mỗi tiếng vọng đang tồn tại.
+- Âm nhạc: nhạc nền theo khu vực.
+- **Nhạc phân lớp theo số tiếng vọng** (4.2): nhạc là bản trộn sẵn (không có từng lớp nhạc cụ), nên mỗi tiếng vọng đang hiện trên màn "thêm một lớp" bằng hiệu ứng trên nhóm Music. Wren đi một mình: nhạc bị lọc đục như vọng từ phòng bên (cắt ở 1200 Hz). 1 tiếng vọng: mở tới 3000 Hz và có tiếng dội (vang 450 ms). 2 tiếng vọng: 7000 Hz, dội mạnh hơn. Từ 3 tiếng vọng: nhạc đủ dải, dội rõ nhất. Đổi mượt trong khoảng 0.8 s. Tiếng vọng chạm bẫy biến mất thì nhạc tụt một lớp tới lượt sau. Menu, đoạn kết và sau khi qua cổng không đổi theo. Chỉ là âm thanh, không ảnh hưởng gameplay.
 - Âm thanh: bước chân, nhảy, tiếp đất, kích hoạt nút, cửa, tạo/tan tiếng vọng, terminal.
 - **Thế giới sống** (task 2.17, xong 07/11/2026): khoảng 6–15 giây một xe bay (`v-red`, `v-truck`, `v-yellow`) chạy ngang phía sau màn, hai chiều, hai lớp độ sâu (xa thì nhỏ, tối, chậm); mỗi màn 2–3 biển neon có hình động, thỉnh thoảng chập chờn như bóng sắp hỏng; đèn giao thông đổi xanh → vàng → đỏ. Có ở mọi màn Khu 1 (xe bay có cả ở màn hình chính). Chỉ để nhìn: không ảnh hưởng gameplay hay echo, không reset khi đặt lại lượt, dừng khi tạm dừng, không cần lặp lại giống nhau giữa các lần chơi.
 
