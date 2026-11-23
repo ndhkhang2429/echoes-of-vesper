@@ -1,4 +1,5 @@
 using EchoGame.Core.Audio;
+using EchoGame.Core.Events;
 using EchoGame.UI.Common;
 using EchoGame.UI.Menu;
 using TMPro;
@@ -245,31 +246,38 @@ namespace EchoGame.Editor.UI
             }
         }
 
+        /// <summary>Settings toggles (FULLSCREEN, SCREEN SHAKE, VSYNC) and the value column use these.</summary>
+        public const float SettingsRowStep = 14f;
+        public const float SettingsTrackX = 88f;
+        public const string SettingsChangedPath = EventsFolder + "EVT_SettingsChanged.asset";
+
         /// <summary>
-        /// The settings screen: MUSIC and SOUND sliders, FULLSCREEN, BACK, in a 200 × 100 panel, with
-        /// SettingsMenu wired. <paramref name="frame"/> is the 384 × 216 game frame.
+        /// The settings screen: MUSIC and SOUND sliders, FULLSCREEN, SCREEN SHAKE, VSYNC, BACK, in a 200 × 128 panel,
+        /// with SettingsMenu wired. <paramref name="frame"/> is the 384 × 216 game frame.
         /// </summary>
         public static SettingsMenu BuildSettings(Transform frame, TMP_FontAsset font, Cues cues, bool hasDim)
         {
             MenuScreen screen = CreateScreen("Settings", frame, hasDim);
-            RectTransform panel = CreatePanel("Panel", screen.transform, new Vector2(200f, 100f));
+            RectTransform panel = CreatePanel("Panel", screen.transform, new Vector2(200f, 128f));
             CreateHeader(panel, font, "SETTINGS");
 
             const float rowX = 8f;
             const float rowWidth = 184f;
-            const float trackX = 88f;
             const float top = -26f;
-            const float step = 14f;
-            MenuRow music = CreateSliderRow("Music", panel, new Vector2(rowX, top), rowWidth, font, "MUSIC", cues, trackX,
+            const float step = SettingsRowStep;
+            MenuRow music = CreateSliderRow("Music", panel, new Vector2(rowX, top), rowWidth, font, "MUSIC", cues, SettingsTrackX,
                 out Slider musicSlider, out TMP_Text musicValue);
-            MenuRow sound = CreateSliderRow("Sound", panel, new Vector2(rowX, top - step), rowWidth, font, "SOUND", cues, trackX,
+            MenuRow sound = CreateSliderRow("Sound", panel, new Vector2(rowX, top - step), rowWidth, font, "SOUND", cues, SettingsTrackX,
                 out Slider soundSlider, out TMP_Text soundValue);
-            MenuRow fullscreen = CreateButtonRow("Fullscreen", panel, new Vector2(rowX, top - 2f * step), rowWidth, font,
-                "FULLSCREEN", cues, out _);
-            TMP_Text fullscreenValue = AddText(CreateRect("Value", fullscreen.transform, TopLeft, TopLeft, new Vector2(trackX, 0f),
-                new Vector2(40f, LineHeight)), font, SoftTextColor, TextAlignmentOptions.TopLeft, "ON");
-            MenuRow back = CreateButtonRow("Back", panel, new Vector2(rowX, top - 3f * step - 4f), rowWidth, font, "BACK", cues, out _);
-            LinkVertical(music.AsSelectable(), sound.AsSelectable(), fullscreen.AsSelectable(), back.AsSelectable());
+            MenuRow fullscreen = CreateToggleRow("Fullscreen", panel, new Vector2(rowX, top - 2f * step), rowWidth, font,
+                "FULLSCREEN", cues, out TMP_Text fullscreenValue);
+            MenuRow shake = CreateToggleRow("ScreenShake", panel, new Vector2(rowX, top - 3f * step), rowWidth, font,
+                "SCREEN SHAKE", cues, out TMP_Text shakeValue);
+            MenuRow vSync = CreateToggleRow("VSync", panel, new Vector2(rowX, top - 4f * step), rowWidth, font,
+                "VSYNC", cues, out TMP_Text vSyncValue);
+            MenuRow back = CreateButtonRow("Back", panel, new Vector2(rowX, top - 5f * step - 4f), rowWidth, font, "BACK", cues, out _);
+            LinkVertical(music.AsSelectable(), sound.AsSelectable(), fullscreen.AsSelectable(), shake.AsSelectable(),
+                vSync.AsSelectable(), back.AsSelectable());
 
             AddText(CreateRect("Footer", panel, BottomCentre, BottomCentre, new Vector2(0f, 5f), new Vector2(184f, LineHeight)),
                 font, SoftTextColor, TextAlignmentOptions.Top, "A/D  CHANGE      ESC  BACK");
@@ -287,7 +295,31 @@ namespace EchoGame.Editor.UI
             settingsObject.FindProperty("_backButton").objectReferenceValue = back.GetComponent<Button>();
             settingsObject.FindProperty("_stepCue").objectReferenceValue = cues.Move;
             settingsObject.ApplyModifiedPropertiesWithoutUndo();
+            WireSettingsToggles(settings, shake, shakeValue, vSync, vSyncValue, LoadAsset<VoidEventChannelSO>(SettingsChangedPath, "Settings"));
             return settings;
+        }
+
+        /// <summary>A button row with an ON / OFF value at the slider column (settings toggles).</summary>
+        public static MenuRow CreateToggleRow(string name, Transform parent, Vector2 topLeft, float width, TMP_FontAsset font,
+            string label, Cues cues, out TMP_Text valueText)
+        {
+            MenuRow row = CreateButtonRow(name, parent, topLeft, width, font, label, cues, out _);
+            valueText = AddText(CreateRect("Value", row.transform, TopLeft, TopLeft, new Vector2(SettingsTrackX, 0f),
+                new Vector2(40f, LineHeight)), font, SoftTextColor, TextAlignmentOptions.TopLeft, "ON");
+            return row;
+        }
+
+        /// <summary>Wires the task 4.3 rows and the settings event channel into a SettingsMenu.</summary>
+        public static void WireSettingsToggles(SettingsMenu settings, MenuRow shake, TMP_Text shakeValue, MenuRow vSync, TMP_Text vSyncValue,
+            VoidEventChannelSO settingsChanged)
+        {
+            var settingsObject = new SerializedObject(settings);
+            settingsObject.FindProperty("_screenShakeButton").objectReferenceValue = shake.GetComponent<Button>();
+            settingsObject.FindProperty("_screenShakeValue").objectReferenceValue = shakeValue;
+            settingsObject.FindProperty("_vSyncButton").objectReferenceValue = vSync.GetComponent<Button>();
+            settingsObject.FindProperty("_vSyncValue").objectReferenceValue = vSyncValue;
+            settingsObject.FindProperty("_settingsChanged").objectReferenceValue = settingsChanged;
+            settingsObject.ApplyModifiedPropertiesWithoutUndo();
         }
 
         public static Selectable AsSelectable(this MenuRow row)

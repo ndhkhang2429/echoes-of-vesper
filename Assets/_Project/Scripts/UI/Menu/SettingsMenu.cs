@@ -1,5 +1,6 @@
 using System;
 using EchoGame.Core.Audio;
+using EchoGame.Core.Events;
 using EchoGame.Core.Save;
 using EchoGame.Core.Services;
 using EchoGame.Core.Settings;
@@ -11,7 +12,9 @@ namespace EchoGame.UI.Menu
 {
     /// <summary>
     /// The settings screen (GDD 10), used by both the main menu and the pause menu: music and sound
-    /// volume (10 steps each), fullscreen on / off, Back. Every change applies at once (GameSettings);
+    /// volume (10 steps each), fullscreen, screen shake and VSync on / off (task 4.3), Back.
+    /// Every change applies at once (GameSettings) and raises EVT_SettingsChanged for listeners in the level
+    /// such as ScreenShakeSetting;
     /// the save file is written when the screen closes, not on every slider step.
     /// Without a save service (Play From Boot off) the changes last until Play stops.
     /// </summary>
@@ -26,11 +29,21 @@ namespace EchoGame.UI.Menu
         [SerializeField] private TMP_Text _sfxValue;
         [SerializeField] private Button _fullscreenButton;
         [SerializeField] private TMP_Text _fullscreenValue;
+        [Tooltip("Optional (added by EchoGame → UI → Add Shake And VSync Settings).")]
+        [SerializeField] private Button _screenShakeButton;
+        [SerializeField] private TMP_Text _screenShakeValue;
+        [Tooltip("Optional (added by EchoGame → UI → Add Shake And VSync Settings).")]
+        [SerializeField] private Button _vSyncButton;
+        [SerializeField] private TMP_Text _vSyncValue;
         [SerializeField] private Button _backButton;
 
         [Header("Feel")]
         [Tooltip("Optional. Played on each volume step, at the new volume, so the player hears the change.")]
         [SerializeField] private AudioCueSO _stepCue;
+
+        [Header("Broadcasts")]
+        [Tooltip("EVT_SettingsChanged. Optional: raised after every change.")]
+        [SerializeField] private VoidEventChannelSO _settingsChanged;
 
         private readonly SettingsData _withoutSave = new SettingsData();
         private ISaveService _save;
@@ -58,6 +71,14 @@ namespace EchoGame.UI.Menu
             _musicSlider.onValueChanged.AddListener(HandleMusicChanged);
             _sfxSlider.onValueChanged.AddListener(HandleSfxChanged);
             _fullscreenButton.onClick.AddListener(HandleFullscreenPressed);
+            if (_screenShakeButton != null)
+            {
+                _screenShakeButton.onClick.AddListener(HandleScreenShakePressed);
+            }
+            if (_vSyncButton != null)
+            {
+                _vSyncButton.onClick.AddListener(HandleVSyncPressed);
+            }
             _backButton.onClick.AddListener(Close);
         }
 
@@ -92,7 +113,7 @@ namespace EchoGame.UI.Menu
             _sfxSlider.SetValueWithoutNotify(sfxStep);
             SetText(_musicValue, MenuMath.FormatPercent(musicStep));
             SetText(_sfxValue, MenuMath.FormatPercent(sfxStep));
-            ShowFullscreen();
+            ShowToggles();
             _screen.Show();
         }
 
@@ -140,19 +161,51 @@ namespace EchoGame.UI.Menu
             {
                 _audio.Play(_stepCue);
             }
+
+            RaiseChanged();
         }
 
         private void HandleFullscreenPressed()
         {
             Data.Fullscreen = !Data.Fullscreen;
-            _isDirty = true;
             GameSettings.ApplyFullscreen(Data.Fullscreen);
-            ShowFullscreen();
+            OnToggleChanged();
         }
 
-        private void ShowFullscreen()
+        private void HandleScreenShakePressed()
         {
-            SetText(_fullscreenValue, Data.Fullscreen ? "ON" : "OFF");
+            // Applied by ScreenShakeSetting on the follow camera, through the event channel.
+            Data.ScreenShake = !Data.ScreenShake;
+            OnToggleChanged();
+        }
+
+        private void HandleVSyncPressed()
+        {
+            Data.VSync = !Data.VSync;
+            GameSettings.ApplyVSync(Data.VSync);
+            OnToggleChanged();
+        }
+
+        private void OnToggleChanged()
+        {
+            _isDirty = true;
+            ShowToggles();
+            RaiseChanged();
+        }
+
+        private void ShowToggles()
+        {
+            SetText(_fullscreenValue, MenuMath.FormatOnOff(Data.Fullscreen));
+            SetText(_screenShakeValue, MenuMath.FormatOnOff(Data.ScreenShake));
+            SetText(_vSyncValue, MenuMath.FormatOnOff(Data.VSync));
+        }
+
+        private void RaiseChanged()
+        {
+            if (_settingsChanged != null)
+            {
+                _settingsChanged.Raise();
+            }
         }
 
         private void SaveIfChanged()
