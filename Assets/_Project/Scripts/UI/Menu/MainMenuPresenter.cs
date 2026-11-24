@@ -14,7 +14,7 @@ using UnityEngine.UI;
 namespace EchoGame.UI.Menu
 {
     /// <summary>
-    /// The title screen in the MainMenu scene (GDD 10): New Game / Continue, Levels, Journal, Settings, Controls, Credits, Quit.
+    /// The title screen in the MainMenu scene (GDD 10): New Game / Continue, Levels, Wardrobe (task 4.4c), Journal, Settings, Controls, Credits, Quit.
     /// Continue starts the first open level not completed yet (LevelProgress). Esc / Backspace go back from
     /// the level select and the settings. Starts the area music so it carries on into the first level.
     /// Gameplay input stays off here; only the menu keys and the EventSystem (Boot scene) are used.
@@ -43,6 +43,9 @@ namespace EchoGame.UI.Menu
         [SerializeField] private CreditsMenu _credits;
         [Tooltip("Optional. Set by the ending card: open the credits instead of the title once.")]
         [SerializeField] private CreditsRequestSO _creditsRequest;
+        [Tooltip("Optional. Row and screen to buy and wear colours (EchoGame → UI → Add Wardrobe Screen).")]
+        [SerializeField] private Button _wardrobeButton;
+        [SerializeField] private WardrobeMenu _wardrobe;
         [Tooltip("Optional. The Journal prefab in this scene. Without it the Journal row does nothing.")]
         [SerializeField] private JournalPresenter _journal;
 
@@ -64,6 +67,7 @@ namespace EchoGame.UI.Menu
         private MenuRow _settingsRow;
         private MenuRow _controlsRow;
         private MenuRow _creditsRow;
+        private MenuRow _wardrobeRow;
         private bool _isInJournal;
         private bool _isLeaving;
 
@@ -98,6 +102,12 @@ namespace EchoGame.UI.Menu
                 _creditsRow = _creditsButton.GetComponent<MenuRow>();
                 _creditsButton.onClick.AddListener(OpenCredits);
             }
+
+            if (_wardrobeButton != null && _wardrobe != null)
+            {
+                _wardrobeRow = _wardrobeButton.GetComponent<MenuRow>();
+                _wardrobeButton.onClick.AddListener(OpenWardrobe);
+            }
         }
 
         private void OnEnable()
@@ -122,6 +132,11 @@ namespace EchoGame.UI.Menu
                 _credits.Closed += HandleCreditsClosed;
             }
 
+            if (_wardrobe != null)
+            {
+                _wardrobe.Closed += HandleWardrobeClosed;
+            }
+
             if (_journalToggled != null)
             {
                 _journalToggled.OnRaised += HandleJournalToggled;
@@ -143,6 +158,11 @@ namespace EchoGame.UI.Menu
             if (_credits != null)
             {
                 _credits.Closed -= HandleCreditsClosed;
+            }
+
+            if (_wardrobe != null)
+            {
+                _wardrobe.Closed -= HandleWardrobeClosed;
             }
 
             if (_journalToggled != null)
@@ -261,6 +281,20 @@ namespace EchoGame.UI.Menu
             _titleScreen.Show(_creditsRow);
         }
 
+        private void OpenWardrobe()
+        {
+            _titleScreen.Hide();
+            _wardrobe.Open();
+        }
+
+        private void HandleWardrobeClosed()
+        {
+            if (!_isLeaving)
+            {
+                _titleScreen.Show(_wardrobeRow);
+            }
+        }
+
         private void OpenJournal()
         {
             if (_journal == null)
@@ -314,6 +348,11 @@ namespace EchoGame.UI.Menu
             {
                 PlayCue(_backCue);
                 _credits.Close();
+            }
+            else if (_wardrobe != null && _wardrobe.IsOpen)
+            {
+                PlayCue(_backCue);
+                _wardrobe.Close();
             }
         }
 

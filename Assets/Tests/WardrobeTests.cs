@@ -1,6 +1,7 @@
 using System.IO;
 using EchoGame.Core.Save;
 using EchoGame.Gameplay.Wardrobe;
+using EchoGame.UI.Menu;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -211,6 +212,37 @@ namespace EchoGame.Tests
             Object.DestroyImmediate(catalog);
             Object.DestroyImmediate(ember);
             Object.DestroyImmediate(basic);
+        }
+
+        [Test]
+        public void Math_StateOfItem()
+        {
+            Assert.AreEqual(WardrobeItemState.Worn, WardrobeMath.StateOf(true, true, 3, 0));
+            Assert.AreEqual(WardrobeItemState.Owned, WardrobeMath.StateOf(false, true, 3, 0));
+            Assert.AreEqual(WardrobeItemState.Affordable, WardrobeMath.StateOf(false, false, 3, 3));
+            Assert.AreEqual(WardrobeItemState.TooExpensive, WardrobeMath.StateOf(false, false, 4, 3));
+        }
+
+        [Test]
+        public void Math_Texts()
+        {
+            Assert.AreEqual("FREE", WardrobeMath.FormatPrice(0));
+            Assert.AreEqual("1 TOKEN", WardrobeMath.FormatPrice(1));
+            Assert.AreEqual("10 TOKENS", WardrobeMath.FormatPrice(10));
+            Assert.AreEqual("WORN", WardrobeMath.RowStatus(WardrobeItemState.Worn, 3));
+            Assert.AreEqual("4 TOKENS", WardrobeMath.RowStatus(WardrobeItemState.TooExpensive, 4));
+            Assert.AreEqual("NEED 1 MORE TOKEN", WardrobeMath.Hint(WardrobeItemState.TooExpensive, 4, 3));
+            Assert.AreEqual("NEED 7 MORE TOKENS", WardrobeMath.Hint(WardrobeItemState.TooExpensive, 10, 3));
+            Assert.AreEqual("TOKENS 12", WardrobeMath.FormatTokens(12));
+        }
+
+        [Test]
+        public void Math_PreviewFrameLoops()
+        {
+            Assert.AreEqual(0, WardrobeMath.PreviewFrame(0f, 10f, 8));
+            Assert.AreEqual(3, WardrobeMath.PreviewFrame(0.35f, 10f, 8));
+            Assert.AreEqual(1, WardrobeMath.PreviewFrame(0.95f, 10f, 8));
+            Assert.AreEqual(0, WardrobeMath.PreviewFrame(1f, 10f, 0));
         }
 
         private static ColourSetSO MakeSet(string id, int price)

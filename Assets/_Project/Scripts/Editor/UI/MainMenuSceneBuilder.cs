@@ -112,17 +112,17 @@ namespace EchoGame.Editor.UI
             // Title menu.
             MenuScreen title = CreateScreen("TitleMenu", frame, false);
             const float rowX = 32f;
-            const float top = -112f;
-            const float width = 96f;
+            const float top = -100f; // 8 rows since task 4.4c (WARDROBE), so the list still clears the hint.
             MenuRow play = CreateButtonRow("Play", title.transform, new Vector2(rowX, top), width, font, "NEW GAME", cues, out TMP_Text playLabel);
             MenuRow levels = CreateButtonRow("Levels", title.transform, new Vector2(rowX, top - RowStep), width, font, "LEVELS", cues, out _);
-            MenuRow journal = CreateButtonRow("Journal", title.transform, new Vector2(rowX, top - 2f * RowStep), width, font, "JOURNAL", cues, out _);
-            MenuRow settingsRow = CreateButtonRow("Settings", title.transform, new Vector2(rowX, top - 3f * RowStep), width, font, "SETTINGS", cues, out _);
-            MenuRow controlsRow = CreateButtonRow("Controls", title.transform, new Vector2(rowX, top - 4f * RowStep), width, font, "CONTROLS", cues, out _);
-            MenuRow creditsRow = CreateButtonRow("Credits", title.transform, new Vector2(rowX, top - 5f * RowStep), width, font, "CREDITS", cues, out _);
-            MenuRow quit = CreateButtonRow("Quit", title.transform, new Vector2(rowX, top - 6f * RowStep), width, font, "QUIT", cues, out _);
-            LinkVertical(play.AsSelectable(), levels.AsSelectable(), journal.AsSelectable(), settingsRow.AsSelectable(), controlsRow.AsSelectable(),
-                creditsRow.AsSelectable(), quit.AsSelectable());
+            MenuRow wardrobeRow = CreateButtonRow("Wardrobe", title.transform, new Vector2(rowX, top - 2f * RowStep), width, font, "WARDROBE", cues, out _);
+            MenuRow journal = CreateButtonRow("Journal", title.transform, new Vector2(rowX, top - 3f * RowStep), width, font, "JOURNAL", cues, out _);
+            MenuRow settingsRow = CreateButtonRow("Settings", title.transform, new Vector2(rowX, top - 4f * RowStep), width, font, "SETTINGS", cues, out _);
+            MenuRow controlsRow = CreateButtonRow("Controls", title.transform, new Vector2(rowX, top - 5f * RowStep), width, font, "CONTROLS", cues, out _);
+            MenuRow creditsRow = CreateButtonRow("Credits", title.transform, new Vector2(rowX, top - 6f * RowStep), width, font, "CREDITS", cues, out _);
+            MenuRow quit = CreateButtonRow("Quit", title.transform, new Vector2(rowX, top - 7f * RowStep), width, font, "QUIT", cues, out _);
+            LinkVertical(play.AsSelectable(), levels.AsSelectable(), wardrobeRow.AsSelectable(), journal.AsSelectable(), settingsRow.AsSelectable(),
+                controlsRow.AsSelectable(), creditsRow.AsSelectable(), quit.AsSelectable());
             SetFirstRow(title, play);
             AddText(CreateRect("Hint", title.transform, BottomRight, BottomRight, new Vector2(-Padding, 6f), new Vector2(200f, LineHeight)),
                 font, SoftTextColor, TextAlignmentOptions.TopRight, "W/S  MOVE      ENTER  SELECT");
@@ -131,6 +131,7 @@ namespace EchoGame.Editor.UI
             SettingsMenu settings = BuildSettings(frame, font, cues, true);
             ControlsMenu controls = ControlsScreenBuilder.BuildControls(frame, font, cues, true);
             CreditsMenu credits = CreditsScreenBuilder.BuildCredits(frame, font, cues, true, CreditsScreenBuilder.LoadOrCreateCredits());
+            WardrobeMenu wardrobe = WardrobeScreenBuilder.BuildWardrobe(frame, font, cues, true, WardrobeScreenBuilder.LoadCatalog());
 
             var journalInstance = (GameObject)PrefabUtility.InstantiatePrefab(journalPrefab);
             journalInstance.name = "Journal";
@@ -155,6 +156,7 @@ namespace EchoGame.Editor.UI
             presenterObject.ApplyModifiedPropertiesWithoutUndo();
             ControlsScreenBuilder.Wire(presenter, controlsRow, controls);
             CreditsScreenBuilder.Wire(presenter, creditsRow, credits, CreditsScreenBuilder.LoadOrCreateRequest());
+            WardrobeScreenBuilder.Wire(presenter, wardrobeRow, wardrobe);
         }
 
         // Sky colour, then the three Undercity layers tiled sideways and drifting at different speeds, with flying cars.
