@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a03002c23eddafd25a7b9ef990483eec, type: 3}
+  m_Name: Colours_Courier
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Wardrobe.ColourSetSO
+  _id: wren_colours_courier
+  _displayName: COURIER
+  _characterId: wren
+  _price: 0
+  _swatch:
+    serializedVersion: 2
+    rgba: 4278245631
+  _swaps: []
+  _controller: {fileID: 0}
+  _previewFrames:
+  - {fileID: 21300000, guid: 6413016b513eefd45a3feb79bce767fc, type: 3}
+  - {fileID: 21300000, guid: 91b676fbc7e672540a341fe38e024d82, type: 3}
+  - {fileID: 21300000, guid: 943787c8480e78a4eb63c48d62a21eed, type: 3}
+  - {fileID: 21300000, guid: 238447c8a4f98444abb1b1196b3a91c8, type: 3}
+  - {fileID: 21300000, guid: e30f1165bbc7dfe48ac7feee7bab0966, type: 3}
+  - {fileID: 21300000, guid: a5517108219237e46b1c998f118679a8, type: 3}
+  - {fileID: 21300000, guid: 7e6fe9d3588e521438ef94cd3416e34e, type: 3}
+  - {fileID: 21300000, guid: 72f6f9b8517e0c744997ebee6a10c4b6, type: 3}

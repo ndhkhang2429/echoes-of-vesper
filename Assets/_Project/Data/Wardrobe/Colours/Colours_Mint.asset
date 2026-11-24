@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a03002c23eddafd25a7b9ef990483eec, type: 3}
+  m_Name: Colours_Mint
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Wardrobe.ColourSetSO
+  _id: wren_colours_mint
+  _displayName: MINT
+  _characterId: wren
+  _price: 4
+  _swatch:
+    serializedVersion: 2
+    rgba: 4289781855
+  _swaps:
+  - From:
+      serializedVersion: 2
+      rgba: 4278245631
+    To:
+      serializedVersion: 2
+      rgba: 4289781855
+  - From:
+      serializedVersion: 2
+      rgba: 4278810860
+    To:
+      serializedVersion: 2
+      rgba: 4286356526
+  - From:
+      serializedVersion: 2
+      rgba: 4293532357
+    To:
+      serializedVersion: 2
+      rgba: 4291071743
+  - From:
+      serializedVersion: 2
+      rgba: 4287571859
+    To:
+      serializedVersion: 2
+      rgba: 4287253192
+  - From:
+      serializedVersion: 2
+      rgba: 4284558148
+    To:
+      serializedVersion: 2
+      rgba: 4283448876
+  - From:
+      serializedVersion: 2
+      rgba: 4291925664
+    To:
+      serializedVersion: 2
+      rgba: 4294373096
+  - From:
+      serializedVersion: 2
+      rgba: 4282721023
+    To:
+      serializedVersion: 2
+      rgba: 4282721023
+  _controller: {fileID: 22100000, guid: c0d6af3f9b7dfb44193113273fba9bec, type: 2}
+  _previewFrames:
+  - {fileID: 21300000, guid: 5cc429228fb6b174aa7a842517ed8a72, type: 3}
+  - {fileID: 21300000, guid: 033fc933645be5548833ca9f66d44e36, type: 3}
+  - {fileID: 21300000, guid: b2099ca5ba256924386758153630d7d0, type: 3}
+  - {fileID: 21300000, guid: 8f77e7b99dc405342a86ae659b032c7e, type: 3}
+  - {fileID: 21300000, guid: 40ce47b092ce49f4e9445289ad4f8f33, type: 3}
+  - {fileID: 21300000, guid: d8fa4573def1a644c9f8c4f8b5e5e7ae, type: 3}
+  - {fileID: 21300000, guid: 6926ce35f823f5d47a8362a11c347104, type: 3}
+  - {fileID: 21300000, guid: 4568aeb3941448a41870d03a0e1026da, type: 3}

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: aoc_Wren_Ember
+  m_Controller: {fileID: 9100000, guid: 9e98c4edeb92db74cbc718218b5e69c7, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 534fa6bae1ac7e8498fbe6af30efc3a5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a03fe1953e67f9748a6976678768bc75, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d27940ea47a596e498b4262f23dcce34, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 991125c8ca6ef4741ab5dcc4f70a5c81, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 193cf5d0f14a8fd479efd6323567f3e5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b9a9d58ea514f8b468e23eba1dd7b8bc, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: e05ef363f41128f4f84eadd629b0c9ab, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 4babcea33fc6f3e43acad61365b6ecbe, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5727b1fe80cf1ad4fa77e36976eb59bf, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 669b3250aac9f404f87b7c336209afaa, type: 2}

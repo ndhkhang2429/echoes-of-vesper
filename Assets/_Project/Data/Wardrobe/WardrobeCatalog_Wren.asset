@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7caf62486af3ddc996ebc231b436bce4, type: 3}
+  m_Name: WardrobeCatalog_Wren
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Wardrobe.WardrobeCatalogSO
+  _characterId: wren
+  _defaultColours: {fileID: 11400000, guid: f285c86b306297f4c8c41abc0b121594, type: 2}
+  _items:
+  - {fileID: 11400000, guid: f285c86b306297f4c8c41abc0b121594, type: 2}
+  - {fileID: 11400000, guid: b8fc775550f511b40a054f3d52c954ca, type: 2}
+  - {fileID: 11400000, guid: e8c9c0b3d23707648ac3ed2113f38aeb, type: 2}
+  - {fileID: 11400000, guid: f920969665639fe41a337c2132bd23d1, type: 2}
+  - {fileID: 11400000, guid: e37e6ff255b7966409243816cfd445da, type: 2}
+  - {fileID: 11400000, guid: de6142160e1ef174a9759a94662c89a3, type: 2}
+  - {fileID: 11400000, guid: 7c5bc08fc6ab54948a6b48e2023a603d, type: 2}

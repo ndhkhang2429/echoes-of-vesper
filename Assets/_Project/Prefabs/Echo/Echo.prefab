@@ -4969,6 +4969,7 @@ GameObject:
   - component: {fileID: 5327012258813293592}
   - component: {fileID: 89424822045765882}
   - component: {fileID: 3644666062378157259}
+  - component: {fileID: 6868684437650132718}
   m_Layer: 8
   m_Name: Echo
   m_TagString: Untagged
@@ -5192,3 +5193,18 @@ MonoBehaviour:
   _maxLandSquash: 0.75
   _minLandSquash: 0.92
   _recoverRate: 18
+--- !u!114 &6868684437650132718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5066137382636661926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 528f6eca72dc32a0d17eeba635871066, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Wardrobe.CharacterOutfit
+  _catalog: {fileID: 11400000, guid: 88a4d12db33b50443a4ba306ba92b229, type: 2}
+  _animator: {fileID: 3817619640352634607}
+  _testColours: {fileID: 0}

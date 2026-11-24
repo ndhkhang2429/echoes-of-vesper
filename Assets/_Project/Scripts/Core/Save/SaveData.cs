@@ -14,8 +14,9 @@ namespace EchoGame.Core.Save
     public class SaveData
     {
         /// <summary>Format of this class. Raise it when a field changes meaning, and convert old saves on load.</summary>
-        /// <remarks>2 (task 2.13): adds LevelRecords and Settings. 3 (task 4.4b): records keep BestTime and BestStars.</remarks>
-        public const int CurrentVersion = 3;
+        /// <remarks>2 (task 2.13): adds LevelRecords and Settings. 3 (task 4.4b): records keep BestTime and BestStars.
+        /// 4 (task 4.4c): adds Wardrobe (tokens spent, items bought and worn).</remarks>
+        public const int CurrentVersion = 4;
 
         /// <summary>Most stars one level can give (StarRating.MaxStars in Gameplay).</summary>
         public const int MaxStarsPerLevel = 3;
@@ -25,6 +26,8 @@ namespace EchoGame.Core.Save
         /// <summary>One entry per completed level, with the fewest echoes used.</summary>
         public List<LevelRecord> LevelRecords = new List<LevelRecord>();
         public SettingsData Settings = new SettingsData();
+        /// <summary>Tokens spent, items bought and worn (task 4.4c).</summary>
+        public WardrobeData Wardrobe = new WardrobeData();
 
         public int FragmentCount => CollectedFragmentIds.Count;
         public int CompletedLevelCount => LevelRecords.Count;
@@ -42,6 +45,34 @@ namespace EchoGame.Core.Save
 
                 return total;
             }
+        }
+
+        /// <summary>
+        /// Tokens to spend in the wardrobe (task 4.4c): every best star earned, minus what was spent. A star pays
+        /// once, the first time it is earned, because best stars only ever go up; spending never lowers them.
+        /// </summary>
+        public int Tokens => Math.Max(0, TotalStars - Wardrobe.SpentTokens);
+
+        /// <summary>
+        /// Buys an item. Returns false (and changes nothing) when the id is empty, the item is already owned, or
+        /// there are not enough tokens. A price of 0 or less is a free item: it is just marked as owned.
+        /// </summary>
+        public bool TryBuy(string itemId, int price)
+        {
+            if (string.IsNullOrEmpty(itemId) || Wardrobe.Owns(itemId))
+            {
+                return false;
+            }
+
+            price = Math.Max(0, price);
+            if (price > Tokens)
+            {
+                return false;
+            }
+
+            Wardrobe.SpentTokens += price;
+            Wardrobe.OwnedItemIds.Add(itemId);
+            return true;
         }
 
         public bool HasFragment(string fragmentId)
@@ -193,6 +224,14 @@ namespace EchoGame.Core.Save
             }
 
             Settings.Normalize();
+
+            // Version 3 and older had no wardrobe.
+            if (Wardrobe == null)
+            {
+                Wardrobe = new WardrobeData();
+            }
+
+            Wardrobe.Normalize();
         }
 
         // Drops broken records; a level listed twice keeps its best result.

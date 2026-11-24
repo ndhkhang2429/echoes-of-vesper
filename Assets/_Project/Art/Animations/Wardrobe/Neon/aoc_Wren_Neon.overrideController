@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: aoc_Wren_Neon
+  m_Controller: {fileID: 9100000, guid: 9e98c4edeb92db74cbc718218b5e69c7, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 534fa6bae1ac7e8498fbe6af30efc3a5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b8d356300c7549d42b123c848d16c925, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d27940ea47a596e498b4262f23dcce34, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f3276912b464fa74180f773c4ccc303f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 193cf5d0f14a8fd479efd6323567f3e5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9d766224bfe66d240b3ba6e7e00c1665, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: e05ef363f41128f4f84eadd629b0c9ab, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 892440f34da1ea5429e69467f14dda75, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5727b1fe80cf1ad4fa77e36976eb59bf, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: be6ad18d44977814fb7b181c73f59e77, type: 2}
