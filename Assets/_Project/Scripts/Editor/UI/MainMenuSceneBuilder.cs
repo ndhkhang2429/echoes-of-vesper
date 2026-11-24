@@ -113,6 +113,7 @@ namespace EchoGame.Editor.UI
             MenuScreen title = CreateScreen("TitleMenu", frame, false);
             const float rowX = 32f;
             const float top = -100f; // 8 rows since task 4.4c (WARDROBE), so the list still clears the hint.
+            const float width = 96f;
             MenuRow play = CreateButtonRow("Play", title.transform, new Vector2(rowX, top), width, font, "NEW GAME", cues, out TMP_Text playLabel);
             MenuRow levels = CreateButtonRow("Levels", title.transform, new Vector2(rowX, top - RowStep), width, font, "LEVELS", cues, out _);
             MenuRow wardrobeRow = CreateButtonRow("Wardrobe", title.transform, new Vector2(rowX, top - 2f * RowStep), width, font, "WARDROBE", cues, out _);
