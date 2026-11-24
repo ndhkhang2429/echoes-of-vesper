@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 23/11/2026 (4.4b)
+> Lần cập nhật gần nhất: 24/11/2026 (4.4c)
 
 ---
 
@@ -65,12 +65,13 @@
 - Task 4.3 Cài đặt (23/11/2026): thêm Screen Shake và VSync bật / tắt vào trang Settings (âm lượng, Fullscreen có từ 2.13)
 - Task 4.4 Credits (23/11/2026): dòng CREDITS ở màn hình chính, chữ cuộn chậm ghi nguồn mọi asset; credits tự mở sau THE END
 - Task 4.4b Sao theo thời gian (23/11/2026): mỗi màn 0–3 sao theo thời gian giải; thanh sao trên HUD, sao + tiếng "ting" ở bảng kết quả, sao và tổng sao ở menu chọn màn
+- Task 4.4c Token và tủ đồ (24/11/2026): mỗi sao mới thành 1 token; màn WARDROBE ở menu chính mua và mặc 7 bộ màu của Wren, Wren và tiếng vọng mặc bộ đã chọn trong màn
 
 **Đang làm**
-M4 Hoàn thiện. Kế tiếp: task 4.4c Token và tủ đồ (bộ màu), rồi 4.4d Phụ kiện.
+M4 Hoàn thiện. Kế tiếp: task 4.4d Phụ kiện.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M4 Hoàn thiện (còn 4.4c token + tủ đồ, 4.4d phụ kiện, 4.5 cân bằng: đặt mốc sao thật), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
+1. M4 Hoàn thiện (còn 4.4d phụ kiện, 4.5 cân bằng: đặt mốc sao thật), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
 
 ## 3. Các mốc
 
@@ -103,6 +104,11 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 24/11/2026 | **Token = tổng sao tốt nhất − token đã tiêu**, không lưu số token; save **version 4** thêm `Wardrobe` (`SpentTokens`, `OwnedItemIds`, `Equipped` theo nhân vật + nhóm) | Sao tốt nhất chỉ tăng nên mỗi sao trả đúng một lần, chơi lại không thể cộng trùng; save cũ có sẵn sao thì có token ngay, không cần chuyển đổi; tiêu token không đụng tới sao của màn |
+| 24/11/2026 | **7 bộ màu** COURIER (gốc, miễn phí), EMBER 3, MINT 4, NEON 4, SKY 5, MOSS 6, SHADOW 10 (tổng 32 / 60 token); chỉ đổi 7 màu (áo ×2, tóc ×2, quần / tất, viền giày, mắt kính) | Claude chọn theo quy tắc "làm gì tốt nhất cho game"; giữ da / viền / kính để Wren vẫn là Wren; 28 token còn lại cho phụ kiện 4.4d nên đủ 60 sao thì mua được hết. Người làm xem ảnh xem trước và thử trong màn |
+| 24/11/2026 | **Bộ màu tô sẵn trong Editor + Animator Override Controller** (`ColourSetBuilder`, chép `.meta` của khung gốc), `CharacterOutfit` đổi controller một lần trong `Awake` trên Wren và Echo; không dùng shader đổi màu | Không tốn gì mỗi frame, GC 0 B, không chạm motor / tick nên không lệch echo; người làm muốn tự làm Shader Graph nên không giao shader làm sẵn; thêm bộ mới chỉ cần asset + chạy menu |
+| 24/11/2026 | Tiếng vọng mặc **cùng bộ màu** với Wren nhưng vẫn qua `sg_EchoGlitch` (nhuộm xanh lơ), nên chỉ khác độ sáng tối | Echo phải luôn dễ nhận ra là echo; đúng ý "echo cũng mặc" trong 08 |
+| 24/11/2026 | **WARDROBE:** dòng dưới LEVELS (NEW GAME, LEVELS dời lên 1 dòng), mặc thử ngay món đang chọn kể cả chưa mua, Enter mua rồi mặc luôn, tiếng mua = `Cue_StarGet3`; nhóm HEAD / NECK chỉ hiện khi catalog có món (4.4d), không có tab trống | Thử trước khi mua giúp chọn dễ; danh sách menu chính 8 dòng vẫn không chạm dòng gợi ý; dùng lại tiếng "ting" nối sao với phần thưởng |
 | 23/11/2026 | **4.4b đồng hồ giải màn đếm tick** trong `LevelManager` (từ `BeginRun` đầu tiên tới `CompleteLevel`), không cộng thời gian khung hình; Replay từ bảng kết quả đưa về 0, R giữa màn thì không | Tạm dừng / thoại / nhật ký / cảnh xem trước đặt time scale 0 nên tự bị loại; chính xác, không phụ thuộc FPS, không đụng echo. Replay là lần thử mới, R là một phần của lần giải |
 | 23/11/2026 | **Save version 3:** `LevelRecord` thêm `BestTime`, `BestStars`; ít echo / nhanh nhất / nhiều sao giữ **riêng**, chỉ tốt lên; màn qua trước 4.4b có 0 sao, chưa có thời gian (không tính là "NEW BEST" lần đầu) | Người chơi có thể giải ít echo nhưng chậm, hoặc nhanh nhưng nhiều echo; không bắt chọn một. `JsonUtility` để 0 cho ô thiếu nên không cần chuyển đổi |
 | 23/11/2026 | **Tỉ lệ mốc sao vàng : bạc : đồng = 1 : 2 : 3.4**; mốc tạm = mốc vàng theo par (1-2: 30 / 60 / 100 s), mốc thật ở 4.5 (đo lời giải người làm → vàng, còn lại theo tỉ lệ) | Người làm thấy mốc cũ (1 : 1.6 : 2.5) dễ quá và vẽ tỉ lệ mong muốn `|-----------*------*----*----|` |
@@ -372,6 +378,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 24/11/2026 (4.4c)
+- Làm được: task 4.4c Token và tủ đồ (bộ màu). Code: save v4 (`WardrobeData`, `CosmeticSlot`, `SaveData.Tokens`, `TryBuy`), `Gameplay/Wardrobe` (`CosmeticItemSO`, `ColourSetSO`, `WardrobeCatalogSO`, `CharacterOutfit`), `WardrobeMenu` + `WardrobeMath`, `MainMenuPresenter` mở WARDROBE. Editor: menu `Build Colour Sets` (7 asset bộ màu, 102 ảnh tô lại, 30 clip, 6 override controller, catalog, gắn `CharacterOutfit` vào prefab Wren / Echo), `Add Wardrobe Screen` (vá MainMenu), `MainMenuSceneBuilder` dựng 8 dòng; `SaveMenu` thêm Reset Wardrobe / Own All Wardrobe Items. 16 test `WardrobeTests`. Thử trong Editor: Wren đỏ ở mọi động tác, echo mặc theo; mua / mặc / lưu trong WARDROBE.
+- Vấn đề gặp phải: lần thử đầu Wren vẫn vàng vì bấm Play khi thay đổi trong prefab (ô Test Colours) chưa kịp lưu; Play lại là đúng. Bước 3 lỡ xoá hằng `width` trong `MainMenuSceneBuilder` (8 lỗi CS0103), sửa ở bước 3b.
+- Quyết định mới: xem mục 5 (token tính từ sao, save v4, 7 bộ màu và giá, bake + override controller, echo mặc cùng bộ, bố cục WARDROBE).
+- Buổi sau: M4 task 4.4d Phụ kiện.
+
 ### 23/11/2026 (4.4b)
 - Làm được: task 4.4b Sao theo thời gian. Code: `StarRating` (hàm thuần), `LevelDataSO` 3 mốc + `RateStars`, đồng hồ `LevelManager.SolveTime` (đếm tick), save v3 (`LevelRecord.BestTime` / `BestStars`, `RecordCompletion`, `TotalStars`), `StarRow` (UI/Common), bảng kết quả (sao nảy + `Cue_StarGet1..3`, TIME, STAR TIMES, panel 158 px), menu chọn màn (sao mỗi dòng, BEST TIME, STARS, tổng sao), `StarTimerView` trên HUD + `Cue_StarLost`, dòng `Solve` trên F3. Menu `Add Star Ratings` (vá MainMenu), `Add Star Timer To HUD` (vá Hud.prefab), `Build Results Prefab` dựng lại; `StarCues` tạo 4 cue; sprite `spr_ui_star`, 4 SFX tự tổng hợp. Mốc tạm cho 21 file `Level_*`. 8 test `StarRatingTests`. Thử trong Editor: đồng hồ dừng khi tạm dừng, chết vẫn chạy, sao / thời gian / NEW BEST đúng, menu chọn màn hiện sao.
 - Vấn đề gặp phải: thanh HUD bản đầu đếm ngược từng đoạn và cạn đúng mốc đồng nên trông như luôn được 1 sao; đổi thành đồng hồ đếm lên và thanh dài 1.7 × mốc đồng. Một lần thử vẫn chạy file cũ (chưa chép / chưa compile bước 3c): so dòng `Solve` của F3 với đồng hồ để biết.

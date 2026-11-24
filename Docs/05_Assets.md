@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.15 — 23/11/2026 (4.4b: `spr_ui_star`, 4 SFX sao `sfx_star_get_01..03`, `sfx_star_lost_01`). Trước đó v0.14 — 23/11/2026 (4.4: mục 8 là nội dung màn Credits trong game, `Data/UI/Credits`). Trước đó v0.13 — 23/11/2026 (4.2: nhạc phân lớp bằng hiệu ứng mixer, không thêm file nhạc). Trước đó v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
+> Phiên bản: v0.16 — 24/11/2026 (4.4c: 6 bộ màu Wren tô lại tự động, `Art/Sprites/Wardrobe`, không thêm asset ngoài). Trước đó v0.15 — 23/11/2026 (4.4b: `spr_ui_star`, 4 SFX sao `sfx_star_get_01..03`, `sfx_star_lost_01`). Trước đó v0.14 — 23/11/2026 (4.4: mục 8 là nội dung màn Credits trong game, `Data/UI/Credits`). Trước đó v0.13 — 23/11/2026 (4.2: nhạc phân lớp bằng hiệu ứng mixer, không thêm file nhạc). Trước đó v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -66,6 +66,20 @@ Không có animation chết, tương tác, tiếp đất → xử lý bằng sha
 | `anim_Wren_Hurt` | hurt | — | Không |
 
 Thân Wren cao khoảng 46–51 px (≈3 ô), nên collider là 0.75 × 2.875 ô.
+
+**Bảng màu gốc của Wren** (13 màu, đo ở 17 khung đang dùng; dùng cho bộ màu 4.4c): áo `ffd800` / bóng áo `ec7809`; tóc sáng `c51aea` / tóc `93278f`; `442b61` (quần, tất, bóng tóc); viền giày `a096d1`; mắt kính `ff2245`. Giữ nguyên: da `ffb164` / `b15c51`, viền `050912`, trắng `fcfcfc`, kính `323751` / `81709a`.
+
+**Bộ màu** ✅ (4.4c, `Art/Sprites/Wardrobe/<Bộ>/`, 17 ảnh mỗi bộ, clip + `aoc_Wren_<Bộ>` ở `Art/Animations/Wardrobe/<Bộ>/`): tự tô từ khung WC (CC0) bằng menu EchoGame → Wardrobe → Build Colour Sets, đổi đúng 7 màu trên, import giống hệt khung gốc. Thứ tự màu mới (áo, bóng áo, tóc sáng, tóc, quần/tất, viền giày, mắt kính):
+
+| Bộ | Giá | Màu mới |
+|---|---|---|
+| COURIER | 0 | bộ gốc (không tạo ảnh) |
+| EMBER | 3 | `e8423c` `a3202f` `4a4660` `2b2b3a` `1e1b2a` `ffb000` `ffd800` |
+| MINT | 4 | `5fe0b0` `2e9c7c` `ff8ec4` `c84a8a` `2c3e50` `e8eef6` `ff2245` |
+| NEON | 4 | `ff4fa3` `c21f74` `5ff4ff` `1fa3c2` `2b2150` `ffe14f` `5ff4ff` |
+| SKY | 5 | `58a8ff` `2f5fc2` `ffc04a` `d9701e` `1f2d4a` `fcfcfc` `ff2245` |
+| MOSS | 6 | `9cc94a` `5a8226` `b8743f` `7a4526` `3a2e24` `e0d090` `ffd800` |
+| SHADOW | 10 | `4c5274` `2f3350` `e8eef6` `a8b0c8` `15151f` `78dcff` `78dcff` |
 
 ### Kẻ địch và hiệu ứng (`SPRITES/misc/`)
 | Thư mục | Frame | Kích thước | Dùng cho |
