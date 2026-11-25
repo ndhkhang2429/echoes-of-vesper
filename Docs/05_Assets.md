@@ -1,6 +1,6 @@
 # 05 — Danh mục asset
 
-> Phiên bản: v0.16 — 24/11/2026 (4.4c: 6 bộ màu Wren tô lại tự động, `Art/Sprites/Wardrobe`, không thêm asset ngoài). Trước đó v0.15 — 23/11/2026 (4.4b: `spr_ui_star`, 4 SFX sao `sfx_star_get_01..03`, `sfx_star_lost_01`). Trước đó v0.14 — 23/11/2026 (4.4: mục 8 là nội dung màn Credits trong game, `Data/UI/Credits`). Trước đó v0.13 — 23/11/2026 (4.2: nhạc phân lớp bằng hiệu ứng mixer, không thêm file nhạc). Trước đó v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
+> Phiên bản: v0.17 — 25/11/2026 (4.4d: 8 sprite phụ kiện tự vẽ `spr_acc_*`, không thêm asset ngoài). Trước đó v0.16 — 24/11/2026 (4.4c: 6 bộ màu Wren tô lại tự động, `Art/Sprites/Wardrobe`, không thêm asset ngoài). Trước đó v0.15 — 23/11/2026 (4.4b: `spr_ui_star`, 4 SFX sao `sfx_star_get_01..03`, `sfx_star_lost_01`). Trước đó v0.14 — 23/11/2026 (4.4: mục 8 là nội dung màn Credits trong game, `Data/UI/Credits`). Trước đó v0.13 — 23/11/2026 (4.2: nhạc phân lớp bằng hiệu ứng mixer, không thêm file nhạc). Trước đó v0.12 — 23/11/2026 (4.1c: `spr_exit` vẽ lại 28 × 56, thêm 4 frame cửa cuốn `spr_exit_closed`, `spr_exit_open_1..3`). Trước đó v0.11 — 19/11/2026 (4.1: `mat_Dust`, `sg_RunRewind` / `mat_RunRewind`, co giãn và bụi). Trước đó v0.10 — 17/11/2026 (3.10: nhạc Khu 2, Khu 3, menu, kết; nguồn Robot Meadows, Eric Matyas). Trước đó v0.9 — 16/11/2026 (3.8: sprite đoạn kết (Iris, lõi, thư, mặt trời), `vol_Dawn`, âm thanh và nhạc kết tự tổng hợp; gói Super Grotto Escape cho Chương 2)
 > Trạng thái: ✅ đã có · 🛠️ tự làm · ❌ chưa có
 > Mọi asset ngoài nằm trong `Assets/ThirdParty/`, không chỉnh sửa ảnh gốc.
 
@@ -80,6 +80,19 @@ Thân Wren cao khoảng 46–51 px (≈3 ô), nên collider là 0.75 × 2.875 ô
 | SKY | 5 | `58a8ff` `2f5fc2` `ffc04a` `d9701e` `1f2d4a` `fcfcfc` `ff2245` |
 | MOSS | 6 | `9cc94a` `5a8226` `b8743f` `7a4526` `3a2e24` `e0d090` `ffd800` |
 | SHADOW | 10 | `4c5274` `2f3350` `e8eef6` `a8b0c8` `15151f` `78dcff` `78dcff` |
+
+**Phụ kiện** ✅ (4.4d, `Art/Sprites/Wardrobe/Accessories/spr_acc_<tên>.png`, tự vẽ bằng script `task-4.4d/tools/make_png.py` từ `items.py`, của dự án): pivot Bottom Left, 16 PPU, Point, không nén. Vẽ theo không gian đầu Wren; một sprite cho cả 17 khung.
+
+| Món | Nhóm | Giá | Cỡ (px) | Màu chính |
+|---|---|---|---|---|
+| BEANIE | HEAD | 2 | 11 × 6 | `2ec4b6` |
+| CAP | HEAD | 3 | 12 × 4 | `e8423c` |
+| ANTENNA | HEAD | 3 | 4 × 6 | `ff2245` |
+| HEADPHONES | HEAD | 4 | 9 × 8 | `78dcff` |
+| HALO | HEAD | 5 | 7 × 3 | `ffe14f` |
+| SCARF | NECK | 2 | 11 × 6 | `ff4fa3` |
+| BANDANA | NECK | 3 | 8 × 5 | `58a8ff` |
+| LED COLLAR | NECK | 4 | 7 × 2 | `5ff4ff` |
 
 ### Kẻ địch và hiệu ứng (`SPRITES/misc/`)
 | Thư mục | Frame | Kích thước | Dùng cho |

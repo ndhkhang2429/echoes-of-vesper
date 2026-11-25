@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.14 — 24/11/2026 (task 4.4c: thư mục `Wardrobe` trong Art / Data, tên `Colours_`, `WardrobeCatalog_`, `aoc_`, id món đồ; đồ gắn id nhân vật). Trước đó v0.1.13 — 23/11/2026 (task 4.4b: đồng hồ người chơi thấy đọc từ tick; chữ đổi mỗi khung hình dùng `TMP_Text.SetText` có tham số). Trước đó v0.1.12 — 23/11/2026 (task 4.4: thêm asset ngoài thì ghi vào `LICENSES.md` và `Data/UI/Credits`). Trước đó v0.1.11 — 23/11/2026 (task 4.3: Order in Layer của đồ vật giải đố phải thấp hơn nhân vật). Trước đó v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
+> Phiên bản: v0.1.15 — 25/11/2026 (task 4.4d: `Art/Sprites/Wardrobe/Accessories`, `Data/Wardrobe/Accessories`, tên `spr_acc_`, `Accessory_`, `AccessoryAnchors_`; phụ kiện vẽ trong không gian đầu). Trước đó v0.1.14 — 24/11/2026 (task 4.4c: thư mục `Wardrobe` trong Art / Data, tên `Colours_`, `WardrobeCatalog_`, `aoc_`, id món đồ; đồ gắn id nhân vật). Trước đó v0.1.13 — 23/11/2026 (task 4.4b: đồng hồ người chơi thấy đọc từ tick; chữ đổi mỗi khung hình dùng `TMP_Text.SetText` có tham số). Trước đó v0.1.12 — 23/11/2026 (task 4.4: thêm asset ngoài thì ghi vào `LICENSES.md` và `Data/UI/Credits`). Trước đó v0.1.11 — 23/11/2026 (task 4.3: Order in Layer của đồ vật giải đố phải thấp hơn nhân vật). Trước đó v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
 
 ---
 
@@ -27,7 +27,7 @@ Assets/
 │   │   ├── Dialogue/         ← DialogueSO (DLG_); Speakers/ ← SpeakerSO (SPK_)
 │   │   ├── Fragments/        ← MemoryFragmentSO (FRG_), FragmentCatalog
 │   │   ├── Audio/            ← AudioCueSO
-│   │   ├── Wardrobe/         ← WardrobeCatalog_<Nhân vật>; Colours/ ← ColourSetSO (Colours_<Bộ>) (4.4c)
+│   │   ├── Wardrobe/         ← WardrobeCatalog_<Nhân vật>, AccessoryAnchors_<Nhân vật> (4.4d); Colours/ ← ColourSetSO (Colours_<Bộ>) (4.4c); Accessories/ ← AccessorySO (Accessory_<Tên>) (4.4d)
 │   │   └── Settings/         ← PlayerMovementSO, ActivationLogicSO...
 │   ├── Prefabs/
 │   │   ├── Player/
@@ -62,6 +62,8 @@ Assets/
 Ảnh bộ màu (4.4c) nằm ở `Art/Sprites/Wardrobe/<Bộ>/` và do menu EchoGame → Wardrobe → Build Colour Sets tạo từ khung gốc: không sửa tay, muốn đổi màu thì sửa Swaps trong asset `Colours_<Bộ>` rồi chạy lại menu.
 
 Quy tắc: không bao giờ chỉnh sửa file trong `ThirdParty/`. Muốn chỉnh, copy sang `_Project/Art/` rồi sửa bản copy.
+
+Phụ kiện (4.4d): PNG ở `Art/Sprites/Wardrobe/Accessories/spr_acc_<tên>.png`, vẽ theo **không gian đầu** của Wren (gốc = góc dưới trái hộp đầu ở khung idle-2, x hướng mặt, y lên; nguồn vẽ `task-4.4d/tools/items.py`). Thêm phụ kiện mới: PNG + asset `Accessory_<Tên>` (id `wren_head_<tên>` / `wren_neck_<tên>`, Offset) rồi chạy EchoGame → Wardrobe → Build Accessories; không thêm code. Khung nào phụ kiện lệch: sửa dòng đó trong `AccessoryAnchors_Wren` và bật **Locked**, đừng sửa builder.
 
 Quy tắc tủ đồ (4.4c): mọi món đồ mang `characterId` (`wren`) và nằm trong catalog của đúng nhân vật; id món bắt đầu bằng id nhân vật. Nhân vật mới (Chương 2) có catalog riêng, dùng chung ví token. `CosmeticSlot` lưu dạng số trong save: chỉ thêm giá trị mới ở cuối enum.
 
@@ -143,6 +145,8 @@ namespace EchoGame.Gameplay.Echo
 | Animator Override Controller | `aoc_<đối tượng>_<biến thể>` | `aoc_Wren_Ember` |
 | Bộ màu (ColourSetSO) | `Colours_<Bộ>` (id: `<nhân vật>_colours_<bộ>`, không đổi sau khi phát hành) | `Colours_Ember`, `wren_colours_ember` |
 | Catalog tủ đồ | `WardrobeCatalog_<Nhân vật>` | `WardrobeCatalog_Wren` |
+| Phụ kiện (asset / sprite) | `Accessory_<Tên>` / `spr_acc_<tên>` | `Accessory_Cap` / `spr_acc_cap` |
+| Vị trí đầu theo khung | `AccessoryAnchors_<Nhân vật>` | `AccessoryAnchors_Wren` |
 | Sprite bộ màu | `spr_<nhân vật>_<bộ>_<tên khung gốc>` (builder đặt) | `spr_wren_ember_run-3` |
 | Prefab | PascalCase | `PressurePlate.prefab` |
 | Material | `mat_<tên>` | `mat_EchoGlitch`, `mat_Dust`, `mat_RunRewind` |

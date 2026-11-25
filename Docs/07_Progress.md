@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 24/11/2026 (4.4c)
+> Lần cập nhật gần nhất: 25/11/2026 (4.4d)
 
 ---
 
@@ -66,9 +66,10 @@
 - Task 4.4 Credits (23/11/2026): dòng CREDITS ở màn hình chính, chữ cuộn chậm ghi nguồn mọi asset; credits tự mở sau THE END
 - Task 4.4b Sao theo thời gian (23/11/2026): mỗi màn 0–3 sao theo thời gian giải; thanh sao trên HUD, sao + tiếng "ting" ở bảng kết quả, sao và tổng sao ở menu chọn màn
 - Task 4.4c Token và tủ đồ (24/11/2026): mỗi sao mới thành 1 token; màn WARDROBE ở menu chính mua và mặc 7 bộ màu của Wren, Wren và tiếng vọng mặc bộ đã chọn trong màn
+- Task 4.4d Phụ kiện (25/11/2026): 8 phụ kiện HEAD / NECK bán trong WARDROBE, bám đầu / cổ ở mọi động tác, lật theo hướng, tiếng vọng cũng đeo
 
 **Đang làm**
-M4 Hoàn thiện. Kế tiếp: task 4.4d Phụ kiện.
+M4 Hoàn thiện. Kế tiếp: task 4.5 Cân bằng.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
 1. M4 Hoàn thiện (còn 4.4d phụ kiện, 4.5 cân bằng: đặt mốc sao thật), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
@@ -108,6 +109,9 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 | 24/11/2026 | **7 bộ màu** COURIER (gốc, miễn phí), EMBER 3, MINT 4, NEON 4, SKY 5, MOSS 6, SHADOW 10 (tổng 32 / 60 token); chỉ đổi 7 màu (áo ×2, tóc ×2, quần / tất, viền giày, mắt kính) | Claude chọn theo quy tắc "làm gì tốt nhất cho game"; giữ da / viền / kính để Wren vẫn là Wren; 28 token còn lại cho phụ kiện 4.4d nên đủ 60 sao thì mua được hết. Người làm xem ảnh xem trước và thử trong màn |
 | 24/11/2026 | **Bộ màu tô sẵn trong Editor + Animator Override Controller** (`ColourSetBuilder`, chép `.meta` của khung gốc), `CharacterOutfit` đổi controller một lần trong `Awake` trên Wren và Echo; không dùng shader đổi màu | Không tốn gì mỗi frame, GC 0 B, không chạm motor / tick nên không lệch echo; người làm muốn tự làm Shader Graph nên không giao shader làm sẵn; thêm bộ mới chỉ cần asset + chạy menu |
 | 24/11/2026 | Tiếng vọng mặc **cùng bộ màu** với Wren nhưng vẫn qua `sg_EchoGlitch` (nhuộm xanh lơ), nên chỉ khác độ sáng tối | Echo phải luôn dễ nhận ra là echo; đúng ý "echo cũng mặc" trong 08 |
+| 25/11/2026 | **Phụ kiện = sprite nhỏ trong "không gian đầu" + vị trí đầu dò sẵn mỗi khung** (`HeadFinder`: mẫu đầu idle-2 gồm màu tóc + kính, thử mọi vị trí × 4 góc 90°; lưu `AccessoryAnchors_Wren`, sửa tay + Locked được); runtime một Socket dời / xoay khi khung đổi, lật cả cụm bằng scale x −1 | Claude chọn: một sprite vừa cả 17 khung và 7 bộ màu, không vẽ lại từng khung; khung nhảy lộn ngược cần xoay theo đầu (dò ra 270° và 180°); xoay đúng 90° không vỡ pixel; chỉ là hình, không chạm motor / tick nên không lệch echo, không cấp phát mỗi frame |
+| 25/11/2026 | **8 phụ kiện**: HEAD BEANIE 2, CAP 3, ANTENNA 3, HEADPHONES 4, HALO 5; NECK SCARF 2, BANDANA 3, LED COLLAR 4 (26 token; tổng tủ đồ 58 / 60) | Claude chọn theo quy tắc "làm gì tốt nhất cho game", hợp phong cách cyberpunk; giá rẻ hơn bộ màu vì nhỏ; 60 sao mua được hết. Người làm xem ảnh xem trước rồi thử trong màn |
+| 25/11/2026 | Phụ kiện **tháo được** (Enter trên món đang đeo), bộ màu thì không; phụ kiện chép màu / alpha / material của Wren nên echo cũng xanh lơ; bóng tan biến của echo mang phụ kiện | Đội mũ phải là lựa chọn; một bộ màu luôn phải có; echo phải giống Wren và vẫn dễ nhận ra; mũ không được "rơi" trước khi echo tan |
 | 24/11/2026 | **WARDROBE:** dòng dưới LEVELS (NEW GAME, LEVELS dời lên 1 dòng), mặc thử ngay món đang chọn kể cả chưa mua, Enter mua rồi mặc luôn, tiếng mua = `Cue_StarGet3`; nhóm HEAD / NECK chỉ hiện khi catalog có món (4.4d), không có tab trống | Thử trước khi mua giúp chọn dễ; danh sách menu chính 8 dòng vẫn không chạm dòng gợi ý; dùng lại tiếng "ting" nối sao với phần thưởng |
 | 23/11/2026 | **4.4b đồng hồ giải màn đếm tick** trong `LevelManager` (từ `BeginRun` đầu tiên tới `CompleteLevel`), không cộng thời gian khung hình; Replay từ bảng kết quả đưa về 0, R giữa màn thì không | Tạm dừng / thoại / nhật ký / cảnh xem trước đặt time scale 0 nên tự bị loại; chính xác, không phụ thuộc FPS, không đụng echo. Replay là lần thử mới, R là một phần của lần giải |
 | 23/11/2026 | **Save version 3:** `LevelRecord` thêm `BestTime`, `BestStars`; ít echo / nhanh nhất / nhiều sao giữ **riêng**, chỉ tốt lên; màn qua trước 4.4b có 0 sao, chưa có thời gian (không tính là "NEW BEST" lần đầu) | Người chơi có thể giải ít echo nhưng chậm, hoặc nhanh nhưng nhiều echo; không bắt chọn một. `JsonUtility` để 0 cho ô thiếu nên không cần chuyển đổi |
@@ -378,6 +382,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 25/11/2026 (4.4d)
+- Làm được: task 4.4d Phụ kiện. Code: `Gameplay/Wardrobe` thêm `AccessorySO`, `AccessoryAnchorsSO`, `HeadFinder`; `CharacterOutfit` thêm rig phụ kiện (Socket theo khung, lật, chép màu, ô Test Head / Test Neck); `WardrobeCatalogSO.Anchors` + `ResolveAccessory`; `EchoController.Outfit`, `EchoVanishEffect` mang phụ kiện; `WardrobeMenu` xem trước phụ kiện, tháo món đang đeo, `WardrobeMath` gợi ý TAKE OFF. Editor: menu `Build Accessories` (import 8 PNG, 8 asset, dò đầu 17 khung, catalog, rig trong prefab Wren / Echo), `ColourSetBuilder` gọi lại bước dò đầu, `WardrobeScreenBuilder` thêm `AccessorySocket`. 8 sprite tự vẽ bằng script. 11 test `AccessoryTests`. Thử trong Editor: mũ + khăn bám đúng ở idle, run, jump (cả lúc lộn), fall, hurt, lật theo hướng, echo đeo theo; WARDROBE mua / đeo / tháo, vào màn đeo đúng. Kiểm tra cuối (gộp cho cả 4.4c, người làm báo kết quả 25/11/2026): `DesyncTestRunner` ở Sandbox_Movement với Wren + echo mặc bộ màu, đội mũ, đeo khăn: PASS 0.000 px; Profiler: GC Alloc 0 B ở FixedUpdate / Update / PreLateUpdate.
+- Vấn đề gặp phải: zip bước 1 thiếu `using EchoGame.Gameplay.Wardrobe;` trong `EchoController.cs` (2 lỗi CS0246), người làm thêm tay.
+- Quyết định mới: xem mục 5 (dò đầu + Socket, 8 phụ kiện và giá, tháo được, echo mang phụ kiện).
+- Buổi sau: M4 task 4.5 Cân bằng.
+
 ### 24/11/2026 (4.4c)
 - Làm được: task 4.4c Token và tủ đồ (bộ màu). Code: save v4 (`WardrobeData`, `CosmeticSlot`, `SaveData.Tokens`, `TryBuy`), `Gameplay/Wardrobe` (`CosmeticItemSO`, `ColourSetSO`, `WardrobeCatalogSO`, `CharacterOutfit`), `WardrobeMenu` + `WardrobeMath`, `MainMenuPresenter` mở WARDROBE. Editor: menu `Build Colour Sets` (7 asset bộ màu, 102 ảnh tô lại, 30 clip, 6 override controller, catalog, gắn `CharacterOutfit` vào prefab Wren / Echo), `Add Wardrobe Screen` (vá MainMenu), `MainMenuSceneBuilder` dựng 8 dòng; `SaveMenu` thêm Reset Wardrobe / Own All Wardrobe Items. 16 test `WardrobeTests`. Thử trong Editor: Wren đỏ ở mọi động tác, echo mặc theo; mua / mặc / lưu trong WARDROBE.
 - Vấn đề gặp phải: lần thử đầu Wren vẫn vàng vì bấm Play khi thay đổi trong prefab (ô Test Colours) chưa kịp lưu; Play lại là đúng. Bước 3 lỡ xoá hằng `width` trong `MainMenuSceneBuilder` (8 lỗi CS0103), sửa ở bước 3b.
