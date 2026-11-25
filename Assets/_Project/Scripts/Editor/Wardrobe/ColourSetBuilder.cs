@@ -16,7 +16,8 @@ namespace EchoGame.Editor.Wardrobe
     /// 3. copies every clip of ac_Wren with the new frames into Art/Animations/Wardrobe/&lt;Set&gt;/ and makes an
     ///    Animator Override Controller, stored in the set with the run frames for the wardrobe preview;
     /// 4. creates or updates Data/Wardrobe/WardrobeCatalog_Wren (default set first, then by price);
-    /// 5. adds CharacterOutfit to the Wren and Echo prefabs and wires it.
+    /// 5. adds CharacterOutfit to the Wren and Echo prefabs and wires it;
+    /// 6. (task 4.4d) finds the head again in every frame, if Build Accessories has run once.
     /// Running it again repaints everything and keeps every asset's GUID, so references stay. To add a set:
     /// duplicate a colour set asset, give it a new Id / name / swaps, run the menu again.
     /// </summary>
@@ -119,6 +120,7 @@ namespace EchoGame.Editor.Wardrobe
             }
 
             WardrobeCatalogSO catalog = UpdateCatalog(sets);
+            AccessoryBuilder.RefreshAnchors(catalog); // Task 4.4d: list the new frames for the accessories.
             string wren = AddOutfit(WrenPrefabPath, catalog);
             string echo = AddOutfit(EchoPrefabPath, catalog);
             AssetDatabase.SaveAssets();

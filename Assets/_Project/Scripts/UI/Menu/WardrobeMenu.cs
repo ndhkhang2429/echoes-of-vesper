@@ -11,13 +11,14 @@ using UnityEngine.UI;
 namespace EchoGame.UI.Menu
 {
     /// <summary>
-    /// The WARDROBE screen of the main menu (task 4.4c). Lists what Wren can wear, one group at a time (COLOURS now;
-    /// HEAD and NECK appear by themselves once the catalog has such items, task 4.4d). The selected item is tried
-    /// on at once in the preview (Wren running in place), bought or not. Enter on an item buys it when there are
-    /// tokens enough (and wears it), or wears an item already owned. Tokens = stars earned minus tokens spent
+    /// The WARDROBE screen of the main menu (tasks 4.4c, 4.4d). Lists what Wren can wear, one group at a time
+    /// (COLOURS, HEAD, NECK; a group appears once the catalog has items for it). The selected item is tried on at
+    /// once in the preview (Wren running in place, with the worn hat and neck item, the selected one in place of its
+    /// slot's), bought or not. Enter on an item buys it when there are tokens enough (and wears it), or wears an
+    /// item already owned; Enter on a worn accessory takes it off. Tokens = stars earned minus tokens spent
     /// (SaveData.Tokens), so buying never takes stars away. Every change is saved at once.
-    /// Rows are filled when the screen opens or after a purchase, never per frame; the preview only swaps a sprite
-    /// when its frame changes.
+    /// Rows are filled when the screen opens or after a purchase, never per frame; the preview only swaps sprites
+    /// and moves the accessory socket when its frame changes (AccessoryAnchorsSO, same as in game).
     /// </summary>
     public class WardrobeMenu : MonoBehaviour
     {
@@ -45,6 +46,11 @@ namespace EchoGame.UI.Menu
         [SerializeField] private TMP_Text _nameText;
         [SerializeField] private TMP_Text _priceText;
         [SerializeField] private TMP_Text _hintText;
+        [Tooltip("Optional (4.4d). Child of Preview, anchored bottom-left: moved to the head of each frame.")]
+        [SerializeField] private RectTransform _previewSocket;
+        [Tooltip("Optional (4.4d). Children of the socket, anchored and pivoted bottom-left.")]
+        [SerializeField] private Image _previewHead;
+        [SerializeField] private Image _previewNeck;
 
         [Header("Look")]
         [SerializeField] private Color _wornColor = new Color32(120, 220, 255, 255);
@@ -66,6 +72,8 @@ namespace EchoGame.UI.Menu
         private Sprite[] _previewFrames;
         private float _previewTime;
         private int _previewFrame = -1;
+        private AccessorySO _previewHeadItem;
+        private AccessorySO _previewNeckItem;
 
         /// <summary>Raised after the screen closes (Back or Esc).</summary>
         public event Action Closed;
@@ -135,6 +143,7 @@ namespace EchoGame.UI.Menu
             {
                 _previewFrame = frame;
                 _preview.sprite = _previewFrames[frame];
+                PlacePreviewAccessories();
             }
         }
 
@@ -281,6 +290,15 @@ namespace EchoGame.UI.Menu
             WardrobeItemState state = StateOf(item, Tokens);
             if (state == WardrobeItemState.Worn)
             {
+                if (item is AccessorySO)
+                {
+                    // Take it off (colour sets cannot be: one is always worn).
+                    Save.Wardrobe.Equip(_catalog.CharacterId, item.Slot, string.Empty);
+                    _save.Save();
+                    Fill();
+                    ShowDetails(index);
+                }
+
                 return;
             }
 
@@ -319,8 +337,22 @@ namespace EchoGame.UI.Menu
             WardrobeItemState state = StateOf(item, tokens);
             SetText(_nameText, item.DisplayName);
             SetText(_priceText, state == WardrobeItemState.Worn || state == WardrobeItemState.Owned ? "OWNED" : WardrobeMath.FormatPrice(item.Price));
-            SetText(_hintText, WardrobeMath.Hint(state, item.Price, tokens));
+            var accessory = item as AccessorySO;
+            SetText(_hintText, WardrobeMath.Hint(state, item.Price, tokens, accessory != null));
             var colours = item as ColourSetSO;
+            // Try the selected item on; the other slots show what is worn. A worn accessory shows as worn.
+            AccessorySO head = _catalog.ResolveAccessory(Save, CosmeticSlot.Head);
+            AccessorySO neck = _catalog.ResolveAccessory(Save, CosmeticSlot.Neck);
+            if (accessory != null && accessory.Slot == CosmeticSlot.Head)
+            {
+                head = accessory;
+            }
+            else if (accessory != null && accessory.Slot == CosmeticSlot.Neck)
+            {
+                neck = accessory;
+            }
+
+            SetPreviewAccessories(head, neck);
             SetPreview(colours != null ? colours : _catalog.ResolveColours(Save));
         }
 
@@ -331,7 +363,88 @@ namespace EchoGame.UI.Menu
             SetText(_nameText, worn != null ? worn.DisplayName : string.Empty);
             SetText(_priceText, string.Empty);
             SetText(_hintText, _groupRow.IsSelected ? "ENTER  NEXT GROUP" : "BACK TO THE TITLE");
+            SetPreviewAccessories(_catalog.ResolveAccessory(Save, CosmeticSlot.Head), _catalog.ResolveAccessory(Save, CosmeticSlot.Neck));
             SetPreview(worn);
+        }
+
+        private bool HasAccessoryPreview => _previewSocket != null && _previewHead != null && _previewNeck != null
+            && _catalog.Anchors != null;
+
+        private void SetPreviewAccessories(AccessorySO head, AccessorySO neck)
+        {
+            if (!HasAccessoryPreview)
+            {
+                return;
+            }
+
+            _previewHeadItem = head;
+            _previewNeckItem = neck;
+            SetPreviewImage(_previewHead, head);
+            SetPreviewImage(_previewNeck, neck);
+            PlacePreviewAccessories();
+        }
+
+        private void SetPreviewImage(Image image, AccessorySO item)
+        {
+            bool shown = item != null && item.Sprite != null;
+            if (image.gameObject.activeSelf != shown)
+            {
+                image.gameObject.SetActive(shown);
+            }
+
+            if (shown)
+            {
+                image.sprite = item.Sprite;
+            }
+        }
+
+        // UI units per sprite pixel: the preview shows the frame at a whole scale (2×).
+        private float PreviewScale(Sprite frame)
+        {
+            float width = frame.rect.width;
+            return width > 0f ? _preview.rectTransform.rect.width / width : 1f;
+        }
+
+        // Moves the socket to the head of the frame shown now. Called when the frame or the items change.
+        private void PlacePreviewAccessories()
+        {
+            if (!HasAccessoryPreview)
+            {
+                return;
+            }
+
+            Sprite frame = _preview.enabled ? _preview.sprite : null;
+            bool hasPose = _catalog.Anchors.TryGetPose(frame, out Vector3 position, out Quaternion rotation);
+            bool shown = hasPose && (_previewHeadItem != null || _previewNeckItem != null);
+            if (_previewSocket.gameObject.activeSelf != shown)
+            {
+                _previewSocket.gameObject.SetActive(shown);
+            }
+
+            if (!shown)
+            {
+                return;
+            }
+
+            float scale = PreviewScale(frame);
+            float pixelsPerUnit = _catalog.Anchors.PixelsPerUnit;
+            Vector2 pixel = new Vector2(position.x, position.y) * pixelsPerUnit + frame.pivot;
+            _previewSocket.anchoredPosition = pixel * scale;
+            _previewSocket.localRotation = rotation;
+            PlacePreviewImage(_previewHead, _previewHeadItem, scale);
+            PlacePreviewImage(_previewNeck, _previewNeckItem, scale);
+        }
+
+        private static void PlacePreviewImage(Image image, AccessorySO item, float scale)
+        {
+            if (item == null || item.Sprite == null)
+            {
+                return;
+            }
+
+            RectTransform rect = image.rectTransform;
+            rect.anchoredPosition = new Vector2(item.Offset.x, item.Offset.y) * scale;
+            rect.sizeDelta = item.Sprite.rect.size * scale;
         }
 
         private void SetPreview(ColourSetSO colours)
@@ -352,6 +465,8 @@ namespace EchoGame.UI.Menu
                 _previewFrame = WardrobeMath.PreviewFrame(_previewTime, _previewFramesPerSecond, frames.Length);
                 _preview.sprite = frames[_previewFrame];
             }
+
+            PlacePreviewAccessories();
         }
 
         private WardrobeItemState StateOf(CosmeticItemSO item, int tokens)

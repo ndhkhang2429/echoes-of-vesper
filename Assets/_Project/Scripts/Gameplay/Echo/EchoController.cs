@@ -1,6 +1,7 @@
 using System;
 using EchoGame.Gameplay.Actors;
 using EchoGame.Gameplay.Commands;
+using EchoGame.Gameplay.Wardrobe;
 using UnityEngine;
 
 namespace EchoGame.Gameplay.Echo
@@ -29,6 +30,7 @@ namespace EchoGame.Gameplay.Echo
         private HazardSensor _hazardSensor;
         private EchoPlatform _platform;
         private SpriteRenderer _renderer;
+        private CharacterOutfit _outfit;
         private bool _isPlaying;
 
         /// <summary>Raised once, on the first tick after the last recorded tick. Passes this echo.</summary>
@@ -54,11 +56,15 @@ namespace EchoGame.Gameplay.Echo
         /// <summary>The echo's sprite (child Visual). Read by visual effects only.</summary>
         public SpriteRenderer Renderer => _renderer;
 
+        /// <summary>What the echo wears (task 4.4d), or null. Read by visual effects only.</summary>
+        public CharacterOutfit Outfit => _outfit;
+
         private void Awake()
         {
             _motor = GetComponent<CharacterMotor>();
             TryGetComponent(out _hazardSensor);
             _renderer = GetComponentInChildren<SpriteRenderer>(true);
+            TryGetComponent(out _outfit);
 
             if (_hasPlatform && TryGetComponent(out BoxCollider2D body))
             {

@@ -1,0 +1,238 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4463451b115452ab22a01d715173909, type: 3}
+  m_Name: AccessoryAnchors_Wren
+  m_EditorClassIdentifier: EchoGame.Gameplay::EchoGame.Gameplay.Wardrobe.AccessoryAnchorsSO
+  _pixelsPerUnit: 16
+  _templateSize: 50
+  _frames:
+  - Sprites:
+    - {fileID: 21300000, guid: fdd289efa0d4abb418fdc621b4aa9a80, type: 3}
+    - {fileID: 21300000, guid: a798f84f623d41e458169352bf7eb592, type: 3}
+    - {fileID: 21300000, guid: 06b74157672e5de4bb07995fb62db0f3, type: 3}
+    - {fileID: 21300000, guid: 1f3848ec823b8b849a78cede32c9fc48, type: 3}
+    - {fileID: 21300000, guid: 33b0683a1a4ea6d4f8678a8166a907ec, type: 3}
+    - {fileID: 21300000, guid: c5b6ac8f367eb6c4db480f3d2128dc29, type: 3}
+    - {fileID: 21300000, guid: dd45f77fa776a6e4396d1cee865c2ce3, type: 3}
+    Socket: {x: -4.9981003, y: 38}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 38
+  - Sprites:
+    - {fileID: 21300000, guid: 65aa3d9fb02356b44928c76e078d3e2e, type: 3}
+    - {fileID: 21300000, guid: 3bb229c008aaa6648b4a7922caa92dc3, type: 3}
+    - {fileID: 21300000, guid: 19ea863b4bc8a3c40a87b6235275a94d, type: 3}
+    - {fileID: 21300000, guid: 0e089d379cff60d4cbbcfb00d86918a6, type: 3}
+    - {fileID: 21300000, guid: 69f0acb2a83ed0443ae760b9f56cae29, type: 3}
+    - {fileID: 21300000, guid: 50a6a303f15b2014dbb6a8fbe58e8c04, type: 3}
+    - {fileID: 21300000, guid: c6f9e35071ab1f34aaf20970e8925161, type: 3}
+    Socket: {x: -5.9981003, y: 42}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 50
+  - Sprites:
+    - {fileID: 21300000, guid: c63ba3bb44b9d224eb35235a3f273786, type: 3}
+    - {fileID: 21300000, guid: 862b63e8a8621b4408401fc4804fbf8d, type: 3}
+    - {fileID: 21300000, guid: b3e59a6556b3311499e3c525dc0d9f39, type: 3}
+    - {fileID: 21300000, guid: 2e70cf7ff00351f48bdd66ca7f921077, type: 3}
+    - {fileID: 21300000, guid: 21cdd907602e5094d9b7dfe6cd3098ed, type: 3}
+    - {fileID: 21300000, guid: 0c67ee453c6e2054685e99cebe988eb8, type: 3}
+    - {fileID: 21300000, guid: e5763c298265c7546a85ac06fe50385e, type: 3}
+    Socket: {x: -5.9981003, y: 43}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 45
+  - Sprites:
+    - {fileID: 21300000, guid: 444230fb0c900324cb75a2e79a203310, type: 3}
+    - {fileID: 21300000, guid: bb1eccbbdcc95184eb91bdc4b7946a13, type: 3}
+    - {fileID: 21300000, guid: 820b6b4f04bde1d489dd212babeb93ea, type: 3}
+    - {fileID: 21300000, guid: 37a833bf6261c6f4cac9d6f72e068a3d, type: 3}
+    - {fileID: 21300000, guid: 567f5ce60a61ba84c9be722a97da3c7a, type: 3}
+    - {fileID: 21300000, guid: 81cf6690e61330747bb3c2d2f36d661e, type: 3}
+    - {fileID: 21300000, guid: 5518b03a78966014aa6c56a1c54d267f, type: 3}
+    Socket: {x: -5.9981003, y: 42}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 38
+  - Sprites:
+    - {fileID: 21300000, guid: acb1919485846fb419b5c1d40fb041fe, type: 3}
+    - {fileID: 21300000, guid: e8743e125eb9f244b8c21ea31bc8c3d1, type: 3}
+    - {fileID: 21300000, guid: cbd294d85076c0741b4357c4eb42e770, type: 3}
+    - {fileID: 21300000, guid: c9238fd201af2b045a80c3957aebf6c4, type: 3}
+    - {fileID: 21300000, guid: 7755ef3a30fd8bb4194a44599405e0cf, type: 3}
+    - {fileID: 21300000, guid: 72f931ef41276f44a9f3a67c712606cf, type: 3}
+    - {fileID: 21300000, guid: ab1415a89783ddd4fbd8002e24e8e7e6, type: 3}
+    Socket: {x: 7.0018997, y: 41}
+    QuarterTurns: 3
+    Hidden: 0
+    Locked: 0
+    Score: 26
+  - Sprites:
+    - {fileID: 21300000, guid: 5d9c90e9adae0934f8e238e11437d589, type: 3}
+    - {fileID: 21300000, guid: 2d47c41e8003cb94db9dd6226bb36436, type: 3}
+    - {fileID: 21300000, guid: 6d2c552713bf047409220e94a0adbbcd, type: 3}
+    - {fileID: 21300000, guid: cb582c5c6ab3b47458bb11eca4c958ad, type: 3}
+    - {fileID: 21300000, guid: 525c11d03c2153c4aa48633ed3d5b613, type: 3}
+    - {fileID: 21300000, guid: c0a8cf89dda6b7b4295710df1a1e1798, type: 3}
+    - {fileID: 21300000, guid: 347685f923d50bf47988463e4d2b551c, type: 3}
+    Socket: {x: 7.0018997, y: 25}
+    QuarterTurns: 2
+    Hidden: 0
+    Locked: 0
+    Score: 22
+  - Sprites:
+    - {fileID: 21300000, guid: 18392f8499534c14083480899297722e, type: 3}
+    - {fileID: 21300000, guid: 7deb87e1712416c42ad661d00b9b0fbc, type: 3}
+    - {fileID: 21300000, guid: 62b736481f40d88459c1c97e52120729, type: 3}
+    - {fileID: 21300000, guid: 65e4a76f7cff30849b478c31e571acb3, type: 3}
+    - {fileID: 21300000, guid: 5f08072acd1ae7c48bc51b387eb3e083, type: 3}
+    - {fileID: 21300000, guid: 0a589b7b2392c6b47a7e046fe7a15a43, type: 3}
+    - {fileID: 21300000, guid: 2d8f2ea3b9e30934596893b416e6e168, type: 3}
+    Socket: {x: -13.9981, y: 41}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 30
+  - Sprites:
+    - {fileID: 21300000, guid: c01574bdbf32b8940b4b23be6747c273, type: 3}
+    - {fileID: 21300000, guid: bc64ea5ecf036fb4abe9de0608838752, type: 3}
+    - {fileID: 21300000, guid: a6c1f3e831cb08440b2571b3a382710a, type: 3}
+    - {fileID: 21300000, guid: 2791ee3182275264ab0d02454344f12f, type: 3}
+    - {fileID: 21300000, guid: c0a692f2289adf143a5a1ca336777a83, type: 3}
+    - {fileID: 21300000, guid: 213508599e9fa6d4e9bc3688af9d320a, type: 3}
+    - {fileID: 21300000, guid: 2d3d8a09afb72d64598e82fca0d10b7f, type: 3}
+    Socket: {x: -7.9981003, y: 43}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 45
+  - Sprites:
+    - {fileID: 21300000, guid: 04ae48044de4eb54f86fa5b414c3ad78, type: 3}
+    - {fileID: 21300000, guid: bd35b72f1d1fcb648ba20df5b43d7d40, type: 3}
+    - {fileID: 21300000, guid: edec00833056c2b468969ebb26aa34cd, type: 3}
+    - {fileID: 21300000, guid: db240c8685067734c883fa73af0857df, type: 3}
+    - {fileID: 21300000, guid: 92be24e38da780e4d93733c06fee05b4, type: 3}
+    - {fileID: 21300000, guid: d37b47df06c94a5489d5dcb7b6e35b6d, type: 3}
+    - {fileID: 21300000, guid: 69a76817a278ec047bfee46d4a19bf86, type: 3}
+    Socket: {x: -5.9981003, y: 40}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 22
+  - Sprites:
+    - {fileID: 21300000, guid: 6413016b513eefd45a3feb79bce767fc, type: 3}
+    - {fileID: 21300000, guid: 0e53ee665dc7e6c4e96957256b59f22a, type: 3}
+    - {fileID: 21300000, guid: 5cc429228fb6b174aa7a842517ed8a72, type: 3}
+    - {fileID: 21300000, guid: 1e7d475198cf89843a67c3eab2a2b667, type: 3}
+    - {fileID: 21300000, guid: af4cddb60405b014b8c592efb6fcaa3f, type: 3}
+    - {fileID: 21300000, guid: ce0bead06d1bd7a41bcac090968c51b0, type: 3}
+    - {fileID: 21300000, guid: 4214618b0269f614cae66e5c05de3071, type: 3}
+    Socket: {x: 3.0018997, y: 43}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 45
+  - Sprites:
+    - {fileID: 21300000, guid: 91b676fbc7e672540a341fe38e024d82, type: 3}
+    - {fileID: 21300000, guid: ef2d2d9e574a4d1488fdece3a73e44fb, type: 3}
+    - {fileID: 21300000, guid: 033fc933645be5548833ca9f66d44e36, type: 3}
+    - {fileID: 21300000, guid: a3130258485981f49a09e68a40871786, type: 3}
+    - {fileID: 21300000, guid: 161c62dfbcbdd714d9d6dec5aa6ff99b, type: 3}
+    - {fileID: 21300000, guid: 00daf9678bcd47244bbb32f70d3d7c19, type: 3}
+    - {fileID: 21300000, guid: ebea2f1072e34854c89cd8529080a6f6, type: 3}
+    Socket: {x: 3.0018997, y: 41}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 35
+  - Sprites:
+    - {fileID: 21300000, guid: 943787c8480e78a4eb63c48d62a21eed, type: 3}
+    - {fileID: 21300000, guid: 7720238684e8ef14881797421c61d6f3, type: 3}
+    - {fileID: 21300000, guid: b2099ca5ba256924386758153630d7d0, type: 3}
+    - {fileID: 21300000, guid: 94ecde94da0ebe149a5a74bd24679391, type: 3}
+    - {fileID: 21300000, guid: 9073b8cafcfd4964888fab949c98f504, type: 3}
+    - {fileID: 21300000, guid: 03f255a85b47b2941b942d768e179582, type: 3}
+    - {fileID: 21300000, guid: 9a710615056cf324e9de7926d98368a8, type: 3}
+    Socket: {x: 3.0018997, y: 40}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 45
+  - Sprites:
+    - {fileID: 21300000, guid: 238447c8a4f98444abb1b1196b3a91c8, type: 3}
+    - {fileID: 21300000, guid: 08406d6bfa4d23f48a27a873119bd067, type: 3}
+    - {fileID: 21300000, guid: 8f77e7b99dc405342a86ae659b032c7e, type: 3}
+    - {fileID: 21300000, guid: 878a591c59bb7d446986db18fbb5c05b, type: 3}
+    - {fileID: 21300000, guid: 85d6c63958f8cc74f89cf19234750991, type: 3}
+    - {fileID: 21300000, guid: a321bfadbadaa914ebb11cf900303130, type: 3}
+    - {fileID: 21300000, guid: eaf3cf5b06207594a871010eac988fed, type: 3}
+    Socket: {x: 3.0018997, y: 40}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 48
+  - Sprites:
+    - {fileID: 21300000, guid: e30f1165bbc7dfe48ac7feee7bab0966, type: 3}
+    - {fileID: 21300000, guid: 029fe7cabe4eb0d4d842cf635bb0f16a, type: 3}
+    - {fileID: 21300000, guid: 40ce47b092ce49f4e9445289ad4f8f33, type: 3}
+    - {fileID: 21300000, guid: c17bcbfd8bef34b448897bb034615898, type: 3}
+    - {fileID: 21300000, guid: 9a9bb7073d6990941a0ad74b53b65f4e, type: 3}
+    - {fileID: 21300000, guid: 9dcdfaebe28c0c341a82cab0f0f75162, type: 3}
+    - {fileID: 21300000, guid: 29cc3d60ce51d33469978960345b69a4, type: 3}
+    Socket: {x: 3.0018997, y: 43}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 48
+  - Sprites:
+    - {fileID: 21300000, guid: a5517108219237e46b1c998f118679a8, type: 3}
+    - {fileID: 21300000, guid: cd826e2e4fdf39c45ab53fe05a940010, type: 3}
+    - {fileID: 21300000, guid: d8fa4573def1a644c9f8c4f8b5e5e7ae, type: 3}
+    - {fileID: 21300000, guid: d86d9b147e7969e4791f6aad8995281d, type: 3}
+    - {fileID: 21300000, guid: 60b7e21ff0f2bad4492397943740282e, type: 3}
+    - {fileID: 21300000, guid: 9f30dd4e7003c2a4d91fe0b4a6b13a31, type: 3}
+    - {fileID: 21300000, guid: f146304e7a2cd9b4daab607affafc4ce, type: 3}
+    Socket: {x: 3.0018997, y: 41}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 45
+  - Sprites:
+    - {fileID: 21300000, guid: 7e6fe9d3588e521438ef94cd3416e34e, type: 3}
+    - {fileID: 21300000, guid: 1212ebe1f8d80b34b81db41dcb188283, type: 3}
+    - {fileID: 21300000, guid: 6926ce35f823f5d47a8362a11c347104, type: 3}
+    - {fileID: 21300000, guid: 19dfed94ca0c6834c87fd7f982b04368, type: 3}
+    - {fileID: 21300000, guid: afdfecaa8cb941b4fb1634d5f1a05e41, type: 3}
+    - {fileID: 21300000, guid: 140c637ebe3652c4296219f08e3bace7, type: 3}
+    - {fileID: 21300000, guid: 3c5f0356975de484680f651a61de20a4, type: 3}
+    Socket: {x: 3.0018997, y: 40}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 41
+  - Sprites:
+    - {fileID: 21300000, guid: 72f6f9b8517e0c744997ebee6a10c4b6, type: 3}
+    - {fileID: 21300000, guid: 71c22e8fcd8b3fd43b81c7dc80735cf3, type: 3}
+    - {fileID: 21300000, guid: 4568aeb3941448a41870d03a0e1026da, type: 3}
+    - {fileID: 21300000, guid: e5f61037608f59040a386189153fa384, type: 3}
+    - {fileID: 21300000, guid: b6adca6f1fd92aa4bb7fd160edc8190d, type: 3}
+    - {fileID: 21300000, guid: 36577433fb548614a95eb0102ebf3c5f, type: 3}
+    - {fileID: 21300000, guid: a30f7fa88ea072046a567176d7844a8f, type: 3}
+    Socket: {x: 3.0018997, y: 40}
+    QuarterTurns: 0
+    Hidden: 0
+    Locked: 0
+    Score: 45

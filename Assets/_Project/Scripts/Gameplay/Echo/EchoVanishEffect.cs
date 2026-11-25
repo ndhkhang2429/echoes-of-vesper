@@ -1,3 +1,4 @@
+using EchoGame.Gameplay.Wardrobe;
 using UnityEngine;
 
 namespace EchoGame.Gameplay.Echo
@@ -7,6 +8,8 @@ namespace EchoGame.Gameplay.Echo
     /// (GDD 4.3, 4.5). The echo itself still hides on the exact tick, so gameplay is unchanged;
     /// a visual-only copy (a "ghost") takes the echo's last pose and dissolves in its place.
     /// Ghosts are created once in Awake and reused, so nothing is allocated while playing.
+    /// Task 4.4d: each ghost also has an accessory rig (Accessories/Socket/Head, Neck, the same shape as the echo's),
+    /// so a hat or a scarf dissolves with the echo instead of popping away.
     /// </summary>
     [RequireComponent(typeof(EchoManager))]
     public class EchoVanishEffect : MonoBehaviour
@@ -20,6 +23,11 @@ namespace EchoGame.Gameplay.Echo
 
         private EchoManager _echoManager;
         private SpriteRenderer[] _ghosts;
+        private Transform[] _ghostAccessories;
+        private Transform[] _ghostSockets;
+        private SpriteRenderer[] _ghostHeads;
+        private SpriteRenderer[] _ghostNecks;
+        private bool[] _hasAccessories;
         private float[] _elapsed;
         private MaterialPropertyBlock _block;
 
@@ -29,6 +37,11 @@ namespace EchoGame.Gameplay.Echo
             _block = new MaterialPropertyBlock();
             _ghosts = new SpriteRenderer[_poolSize];
             _elapsed = new float[_poolSize];
+            _ghostAccessories = new Transform[_poolSize];
+            _ghostSockets = new Transform[_poolSize];
+            _ghostHeads = new SpriteRenderer[_poolSize];
+            _ghostNecks = new SpriteRenderer[_poolSize];
+            _hasAccessories = new bool[_poolSize];
 
             for (int i = 0; i < _poolSize; i++)
             {
@@ -36,6 +49,12 @@ namespace EchoGame.Gameplay.Echo
                 ghostObject.transform.SetParent(transform, false);
                 ghostObject.SetActive(false);
                 _ghosts[i] = ghostObject.AddComponent<SpriteRenderer>();
+
+                _ghostAccessories[i] = CreateChild("Accessories", ghostObject.transform);
+                _ghostSockets[i] = CreateChild("Socket", _ghostAccessories[i]);
+                _ghostHeads[i] = CreateChild("Head", _ghostSockets[i]).gameObject.AddComponent<SpriteRenderer>();
+                _ghostNecks[i] = CreateChild("Neck", _ghostSockets[i]).gameObject.AddComponent<SpriteRenderer>();
+                _ghostAccessories[i].gameObject.SetActive(false);
             }
         }
 
@@ -75,6 +94,11 @@ namespace EchoGame.Gameplay.Echo
                 }
 
                 SetDissolve(ghost, progress);
+                if (_hasAccessories[i])
+                {
+                    SetDissolve(_ghostHeads[i], progress);
+                    SetDissolve(_ghostNecks[i], progress);
+                }
             }
         }
 
@@ -100,8 +124,21 @@ namespace EchoGame.Gameplay.Echo
             ghost.sortingLayerID = source.sortingLayerID;
             ghost.sortingOrder = source.sortingOrder;
 
+            CharacterOutfit outfit = echo.Outfit;
+            _hasAccessories[index] = outfit != null
+                && outfit.CopyAccessoriesTo(_ghostAccessories[index], _ghostSockets[index], _ghostHeads[index], _ghostNecks[index]);
+            if (outfit == null)
+            {
+                _ghostAccessories[index].gameObject.SetActive(false);
+            }
+
             _elapsed[index] = 0f;
             SetDissolve(ghost, 0f);
+            if (_hasAccessories[index])
+            {
+                SetDissolve(_ghostHeads[index], 0f);
+                SetDissolve(_ghostNecks[index], 0f);
+            }
             ghost.gameObject.SetActive(true);
         }
 
@@ -123,6 +160,13 @@ namespace EchoGame.Gameplay.Echo
             }
 
             return oldest;
+        }
+
+        private static Transform CreateChild(string childName, Transform parent)
+        {
+            var child = new GameObject(childName).transform;
+            child.SetParent(parent, false);
+            return child;
         }
 
         private void SetDissolve(SpriteRenderer ghost, float amount)

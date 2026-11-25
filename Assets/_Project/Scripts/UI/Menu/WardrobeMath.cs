@@ -1,6 +1,6 @@
 namespace EchoGame.UI.Menu
 {
-    /// <summary>What a wardrobe item can do right now, from the player's point of view (task 4.4c).</summary>
+    /// <summary>What a wardrobe item can do right now, from the player's point of view (tasks 4.4c, 4.4d).</summary>
     public enum WardrobeItemState
     {
         Worn,
@@ -58,10 +58,19 @@ namespace EchoGame.UI.Menu
         /// <summary>The line under the preview that says what Enter does.</summary>
         public static string Hint(WardrobeItemState state, int price, int tokens)
         {
+            return Hint(state, price, tokens, false);
+        }
+
+        /// <summary>
+        /// The line under the preview. <paramref name="canTakeOff"/>: an accessory (task 4.4d) can be taken off with
+        /// Enter; a colour set cannot (some colours are always worn).
+        /// </summary>
+        public static string Hint(WardrobeItemState state, int price, int tokens, bool canTakeOff)
+        {
             switch (state)
             {
                 case WardrobeItemState.Worn:
-                    return "WEARING NOW";
+                    return canTakeOff ? "ENTER  TAKE OFF" : "WEARING NOW";
                 case WardrobeItemState.Owned:
                     return "ENTER  WEAR";
                 case WardrobeItemState.Affordable:

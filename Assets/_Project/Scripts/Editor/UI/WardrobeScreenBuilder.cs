@@ -14,7 +14,7 @@ using static EchoGame.Editor.UI.MenuBuildKit;
 namespace EchoGame.Editor.UI
 {
     /// <summary>
-    /// The WARDROBE screen (task 4.4c). The menu EchoGame → UI → Add Wardrobe Screen adds a WARDROBE row under LEVELS
+    /// The WARDROBE screen (tasks 4.4c, 4.4d: preview shows the worn accessories). The menu EchoGame → UI → Add Wardrobe Screen adds a WARDROBE row under LEVELS
     /// and the screen to the existing MainMenu scene, without rebuilding it. NEW GAME and LEVELS move up one row so
     /// the list still clears the hint at the bottom. Objects are found through the presenter's references, not by
     /// name. Running it again on a scene that already has the screen rebuilds only the screen (e.g. more rows for
@@ -79,6 +79,13 @@ namespace EchoGame.Editor.UI
             preview.sprite = catalog != null && catalog.DefaultColours != null && catalog.DefaultColours.PreviewFrames.Length > 0
                 ? catalog.DefaultColours.PreviewFrames[0]
                 : null;
+            // Task 4.4d: the worn hat and neck item, moved to the head of each frame by WardrobeMenu.
+            RectTransform socket = CreateRect("AccessorySocket", previewRect, BottomLeft, BottomLeft, Vector2.zero, Vector2.zero);
+            Image previewNeck = CreateImage(CreateRect("Neck", socket, BottomLeft, BottomLeft, Vector2.zero, new Vector2(2f, 2f)), Color.white);
+            Image previewHead = CreateImage(CreateRect("Head", socket, BottomLeft, BottomLeft, Vector2.zero, new Vector2(2f, 2f)), Color.white);
+            previewNeck.gameObject.SetActive(false);
+            previewHead.gameObject.SetActive(false);
+            socket.gameObject.SetActive(false);
             float textWidth = PanelSize.x - PreviewX - Padding;
             TMP_Text itemName = AddText(CreateRect("ItemName", panel, TopLeft, TopLeft, new Vector2(PreviewX, -126f), new Vector2(textWidth, LineHeight)),
                 font, AccentColor, TextAlignmentOptions.Top, "COURIER");
@@ -113,6 +120,9 @@ namespace EchoGame.Editor.UI
             menuObject.FindProperty("_nameText").objectReferenceValue = itemName;
             menuObject.FindProperty("_priceText").objectReferenceValue = price;
             menuObject.FindProperty("_hintText").objectReferenceValue = hint;
+            menuObject.FindProperty("_previewSocket").objectReferenceValue = socket;
+            menuObject.FindProperty("_previewHead").objectReferenceValue = previewHead;
+            menuObject.FindProperty("_previewNeck").objectReferenceValue = previewNeck;
             menuObject.FindProperty("_wornColor").colorValue = AccentColor;
             menuObject.FindProperty("_ownedColor").colorValue = SoftTextColor;
             menuObject.FindProperty("_priceColor").colorValue = TokenColor;
