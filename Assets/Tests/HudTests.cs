@@ -20,6 +20,16 @@ namespace EchoGame.Tests
             Assert.AreEqual(expected, PixelCanvasScaler.CalculateZoom(width, height, Reference));
         }
 
+        [TestCase(1920, 1080, 5f)]
+        [TestCase(2560, 1440, 6.6667f)]
+        [TestCase(3440, 1440, 6.6667f)]
+        [TestCase(1280, 800, 3.3333f)]
+        [TestCase(300, 200, 1f)]
+        public void CalculateFillScale_FitsScreenKeepingAspect(int width, int height, float expected)
+        {
+            Assert.AreEqual(expected, PixelCanvasScaler.CalculateFillScale(width, height, Reference), 0.001f);
+        }
+
         [Test]
         public void FillPixels_FullAndEmpty()
         {
