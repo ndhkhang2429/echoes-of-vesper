@@ -1,6 +1,6 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.3.10 — 23/11/2026 (task 4.4b: mốc sao mỗi màn, tỉ lệ 1 : 2 : 3.4). Trước đó v0.3.9 — 23/11/2026 (task 4.1c: cổng thoát cao 3.5 ô; phòng cổng 3-1 cao 4 ô; cổng 2-6 dời 0.5 ô). Trước đó v0.3.8 — 17/11/2026 (task 3.9: 2-7 đổi tên thành Last Roof, graffiti 2-3 / 2-5 / 2-7 / 3-7; 3-F Chronos Core thiết kế, chơi thử, trang trí và đoạn kết ở 3.8; 3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
+> Phiên bản: v0.3.11 — 28/11/2026 (task 4.5: mốc sao thật từ lượt chơi của người làm; 3-2 par 3, 3-3 par 2; sửa lối vào hầm 3-6, bậc lên fragment 3-5). Trước đó v0.3.10 — 23/11/2026 (task 4.4b: mốc sao mỗi màn, tỉ lệ 1 : 2 : 3.4). Trước đó v0.3.9 — 23/11/2026 (task 4.1c: cổng thoát cao 3.5 ô; phòng cổng 3-1 cao 4 ô; cổng 2-6 dời 0.5 ô). Trước đó v0.3.8 — 17/11/2026 (task 3.9: 2-7 đổi tên thành Last Roof, graffiti 2-3 / 2-5 / 2-7 / 3-7; 3-F Chronos Core thiết kế, chơi thử, trang trí và đoạn kết ở 3.8; 3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
 > Tên màn hiển thị trong game bằng tiếng Anh.
 > Khu thử thách cũ đổi thành Chương 2 (mốc M6 ở 08, thế giới Super Grotto Escape), thiết kế sau khi Chương 1 phát hành.
 
@@ -20,7 +20,24 @@
 
 **Cổng thoát (4.1c):** 1.75 × 3.5 ô, chân trên sàn, tâm ở giữa ô `X`. Chừa **4 hàng trống** trên ô `X` ở cột `X` và hai cột kề (cổng lấn 0.375 ô sang mỗi bên); trong khe 2 ô sát cửa / tường thì đặt `ExitOffsetX = 0.5` trong sơ đồ để cổng nằm giữa khe. Builder báo lỗi nếu cổng đè lên thứ gì.
 
-**Mốc sao (4.4b):** mỗi `Level_*` có `Gold / Silver / Bronze Time` (giây, thời gian giải cả màn, cộng mọi lượt). Tỉ lệ **vàng : bạc : đồng = 1 : 2 : 3.4**, nên chỉ cần chọn mốc vàng: đo lời giải gọn của người làm (đi đúng par, không chết) rồi nhân hệ số ở 4.5. Hiện là số tạm theo par: par 0 → 15 / 30 / 50, par 1 → 30 / 60 / 100, par 2 → 50 / 100 / 170, par 3 → 65 / 130 / 220, 3-6 và 3-7 → 130 / 260 / 440, 3-F → 120 / 240 / 410.
+**Mốc sao (4.4b, chốt ở 4.5):** mỗi `Level_*` có `Gold / Silver / Bronze Time` (giây, thời gian giải cả màn, cộng mọi lượt kể cả R). Luật (`StarRating.SuggestTimes`): **vàng = lời giải gọn nhanh nhất × 1.25** (lời giải gọn = các lượt từ lần R cuối tới khi qua màn), **bạc = 2 × vàng**, **đồng = 3.4 × vàng nhưng ít nhất vàng + 120 s**, tất cả làm tròn lên 5 s. Đo và sửa bằng EchoGame → Level → **Balance Table** (đọc log chơi thử; nút Stars áp luật). Số hiện tại (vàng / bạc / đồng, giây) đo từ lượt chơi của người làm 25/11/2026; 2-4 lấy lời giải par (khoảng 30 s) chứ không lấy mẹo né drone; 3-6, 3-7 ước lượng (khoảng 100 s, chưa ai qua sau khi sửa), 3-F từ lần qua nhanh nhất trong log cũ (111.6 s):
+
+| Màn | Vàng | Bạc | Đồng | | Màn | Vàng | Bạc | Đồng |
+|---|---|---|---|---|---|---|---|---|
+| 1-1 | 20 | 40 | 140 | | 2-6 | 35 | 70 | 155 |
+| 1-2 | 20 | 40 | 140 | | 2-7 | 80 | 160 | 275 |
+| 1-3 | 30 | 60 | 150 | | 3-1 | 45 | 90 | 165 |
+| 1-4 | 30 | 60 | 150 | | 3-2 | 35 | 70 | 155 |
+| 1-5 | 30 | 60 | 150 | | 3-3 | 55 | 110 | 190 |
+| 2-1 | 40 | 80 | 160 | | 3-4 | 55 | 110 | 190 |
+| 2-2 | 30 | 60 | 150 | | 3-5 | 40 | 80 | 160 |
+| 2-3 | 30 | 60 | 150 | | 3-6 | 125 | 250 | 425 |
+| 2-4 | 40 | 80 | 160 | | 3-7 | 125 | 250 | 425 |
+| 2-5 | 30 | 60 | 150 | | 3-F | 140 | 280 | 480 |
+
+Chỉnh lần cuối sau buổi chơi thử với người ngoài (5.1): cửa sổ Balance Table tô cam khi trung vị lần qua đầu tiên chậm hơn mốc đồng.
+
+**Sửa bố cục màn đã dựng (4.5):** màn đã được các task sau sửa bằng menu (cổng 4.1c, đoạn kết 3.8, graffiti 3.9) thì **không** chạy lại Build … Levels; sửa sơ đồ trong `<Khu>Blueprints.cs` (và `design/maps.py` của task tạo màn) rồi mở scene màn đó, chạy EchoGame → Level → **Sync Ground Tiles With Blueprint** (chỉ đổi ô đất, hỏi số ô trước).
 
 **Nền di động và laser (Khu 2, task 3.1):**
 - Nền mặc định 3 × 0.5 ô, chạy 3 ô/giây (đi lên 4 ô mất khoảng 1.3 giây), chờ 0.5 giây ở mỗi điểm (kiểu chạy vòng). Điểm dừng tính tương đối so với chỗ đặt nền.
@@ -64,8 +81,8 @@ Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ kh�
 | Màn | Tên (in-game) | Cơ chế mới | Max echo | Par | Ý tưởng câu đố | Cốt truyện |
 |---|---|---|---|---|---|---|
 | 3-1 | Tower Lobby | Tiếng vọng làm lá chắn | 3 | 2 | Tháp canh bắn dọc hầm thấp 3 ô; tiếng vọng đi trước nuốt một phát | Lá thư địa chỉ tầng thượng |
-| 3-2 | *(mới)* Turret Hall | Egg turret | 3 | **2** | Tường 8 ô (chồng 2 tiếng vọng); tiếng vọng đi lối trên kéo hướng ngắm của trứng, Wren chạy hầm dưới | Biên bản sự cố |
-| 3-3 | Elevator Shaft ⭐ | Patrol Cruiser, câu đố dọc | **4** | 3 | Hai thang nối tiếp; bệ giữ thang nằm dưới làn xe, tiếng vọng đứng trên đầu người giữ bệ làm mái che | ARC thừa nhận sự thật |
+| 3-2 | *(mới)* Turret Hall | Egg turret | 3 | **3** | Tường 8 ô (chồng 2 tiếng vọng); tiếng vọng đi lối trên kéo hướng ngắm của trứng, Wren chạy hầm dưới | Biên bản sự cố |
+| 3-3 | Elevator Shaft ⭐ | Patrol Cruiser, câu đố dọc | **4** | **2** | Hai thang nối tiếp; bệ giữ thang nằm dưới làn xe, tiếng vọng đứng trên đầu người giữ bệ làm mái che | ARC thừa nhận sự thật |
 | 3-4 | *(mới)* Server Room | Logic TOGGLE | **3** | **2** | Một bệ đổi cả cửa và laser đảo: tiếng vọng nhấn 2 lần; cửa TOGGLE nhớ trạng thái sau khi tiếng vọng bị cop bắn | Chìa khoá lõi |
 | 3-5 | Control Room | Ghép AND + TOGGLE + mồi nhử | 4 | 3 | Cửa AND (bệ trên gờ), bệ TOGGLE trước hành lang drone: Wren phải nhảy qua bệ | ARC quyết định giúp Wren |
 | 3-6 | *(mới 14/11/2026)* Night Watch | Màn dài và khó: một tiếng vọng làm hai việc | 4 | 3 | Bảy phòng: bệ dưới xe chỉ cần giữ lúc người đi qua, hầm tháp canh, laser, phà, sảnh trứng, phố cop + drone | Chuông báo động: ARC mở mọi cửa |
@@ -237,6 +254,7 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/SkylineBlueprints.cs`
 - Bố cục: sàn dưới, giếng rộng 3 ô với thang `m` luôn chạy (lên 10 ô); drone `d` bay qua lại 2 ô trên miệng giếng (13.5, 16.5); mái trên có tháp U (cột 30–33) và cổng (cột 37). Drone thứ 2 `e` (25.5, 18.5) bay qua lại 4 ô trên mái, người làm thêm sau chơi thử.
 - Lời giải: lượt 1 đi thang lên, bị drone lao vào chết (lượt chết thành tiếng vọng). Lượt 2 tiếng vọng lên thang trước, drone `d` lao vào nó và nổ; Wren đi chuyến sau, trên mái né drone `e` (chạy khi nó nháy đỏ), tới cổng.
 - Lách thử (không qua): né drone `d` trên thang (giếng bằng đúng bề rộng thang); đứng đáy giếng chờ (ngoài tầm nhìn).
+- Mẹo kỹ năng (4.5, giữ lại): ở đỉnh thang, né sang đúng lúc drone lao thì drone đâm tường; qua màn với 0 tiếng vọng. Par vẫn 1, mốc vàng tính theo lời giải par.
 - Memory Fragment FRG_09 "One More Loop": mái tháp U, cần tiếng vọng thứ 2 lên sau khi drone đã nổ, đứng chân tháp làm bậc.
 - Thoại: `DLG_2-04_Intro` ("Something is waiting at the top."), `_Terminal`, `_Outro` ("You're faster this time.").
 - Trang trí: Mini (1, 12), Box (20, 8), Bars (27, 10.5), Life (34, 6); đèn giao thông (24, 13).
@@ -299,17 +317,17 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/TowerBlueprints.cs` (
 - Trang trí: chữ `CHRONOS TOWER` (10, 4), Mini (1, 11), Scroll (23, 3.5), Kanji (44, 12).
 
 ### Màn 3-2: Turret Hall
-- maxEchoes / par: 3 / **2** (60 × 20 ô). Laser `i` (cột 45) luôn bật.
+- maxEchoes / par: 3 / **3** (60 × 20 ô; par 2 → 3 ở 4.5). Laser `i` (cột 45) luôn bật.
 - Bố cục: sảnh (S, terminal, kệ fragment cao 8 ở góc trái) → tường cao 8 ô (cột 14–20), tháp canh `y` (18, 11) trên đỉnh bắn trái → tháp tròn O (cột 21–24) làm bậc lên lối trên → hầm thấp 3 ô (cột 25–45), lối trên trên trần hầm kết thúc ở laser → phòng trứng: hố 2 ô (cột 46–47) ngay trước Egg turret `g` (49, 11) → hành lang dưới tới cổng (55, 6).
 - Lời giải 3 tiếng vọng: lượt 1 đứng chân tường, F; lượt 2 trên đầu tiếng vọng 1, F; lượt 3 trèo lên, đi lối trên tới laser, bị trứng bắn (mồi); lượt 4 vào hầm, chờ ngoài tầm trứng, khi trứng quay lên bắn mồi thì chạy tới hố.
-- Lời giải par 2: tiếng vọng 2 đứng trên đầu tiếng vọng 1 tới lúc lượt sau kịp trèo, rồi tự trèo lên đi làm mồi.
+- Bỏ lời giải par 2 ở 4.5: tiếng vọng 2 đứng trên đầu tiếng vọng 1 chỉ với tới 2.9 + 3.5 = 6.4 ô < 8, không tự trèo lên làm mồi được. Par = 3 (lời giải 3 tiếng vọng ở trên); người làm qua với 3 tiếng vọng.
 - Lách thử (không qua): chạy hầm không có mồi (trúng ở khoảng 2.3 ô cách trứng); mồi đi trong hầm trước Wren (2 viên sau bay tiếp); một tiếng vọng làm bậc (6.4 < 8).
 - Memory Fragment FRG_14 "The Report": kệ cao 8 ở (3, 11), cần chồng 2 tiếng vọng cạnh kệ.
 - Thoại: `DLG_3-02_Intro` ("Two of me high?" / "At least."), `_Terminal` (hai lối, chỉ một lối cho Wren; trong hầm, để người khác đi trước), `_Outro` ("It could not tell you apart." / "Can you?").
 - Trang trí: Box (2.5, 6.5), Mini (1, 16), Kanji trên bức tường (17.5, 6.5), chữ `FLOOR 12` (33, 7).
 
 ### Màn 3-3: Elevator Shaft ⭐
-- maxEchoes / par: **4** / 3 (34 × 40 ô, màn dọc). Thang `m` luôn chạy (lên 9 ô); thang `n` ← P (lên 18 ô, khoảng 6 s).
+- maxEchoes / par: **4** / **2** (34 × 40 ô, màn dọc; par 3 → 2 ở 4.5: người làm qua với 2 tiếng vọng). Thang `m` luôn chạy (lên 9 ô); thang `n` ← P (lên 18 ô, khoảng 6 s).
 - Bố cục: sàn dưới, thang `m` (cột 8–10) → tầng A (mặt 12): bệ P (19, 12) dưới làn xe `v` (18, 21; làn 12 ô, cao hơn đỉnh nhảy 2.4 ô) → cửa nhỏ vào giếng phải, thang `n` (cột 29–31) → tầng B (mặt 35), cao hơn đỉnh thang 5 ô → cổng (14, 35).
 - Nhịp xe: chỗ P bị thả bom ở giây 5, 9, 14, 18 … (4–5 s một quả); thang `n` cần khoảng 5.6 s. Có mái che thì giữ được khoảng 9 s.
 - Lời giải: lượt 1 đi thang `m`, đứng P, F. Lượt 2 đi cùng tiếng vọng 1, nhảy lên đầu nó trước quả bom đầu, F (mái che). Lượt 3 vào thang `n` đứng chờ, F khi đang trên thang (bậc). Lượt 4 đứng thang `n` cùng tiếng vọng 3, gần đỉnh trèo lên đầu nó, nhảy sang trái lên tầng B.
@@ -333,12 +351,12 @@ Bố cục chính thức nằm trong `Scripts/Editor/Level/TowerBlueprints.cs` (
 - Lời giải: lượt 1 đứng P, F. Lượt 2 trèo đầu tiếng vọng 1 lên gờ, đứng Q, F (A mở). Lượt 3 qua A, đi qua R (B mở), vào hành lang làm mồi cho drone. Lượt 4 qua A, **nhảy qua R**, theo sau tiếng vọng 3, qua B tới cổng.
 - Lời giải vụng 4 tiếng vọng: tiếng vọng thứ 4 đứng sẵn trên R trước khi mồi đi qua.
 - Lách thử (không qua): không có mồi (lùi ra thì drone hụt rồi quay về); mồi và Wren cùng dẫm R (B đóng lại); Wren tự đứng Q.
-- Memory Fragment FRG_17 "Waiting": trên kệ (53, 9), cần tiếng vọng làm bậc; trứng ngắm ngay khi lên kệ.
+- Memory Fragment FRG_17 "Waiting": trên kệ (53, 9); trứng ngắm ngay khi lên kệ. Từ 4.5 có **bậc cao 3 ô ở cột 49–50**, Wren tự lên kệ được (đi lời giải thì không còn tiếng vọng làm bậc).
 - Thoại: `DLG_3-05_Intro` ("I was built not to."), `_Terminal` (cửa đầu cần cả hai bệ; cửa sau đổi mỗi lần nhấn; "Count your steps."), `_Outro` (ARC quyết định giúp: "Today I am choosing to let you arrive.").
 - Trang trí: Mini (16.5, 14), chữ `CONTROL ROOM` (34.5, 14), Scroll (27, 11.5), Box (44.5, 14).
 
 ### Màn 3-6: Night Watch
-- maxEchoes / par: 4 / 3 (146 × 24 ô), lượt tối đa 120 s. Nối: cửa A ← P; laser `i` ← Q. Laser `k` luôn bật. Phà `m` luôn chạy (sang phải 11 ô).
+- maxEchoes / par: 4 / 3 (146 × 24 ô), lượt tối đa 120 s. Sửa ở 4.5: trần sau cửa A chỉ tới cột 27 (cột 28–29 trống tới hầm); trước đó trần thấp 5 ô kéo tới sát bậc cao 3 ô nên Wren (2.9 ô) cụng đầu, không lên được hầm. Nối: cửa A ← P; laser `i` ← Q. Laser `k` luôn bật. Phà `m` luôn chạy (sang phải 11 ô).
 - Bố cục (trái sang phải): **sân**: Q (3, 3) sau chỗ xuất phát, P (19, 3) dưới làn xe `v` (18, 12; làn 12.5–24.5), cửa A (cột 26) → **hầm thấp 3 ô** (mặt 8, cột 32–53), tháp canh `y` (53, 8) bắn trái mỗi 1.5 s, hố rơi cột 49–50 (như 3-1) → **hành lang dưới** có laser `i` (cột 60) → **phà** qua hố 14 ô (cột 65–78) → **sảnh trứng** (như 3-2): tháp O lên mặt 8, hầm dưới tới hố cột 105–106, lối trên (mặt 12) kết thúc ở laser `k` (cột 104), Egg turret `g` (108, 8) → lối ra dưới sảnh → **phố**: gờ (cột 113–114), hai mái tháp O (cột 117–120, 125–128, mặt 6), cop `c` tuần tra phố cột 121–130, drone `d` (122, 10) bay trên mái → mái cổng (cột 132–143), cổng (140, 6).
 - Nhịp xe ở P: thả bom ở giây 5, 9, 14, 18 … (lệch xe 1 ô). Người giữ P phải rời trước giây khoảng 4.6.
 - Lời giải par 3: lượt 1 tới P (khoảng giây 2), giữ tới khoảng giây 4.5, rời P trước bom, về đứng Q tới hết lượt. Lượt 2 chạy ngay qua A, vào hầm làm lá chắn. Lượt 3 chạy sát sau tiếng vọng 2, qua laser, phà, lên lối trên sảnh trứng làm mồi. Lượt 4 (Wren) đi cùng tiếng vọng 3, vào hầm dưới khi trứng ngắm mồi, ra phố, nhảy mái tháp (cop bên dưới, né drone), tới cổng.

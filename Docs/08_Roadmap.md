@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.16 — 25/11/2026 (task 4.4d xong). Trước đó v0.2.15 — 24/11/2026 (task 4.4c xong). Trước đó v0.2.14 — 23/11/2026 (task 4.4b xong; phần thưởng sao tách thành 4.4c token + tủ đồ, 4.4d phụ kiện). Trước đó v0.2.13 — 23/11/2026 (task 4.4 xong). Trước đó v0.2.12 — 23/11/2026 (task 4.3 xong). Trước đó v0.2.11 — 23/11/2026 (task 4.2 xong). Trước đó v0.2.10 — 23/11/2026 (task 4.1c xong). Trước đó v0.2.9 — 20/11/2026 (task 4.1b xong). Trước đó v0.2.8 — 19/11/2026 (task 4.1 xong). Trước đó v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
+> Phiên bản: v0.2.17 — 28/11/2026 (task 4.5 xong; chơi thử với người ngoài chuyển sang 5.1). Trước đó v0.2.16 — 25/11/2026 (task 4.4d xong). Trước đó v0.2.15 — 24/11/2026 (task 4.4c xong). Trước đó v0.2.14 — 23/11/2026 (task 4.4b xong; phần thưởng sao tách thành 4.4c token + tủ đồ, 4.4d phụ kiện). Trước đó v0.2.13 — 23/11/2026 (task 4.4 xong). Trước đó v0.2.12 — 23/11/2026 (task 4.3 xong). Trước đó v0.2.11 — 23/11/2026 (task 4.2 xong). Trước đó v0.2.10 — 23/11/2026 (task 4.1c xong). Trước đó v0.2.9 — 20/11/2026 (task 4.1b xong). Trước đó v0.2.8 — 19/11/2026 (task 4.1 xong). Trước đó v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -167,13 +167,15 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [x] **4.4d Phụ kiện** — 6–8 phụ kiện (mũ, ăng-ten, tai nghe, khăn, kính…) vẽ sprite nhỏ, gắn lên đầu / cổ Wren theo vị trí công cụ Editor tự dò ở từng khung hình; bán trong WARDROBE (nhóm HEAD / NECK).
  *Xong khi:* phụ kiện bám đúng đầu / cổ ở mọi animation (idle, run, jump, fall, hurt), lật theo hướng, echo cũng mang; thêm phụ kiện mới chỉ cần sprite + dữ liệu.
  ✅ *Kết quả:* 8 món (HEAD: BEANIE 2, CAP 3, ANTENNA 3, HEADPHONES 4, HALO 5; NECK: SCARF 2, BANDANA 3, LED COLLAR 4 = 26 token). Menu **Build Accessories** dò đầu ở 17 khung bằng mẫu đầu idle-2 × 4 góc xoay (khung lộn ngược của jump cũng đúng), ghi `AccessoryAnchors_Wren` (sửa tay được, Locked), thêm rig `Visual/Accessories/Socket` vào prefab Wren và Echo. `CharacterOutfit` dời Socket khi đổi khung, lật bằng scale −1, chép màu / alpha của Wren; echo tan biến thì phụ kiện tan theo. WARDROBE có nhóm HEAD / NECK, xem trước đội thử, Enter tháo món đang đeo. Thêm món chỉ cần PNG + asset. 11 test `AccessoryTests`.
-- [ ] **4.5 Cân bằng** — par, maxEchoes, thời gian lượt; chơi thử toàn game với người ngoài.
+- [x] **4.5 Cân bằng** — par, maxEchoes, thời gian lượt, mốc sao thật (07 #24).
+- *Xong khi:* mọi màn có mốc sao đo từ lời giải thật (hoặc ước lượng có ghi rõ), par / maxEchoes / thời gian lượt soát lại theo log chơi thử, lỗi bố cục tìm thấy khi chơi đã sửa, ghi vào 06 / 07.
+- ✅ *Kết quả:* log chơi thử ghi thêm thời gian giải và số sao; cửa sổ **Balance Table** (một bảng 20 màn, sửa thẳng, số liệu từ log, nút Stars); menu **Sync Ground Tiles With Blueprint** sửa ô đất màn đã dựng. Người làm chơi gọn 1-1 → 3-5, mốc sao = lời giải gọn × 1.25 / × 2 / max(× 3.4, + 120 s) (bảng ở 06). Sửa: 3-6 trần chặn lối vào hầm (chưa ai qua được), 3-5 thêm bậc lên fragment, 3-2 par 2 → 3 (par 2 không làm được), 3-3 par 3 → 2. 2-4 có mẹo né drone qua với 0 tiếng vọng, giữ lại. Thời gian lượt giữ nguyên. Phần **chơi thử với người ngoài** chuyển sang 5.1.
 - [ ] **4.6 Sửa lỗi và hiệu năng** — Profiler, kiểm tra cấp phát bộ nhớ trong FixedUpdate.
 - [ ] **4.7 Gizmo quỹ đạo echo** ⭐
 
 ## M5 — Nộp
 
-- [ ] **5.1 Build Windows** — thử trên một máy khác.
+- [ ] **5.1 Build Windows** — thử trên một máy khác, kèm **buổi chơi thử với người ngoài** (chuyển từ 4.5): bản Development build để có log CSV, người chơi qua cả 20 màn (nhất là 3-6, 3-7 chưa ai qua sau khi sửa), đọc log bằng Balance Table, chỉnh mốc đồng / par nếu cần, rồi build Release.
 - [ ] **5.2 Video demo và ảnh chụp** — nhấn mạnh cơ chế echo và kiến trúc.
 - [ ] **5.3 Báo cáo và slide** — sơ đồ kiến trúc, bảng design pattern, sơ đồ assembly, ví dụ code Command.
 - [ ] **5.4 README và release** — README trên GitHub, tag `v1.0`.

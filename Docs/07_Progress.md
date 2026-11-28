@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 25/11/2026 (4.4d)
+> Lần cập nhật gần nhất: 28/11/2026 (4.5)
 
 ---
 
@@ -66,13 +66,14 @@
 - Task 4.4 Credits (23/11/2026): dòng CREDITS ở màn hình chính, chữ cuộn chậm ghi nguồn mọi asset; credits tự mở sau THE END
 - Task 4.4b Sao theo thời gian (23/11/2026): mỗi màn 0–3 sao theo thời gian giải; thanh sao trên HUD, sao + tiếng "ting" ở bảng kết quả, sao và tổng sao ở menu chọn màn
 - Task 4.4c Token và tủ đồ (24/11/2026): mỗi sao mới thành 1 token; màn WARDROBE ở menu chính mua và mặc 7 bộ màu của Wren, Wren và tiếng vọng mặc bộ đã chọn trong màn
+- Task 4.5 Cân bằng (28/11/2026): mốc sao thật cho 20 màn, cửa sổ Balance Table, sửa 3-6 / 3-5, par 3-2 và 3-3
 - Task 4.4d Phụ kiện (25/11/2026): 8 phụ kiện HEAD / NECK bán trong WARDROBE, bám đầu / cổ ở mọi động tác, lật theo hướng, tiếng vọng cũng đeo
 
 **Đang làm**
-M4 Hoàn thiện. Kế tiếp: task 4.5 Cân bằng.
+M4 Hoàn thiện. Kế tiếp: task 4.6 Sửa lỗi và hiệu năng.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M4 Hoàn thiện (còn 4.4d phụ kiện, 4.5 cân bằng: đặt mốc sao thật), M5 phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
+1. M4 Hoàn thiện (còn 4.6 sửa lỗi và hiệu năng, 4.7 gizmo quỹ đạo ⭐), M5 (5.1 có buổi chơi thử với người ngoài) phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
 
 ## 3. Các mốc
 
@@ -105,6 +106,14 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 28/11/2026 | **Luật mốc sao (4.5):** vàng = lời giải gọn nhanh nhất × 1.25 (gọn = các lượt từ lần R cuối), bạc = 2 × vàng, đồng = 3.4 × vàng nhưng **ít nhất vàng + 120 s**, làm tròn lên 5 s | Claude quyết. Vàng chừa chỗ cho một lỗi nhỏ của người đã biết lời giải; đo từ lần R cuối vì đồng hồ sao cộng cả các lần thử trước đó. Sàn + 120 s để người mới phải nghĩ vẫn có 1 sao ở màn ngắn (3.4 × 20 s chỉ hơn 1 phút) |
+| 28/11/2026 | Mốc sao đo từ **lượt chơi gọn của người làm** 25/11/2026 (1-1 → 3-5); 3-6, 3-7 ước lượng 100 s (125 / 250 / 425), 3-F từ log cũ 111.6 s; 2-4 theo lời giải par 30 s | Người làm thấy hai màn cuối quá dài để chơi lại; buổi chơi thử 5.1 sẽ chỉnh lại |
+| 28/11/2026 | **3-2 par 2 → 3**; **3-3 par 3 → 2** | 3-2: tiếng vọng trên đầu một tiếng vọng chỉ với tới 6.4 ô < tường 8 ô, lời giải par 2 không làm được (save cũ chưa từng qua 3-2). 3-3: người làm qua với 2 tiếng vọng, par = số ít nhất đã biết |
+| 28/11/2026 | **2-4: giữ mẹo né drone** (đứng thang, né đúng lúc drone lao, drone đâm tường; qua với 0 tiếng vọng); par vẫn 1 | Người làm tìm ra khi chơi; cần kỹ năng và căn thời gian, là phần thưởng cho người chơi giỏi; lời giải mồi nhử vẫn là cách dễ |
+| 28/11/2026 | **3-6:** trần sau cửa A lùi về cột 27 (cột 28–29 trống); **3-5:** bậc cao 3 ô ở cột 49–50 trước kệ fragment | 3-6: trần thấp 5 ô sát bậc 3 ô làm Wren (2.875 ô) cụng đầu, không vào được hầm, màn không qua được. 3-5: đi lời giải par thì hết tiếng vọng làm bậc lên kệ cao 6 ô, trứng vẫn canh fragment |
+| 28/11/2026 | Sửa ô đất màn đã dựng bằng menu mới **Sync Ground Tiles With Blueprint**, không chạy lại Build Tower Levels | Builder chép lại scene khuôn, mất cổng 4.1c, đoạn kết 3.8, graffiti 3.9 |
+| 28/11/2026 | **Chơi thử với người ngoài chuyển từ 4.5 sang 5.1** (thử bản build trên máy khác) | Claude đề xuất: 5.1 vốn phải chạy bản build trên máy khác, gộp lại thì một buổi vừa kiểm tra máy lạ vừa có số liệu người mới; 4.5 chốt bằng số liệu người làm |
+| 28/11/2026 | Thời gian lượt (60 / 120 / 90 s) và max echo **giữ nguyên** | Lượt dài nhất của người làm ở mọi màn còn cách giới hạn xa; không màn nào hết giờ |
 | 24/11/2026 | **Token = tổng sao tốt nhất − token đã tiêu**, không lưu số token; save **version 4** thêm `Wardrobe` (`SpentTokens`, `OwnedItemIds`, `Equipped` theo nhân vật + nhóm) | Sao tốt nhất chỉ tăng nên mỗi sao trả đúng một lần, chơi lại không thể cộng trùng; save cũ có sẵn sao thì có token ngay, không cần chuyển đổi; tiêu token không đụng tới sao của màn |
 | 24/11/2026 | **7 bộ màu** COURIER (gốc, miễn phí), EMBER 3, MINT 4, NEON 4, SKY 5, MOSS 6, SHADOW 10 (tổng 32 / 60 token); chỉ đổi 7 màu (áo ×2, tóc ×2, quần / tất, viền giày, mắt kính) | Claude chọn theo quy tắc "làm gì tốt nhất cho game"; giữ da / viền / kính để Wren vẫn là Wren; 28 token còn lại cho phụ kiện 4.4d nên đủ 60 sao thì mua được hết. Người làm xem ảnh xem trước và thử trong màn |
 | 24/11/2026 | **Bộ màu tô sẵn trong Editor + Animator Override Controller** (`ColourSetBuilder`, chép `.meta` của khung gốc), `CharacterOutfit` đổi controller một lần trong `Awake` trên Wren và Echo; không dùng shader đổi màu | Không tốn gì mỗi frame, GC 0 B, không chạm motor / tick nên không lệch echo; người làm muốn tự làm Shader Graph nên không giao shader làm sẵn; thêm bộ mới chỉ cần asset + chạy menu |
@@ -382,6 +391,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 28/11/2026 (4.5)
+- Làm được: task 4.5 Cân bằng. Code: `PlaytestCsv` thêm cột `solve_s,stars`, `PlaytestLog` ghi `SolveTime` và số sao khi qua màn; `PlaytestSummary` đọc log (cột theo tên, log cũ vẫn đọc, lời giải gọn sau R); `StarRating.SuggestTimes` (luật mốc sao). Editor: cửa sổ **Balance Table** (`LevelBalanceWindow`), menu **Sync Ground Tiles With Blueprint** (`GroundTileSync`). Test 209 → 219. Dữ liệu: mốc sao 20 `Level_*`, par 3-2 = 3, 3-3 = 2. Bố cục: 3-6 trần sau cửa A, 3-5 bậc lên fragment (sửa `TowerBlueprints.cs` + `design/maps.py` task 3.7 / 3.7b, chạy Sync ở 2 scene). Người làm chơi gọn 1-1 → 3-5 trong Editor 25/11/2026 (log `playtest_2026-11-25_22-22-46` … `23-06-35`); Claude đọc save và log trên máy người làm (chỉ đọc).
+- Vấn đề gặp phải: 3-2 kẹt (par 2 không làm được), 3-6 không vào được hầm, 3-5 không lấy được fragment, 2-4 qua với 0 tiếng vọng, 3-3 qua với 2. Hai màn cuối (3-7, 3-F) người làm không chơi lại vì dài; 3-6 sau khi sửa có fragment nhưng chưa qua màn.
+- Quyết định mới: xem mục 5 (luật mốc sao, par 3-2 / 3-3, giữ mẹo 2-4, sửa 3-6 / 3-5, chơi thử người ngoài sang 5.1).
+- Buổi sau: M4 task 4.6 Sửa lỗi và hiệu năng.
+
 ### 25/11/2026 (4.4d)
 - Làm được: task 4.4d Phụ kiện. Code: `Gameplay/Wardrobe` thêm `AccessorySO`, `AccessoryAnchorsSO`, `HeadFinder`; `CharacterOutfit` thêm rig phụ kiện (Socket theo khung, lật, chép màu, ô Test Head / Test Neck); `WardrobeCatalogSO.Anchors` + `ResolveAccessory`; `EchoController.Outfit`, `EchoVanishEffect` mang phụ kiện; `WardrobeMenu` xem trước phụ kiện, tháo món đang đeo, `WardrobeMath` gợi ý TAKE OFF. Editor: menu `Build Accessories` (import 8 PNG, 8 asset, dò đầu 17 khung, catalog, rig trong prefab Wren / Echo), `ColourSetBuilder` gọi lại bước dò đầu, `WardrobeScreenBuilder` thêm `AccessorySocket`. 8 sprite tự vẽ bằng script. 11 test `AccessoryTests`. Thử trong Editor: mũ + khăn bám đúng ở idle, run, jump (cả lúc lộn), fall, hurt, lật theo hướng, echo đeo theo; WARDROBE mua / đeo / tháo, vào màn đeo đúng. Kiểm tra cuối (gộp cho cả 4.4c, người làm báo kết quả 25/11/2026): `DesyncTestRunner` ở Sandbox_Movement với Wren + echo mặc bộ màu, đội mũ, đeo khăn: PASS 0.000 px; Profiler: GC Alloc 0 B ở FixedUpdate / Update / PreLateUpdate.
 - Vấn đề gặp phải: zip bước 1 thiếu `using EchoGame.Gameplay.Wardrobe;` trong `EchoController.cs` (2 lỗi CS0246), người làm thêm tay.
@@ -747,4 +762,6 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 
 | 22 | Nhật ký (J) dựng sẵn 13 dòng (`JournalPrefabBuilder.RowCount`) nhưng `FragmentCatalog` có 19 mảnh (từ 3.7: 17): mảnh 14 trở đi không hiện, Console báo cảnh báo. Khung 176 px không chứa 19 dòng 10 px: cần cuộn như menu chọn màn (`MenuMath.FirstVisibleRow`) rồi dựng lại prefab Journal (giữ override trong LevelRig) | Trung bình | Đã sửa 17/11/2026 (task 3.9: nhật ký cuộn 13 dòng trên 19 trang, thêm mũi tên bằng menu Add Journal Scroll Arrows, không dựng lại prefab) |
 | 23 | Ô `Catalog` của `MainMenuPresenter` (gốc `MainMenu`) và `LevelSelectMenu` (`MainMenu/Frame/LevelSelect`) trong `MainMenu.unity` trống (`{fileID: 0}`) từ commit 3.7 (3e167d2): về menu báo lỗi `... needs ...`. Không thấy lúc kiểm tra 3.7 vì chỉ chơi từ scene màn | Trung bình | Đã sửa 16/11/2026 (người làm kéo lại `LevelCatalog`, commit `MainMenu.unity` cùng task 3.8). Khi kiểm tra task có dựng lại MainMenu: xem cả hai ô này |
-| 24 | Mốc sao (`Gold / Silver / Bronze Time`) của 20 màn là số tạm theo par (4.4b), chưa đo lời giải thật; 3-F lưu sao nhưng không có bảng kết quả để thấy | Trung bình | Mở: đặt ở 4.5 (đo lời giải × hệ số → vàng, bạc = 2 ×, đồng = 3.4 ×) |
+| 24 | Mốc sao (`Gold / Silver / Bronze Time`) của 20 màn là số tạm theo par (4.4b), chưa đo lời giải thật; 3-F lưu sao nhưng không có bảng kết quả để thấy | Trung bình | Đã sửa 28/11/2026 (task 4.5: mốc thật từ lượt chơi người làm, bảng ở 06; 3-F vẫn không có bảng kết quả, sao chỉ thấy ở menu chọn màn: chấp nhận) |
+| 25 | 3-6 (sau khi sửa trần) và 3-7 chưa ai qua trọn màn từ khi dựng ở 3.7b; mốc sao hai màn này là ước lượng | **Cao** | Mở: chơi thử người ngoài ở 5.1 phải qua cả hai; nếu kẹt thì sửa trước bản `v1.0` |
+| 26 | Log chơi thử: dòng `exit` có `level_s` âm (vd. −1429) khi dừng Play trong Editor lúc cảnh quay xem trước / time scale 0 | Thấp | Mở: chỉ ảnh hưởng cột `level_s` của dòng exit, Balance Table không dùng |
