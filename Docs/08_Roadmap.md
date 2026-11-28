@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.17 — 28/11/2026 (task 4.5 xong; chơi thử với người ngoài chuyển sang 5.1). Trước đó v0.2.16 — 25/11/2026 (task 4.4d xong). Trước đó v0.2.15 — 24/11/2026 (task 4.4c xong). Trước đó v0.2.14 — 23/11/2026 (task 4.4b xong; phần thưởng sao tách thành 4.4c token + tủ đồ, 4.4d phụ kiện). Trước đó v0.2.13 — 23/11/2026 (task 4.4 xong). Trước đó v0.2.12 — 23/11/2026 (task 4.3 xong). Trước đó v0.2.11 — 23/11/2026 (task 4.2 xong). Trước đó v0.2.10 — 23/11/2026 (task 4.1c xong). Trước đó v0.2.9 — 20/11/2026 (task 4.1b xong). Trước đó v0.2.8 — 19/11/2026 (task 4.1 xong). Trước đó v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
+> Phiên bản: v0.2.18 — 28/11/2026 (task 5.1 xong: bản Release `v0.9.0` để đăng cộng đồng / itch.io; bỏ bản Development và buổi chơi thử có log; 4.6, 4.7 làm sau). Trước đó v0.2.17 — 28/11/2026 (task 4.5 xong; chơi thử với người ngoài chuyển sang 5.1). Trước đó v0.2.16 — 25/11/2026 (task 4.4d xong). Trước đó v0.2.15 — 24/11/2026 (task 4.4c xong). Trước đó v0.2.14 — 23/11/2026 (task 4.4b xong; phần thưởng sao tách thành 4.4c token + tủ đồ, 4.4d phụ kiện). Trước đó v0.2.13 — 23/11/2026 (task 4.4 xong). Trước đó v0.2.12 — 23/11/2026 (task 4.3 xong). Trước đó v0.2.11 — 23/11/2026 (task 4.2 xong). Trước đó v0.2.10 — 23/11/2026 (task 4.1c xong). Trước đó v0.2.9 — 20/11/2026 (task 4.1b xong). Trước đó v0.2.8 — 19/11/2026 (task 4.1 xong). Trước đó v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -175,7 +175,8 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 
 ## M5 — Nộp
 
-- [ ] **5.1 Build Windows** — thử trên một máy khác, kèm **buổi chơi thử với người ngoài** (chuyển từ 4.5): bản Development build để có log CSV, người chơi qua cả 20 màn (nhất là 3-6, 3-7 chưa ai qua sau khi sửa), đọc log bằng Balance Table, chỉnh mốc đồng / par nếu cần, rồi build Release.
+- [x] **5.1 Build Windows** — bản **Release** `v0.9.0` (`Builds/Release_v0.9.0`, file đăng `EchoesOfVesper_v0.9.0_Windows.zip`), icon game, hình kín màn hình (Stretch Fill).
+- ✅ *Kết quả:* người làm qua được 3-6 và 3-7 (đóng tồn đọng #25); thử bằng save trống (NEW GAME, CONTINUE, cài đặt nhớ sau khi mở lại), `Player.log` sạch (chỉ `Curl error 7`), zip giải nén ra chạy được. **Không** làm bản Development và buổi chơi thử có log CSV như kế hoạch cũ: người làm cho rằng người chơi ít gửi lại log, nên lấy góp ý từ cộng đồng sau khi đăng. Chưa thử trên máy khác: người chơi đầu tiên tải về là lần thử đó. Đăng itch.io, cộng đồng, LinkedIn là việc riêng sau 5.1.
 - [ ] **5.2 Video demo và ảnh chụp** — nhấn mạnh cơ chế echo và kiến trúc.
 - [ ] **5.3 Báo cáo và slide** — sơ đồ kiến trúc, bảng design pattern, sơ đồ assembly, ví dụ code Command.
 - [ ] **5.4 README và release** — README trên GitHub, tag `v1.0`.

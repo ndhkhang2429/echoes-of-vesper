@@ -1,6 +1,6 @@
 # 04 — Quy ước code và thư mục
 
-> Phiên bản: v0.1.16 — 28/11/2026 (task 4.5: sửa bố cục màn đã dựng bằng Sync Ground Tiles With Blueprint; số cân bằng sửa trong Balance Table). Trước đó v0.1.15 — 25/11/2026 (task 4.4d: `Art/Sprites/Wardrobe/Accessories`, `Data/Wardrobe/Accessories`, tên `spr_acc_`, `Accessory_`, `AccessoryAnchors_`; phụ kiện vẽ trong không gian đầu). Trước đó v0.1.14 — 24/11/2026 (task 4.4c: thư mục `Wardrobe` trong Art / Data, tên `Colours_`, `WardrobeCatalog_`, `aoc_`, id món đồ; đồ gắn id nhân vật). Trước đó v0.1.13 — 23/11/2026 (task 4.4b: đồng hồ người chơi thấy đọc từ tick; chữ đổi mỗi khung hình dùng `TMP_Text.SetText` có tham số). Trước đó v0.1.12 — 23/11/2026 (task 4.4: thêm asset ngoài thì ghi vào `LICENSES.md` và `Data/UI/Credits`). Trước đó v0.1.11 — 23/11/2026 (task 4.3: Order in Layer của đồ vật giải đố phải thấp hơn nhân vật). Trước đó v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
+> Phiên bản: v0.1.17 — 28/11/2026 (task 5.1: UI phóng cùng hệ số số lẻ với Stretch Fill; icon game `tex_`). Trước đó v0.1.16 — 28/11/2026 (task 4.5: sửa bố cục màn đã dựng bằng Sync Ground Tiles With Blueprint; số cân bằng sửa trong Balance Table). Trước đó v0.1.15 — 25/11/2026 (task 4.4d: `Art/Sprites/Wardrobe/Accessories`, `Data/Wardrobe/Accessories`, tên `spr_acc_`, `Accessory_`, `AccessoryAnchors_`; phụ kiện vẽ trong không gian đầu). Trước đó v0.1.14 — 24/11/2026 (task 4.4c: thư mục `Wardrobe` trong Art / Data, tên `Colours_`, `WardrobeCatalog_`, `aoc_`, id món đồ; đồ gắn id nhân vật). Trước đó v0.1.13 — 23/11/2026 (task 4.4b: đồng hồ người chơi thấy đọc từ tick; chữ đổi mỗi khung hình dùng `TMP_Text.SetText` có tham số). Trước đó v0.1.12 — 23/11/2026 (task 4.4: thêm asset ngoài thì ghi vào `LICENSES.md` và `Data/UI/Credits`). Trước đó v0.1.11 — 23/11/2026 (task 4.3: Order in Layer của đồ vật giải đố phải thấp hơn nhân vật). Trước đó v0.1.10 — 23/11/2026 (task 4.2: hiệu ứng và tham số expose của nhóm Music). Trước đó v0.1.9 — 19/11/2026 (task 4.1: biến shader toàn cục, thứ tự chạy với `CharacterMotor`, hiệu ứng chỉ là hình). Trước đó v0.1.8 — 16/11/2026 (task 3.8: bệ thứ 4 `W`, `HasEnding`, màn kết)
 
 ---
 
@@ -155,6 +155,7 @@ namespace EchoGame.Gameplay.Echo
 | Level data | `Level_<khu>-<số>` | `Level_1-03` |
 | Event channel | `EVT_<tên>` | `EVT_EchoCountChanged` |
 | Sprite UI | `spr_ui_<tên>`, trong `Art/Sprites/UI` | `spr_ui_echo_full` |
+| Ảnh không phải sprite (icon game, Texture Type Default) | `tex_<tên>` | `tex_app_icon` (Player Settings → Default Icon, 5.1) |
 | Font Asset (TextMeshPro) | `fnt_<tên font>`, cạnh file .ttf | `fnt_Silkscreen` |
 | Logic tín hiệu | `Logic_<luật>` | `Logic_And` |
 | Physics Material 2D | `phy_<tên>` | `phy_NoFriction` |
@@ -241,7 +242,7 @@ Ma trận va chạm (Project Settings → Physics 2D → Layer Collision Matrix)
 
 **Ngoại lệ sprite UI** (`Art/Sprites/UI`): Pixels Per Unit = **100** (bằng Reference Pixels Per Unit của Canvas), để 1 pixel sprite = 1 đơn vị Canvas = 1 pixel game; các ô khác giữ như bảng. `HudPrefabBuilder` tự đặt.
 
-**UI và chữ:** Canvas Screen Space - Overlay + `CanvasScaler` Constant Pixel Size + `PixelCanvasScaler` (hệ số nguyên như Pixel Perfect Camera); mọi vị trí, kích thước UI là số nguyên pixel trên khung 384 × 216; `Raycast Target` tắt cho hình / chữ không bấm được. Font Asset pixel: Render Mode RASTER_HINTED, Sampling Point Size = lưới gốc của font (Silkscreen, Tiny5: 8), cỡ chữ dùng bội số của nó (8, 16). Silkscreen (chỉ chữ hoa) cho tiêu đề / HUD; Tiny5 cho hội thoại và chữ dài, kể cả tên người nói. Chữ trong hộp thoại tối đa 3 dòng (~180 ký tự mỗi câu). UI, hiệu ứng và mọi thứ phải chạy trong lúc tạm dừng dùng `Time.unscaledTime` / `unscaledDeltaTime`.
+**UI và chữ:** Canvas Screen Space - Overlay + `CanvasScaler` Constant Pixel Size + `PixelCanvasScaler` (cùng hệ số với Pixel Perfect Camera; từ 5.1 là số lẻ cho kín màn hình, Fill Screen bật); mọi vị trí, kích thước UI là số nguyên pixel trên khung 384 × 216; `Raycast Target` tắt cho hình / chữ không bấm được. Font Asset pixel: Render Mode RASTER_HINTED, Sampling Point Size = lưới gốc của font (Silkscreen, Tiny5: 8), cỡ chữ dùng bội số của nó (8, 16). Silkscreen (chỉ chữ hoa) cho tiêu đề / HUD; Tiny5 cho hội thoại và chữ dài, kể cả tên người nói. Chữ trong hộp thoại tối đa 3 dòng (~180 ký tự mỗi câu). UI, hiệu ứng và mọi thứ phải chạy trong lúc tạm dừng dùng `Time.unscaledTime` / `unscaledDeltaTime`.
 
 **Terminal:** đặt prefab `Terminal` ở gốc scene (ngoài LevelRig), gốc prefab là chân nên Y = mặt sàn; mỗi terminal gán một `DLG_`. Đoạn mở đầu màn gán ở ô *Intro Dialogue* của `LevelDataSO` (`DLG_<màn>_Intro`), đoạn cuối màn ở ô *Outro Dialogue* (`DLG_<màn>_Outro`), mỗi đoạn 2–4 câu.
 

@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 28/11/2026 (4.5)
+> Lần cập nhật gần nhất: 28/11/2026 (5.1)
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## 2. Trạng thái hiện tại
 
-**Giai đoạn:** Hoàn thiện (M4)
+**Giai đoạn:** Nộp (M5); M4 còn 4.6, 4.7
 
 **Đã xong**
 - Chốt ý tưởng: Echoes of Vesper, 2D puzzle platformer
@@ -68,12 +68,13 @@
 - Task 4.4c Token và tủ đồ (24/11/2026): mỗi sao mới thành 1 token; màn WARDROBE ở menu chính mua và mặc 7 bộ màu của Wren, Wren và tiếng vọng mặc bộ đã chọn trong màn
 - Task 4.5 Cân bằng (28/11/2026): mốc sao thật cho 20 màn, cửa sổ Balance Table, sửa 3-6 / 3-5, par 3-2 và 3-3
 - Task 4.4d Phụ kiện (25/11/2026): 8 phụ kiện HEAD / NECK bán trong WARDROBE, bám đầu / cổ ở mọi động tác, lật theo hướng, tiếng vọng cũng đeo
+- Task 5.1 Build Windows (28/11/2026): bản Release `v0.9.0` của Chương 1 (20 màn) để đăng cộng đồng / itch.io, icon game, hình kín màn hình mọi độ phân giải; người làm qua được 3-6 và 3-7
 
 **Đang làm**
-M4 Hoàn thiện. Kế tiếp: task 4.6 Sửa lỗi và hiệu năng.
+Chương 1 bản `v0.9.0` sẵn sàng đăng. Kế tiếp: đăng itch.io / cộng đồng / LinkedIn (việc riêng), rồi sửa theo góp ý; M4 còn 4.6 Sửa lỗi và hiệu năng, 4.7 ⭐; M5 còn 5.2 video, 5.3 báo cáo, 5.4 README và `v1.0`.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. M4 Hoàn thiện (còn 4.6 sửa lỗi và hiệu năng, 4.7 gizmo quỹ đạo ⭐), M5 (5.1 có buổi chơi thử với người ngoài) phát hành Chương 1 (`v1.0`). Chương 2 là mốc M6, làm sau.
+1. Đăng bản `v0.9.0`, gom góp ý người chơi; 4.6 sửa lỗi và hiệu năng (gộp lỗi người chơi báo), 4.7 gizmo quỹ đạo ⭐; 5.2–5.4 rồi phát hành Chương 1 `v1.0`. Chương 2 là mốc M6, làm sau.
 
 ## 3. Các mốc
 
@@ -86,7 +87,7 @@ Ngày cụ thể **[CẦN BỔ SUNG]** sau khi biết hạn nộp. Tỉ lệ g�
 | M2 — Vertical slice | Khu 1 hoàn chỉnh (5 màn) với art, ánh sáng, âm thanh, UI cơ bản, save | 30% | Xong (07/11/2026) |
 | M3 — Nội dung | Khu 2 và Khu 3, kẻ địch (tháp canh, drone, cop, egg turret, Patrol Cruiser), toàn bộ cốt truyện | 30% | ✅ Xong (17/11/2026) |
 | M4 — Hoàn thiện | Juice, cân bằng độ khó, sửa lỗi, menu đầy đủ, credits | 15% | Đang làm (4.1 xong 19/11/2026, 4.1b xong 20/11/2026, 4.1c xong 23/11/2026, 4.2, 4.3 và 4.4 xong 23/11/2026) |
-| M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Chưa |
+| M5 — Nộp | Build, video demo, báo cáo, slide | 5% | Đang làm (5.1 xong 28/11/2026: bản Release `v0.9.0`) |
 
 **Quy tắc cắt giảm:** nếu chậm hơn kế hoạch sau M2, cắt theo thứ tự: màn 2-4 → màn 3-2 → nhạc phân lớp → Patrol Cruiser → egg turret. Không cắt màn kết.
 
@@ -106,6 +107,13 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 28/11/2026 | **5.1 chỉ build bản Release**, không làm bản Development và buổi chơi thử có log CSV; đăng cho cộng đồng chơi thử, sửa theo góp ý | Người làm quyết: người chơi ngoài ít khi gửi lại file log. Bản Release giống bản người chơi nhận (không overlay F3, không `PlaytestLog`) |
+| 28/11/2026 | Bản đăng là **`0.9.0`** (Player Settings → Version), không phải `1.0`; tag `v1.0` vẫn để cho 5.4 | Claude chọn: đây là bản đầu cho người lạ chơi, sẽ còn sửa theo góp ý; `1.0` cho bản đã qua góp ý, có README / video |
+| 28/11/2026 | Làm 5.1 **trước** 4.6 / 4.7 | Người làm coi Chương 1 đã xong và muốn đăng ngay; lỗi người chơi báo gộp vào 4.6 |
+| 28/11/2026 | Trước khi đăng, người làm tự qua **3-6 và 3-7** trong bản build (theo lời giải par ở 06) | Hai màn chưa ai qua kể từ khi dựng; kẹt ngay trước màn kết là lỗi người chơi thấy rõ nhất. Đã qua, đóng tồn đọng #25 |
+| 28/11/2026 | **Icon game** `tex_app_icon` (Player Settings → Default Icon): đồng hồ neon 19:48, Wren chạy cỡ lớn, 2 tiếng vọng phía sau, ghép từ asset có sẵn | Người làm thấy mẫu đầu (Wren đứng + 1 tiếng vọng) đơn giản quá; chọn mẫu B (đồng hồ) trong 2 mẫu vì gắn cốt truyện, nhìn nhỏ vẫn nhận ra |
+| 28/11/2026 | **Pixel Perfect Crop Frame: Windowbox → Stretch Fill**; `PixelCanvasScaler` thêm `Fill Screen` (mặc định bật) phóng UI cùng hệ số số lẻ | Màn 27 inch 2560 × 1440 của người làm chỉ phóng ×6 (2304 × 1296) nên có viền đen quanh hình; giờ ×6.67 kín màn hình, laptop 1366 × 768 cũng hết viền dày. Đổi lại pixel to nhỏ lệch nhau 1 điểm ảnh ở hệ số lẻ, RetroAA làm mềm; 1920 × 1080 vẫn đúng ×5. Quay lại kiểu cũ: Crop Frame Windowbox + tắt Fill Screen |
+| 28/11/2026 | Xoá thư mục `*_BurstDebugInformation_DoNotShip` trước khi nén bản build | Chỉ để gỡ lỗi Burst, Unity ghi rõ không gửi cho người chơi |
 | 28/11/2026 | **Luật mốc sao (4.5):** vàng = lời giải gọn nhanh nhất × 1.25 (gọn = các lượt từ lần R cuối), bạc = 2 × vàng, đồng = 3.4 × vàng nhưng **ít nhất vàng + 120 s**, làm tròn lên 5 s | Claude quyết. Vàng chừa chỗ cho một lỗi nhỏ của người đã biết lời giải; đo từ lần R cuối vì đồng hồ sao cộng cả các lần thử trước đó. Sàn + 120 s để người mới phải nghĩ vẫn có 1 sao ở màn ngắn (3.4 × 20 s chỉ hơn 1 phút) |
 | 28/11/2026 | Mốc sao đo từ **lượt chơi gọn của người làm** 25/11/2026 (1-1 → 3-5); 3-6, 3-7 ước lượng 100 s (125 / 250 / 425), 3-F từ log cũ 111.6 s; 2-4 theo lời giải par 30 s | Người làm thấy hai màn cuối quá dài để chơi lại; buổi chơi thử 5.1 sẽ chỉnh lại |
 | 28/11/2026 | **3-2 par 2 → 3**; **3-3 par 3 → 2** | 3-2: tiếng vọng trên đầu một tiếng vọng chỉ với tới 6.4 ô < tường 8 ô, lời giải par 2 không làm được (save cũ chưa từng qua 3-2). 3-3: người làm qua với 2 tiếng vọng, par = số ít nhất đã biết |
@@ -391,6 +399,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 28/11/2026 (5.1)
+- Làm được: task 5.1 Build Windows. Icon game `tex_app_icon` (2 lần: bản đầu đơn giản, bản B đồng hồ 19:48); Player Settings Version `0.9.0`, Default Icon; Crop Frame Stretch Fill trên `LevelRig` / Main Camera; `PixelCanvasScaler.CalculateFillScale` + ô `Fill Screen`, 5 test mới trong `HudTests`. Bản Release `Builds/Release_v0.9.0`, xoá thư mục Burst DoNotShip, nén `EchoesOfVesper_v0.9.0_Windows.zip`. Kiểm tra: người làm qua 3-6, 3-7; `Player.log` chỉ có `Curl error 7`; save trống (đổi tên thư mục save sang `_backup` rồi trả lại): NEW GAME, chơi 1-1, 1-2, CONTINUE và âm lượng nhớ sau khi mở lại; zip giải nén ra Desktop chạy được; màn 2560 × 1440 kín hình.
+- Vấn đề gặp phải: trên máy người làm game mở sẵn mọi màn vì bản build và Editor dùng chung save ở `AppData/LocalLow/Hoang Khang/Echoes of Vesper` (zip không có save, người chơi mới bắt đầu từ đầu). Viền đen ở màn 1440p (đã sửa bằng Stretch Fill).
+- Quyết định mới: xem mục 5 (chỉ bản Release, `0.9.0`, 5.1 trước 4.6, icon, Stretch Fill, xoá thư mục Burst).
+- Buổi sau: đăng itch.io / cộng đồng / LinkedIn (thread riêng); gom góp ý vào 4.6.
+
 ### 28/11/2026 (4.5)
 - Làm được: task 4.5 Cân bằng. Code: `PlaytestCsv` thêm cột `solve_s,stars`, `PlaytestLog` ghi `SolveTime` và số sao khi qua màn; `PlaytestSummary` đọc log (cột theo tên, log cũ vẫn đọc, lời giải gọn sau R); `StarRating.SuggestTimes` (luật mốc sao). Editor: cửa sổ **Balance Table** (`LevelBalanceWindow`), menu **Sync Ground Tiles With Blueprint** (`GroundTileSync`). Test 209 → 219. Dữ liệu: mốc sao 20 `Level_*`, par 3-2 = 3, 3-3 = 2. Bố cục: 3-6 trần sau cửa A, 3-5 bậc lên fragment (sửa `TowerBlueprints.cs` + `design/maps.py` task 3.7 / 3.7b, chạy Sync ở 2 scene). Người làm chơi gọn 1-1 → 3-5 trong Editor 25/11/2026 (log `playtest_2026-11-25_22-22-46` … `23-06-35`); Claude đọc save và log trên máy người làm (chỉ đọc).
 - Vấn đề gặp phải: 3-2 kẹt (par 2 không làm được), 3-6 không vào được hầm, 3-5 không lấy được fragment, 2-4 qua với 0 tiếng vọng, 3-3 qua với 2. Hai màn cuối (3-7, 3-F) người làm không chơi lại vì dài; 3-6 sau khi sửa có fragment nhưng chưa qua màn.
@@ -763,5 +777,5 @@ Pixel Perfect dùng Upscale Render Texture + Windowbox — giữ pixel đồng n
 | 22 | Nhật ký (J) dựng sẵn 13 dòng (`JournalPrefabBuilder.RowCount`) nhưng `FragmentCatalog` có 19 mảnh (từ 3.7: 17): mảnh 14 trở đi không hiện, Console báo cảnh báo. Khung 176 px không chứa 19 dòng 10 px: cần cuộn như menu chọn màn (`MenuMath.FirstVisibleRow`) rồi dựng lại prefab Journal (giữ override trong LevelRig) | Trung bình | Đã sửa 17/11/2026 (task 3.9: nhật ký cuộn 13 dòng trên 19 trang, thêm mũi tên bằng menu Add Journal Scroll Arrows, không dựng lại prefab) |
 | 23 | Ô `Catalog` của `MainMenuPresenter` (gốc `MainMenu`) và `LevelSelectMenu` (`MainMenu/Frame/LevelSelect`) trong `MainMenu.unity` trống (`{fileID: 0}`) từ commit 3.7 (3e167d2): về menu báo lỗi `... needs ...`. Không thấy lúc kiểm tra 3.7 vì chỉ chơi từ scene màn | Trung bình | Đã sửa 16/11/2026 (người làm kéo lại `LevelCatalog`, commit `MainMenu.unity` cùng task 3.8). Khi kiểm tra task có dựng lại MainMenu: xem cả hai ô này |
 | 24 | Mốc sao (`Gold / Silver / Bronze Time`) của 20 màn là số tạm theo par (4.4b), chưa đo lời giải thật; 3-F lưu sao nhưng không có bảng kết quả để thấy | Trung bình | Đã sửa 28/11/2026 (task 4.5: mốc thật từ lượt chơi người làm, bảng ở 06; 3-F vẫn không có bảng kết quả, sao chỉ thấy ở menu chọn màn: chấp nhận) |
-| 25 | 3-6 (sau khi sửa trần) và 3-7 chưa ai qua trọn màn từ khi dựng ở 3.7b; mốc sao hai màn này là ước lượng | **Cao** | Mở: chơi thử người ngoài ở 5.1 phải qua cả hai; nếu kẹt thì sửa trước bản `v1.0` |
+| 25 | 3-6 (sau khi sửa trần) và 3-7 chưa ai qua trọn màn từ khi dựng ở 3.7b; mốc sao hai màn này là ước lượng | **Cao** | Đã xử lý 28/11/2026 (5.1: người làm qua cả 3-6 và 3-7 trong bản Release theo lời giải par; mốc sao hai màn vẫn là ước lượng, chỉnh khi có góp ý) |
 | 26 | Log chơi thử: dòng `exit` có `level_s` âm (vd. −1429) khi dừng Play trong Editor lúc cảnh quay xem trước / time scale 0 | Thấp | Mở: chỉ ảnh hưởng cột `level_s` của dòng exit, Balance Table không dùng |
