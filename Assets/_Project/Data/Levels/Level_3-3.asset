@@ -16,11 +16,11 @@ MonoBehaviour:
   _displayName: Elevator Shaft
   _sceneName: Level_3-3
   _maxEchoes: 4
-  _par: 3
+  _par: 2
   _maxRunDuration: 60
-  _goldTime: 65
-  _silverTime: 130
-  _bronzeTime: 220
+  _goldTime: 55
+  _silverTime: 110
+  _bronzeTime: 190
   _music: {fileID: 11400000, guid: 6d4eb1387670d4d98cb53cb2af8ec644, type: 2}
   _introDialogue: {fileID: 11400000, guid: 766f84a43f92d01b9b7eee9a47ed44ff, type: 2}
   _outroDialogue: {fileID: 11400000, guid: 1333d62b1d4b1d66b9963ec9ff406e29, type: 2}

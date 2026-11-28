@@ -10,7 +10,8 @@ namespace EchoGame.Gameplay.Level
 {
     /// <summary>
     /// Playtest tool (task 2.16): writes what happens in the level to a CSV file, one row per event
-    /// (enter, every run end with its reason and Wren's position, dialogue opened, fragment collected, exit).
+    /// (enter, every run end with its reason and Wren's position, dialogue opened, fragment collected, exit;
+    /// the complete row also carries the solve time and stars, task 4.5).
     /// One file per game session in [persistentDataPath]/Playtest. Runs only in the Editor and in
     /// Development builds (Debug.isDebugBuild), so a release build never writes it.
     /// Events are kept in a preallocated array during play (no allocation in a tick); the file is written
@@ -122,6 +123,11 @@ namespace EchoGame.Gameplay.Level
             // A completed level is the moment most worth keeping; write it now in case the game is closed later.
             if (reason == RunEndReason.LevelCompleted)
             {
+                // Task 4.5: the real solve time (the star clock) and the stars, for the Level Balance window.
+                // The clock has already stopped here, so this is the final time.
+                float solveSeconds = _level.SolveTime;
+                _events[_count - 1].SolveSeconds = solveSeconds;
+                _events[_count - 1].Stars = _level.LevelData != null ? _level.LevelData.RateStars(solveSeconds) : 0;
                 Flush();
             }
         }

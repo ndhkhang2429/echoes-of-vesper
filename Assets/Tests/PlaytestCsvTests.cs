@@ -26,7 +26,7 @@ namespace EchoGame.Tests
 
             PlaytestCsv.AppendRow(builder, "15:02:07", "1-3", e);
 
-            Assert.AreEqual("15:02:07,1-3,run_end,died,3,12.3,4.50,21.0,-1.5,1,\n", builder.ToString());
+            Assert.AreEqual("15:02:07,1-3,run_end,died,3,12.3,4.50,21.0,-1.5,1,,,\n", builder.ToString());
         }
 
         [Test]
@@ -38,7 +38,7 @@ namespace EchoGame.Tests
             PlaytestCsv.AppendRow(builder, "10:00:00", "1-3", e);
 
             StringAssert.StartsWith("10:00:00,1-3,fragment,,", builder.ToString());
-            StringAssert.EndsWith(",FRG_03\n", builder.ToString());
+            StringAssert.EndsWith(",FRG_03,,\n", builder.ToString());
         }
 
         [Test]
@@ -54,12 +54,32 @@ namespace EchoGame.Tests
                 PlaytestCsv.AppendRow(builder, "10:00:00", "1-2", e);
 
                 StringAssert.Contains(",1.50,", builder.ToString());
-                Assert.AreEqual(11, builder.ToString().TrimEnd('\n').Split(',').Length);
+                Assert.AreEqual(13, builder.ToString().TrimEnd('\n').Split(',').Length);
             }
             finally
             {
                 Thread.CurrentThread.CurrentCulture = previous;
             }
+        }
+
+        [Test]
+        public void AppendRow_Complete_WritesSolveTimeAndStars()
+        {
+            var builder = new StringBuilder();
+            var e = new PlaytestEvent
+            {
+                Kind = PlaytestEventKind.RunEnd,
+                Reason = RunEndReason.LevelCompleted,
+                Run = 2,
+                RunSeconds = 8f,
+                SolveSeconds = 21.5f,
+                Stars = 3,
+            };
+
+            PlaytestCsv.AppendRow(builder, "10:00:00", "1-2", e);
+
+            StringAssert.EndsWith(",21.50,3\n", builder.ToString());
+            Assert.AreEqual(PlaytestCsv.Header.Split(',').Length, builder.ToString().TrimEnd('\n').Split(',').Length);
         }
 
         [Test]

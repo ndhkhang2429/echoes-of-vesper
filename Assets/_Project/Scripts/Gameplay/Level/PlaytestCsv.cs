@@ -29,6 +29,10 @@ namespace EchoGame.Gameplay.Level
         public int Echoes;
         /// <summary>Fragment id for FragmentCollected, otherwise null.</summary>
         public string Detail;
+        /// <summary>Only for the completing run (task 4.5): LevelManager.SolveTime, every run added up, pauses left out.</summary>
+        public float SolveSeconds;
+        /// <summary>Only for the completing run (task 4.5): stars earned, 0–3.</summary>
+        public int Stars;
     }
 
     /// <summary>
@@ -37,7 +41,9 @@ namespace EchoGame.Gameplay.Level
     /// </summary>
     public static class PlaytestCsv
     {
-        public const string Header = "time,level,event,reason,run,level_s,run_s,x,y,echoes,detail";
+        /// <remarks>solve_s and stars (task 4.5) are filled only on the complete row. Older files stop at detail;
+        /// PlaytestSummary reads columns by name, so it understands both.</remarks>
+        public const string Header = "time,level,event,reason,run,level_s,run_s,x,y,echoes,detail,solve_s,stars";
 
         public static void AppendRow(StringBuilder builder, string wallClock, string levelId, in PlaytestEvent e)
         {
@@ -52,8 +58,19 @@ namespace EchoGame.Gameplay.Level
                 .Append(e.X.ToString("0.0", inv)).Append(',')
                 .Append(e.Y.ToString("0.0", inv)).Append(',')
                 .Append(e.Echoes.ToString(inv)).Append(',')
-                .Append(Escape(e.Detail))
-                .Append('\n');
+                .Append(Escape(e.Detail)).Append(',');
+
+            bool isComplete = e.Kind == PlaytestEventKind.RunEnd && e.Reason == RunEndReason.LevelCompleted;
+            if (isComplete)
+            {
+                builder.Append(e.SolveSeconds.ToString("0.00", inv)).Append(',').Append(e.Stars.ToString(inv));
+            }
+            else
+            {
+                builder.Append(',');
+            }
+
+            builder.Append('\n');
         }
 
         public static string KindName(PlaytestEventKind kind)

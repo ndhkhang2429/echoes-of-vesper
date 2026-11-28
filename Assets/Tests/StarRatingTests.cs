@@ -22,6 +22,36 @@ namespace EchoGame.Tests
         }
 
         [Test]
+        public void SuggestTimes_GoldIsFastestTimesMargin_RoundedUpTo5()
+        {
+            // 20.14 × 1.25 = 25.2 → 30; silver 60; bronze 30 × 3.4 = 102 → 105, raised to 30 + 120 = 150.
+            StarRating.SuggestTimes(20.14f, out float gold, out float silver, out float bronze);
+
+            Assert.AreEqual(30f, gold);
+            Assert.AreEqual(60f, silver);
+            Assert.AreEqual(150f, bronze);
+        }
+
+        [Test]
+        public void SuggestTimes_ExactStepStays_AndGoldNeverBelowOneStep()
+        {
+            StarRating.SuggestTimes(40f, out float gold, out _, out _);
+            Assert.AreEqual(50f, gold);
+
+            StarRating.SuggestTimes(0f, out gold, out float silver, out float bronze);
+            Assert.AreEqual(5f, gold);
+            Assert.AreEqual(10f, silver);
+            Assert.AreEqual(125f, bronze);
+            Assert.AreEqual(10f, StarRating.RoundUp(10f));
+
+            // A long level: 100 × 1.25 = 125, bronze 125 × 3.4 = 425 (above 125 + 120).
+            StarRating.SuggestTimes(100f, out gold, out silver, out bronze);
+            Assert.AreEqual(125f, gold);
+            Assert.AreEqual(250f, silver);
+            Assert.AreEqual(425f, bronze);
+        }
+
+        [Test]
         public void TicksToSeconds_CountsWholeTicks()
         {
             Assert.AreEqual(1f, StarRating.TicksToSeconds(50, 0.02f), 1e-5f);
