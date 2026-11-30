@@ -1,7 +1,7 @@
 # 07 — Tiến độ và nhật ký quyết định
 
 > Cập nhật sau mỗi buổi làm việc lớn. Đây là file thay đổi thường xuyên nhất.
-> Lần cập nhật gần nhất: 28/11/2026 (5.1)
+> Lần cập nhật gần nhất: 30/11/2026 (huỷ các chương sau)
 
 ---
 
@@ -68,13 +68,13 @@
 - Task 4.4c Token và tủ đồ (24/11/2026): mỗi sao mới thành 1 token; màn WARDROBE ở menu chính mua và mặc 7 bộ màu của Wren, Wren và tiếng vọng mặc bộ đã chọn trong màn
 - Task 4.5 Cân bằng (28/11/2026): mốc sao thật cho 20 màn, cửa sổ Balance Table, sửa 3-6 / 3-5, par 3-2 và 3-3
 - Task 4.4d Phụ kiện (25/11/2026): 8 phụ kiện HEAD / NECK bán trong WARDROBE, bám đầu / cổ ở mọi động tác, lật theo hướng, tiếng vọng cũng đeo
-- Task 5.1 Build Windows (28/11/2026): bản Release `v0.9.0` của Chương 1 (20 màn) để đăng cộng đồng / itch.io, icon game, hình kín màn hình mọi độ phân giải; người làm qua được 3-6 và 3-7
+- Task 5.1 Build Windows (28/11/2026): bản Release `v0.9.0` (đủ 20 màn) để đăng cộng đồng / itch.io, icon game, hình kín màn hình mọi độ phân giải; người làm qua được 3-6 và 3-7
 
 **Đang làm**
-Chương 1 bản `v0.9.0` sẵn sàng đăng. Kế tiếp: đăng itch.io / cộng đồng / LinkedIn (việc riêng), rồi sửa theo góp ý; M4 còn 4.6 Sửa lỗi và hiệu năng, 4.7 ⭐; M5 còn 5.2 video, 5.3 báo cáo, 5.4 README và `v1.0`.
+Bản `v0.9.0` (game đầy đủ, 20 màn) sẵn sàng đăng; game kết thúc ở phạm vi này, không làm chương sau (30/11/2026). Kế tiếp: đăng itch.io / cộng đồng / LinkedIn (việc riêng), rồi sửa theo góp ý; M4 còn 4.6 Sửa lỗi và hiệu năng, 4.7 ⭐; M5 còn 5.2 video, 5.3 báo cáo, 5.4 README và `v1.0`.
 
 **Tiếp theo** (danh sách đầy đủ theo thứ tự ở 08_Roadmap.md)
-1. Đăng bản `v0.9.0`, gom góp ý người chơi; 4.6 sửa lỗi và hiệu năng (gộp lỗi người chơi báo), 4.7 gizmo quỹ đạo ⭐; 5.2–5.4 rồi phát hành Chương 1 `v1.0`. Chương 2 là mốc M6, làm sau.
+1. Đăng bản `v0.9.0`, gom góp ý người chơi; 4.6 sửa lỗi và hiệu năng (gộp lỗi người chơi báo), 4.7 gizmo quỹ đạo ⭐; 5.2–5.4 rồi phát hành `v1.0`, mốc cuối của đồ án.
 
 ## 3. Các mốc
 
@@ -107,6 +107,7 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 30/11/2026 | **Không làm thêm chương; game kết thúc ở 20 màn (kết 3-F).** Huỷ M6 (Chương 2, gói Warped: Super Grotto Escape) và M7, M8 …; bỏ cả khu thử thách. Thay các quyết định "game chia chương" (16/11/2026) và "Chương 2 tách thành M6" (16/11/2026). Text công khai (itch.io) không ghi "Chapter 1"; trong game không có chữ "Chapter" (chỉ comment code ở `ExitGateStyleSO`, `WardrobeCatalogSO`, giữ nguyên vì vô hại) | Người làm quyết: không đủ asset để làm thế giới mới tốt; kết thúc game như phạm vi và deadline ban đầu |
 | 28/11/2026 | **5.1 chỉ build bản Release**, không làm bản Development và buổi chơi thử có log CSV; đăng cho cộng đồng chơi thử, sửa theo góp ý | Người làm quyết: người chơi ngoài ít khi gửi lại file log. Bản Release giống bản người chơi nhận (không overlay F3, không `PlaytestLog`) |
 | 28/11/2026 | Bản đăng là **`0.9.0`** (Player Settings → Version), không phải `1.0`; tag `v1.0` vẫn để cho 5.4 | Claude chọn: đây là bản đầu cho người lạ chơi, sẽ còn sửa theo góp ý; `1.0` cho bản đã qua góp ý, có README / video |
 | 28/11/2026 | Làm 5.1 **trước** 4.6 / 4.7 | Người làm coi Chương 1 đã xong và muốn đăng ngay; lỗi người chơi báo gộp vào 4.6 |
@@ -399,6 +400,12 @@ Ghi theo định dạng: ngày — quyết định — lý do.
 ## 6. Nhật ký buổi làm việc
 
 Mẫu (thêm mới lên trên cùng):
+### 30/11/2026 (dọn Docs)
+- Làm được: bỏ Chương 2 / các chương sau khỏi Docs: 01 (bảng cấu trúc, đoạn "Chương", thời lượng, phần thưởng sao, cổng thoát), 02 (đoạn "Chương 1 và các chương sau"), 04 (quy tắc tủ đồ), 05 (dòng Super Grotto Escape), 06 (đầu file, dòng tổng), 08 (M6 đánh dấu đã huỷ). Kiểm tra asset, scene, prefab: không có text "Chapter" người chơi thấy.
+- Vấn đề gặp phải: không.
+- Quyết định mới: xem mục 5 (30/11/2026).
+- Buổi sau: tiếp 4.6 Sửa lỗi và hiệu năng.
+
 ### 28/11/2026 (5.1)
 - Làm được: task 5.1 Build Windows. Icon game `tex_app_icon` (2 lần: bản đầu đơn giản, bản B đồng hồ 19:48); Player Settings Version `0.9.0`, Default Icon; Crop Frame Stretch Fill trên `LevelRig` / Main Camera; `PixelCanvasScaler.CalculateFillScale` + ô `Fill Screen`, 5 test mới trong `HudTests`. Bản Release `Builds/Release_v0.9.0`, xoá thư mục Burst DoNotShip, nén `EchoesOfVesper_v0.9.0_Windows.zip`. Kiểm tra: người làm qua 3-6, 3-7; `Player.log` chỉ có `Curl error 7`; save trống (đổi tên thư mục save sang `_backup` rồi trả lại): NEW GAME, chơi 1-1, 1-2, CONTINUE và âm lượng nhớ sau khi mở lại; zip giải nén ra Desktop chạy được; màn 2560 × 1440 kín hình.
 - Vấn đề gặp phải: trên máy người làm game mở sẵn mọi màn vì bản build và Editor dùng chung save ở `AppData/LocalLow/Hoang Khang/Echoes of Vesper` (zip không có save, người chơi mới bắt đầu từ đầu). Viền đen ở màn 1440p (đã sửa bằng Stretch Fill).

@@ -1,6 +1,6 @@
 # 08 — Lộ trình công việc
 
-> Phiên bản: v0.2.18 — 28/11/2026 (task 5.1 xong: bản Release `v0.9.0` để đăng cộng đồng / itch.io; bỏ bản Development và buổi chơi thử có log; 4.6, 4.7 làm sau). Trước đó v0.2.17 — 28/11/2026 (task 4.5 xong; chơi thử với người ngoài chuyển sang 5.1). Trước đó v0.2.16 — 25/11/2026 (task 4.4d xong). Trước đó v0.2.15 — 24/11/2026 (task 4.4c xong). Trước đó v0.2.14 — 23/11/2026 (task 4.4b xong; phần thưởng sao tách thành 4.4c token + tủ đồ, 4.4d phụ kiện). Trước đó v0.2.13 — 23/11/2026 (task 4.4 xong). Trước đó v0.2.12 — 23/11/2026 (task 4.3 xong). Trước đó v0.2.11 — 23/11/2026 (task 4.2 xong). Trước đó v0.2.10 — 23/11/2026 (task 4.1c xong). Trước đó v0.2.9 — 20/11/2026 (task 4.1b xong). Trước đó v0.2.8 — 19/11/2026 (task 4.1 xong). Trước đó v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
+> Phiên bản: v0.2.19 — 30/11/2026 (huỷ M6 Chương 2 và các chương sau: game kết thúc ở 20 màn, không đủ asset). Trước đó v0.2.18 — 28/11/2026 (task 5.1 xong: bản Release `v0.9.0` để đăng cộng đồng / itch.io; bỏ bản Development và buổi chơi thử có log; 4.6, 4.7 làm sau). Trước đó v0.2.17 — 28/11/2026 (task 4.5 xong; chơi thử với người ngoài chuyển sang 5.1). Trước đó v0.2.16 — 25/11/2026 (task 4.4d xong). Trước đó v0.2.15 — 24/11/2026 (task 4.4c xong). Trước đó v0.2.14 — 23/11/2026 (task 4.4b xong; phần thưởng sao tách thành 4.4c token + tủ đồ, 4.4d phụ kiện). Trước đó v0.2.13 — 23/11/2026 (task 4.4 xong). Trước đó v0.2.12 — 23/11/2026 (task 4.3 xong). Trước đó v0.2.11 — 23/11/2026 (task 4.2 xong). Trước đó v0.2.10 — 23/11/2026 (task 4.1c xong). Trước đó v0.2.9 — 20/11/2026 (task 4.1b xong). Trước đó v0.2.8 — 19/11/2026 (task 4.1 xong). Trước đó v0.2.7 — 17/11/2026 (task 3.10 xong, xong M3; task 3.9 xong; trước đó: task 3.8 xong; Chương 2 tách thành mốc riêng M6; thêm 4.1c cổng thoát cao hơn, 4.4b sao theo thời gian)
 > Cách dùng: làm **từ trên xuống**, mỗi lần một task. Xong task nào thì đổi `[ ]` thành `[x]`, commit, rồi làm task kế tiếp.
 > Mỗi task nhỏ, khoảng 1–3 buổi làm. Nếu một task kéo dài hơn, chia nhỏ ra.
 > Task có dấu ⭐ là tuỳ chọn, có thể bỏ nếu thiếu thời gian (xem quy tắc cắt giảm trong 07_Progress).
@@ -181,15 +181,6 @@ Cuối mỗi Mốc: tải lại 07_Progress và 08_Roadmap mới nhất vào Cla
 - [ ] **5.3 Báo cáo và slide** — sơ đồ kiến trúc, bảng design pattern, sơ đồ assembly, ví dụ code Command.
 - [ ] **5.4 README và release** — README trên GitHub, tag `v1.0`.
 
-## M6 — Chương 2 (sau khi Chương 1 phát hành)
+## M6 — Chương 2 (đã huỷ 30/11/2026)
 
-Chương 1 = 20 màn hiện có (Khu 1–3, kết ở 3-F), làm trọn M3 → M5 (bản `v1.0`) trước. Chương 2 là thế giới mới (gói miễn phí **Warped: Super Grotto Escape** của Ansimuz, CC0), kẻ địch mới, cùng cơ chế tiếng vọng; khoảng 5 màn đầu, mở sau khi qua 3-F, phát hành như bản cập nhật. Thay cho task 3.8b "khu thử thách" cũ (bỏ 16/11/2026). Thứ tự và số màn chốt khi bắt đầu M6.
-
-- [ ] **6.1 Gói asset và vùng mới** — tải gói, kiểm tra giấy phép, ghi 05; builder thêm vùng mới (tile, nền, ánh sáng, Volume) + scene thử.
-- [ ] **6.2 Kẻ địch Chương 2** — 1–2 loại mới từ gói (vd. cua), theo luật kẻ địch ở 01 mục 7 và 06.
-- [ ] **6.3 Cốt truyện Chương 2** — lý do câu chuyện tiếp sau 19:48 mà không đổi ý nghĩa kết Chương 1 (02); thoại, Memory Fragment nếu có.
-- [ ] **6.4 Thiết kế màn Chương 2** — khoảng 5 màn, chơi thử, trang trí; `LevelCatalog` và menu chọn màn chia theo chương.
-- [ ] **6.5 Nhạc, kiểm tra và phát hành bản cập nhật**
-
-Chương sau (3, 4 …) thêm mốc M7, M8 … theo cùng mẫu, chọn gói asset khi tới (ngân sách vài USD).
-
+Người làm quyết không làm thêm chương: không đủ asset cho thế giới mới, game kết thúc ở 20 màn (kết 3-F) như phạm vi ban đầu. Các task 6.1–6.5 (gói Super Grotto Escape, kẻ địch, cốt truyện, màn, phát hành Chương 2) và mốc M7, M8 … đã bỏ. **M5 (`v1.0`) là mốc cuối.**

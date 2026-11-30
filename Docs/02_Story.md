@@ -1,6 +1,6 @@
 # 02 — Cốt truyện và thế giới
 
-> Phiên bản: v0.2.5 — 17/11/2026 (task 3.9: chốt toàn bộ text, sửa 3 chỗ mâu thuẫn, thêm 4 graffiti; task 3.8: đoạn kết 3-F, Iris; Chương 1)
+> Phiên bản: v0.2.6 — 30/11/2026 (câu chuyện kết thúc ở 3-F, không có chương sau). Trước đó v0.2.5 — 17/11/2026 (task 3.9: chốt toàn bộ text, sửa 3 chỗ mâu thuẫn, thêm 4 graffiti; task 3.8: đoạn kết 3-F, Iris; Chương 1)
 > Toàn bộ text trong game (tên, thoại, UI) bằng **tiếng Anh**. Tài liệu viết bằng tiếng Việt, phần trích thoại giữ nguyên tiếng Anh.
 > File chứa spoiler: mục 4 là sự thật chỉ dùng để thiết kế.
 
@@ -70,7 +70,7 @@ Hình ảnh khớp với asset: bầu trời hoàng hôn tím cam của Warped C
 
 Iris (`SPK_Iris`, tên `IRIS`, màu `B8EBF0`, giọng blip thấp hơn Wren) chỉ xuất hiện ở đây. Bản nháp bỏ chi tiết "Iris khóc" vì sprite không diễn được; giữ cảm xúc trong lời thoại.
 
-**Chương 1 và các chương sau (16/11/2026):** câu chuyện trên là trọn vẹn **Chương 1**. Người làm muốn có thêm chương (thế giới khác, kẻ địch khác, cùng cơ chế). Cốt truyện chương sau chưa viết; quy tắc: không đổi ý nghĩa kết Chương 1 (Wren đã được giải thoát), chương sau có thể là một vòng lặp / người đưa thư khác hoặc chuyện ARC sau 19:48. Quyết ở task 6.3 (mốc M6, sau khi Chương 1 phát hành).
+**Kết thúc (chốt 30/11/2026):** câu chuyện trên là trọn vẹn và kết thúc ở 3-F (Wren được giải thoát lúc 19:48). Không có chương sau.
 
 **Ghi chú về graffiti:** "DON'T LET HER READ THE LETTER" là lời cảnh báo mơ hồ có chủ đích. Người chơi tưởng lá thư nguy hiểm; thực ra Wren ở một vòng trước đã do dự, sợ Iris đọc thư sẽ khiến mình biến mất. Twist cuối đảo ngược ý nghĩa: Wren chọn để Iris đọc. Graffiti cuối ở 3-7 "THIS TIME, DELIVER IT - W." báo trước sự đảo ngược đó ngay trước màn kết.
 

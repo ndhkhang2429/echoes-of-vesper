@@ -1,8 +1,8 @@
 # 06 — Thiết kế màn chơi
 
-> Phiên bản: v0.3.11 — 28/11/2026 (task 4.5: mốc sao thật từ lượt chơi của người làm; 3-2 par 3, 3-3 par 2; sửa lối vào hầm 3-6, bậc lên fragment 3-5). Trước đó v0.3.10 — 23/11/2026 (task 4.4b: mốc sao mỗi màn, tỉ lệ 1 : 2 : 3.4). Trước đó v0.3.9 — 23/11/2026 (task 4.1c: cổng thoát cao 3.5 ô; phòng cổng 3-1 cao 4 ô; cổng 2-6 dời 0.5 ô). Trước đó v0.3.8 — 17/11/2026 (task 3.9: 2-7 đổi tên thành Last Roof, graffiti 2-3 / 2-5 / 2-7 / 3-7; 3-F Chronos Core thiết kế, chơi thử, trang trí và đoạn kết ở 3.8; 3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
+> Phiên bản: v0.3.12 — 30/11/2026 (game kết thúc ở 20 màn; bỏ Chương 2 và khu thử thách). Trước đó v0.3.11 — 28/11/2026 (task 4.5: mốc sao thật từ lượt chơi của người làm; 3-2 par 3, 3-3 par 2; sửa lối vào hầm 3-6, bậc lên fragment 3-5). Trước đó v0.3.10 — 23/11/2026 (task 4.4b: mốc sao mỗi màn, tỉ lệ 1 : 2 : 3.4). Trước đó v0.3.9 — 23/11/2026 (task 4.1c: cổng thoát cao 3.5 ô; phòng cổng 3-1 cao 4 ô; cổng 2-6 dời 0.5 ô). Trước đó v0.3.8 — 17/11/2026 (task 3.9: 2-7 đổi tên thành Last Roof, graffiti 2-3 / 2-5 / 2-7 / 3-7; 3-F Chronos Core thiết kế, chơi thử, trang trí và đoạn kết ở 3.8; 3-6, 3-7 thiết kế, chơi thử và trang trí ở 3.7b; Khu 1 thiết kế ở task 2.15, chơi thử, sửa và trang trí ở 2.16; tổng 20 màn chính + khu thử thách (3.7); phân bổ kẻ địch Khu 2–3; quy tắc đặt drone và cop (3.2), tháp canh và egg turret (3.3), Patrol Cruiser (3.3b); Khu 2 thiết kế, chơi thử và trang trí ở 3.5; phong cách Khu 3 ở 3.6; Khu 3 thiết kế, chơi thử và trang trí 3-1 … 3-5 ở 3.7)
 > Tên màn hiển thị trong game bằng tiếng Anh.
-> Khu thử thách cũ đổi thành Chương 2 (mốc M6 ở 08, thế giới Super Grotto Escape), thiết kế sau khi Chương 1 phát hành.
+> Game kết thúc ở 20 màn (kết 3-F); không có khu thử thách hay chương sau (chốt 30/11/2026).
 
 ---
 
@@ -89,7 +89,7 @@ Các màn đánh dấu *(mới)* được thêm ngày 31/10/2026 để độ kh�
 | 3-7 | *(mới 14/11/2026)* The Long Stair | Màn dọc dài và khó: bậc xong rồi giữ bệ | 4 | 3 | Hai thang; bệ giữ thang dưới làn xe cần mái che; tiếng vọng làm bậc trên thang rồi nhảy vào hốc giữ bệ tắt laser; Wren một mình qua drone, cop, Egg turret | Iris nghe tiếng bước chân |
 | 3-F | Chronos Core | Dùng tất cả | 4 | 4 | Bốn bệ phải giữ cùng lúc để mở lõi; Wren cần mọi phiên bản của mình | Gặp Iris, trao thư, kết thúc |
 
-Tổng: 20 màn chính (5 + 7 + 8) = Chương 1, kết ở 3-F; sau đó Chương 2 khoảng 5 màn đầu (mốc M6, thế giới mới, mở sau khi qua 3-F). 3-6, 3-7 và khu thử thách: giới hạn lượt 120 s (lượt thật khoảng 45–60 s), nhiều chướng ngại, đủ cả 6 loại kẻ địch; vẫn giữ luật "kẻ địch không đứng sát cửa" và "thoại không giải thích kẻ địch".
+Tổng: 20 màn chính (5 + 7 + 8), kết ở 3-F; không có màn nào sau đó. 3-6, 3-7: giới hạn lượt 120 s (lượt thật khoảng 45–60 s), nhiều chướng ngại, đủ cả 6 loại kẻ địch; vẫn giữ luật "kẻ địch không đứng sát cửa" và "thoại không giải thích kẻ địch".
 
 ### Phân bổ kẻ địch và điểm nhấn Khu 2–3 (đề xuất 06/11/2026, chốt ở 3.5 / 3.7)
 

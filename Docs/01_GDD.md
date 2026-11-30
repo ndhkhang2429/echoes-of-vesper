@@ -1,6 +1,6 @@
 # 01 — Game Design Document: Echoes of Vesper
 
-> Phiên bản: v0.3.13 — 25/11/2026 (task 4.4d: 8 phụ kiện HEAD / NECK). Trước đó v0.3.12 — 24/11/2026 (task 4.4c: token, màn WARDROBE, 7 bộ màu). Trước đó v0.3.11 — 23/11/2026 (task 4.4: màn Credits ở màn hình chính và sau đoạn kết). Trước đó v0.3.10 — 23/11/2026 (task 4.3: cài đặt Screen Shake, VSync). Trước đó v0.3.9 — 23/11/2026 (task 4.2: nhạc phân lớp theo số tiếng vọng). Trước đó v0.3.8 — 23/11/2026 (task 4.1c: cổng thoát cao hơn, bấm E để đi vào cổng). Trước đó v0.3.7 — 20/11/2026 (task 4.1b: cảnh quay xem trước màn). Trước đó v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
+> Phiên bản: v0.3.14 — 30/11/2026 (game kết thúc ở 20 màn, không làm chương sau; bỏ khu thử thách và Chương 2). Trước đó v0.3.13 — 25/11/2026 (task 4.4d: 8 phụ kiện HEAD / NECK). Trước đó v0.3.12 — 24/11/2026 (task 4.4c: token, màn WARDROBE, 7 bộ màu). Trước đó v0.3.11 — 23/11/2026 (task 4.4: màn Credits ở màn hình chính và sau đoạn kết). Trước đó v0.3.10 — 23/11/2026 (task 4.3: cài đặt Screen Shake, VSync). Trước đó v0.3.9 — 23/11/2026 (task 4.2: nhạc phân lớp theo số tiếng vọng). Trước đó v0.3.8 — 23/11/2026 (task 4.1c: cổng thoát cao hơn, bấm E để đi vào cổng). Trước đó v0.3.7 — 20/11/2026 (task 4.1b: cảnh quay xem trước màn). Trước đó v0.3.6 — 19/11/2026 (task 4.1: juice — co giãn, bụi, rung màn hình, hiệu ứng tua lại khi hết lượt). Trước đó v0.3.5 — 16/11/2026 (task 3.8: màn kết 3-F và đoạn kết; game chia chương, Chương 2 là mốc M6)
 > Mục đánh dấu **[CẦN QUYẾT ĐỊNH]** sẽ được chốt sau khi có prototype.
 
 ---
@@ -15,7 +15,7 @@
 | Góc nhìn | Side-view, pixel art 16x16 |
 | Nền tảng | PC (Windows), bàn phím + tay cầm |
 | Engine | Unity 6.3 LTS, URP 2D |
-| Thời lượng | 2.5–3 giờ, 20 màn chính (chốt 14/11/2026: thêm 3-6, 3-7 khó trước màn kết; trước là 18, và 13–14 trước 31/10/2026) + khu thử thách khoảng 5 màn mở sau khi phá đảo |
+| Thời lượng | 2.5–3 giờ, 20 màn chính (chốt 14/11/2026: thêm 3-6, 3-7 khó trước màn kết; trước là 18, và 13–14 trước 31/10/2026) |
 | Người làm | 1 người (lập trình + thiết kế), asset có sẵn |
 
 **Tagline:** *Every time you fall, you leave a version of yourself behind. You'll need all of them to reach the top.*
@@ -112,7 +112,7 @@ Cảm giác điều khiển: có coyote time và jump buffer (thông số trong 
 | Nút hẹn giờ | Bật đúng N giây kể từ lúc được chạm (chạm thêm không cộng giờ); hết giờ thì tắt, phải rời ra rồi chạm lại mới bật lại | Khu 1 |
 | Nền di động | Chạy giữa các điểm dừng khi nhận tín hiệu, chở Wren và tiếng vọng đứng trên. Hai kiểu: **chạy vòng** (có tín hiệu thì đi qua lại, dừng chốc lát ở mỗi điểm; mất tín hiệu thì đứng yên tại chỗ) và **đi tới cuối** (có tín hiệu thì đi tới điểm cuối; mất tín hiệu thì quay về điểm đầu). Có thể chạy luôn không cần tín hiệu. Đầu mỗi lượt về điểm đầu | Khu 2 |
 | Rào laser | Đang bật thì giết Wren khi chạm (tiếng vọng tan biến); tắt khi nhận tín hiệu. Có thể đảo: nhận tín hiệu thì bật (bẫy). Dọc hoặc ngang, cao từ 4 ô trở lên để không nhảy qua được | Khu 2 |
-| Cổng thoát | Mở khi Wren lại gần; Wren đứng trong cổng bấm E thì đi vào và hoàn thành màn (4.1c). Tiếng vọng không mở được, bấm E cũng không có tác dụng. Hình cổng theo từng thế giới (`ExitGateStyleSO`: Chương 1 cửa cuốn, sau này có thể là cửa hang) | Khu 1 |
+| Cổng thoát | Mở khi Wren lại gần; Wren đứng trong cổng bấm E thì đi vào và hoàn thành màn (4.1c). Tiếng vọng không mở được, bấm E cũng không có tác dụng. Hình cổng theo từng thế giới (`ExitGateStyleSO`: cửa cuốn `ExitGateStyle_Vesper`) | Khu 1 |
 | Terminal ARC | Wren bấm E thì hiện đoạn hội thoại của ARC; cả màn tạm dừng khi đọc. Tiếng vọng lặp lại E ở terminal không có tác dụng | Khu 1 |
 | Memory Fragment | Vật phẩm tuỳ chọn (mỗi màn một mảnh), Wren chạm vào thì nhặt một trang nhật ký của Dr. Iris Vale; tiếng vọng đi qua không nhặt. Nhặt rồi thì không hiện lại khi đặt lại lượt; lần sau vào màn hiện mờ, không nhặt lại | Khu 1 |
 
@@ -148,11 +148,10 @@ Kẻ địch bị phá dùng hiệu ứng `enemy-explosion` / `Explosion` (3.2: 
 | Khu 1 — The Undercity | 5 | Warped City | Làm quen tiếng vọng, bệ áp lực, cửa, cần gạt, nút hẹn giờ, chồng tiếng vọng |
 | Khu 2 — The Skyline | 7 | Warped City 2 | Nền di động, laser, kẻ địch, tiếng vọng làm mồi nhử |
 | Khu 3 — Chronos Tower | 7 + màn kết | Tái sử dụng cả hai, đổi ánh sáng và màu | Kết hợp mọi cơ chế, cao trào cốt truyện; 3-6, 3-7 dài và khó, đủ mọi loại kẻ địch |
-| Chương 2, khu 1 (sau khi phá đảo, mốc M6 ở 08) | khoảng 5 | Warped: Super Grotto Escape (miễn phí, CC0) | Thế giới và kẻ địch mới, cùng cơ chế tiếng vọng; thay cho "khu thử thách" cũ |
 
-**Chương (chốt 16/11/2026):** 20 màn trên (Khu 1–3, kết ở 3-F) là **Chương 1**. Người làm muốn game có vài chương: mỗi chương là một thế giới mới (tileset, nền, kẻ địch riêng) nhưng giữ nguyên cơ chế tiếng vọng. Chương 2 (mốc M6, làm sau khi Chương 1 phát hành `v1.0`) dùng gói miễn phí cùng tác giả Ansimuz (Super Grotto Escape); chương sau chọn gói khi tới (ngân sách asset vài USD, không mua gói 50 USD). Cốt truyện chương sau quyết khi thiết kế, không đổi kết Chương 1.
+**Phạm vi cuối (chốt 30/11/2026):** game kết thúc ở 20 màn trên (Khu 1–3, kết ở 3-F). Không làm thêm chương hay khu thử thách sau khi phá đảo: không đủ asset cho thế giới mới. (Kế hoạch "nhiều chương" từ 16/11/2026 đã huỷ, xem 07 mục 5.)
 
-Tổng 20 màn chính (chốt 14/11/2026; 18 từ 31/10/2026) + khu thử thách mở sau khi qua 3-F. Người làm muốn có màn dài, khó, "gây ức chế" và game dài hơn: 3-6, 3-7 là cao trào trước màn kết, khu thử thách dành cho ai muốn chơi tiếp. Mỗi cơ chế mới đi theo nhịp: màn giới thiệu → màn kiểm tra → màn ghép; độ khó tăng theo số tiếng vọng phải dùng cùng lúc (Khu 1 par 0–2, Khu 2 par 1–3, Khu 3 par 2–4).
+Tổng 20 màn chính (chốt 14/11/2026; 18 từ 31/10/2026). Người làm muốn có màn dài, khó, "gây ức chế" và game dài hơn: 3-6, 3-7 là cao trào trước màn kết. Mỗi cơ chế mới đi theo nhịp: màn giới thiệu → màn kiểm tra → màn ghép; độ khó tăng theo số tiếng vọng phải dùng cùng lúc (Khu 1 par 0–2, Khu 2 par 1–3, Khu 3 par 2–4).
 
 Chi tiết từng màn ở 06_Levels.md.
 
@@ -163,7 +162,7 @@ Chi tiết từng màn ở 06_Levels.md.
 - **Continue** ở màn hình chính vào màn đã mở đầu tiên chưa qua (qua hết thì màn cuối đã mở). Save trống thì nút này là **New Game**.
 - Một slot lưu duy nhất.
 - **Sao theo thời gian (task 4.4b):** mỗi màn 0–3 sao theo **thời gian giải**: đồng hồ chạy từ lượt 1 tới khi bấm E ở cổng, cộng mọi lượt (chết, Q, R vẫn tính), không tính lúc tạm dừng, hộp thoại, nhật ký và cảnh xem trước. ≤ mốc vàng = 3 sao, ≤ mốc bạc = 2, ≤ mốc đồng = 1, chậm hơn = **0 sao** (vẫn qua màn). Mỗi màn có 3 mốc trong `LevelData`, tỉ lệ vàng : bạc : đồng ≈ 1 : 2 : 3.4 (mốc thật đặt ở 4.5). Replay từ bảng kết quả là lần thử mới, đồng hồ về 0. Save giữ riêng từng kỷ lục, chỉ tốt lên: ít tiếng vọng nhất, thời gian nhanh nhất, nhiều sao nhất (3-F cũng lưu sao dù không có bảng kết quả).
-- **Phần thưởng sao (task 4.4c, 4.4d):** mỗi sao *mới* đạt được cho 1 token; token mua bộ màu và phụ kiện cho Wren trong màn **WARDROBE** (menu chính). Mua đồ không làm mất sao của màn. Đồ gắn với từng nhân vật để Chương 2 có thể thêm nhân vật chọn được như trang phục, mỗi nhân vật một bộ phụ kiện riêng (M6).
+- **Phần thưởng sao (task 4.4c, 4.4d):** mỗi sao *mới* đạt được cho 1 token; token mua bộ màu và phụ kiện cho Wren trong màn **WARDROBE** (menu chính). Mua đồ không làm mất sao của màn. Đồ gắn với id nhân vật (`wren`); game chỉ có một nhân vật chọn được.
   - **Token** (4.4c) = tổng sao tốt nhất của mọi màn − token đã tiêu. Sao tốt nhất chỉ tăng nên mỗi sao trả token đúng một lần; chơi lại cùng số sao không được thêm gì. Tối đa 60 token (20 màn × 3 sao), dùng chung cho cả game.
   - **7 bộ màu** (4.4c, nhóm COLOURS): COURIER (vàng, bộ gốc, miễn phí), EMBER 3, MINT 4, NEON 4, SKY 5, MOSS 6, SHADOW 10 token (cộng 32). Chỉ đổi màu áo, tóc, quần / tất, viền giày, mắt kính; da, viền đen, kính giữ nguyên. Phần còn lại trong 60 token dành cho phụ kiện 4.4d, nên đủ 60 sao thì mua được hết.
   - **8 phụ kiện** (4.4d): nhóm HEAD: BEANIE 2, CAP 3, ANTENNA 3, HEADPHONES 4, HALO 5; nhóm NECK: SCARF 2, BANDANA 3, LED COLLAR 4 (cộng 26; với 32 của bộ màu là 58 / 60 token). Sprite nhỏ vẽ theo pixel của đầu Wren, bám đầu / cổ ở mọi khung hình (idle, run, jump kể cả khi lộn ngược, fall, hurt), lật theo hướng, đeo được cùng mọi bộ màu. Phụ kiện có thể tháo (Enter trên món đang đeo); bộ màu thì luôn mặc một bộ.
